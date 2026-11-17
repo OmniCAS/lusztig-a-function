@@ -43,4 +43,4 @@ y=u\,w_J,\qquad \ell(y)=\ell(u)+\ell(w_J),\qquad \ell(u\,w_J\,u^{-1})=2\ell(u)+\
 ## 出处
 
 - Tang 2026 Proposition 5.5（论文从 Theorem 5.4 得到；本站从[[boundary-simple-roots|短论证]]得到）。
-- Lean：`LusztigBound/Sharp/Simple.lean`、`LusztigBound/Sharp/Main.lean`。
+- Lean：`LusztigBound/Sharp/Simple.lean`、`LusztigBound/Sharp/Main.lean`；论文形式的陈述（另含 \(C(y)=C(w_J)\)）由 comparator 认证，`ChallengeBoundary.lean` 的 `tang_proposition_5_5`（[Lean 条目](#/lean/item/sharp-prop-5-5)）。

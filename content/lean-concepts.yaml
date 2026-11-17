@@ -256,7 +256,7 @@ concepts:
       - cone
       - mem_cone_iff_boundary
     note: |-
-      `cone cs w` 是 \(\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\)，也就是 cone type \(\mathcal T(w)\)，即 Tang 的延拓锥 \(C(w)\)。`mem_cone_iff_boundary`：\(c\in\mathcal T(w)\) 当且仅当 \(\mathcal T(w)\) 的边界根都不是 \(c^{-1}\) 的反演根（边界根见 [[cone-boundary]]）。
+      `cone cs w` 是 \(\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\)，也就是 cone type \(\mathcal T(w)\)，即 Tang 的延拓锥 \(C(w)\)。它定义在可信文件 `ConeDefs.lean` 里：Tang 的几条认证陈述用到它，所以属于需要人来读的定义。`mem_cone_iff_boundary`：\(c\in\mathcal T(w)\) 当且仅当 \(\mathcal T(w)\) 的边界根都不是 \(c^{-1}\) 的反演根（边界根见 [[cone-boundary]]）。
 
   # ---------- L3 ----------
   weight-function:
@@ -581,7 +581,7 @@ concepts:
       - boundary
       - mem_cone_iff_boundary
     note: |-
-      `boundary cs C` 是 \(C\) 的边界根：正根 \(\gamma\)，并且有 \(c\notin C\)、\(cs\in C\)，使 \(csc^{-1}\) 在几何表示里是关于 \(\gamma\) 的反射，即 \(\gamma\) 的墙隔开了 \(C\) 内外相邻的两个元素。`mem_cone_iff_boundary` 用这个集合刻画锥本身：\(c\in\mathcal T(w)\) 当且仅当没有边界根是 \(c^{-1}\) 的反演根。
+      `boundary cs C`（与 `cone` 一起定义在可信文件 `ConeDefs.lean` 里）是 \(C\) 的边界根：正根 \(\gamma\)，并且有 \(c\notin C\)、\(cs\in C\)，使 \(csc^{-1}\) 在几何表示里是关于 \(\gamma\) 的反射，即 \(\gamma\) 的墙隔开了 \(C\) 内外相邻的两个元素。`mem_cone_iff_boundary` 用这个集合刻画锥本身：\(c\in\mathcal T(w)\) 当且仅当没有边界根是 \(c^{-1}\) 的反演根。
 
   maximal-path-cone:
     decls:
@@ -596,16 +596,26 @@ concepts:
       Lemma 4.4 是 `exists_fold_of_mem_boundary`：取 \(y\) 使某个 \(f_{a,y,y}\) 的次数恰为界 \(D\)，并且 \(y\) 是这样的元素中最短的（假设 `hmin`）。那么锥 `cone cs y` 的每个边界根 \(\gamma\) 都有 \(w\) 和 \(s\)，使 `cone cs w = cone cs y` 且 \(w\gamma=-\alpha_s\)。
 
   boundary-simple-roots:
-    decls: [simple_of_mem_boundary]
+    decls:
+      - simple_of_mem_boundary
+      - tang_boundary_simple
+      - tang_theorem_5_4
+      - { name: canonicalSimpleSystem, file: LusztigBound/ConeDefs.lean }
+      - tang_proposition_4_6
     note: |-
-      `simple_of_mem_boundary`：若锥 `cone cs y` 的每个边界根都满足 `hfold`（就是 Lemma 4.4 的结论），则每个边界根都是单根 `simpleRoot i`。陈述里没有 Hecke 代数：这一步是纯组合的。
+      短论证本身是 `simple_of_mem_boundary`：若锥 `cone cs y` 的每个边界根都满足 `hfold`（就是 Lemma 4.4 的结论），则每个边界根都是单根 `simpleRoot i`。陈述里没有 Hecke 代数：这一步是纯组合的。认证的形式是 `tang_boundary_simple`：对论文里的 \(y\)（某个 \(f_{a,y,y}\) 中 \(v^D\) 的系数非零，且 \(y\) 在这样的元素中最短），\(\partial C(y)\) 恰是 \(y\) 的右下降对应的单根。
+
+      被代替的那段里的结论也写成了认证的陈述：`tang_theorem_5_4` 是 Tang 的 Theorem 5.4，对任意边界形如 \(d\,\Pi_J\) 的锥成立，用同样的归纳证明；`tang_proposition_4_6` 是 Proposition 4.6，其中 Dyer 的典范单根系 `canonicalSimpleSystem` 定义在可信文件 `ConeDefs.lean` 里；Proposition 5.1 见[它的条目](#/lean/item/sharp-prop-5-1)。Lean 确认的是这些陈述，不是 Tang 的证明。
 
   tang-prop-5-5:
     decls:
+      - tang_proposition_5_5
       - HeckeBasis.MinimalStructure
       - HeckeBasis.minimalStructure
     note: |-
-      `MinimalStructure D` 是 Proposition 5.5 的结论：每个使某个 \(f_{a,y,y}\) 次数恰为 \(D\) 的最短 \(y\) 都写成 \(y=u\cdot w\)，其中 \(w\) 是有限 \(W_J\) 的最长元，\(u\) 乘 \(W_J\) 的元素都长度可加（\(u\) 是最短陪集代表），并且 \(\ell(uwu^{-1})=2\ell(u)+\ell(w)\)。`minimalStructure` 证明：有限秩时，只要 \(D\) 是界，这就成立。
+      论文形式的认证陈述是 `tang_proposition_5_5`：假设写成“\(v^D\) 在 \(f_{a,y,y}\) 中的系数非零，\(y\) 在这样的元素中最短”；结论除了 \(y=u\cdot w\) 的各项，还有 `cone cs y = cone cs w`，即 \(C(y)=C(w_J)\)。
+
+      证明里用的形式是 `MinimalStructure D`，它是 Proposition 5.5 的结论：每个使某个 \(f_{a,y,y}\) 次数恰为 \(D\) 的最短 \(y\) 都写成 \(y=u\cdot w\)，其中 \(w\) 是有限 \(W_J\) 的最长元，\(u\) 乘 \(W_J\) 的元素都长度可加（\(u\) 是最短陪集代表），并且 \(\ell(uwu^{-1})=2\ell(u)+\ell(w)\)。`minimalStructure` 证明：有限秩时，只要 \(D\) 是界，这就成立。
 
   parabolic-compression:
     decls:

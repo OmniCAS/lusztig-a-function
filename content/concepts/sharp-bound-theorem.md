@@ -8,7 +8,7 @@
 
 即 \(N_L(W)\) 是界，而且是最小的界：Lusztig 的 Conjecture 13.4（Chen–Hu 论文里的 Conjecture 1.1，见 [[lusztig-conjecture-13-4]]）成立。由 Lusztig 2003 Lemma 13.5 及其反方向（本站在 Lean 中一并认证），同一个数也是 Kazhdan–Lusztig 基结构常数的最大次数，所以 [[a-function|\(a\)-函数]]满足 \(a(z)\le N_L(W)\)，且对某个 \(z\) 取到等号。
 
-**现状。** 定理在 Lean 里证明并通过 comparator 认证（[Lean 条目](#/lean/item/sharp-bound)）。证明沿用 Qiyue Tang 的预印本 *Lusztig's sharp bound for Hecke algebras*（hexagon:2611.00210，未经同行评审），其中通向 Proposition 5.5 的一段换成了本站形式化时找到的直接归纳（[[boundary-simple-roots]]）。照着 Tang 做的部分没有发现错误；被换掉的那一段没有在 Lean 里检查。结论由形式化验证，而不是由已发表的文献确立。
+**现状。** 定理在 Lean 里证明并通过 comparator 认证（[Lean 条目](#/lean/item/sharp-bound)）。证明沿用 Qiyue Tang 的预印本 *Lusztig's sharp bound for Hecke algebras*（hexagon:2611.00210，未经同行评审），其中通向 Proposition 5.5 的一段换成了本站形式化时找到的直接归纳（[[boundary-simple-roots]]）。照着 Tang 做的部分没有发现错误。被换掉的那一段，Tang 的证明没有在 Lean 里检查：其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述由这个归纳证明并认证（Lean 确认的是陈述，不是 Tang 的证明），Lemma 4.5、5.2、5.3 没有形式化。结论由形式化验证，而不是由已发表的文献确立。
 
 ## 直观理解
 

@@ -10,7 +10,7 @@ Let \((W,S,L)\) be a positively weighted Coxeter group of finite rank, and write
 
 In other words, \(N_L(W)\) is a bound, and it is the least bound ([[sharp-bound-theorem|the sharp bound theorem]]). This is exactly the conjecture of the [problem guide](#/problem). By Lusztig 2003 Lemma 13.5 and its converse (both certified in Lean on this site), the same number is also the maximal degree of the structure constants of the Kazhdan–Lusztig basis, so the [[a-function|\(a\)-function]] satisfies \(a(z)\le N_L(W)\), with equality for some \(z\) ([Lean item](#/lean/item/a-function)).
 
-**How this site states the result.** The theorem is proved in Lean and certified by comparator ([Lean item](#/lean/item/sharp-bound)). The proof follows Tang's preprint, with the part of the argument leading to Proposition 5.5 replaced by a direct induction found during the formalization for this site (the section “The short argument” below). No errors were found in the parts that follow Tang; the replaced part was not checked in Lean, so we make no judgement about it. The result is at present verified by the formalization, not settled by published literature.
+**How this site states the result.** The theorem is proved in Lean and certified by comparator ([Lean item](#/lean/item/sharp-bound)). The proof follows Tang's preprint, with the part of the argument leading to Proposition 5.5 replaced by a direct induction found during the formalization for this site (the section “The short argument” below). No errors were found in the parts that follow Tang. In the replaced part, Tang's proofs were not checked in Lean, so we make no judgement about them; but the statements of Propositions 4.6, 5.1 and Theorem 5.4 in that part have since been proved by the short argument and certified by comparator (Lean confirms the statements, not Tang's proofs), and Lemmas 4.5, 5.2 and 5.3 are not formalized. The result is at present verified by the formalization, not settled by published literature.
 
 **What the proof depends on.** Only on Chen–Hu's Theorem 1.3: it guarantees that some bound exists, hence that there is a least bound \(D\) ([[chen-hu-main-theorem]]). From then on the proof works only in the standard basis \(T_w\): it uses neither the Kazhdan–Lusztig basis nor any positivity conjecture, and it treats all positive weight functions alike. So only the two papers together give a complete proof: Chen–Hu say “there is a bound”, and Tang says “the least bound is \(N_L(W)\)”.
 
@@ -36,7 +36,7 @@ The whole proof consists of five parts; the table below splits them into ten ste
 | D | The continuation cone and its boundary | [[cone-boundary]] | §3, Lemma 3.1 | [sharp-cone](#/lean/item/sharp-cone) |
 | E | The cone is constant along a maximal path | [[maximal-path-cone]] | Lemmas 4.1–4.2 | [sharp-maximal](#/lean/item/sharp-maximal) |
 | F | The boundary roots are fold roots | [[boundary-fold-roots]] | Lemmas 4.3–4.4 | [sharp-fold-roots](#/lean/item/sharp-fold-roots) |
-| G | The boundary roots are simple (**short argument**) | [[boundary-simple-roots]] | Replaces Lemma 4.5 to Theorem 5.4 | [sharp-simple](#/lean/item/sharp-simple) |
+| G | The boundary roots are simple (**short argument**) | [[boundary-simple-roots]] | Replaces Lemma 4.5 to Theorem 5.4; the statements of Propositions 4.6, 5.1 and Theorem 5.4 are certified from it | [sharp-simple](#/lean/item/sharp-simple), [4.6](#/lean/item/sharp-prop-4-6), [5.1](#/lean/item/sharp-prop-5-1), [5.4](#/lean/item/sharp-thm-5-4) |
 | H | \(y=u\,w_J\) | [[tang-prop-5-5|Proposition 5.5]] | Proposition 5.5 | [sharp-prop-5-5](#/lean/item/sharp-prop-5-5) |
 | I | Parabolic compression: \(D\le L(w_J)\) | [[parabolic-compression]] | §6 | [sharp-compression](#/lean/item/sharp-compression) |
 | J | Lower bound: \(D\ge N_L(W)\) | [[nlw-lower-bound|\(N_L(W)\) cannot be smaller]] | Lemma 6.1 | [lower-bound](#/lean/item/lower-bound) |
@@ -179,7 +179,7 @@ Tang's original route first proves that the whole boundary \(\partial C\) is the
 | Input | Lemma 4.4 | Lemma 4.4 |
 | Output | The boundary is \(\Pi_K\) | Every boundary root is simple |
 
-The two routes have the same input and the same output, so the rest of the proof (Proposition 5.5 and §6) is not affected.
+The two routes have the same input and the same output, so the rest of the proof (Proposition 5.5 and §6) is not affected. Conversely, three results on Tang's route can be obtained from the short argument: the statements of Proposition 4.6 and Proposition 5.1 are corollaries of it, and the statement of Theorem 5.4 is proved by the same induction (with the hypothesis “every boundary root is a fold root” replaced by “the boundary has the form \(d\,\Pi_J\)”, for an arbitrary cone). All three statements are certified by comparator. Lemmas 4.5, 5.2 and 5.3 are not needed here and are not formalized.
 
 ## Relation to the Chen–Hu proof
 
@@ -195,7 +195,7 @@ The four statements certified by comparator are: `conjecture_1_1` (Chen–Hu's C
 
 Differences from the paper:
 
-- **The replaced part**: Lemma 4.5 to Theorem 5.4 are replaced by the short argument above. This part of the paper was not checked in Lean.
+- **The replaced part**: Lemma 4.5 to Theorem 5.4 are replaced by the short argument above. Tang's proofs in this part were not checked in Lean; the statements of Propositions 4.6, 5.1 and Theorem 5.4 have since been proved by the short argument and certified, and Lemmas 4.5, 5.2 and 5.3 are not formalized.
 - **No cancellation**: the property used in Lean is “zero or with positive leading coefficient”, which is weaker than the paper's “polynomial in the \(\xi_s\) with nonnegative coefficients”, but suffices.
 - **The rest** (§2, Lemma 3.1, Lemmas 4.1–4.4, §6) follows the paper; no errors were found during the formalization.
 
@@ -212,4 +212,4 @@ The whole proof is about four thousand lines of Lean, spread over a dozen or so 
 
 ## What has not been done
 
-Tang's preprint has not been refereed; the verification on this site is a formal verification and does not replace refereeing. Tang's original Lemma 4.5 to Theorem 5.4 are not formalized. §5.2–5.3 of Chen–Hu are not formalized. Lusztig's conjectures P1–P15 remain open in the general case of unequal parameters. In what sense the sharp bound extends to infinite rank is not discussed here.
+Tang's preprint has not been refereed; the verification on this site is a formal verification and does not replace refereeing. Tang's proofs of Lemma 4.5 to Theorem 5.4 are not formalized (the statements of Propositions 4.6, 5.1 and Theorem 5.4 among them are proved by the short argument and certified). §5.2–5.3 of Chen–Hu are not formalized. Lusztig's conjectures P1–P15 remain open in the general case of unequal parameters. In what sense the sharp bound extends to infinite rank is not discussed here.

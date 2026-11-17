@@ -77,7 +77,7 @@ concepts:
   boundary-fold-roots:
     summary: "Take y shortest such that some f_{a,y,y} has the maximal degree. Every boundary root of the cone 𝒯(y) is the fold root −w^{−1}α_s of some fold of that maximal closed path (Lemma 4.4); otherwise multiplying the whole path on the right by the reflection r_γ gives a shorter y."
   boundary-simple-roots:
-    summary: "If every boundary root of a cone C is a fold root, then all of them are simple. Induction on the length of d, replacing d by a shorter c in a coset of a finite parabolic subgroup while keeping the wall. It replaces Tang's Lemma 4.5 to Theorem 5.4 and needs no theory of reflection subgroups."
+    summary: "If every boundary root of a cone C is a fold root, then all of them are simple. Induction on the length of d, replacing d by a shorter c in a coset of a finite parabolic subgroup while keeping the wall. It replaces Tang's Lemma 4.5 to Theorem 5.4 and needs no theory of reflection subgroups; the statements of Propositions 4.6, 5.1 and Theorem 5.4 are proved from it (Theorem 5.4 by the same induction) and certified by comparator, while the paper's proofs of them are not formalized."
   tang-prop-5-5:
     summary: "The boundary roots are simple, so the boundary of 𝒯(y) is exactly {α_i : i ∈ J}, where J is the right descent set of y and W_J is finite; hence y = u·w_J with u a minimal coset representative, and u·w_J·u^{−1} is reduced."
   parabolic-compression:

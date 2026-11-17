@@ -107,7 +107,7 @@ concepts:
 
   cone-types:
     note: |-
-      `cone cs w` is \(\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\), the cone type \(\mathcal T(w)\), which is Tang's extension cone \(C(w)\). `mem_cone_iff_boundary`: \(c\in\mathcal T(w)\) if and only if no boundary root of \(\mathcal T(w)\) is an inversion root of \(c^{-1}\) (boundary roots: see [[cone-boundary]]).
+      `cone cs w` is \(\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\), the cone type \(\mathcal T(w)\), which is Tang's extension cone \(C(w)\). It is defined in the trusted file `ConeDefs.lean`: some certified statements of Tang's results use it, so it is one of the definitions a human has to read. `mem_cone_iff_boundary`: \(c\in\mathcal T(w)\) if and only if no boundary root of \(\mathcal T(w)\) is an inversion root of \(c^{-1}\) (boundary roots: see [[cone-boundary]]).
 
   weight-function:
     note: |-
@@ -279,7 +279,7 @@ concepts:
 
   cone-boundary:
     note: |-
-      `boundary cs C` consists of the boundary roots of \(C\): positive roots \(\gamma\) for which there are \(c\notin C\) and \(cs\in C\) with \(csc^{-1}\) acting as the reflection in \(\gamma\), i.e. the wall of \(\gamma\) separates two adjacent elements inside and outside \(C\). `mem_cone_iff_boundary` describes the cone through this set: \(c\in\mathcal T(w)\) if and only if no boundary root is an inversion root of \(c^{-1}\).
+      `boundary cs C` (defined with `cone` in the trusted file `ConeDefs.lean`) consists of the boundary roots of \(C\): positive roots \(\gamma\) for which there are \(c\notin C\) and \(cs\in C\) with \(csc^{-1}\) acting as the reflection in \(\gamma\), i.e. the wall of \(\gamma\) separates two adjacent elements inside and outside \(C\). `mem_cone_iff_boundary` describes the cone through this set: \(c\in\mathcal T(w)\) if and only if no boundary root is an inversion root of \(c^{-1}\).
 
   maximal-path-cone:
     note: |-
@@ -291,11 +291,15 @@ concepts:
 
   boundary-simple-roots:
     note: |-
-      `simple_of_mem_boundary`: if every boundary root of the cone `cone cs y` satisfies `hfold` (the conclusion of Lemma 4.4), then every boundary root is a simple root `simpleRoot i`. The statement contains no Hecke algebra: this step is purely combinatorial.
+      The short argument itself is `simple_of_mem_boundary`: if every boundary root of the cone `cone cs y` satisfies `hfold` (the conclusion of Lemma 4.4), then every boundary root is a simple root `simpleRoot i`. The statement contains no Hecke algebra: this step is purely combinatorial. The certified form is `tang_boundary_simple`: for the \(y\) of the paper (the coefficient of \(v^D\) in some \(f_{a,y,y}\) is nonzero, and \(y\) is shortest among such elements), \(\partial C(y)\) consists exactly of the simple roots of the right descents of \(y\).
+
+      The results of the replaced part are certified statements as well: `tang_theorem_5_4` is Tang's Theorem 5.4, for every cone whose boundary has the form \(d\,\Pi_J\), proved by the same induction; `tang_proposition_4_6` is Proposition 4.6, with Dyer's canonical simple system `canonicalSimpleSystem` defined in the trusted file `ConeDefs.lean`; for Proposition 5.1 see [its item](#/lean/item/sharp-prop-5-1). What Lean confirms are these statements, not Tang's proofs.
 
   tang-prop-5-5:
     note: |-
-      `MinimalStructure D` is the conclusion of Proposition 5.5: every shortest \(y\) such that some \(f_{a,y,y}\) has degree exactly \(D\) is written \(y=u\cdot w\), where \(w\) is the longest element of a finite \(W_J\), \(u\) is length-additive with every element of \(W_J\) (\(u\) is the shortest coset representative), and \(\ell(uwu^{-1})=2\ell(u)+\ell(w)\). `minimalStructure` proves that in finite rank this holds as soon as \(D\) is a bound.
+      The certified statement in the paper's form is `tang_proposition_5_5`: the hypothesis reads “the coefficient of \(v^D\) in \(f_{a,y,y}\) is nonzero, and \(y\) is shortest among such elements”; besides the parts of \(y=u\cdot w\), the conclusion also contains `cone cs y = cone cs w`, i.e. \(C(y)=C(w_J)\).
+
+      The form used in the proof is `MinimalStructure D`, which is the conclusion of Proposition 5.5: every shortest \(y\) such that some \(f_{a,y,y}\) has degree exactly \(D\) is written \(y=u\cdot w\), where \(w\) is the longest element of a finite \(W_J\), \(u\) is length-additive with every element of \(W_J\) (\(u\) is the shortest coset representative), and \(\ell(uwu^{-1})=2\ell(u)+\ell(w)\). `minimalStructure` proves that in finite rank this holds as soon as \(D\) is a bound.
 
   parabolic-compression:
     note: |-

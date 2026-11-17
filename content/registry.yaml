@@ -1177,9 +1177,9 @@ concepts:
     layer: L8
     kind: theorem
     status: project-proved
-    summary: "若锥 C 的每个边界根都是折叠根，则它们都是单根。对 d 的长度归纳：在一个有限抛物子群的陪集里把 d 换成更短的 c，同时保持墙不变。它代替 Tang 的 Lemma 4.5 到 Theorem 5.4，不用反射子群理论。"
+    summary: "若锥 C 的每个边界根都是折叠根，则它们都是单根。对 d 的长度归纳：在一个有限抛物子群的陪集里把 d 换成更短的 c，同时保持墙不变。它代替 Tang 的 Lemma 4.5 到 Theorem 5.4，不用反射子群理论；Proposition 4.6、5.1 与 Theorem 5.4 的陈述由它（Theorem 5.4 用同样的归纳）证明并通过 comparator 认证，论文对它们的证明没有形式化。"
     deps: [boundary-fold-roots, cone-boundary, spherical-subset, coset-representatives, parabolic-subgroup]
-    sources: ["Tang 2026 Proposition 4.6", "Tang 2026 Proposition 5.1", "Tang 2026 Theorem 5.4", "Lean: LusztigBound/Sharp/Simple.lean"]
+    sources: ["Tang 2026 Proposition 4.6", "Tang 2026 Proposition 5.1", "Tang 2026 Theorem 5.4", "Lean: LusztigBound/Sharp/Simple.lean", "Lean: LusztigBound/Sharp/Boundary.lean"]
 
   - id: tang-prop-5-5
     title: "Proposition 5.5：y = u·w_J"

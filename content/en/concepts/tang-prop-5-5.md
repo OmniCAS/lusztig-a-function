@@ -43,4 +43,4 @@ That \(u\,w_J\,u^{-1}\) is reduced is exactly what the upper bound in [[paraboli
 ## Sources
 
 - Tang 2026 Proposition 5.5 (the paper obtains it from Theorem 5.4; this site obtains it from [[boundary-simple-roots|the short argument]]).
-- Lean: `LusztigBound/Sharp/Simple.lean`, `LusztigBound/Sharp/Main.lean`.
+- Lean: `LusztigBound/Sharp/Simple.lean`, `LusztigBound/Sharp/Main.lean`; the statement in the paper's form (also with \(C(y)=C(w_J)\)) is certified by comparator, `tang_proposition_5_5` in `ChallengeBoundary.lean` ([Lean item](#/lean/item/sharp-prop-5-5)).

@@ -33,7 +33,7 @@ groups:
   sharp:
     title: "Proof of Conjecture 1.1: Lusztig's sharp bound"
     summary: |-
-      Conjecture 1.1 (Lusztig's Conjecture 13.4) is proved and accepted by comparator: \(N_L(W)\) is a bound, and it is the least bound. The proof follows Qiyue Tang, “Lusztig's sharp bound for Hecke algebras” (hexagon:2611.00210): §2, Lemma 3.1, Lemmas 4.1–4.4 and §6 as in the paper; the part leading to Proposition 5.5 (the paper's Lemma 4.5, Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4) is replaced by a direct induction.
+      Conjecture 1.1 (Lusztig's Conjecture 13.4) is proved and accepted by comparator: \(N_L(W)\) is a bound, and it is the least bound. The proof follows Qiyue Tang, “Lusztig's sharp bound for Hecke algebras” (hexagon:2611.00210): §2, Lemma 3.1, Lemmas 4.1–4.4 and §6 as in the paper; the part leading to Proposition 5.5 (the paper's Lemma 4.5, Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4) is replaced by a direct induction. Of the replaced part, the statements of Proposition 4.6, Proposition 5.1 and Theorem 5.4 have since been proved and certified as well (derived from this induction); the paper's proofs of them are not formalized, and Lemmas 4.5, 5.2 and 5.3 are not formalized.
 
   kl:
     title: "The Kazhdan–Lusztig basis and the a-function"
@@ -733,6 +733,10 @@ items:
       - Hence, by (3.4), \(c=du^{-1}\in C\) and \(\ell(yc)=\ell(y)+\ell(c)\). Moreover \(yc=(ydw_I)(w_Iw_Jw_I)\), which gives \(\ell(c)=\ell(d)-(\ell(w_I)-\ell(w_J))<\ell(d)\).
       - \(\gamma=c\,(u\alpha_j)\), and \(u\alpha_j\) is a simple root (opposition twice). Apply the induction hypothesis to \(c\).
 
+      The certified form (`tang_boundary_simple`): for the \(y\) of the paper, \(\partial C(y)=\{\alpha_i\mid i\text{ is a right descent of }y\}\). The reverse inclusion is easy: if \(i\) is a right descent of \(y\), take \(c=s_i\) in the definition of the boundary to get \(\alpha_i\in\partial C(y)\).
+
+      Three results of the replaced part, [Proposition 4.6](#/item/sharp-prop-4-6), [Proposition 5.1](#/item/sharp-prop-5-1) and [Theorem 5.4](#/item/sharp-thm-5-4), follow from this; their statements are all certified. The paper's proofs of them are not formalized.
+
   sharp-bound:
     paper: "Conjecture 1.1; Tang, Theorem 1.1"
     title: "Conjecture 1.1 holds: N_L(W) is a bound, and the least one"
@@ -774,6 +778,42 @@ items:
       Let \(D\) be a bound, \(f_{a,y,y}\) of degree \(D\), and \(y\) shortest among such elements. Then \(y=uw_J\): \(J\) is the right descent set of \(y\), \(W_J\) is finite, \(u\) is the minimal representative of \(yW_J\), and \(\ell(uw_Ju^{-1})=2\ell(u)+\ell(w_J)\).
     notes: |-
       By [the boundary roots are simple](#/item/sharp-simple), \(\partial C(y)=\{\alpha_i\mid i\in J\}\). \(u=yw_J\) has no right descent in \(J\), so \(u\) inverts no boundary root, and (3.4) gives \(u^{-1}\in C(y)\), i.e. \(\ell(yu^{-1})=\ell(y)+\ell(u)\); and \(yu^{-1}=uw_Ju^{-1}\), \(\ell(y)=\ell(u)+\ell(w_J)\).
+
+      The certified form (`tang_proposition_5_5`) agrees with the statement of the paper and also includes \(C(y)=C(w_J)\): both sides consist of the \(c\) such that \(c^{-1}\) has no right descent in \(J\).
+
+  sharp-prop-4-6:
+    paper: "Tang, Proposition 4.6 (statement; different proof)"
+    title: "The statement of Proposition 4.6: ∂C(y) is the canonical simple system of a finite reflection subgroup"
+    summary: |-
+      For the \(y\) of the paper, the boundary \(\partial C(y)\) is the canonical simple system of the reflection subgroup \(H=\langle r_\gamma\mid\gamma\in\partial C(y)\rangle\), and \(H\) is finite. This is the statement of Tang's Proposition 4.6; here it is derived from [the boundary roots are simple](#/item/sharp-simple), and the paper's proof, which uses Dyer's theory, is not formalized.
+    notes: |-
+      The definition of the canonical simple system (Dyer) in Lean (`canonicalSimpleSystem`): let \(R\) be a subgroup of \(W\), and \(\Psi^+_R\) the set of positive roots \(\beta\) whose reflection \(r_\beta\) lies in \(R\) (`reflectionRoots`). A \(\beta\in\Psi^+_R\) belongs to the canonical simple system if and only if, within \(\Psi^+_R\), \(r_\beta\) makes only \(\beta\) itself negative, i.e. \(N(r_\beta)\cap\Psi^+_R=\{\beta\}\). This definition does not depend on the theorem that \(R\) is a Coxeter group.
+
+      Proof: by [the boundary roots are simple](#/item/sharp-simple), \(\partial C(y)=\Pi_K\), where \(K\) is the right descent set of \(y\). So \(H=W_K\), which is finite (the elements of \(K\) are right descents of \(y\)). What remains is a general fact: the canonical simple system of a standard parabolic subgroup \(W_K\) is \(\Pi_K\) (`canonical_simple_system_parabolic`, for every \(K\), also certified). Its proof: \(\Psi^+_{W_K}\) consists of the positive roots of \(W_K\); if \(\beta\) is in the canonical simple system, take a right descent \(i\) of \(r_\beta\); then \(\alpha_i\in N(r_\beta)\cap\Psi^+_{W_K}\), so \(\alpha_i=\beta\); conversely, \(s_i\) makes only \(\alpha_i\) negative.
+
+      Difference from the paper: the paper first proves that \(\partial C\) is a canonical simple system (analysing the dihedral subgroup of each pair of boundary roots, then Dyer's criterion) and derives the later results from it; here the order is reversed: \(\partial C=\Pi_K\) comes first, and this statement is a corollary. The paper's Lemma 4.5 (\(N(w)\cap\Psi^+_R\) is an inversion set of \(R\)) is not used, and not formalized.
+
+  sharp-prop-5-1:
+    paper: "Tang, Proposition 5.1 (statement; different proof)"
+    title: "The statement of Proposition 5.1: ∂C(y) = dΠ_J"
+    summary: |-
+      For the \(y\) of the paper, there are \(J\subseteq S\) (with \(W_J\) finite) and \(d\in W\) such that \(\partial C(y)=d\,\Pi_J\). This is the statement of Tang's Proposition 5.1; here it is a direct corollary of [the boundary roots are simple](#/item/sharp-simple) (take \(d=e\)), and the paper's proof is not formalized.
+    notes: |-
+      The paper's proof uses “a finite subgroup lies in a conjugate of a finite standard parabolic subgroup”; the \(d\) it obtains is in general not the identity, and Theorem 5.4 is then needed to remove \(d\). Here \(\partial C(y)=\Pi_K\) is already known, so \(d=e\), \(J=K\) will do. In other words, this statement is weaker here than what is already proved; it is listed only to match the paper item by item.
+
+  sharp-thm-5-4:
+    paper: "Tang, Theorem 5.4 (same statement; different proof)"
+    title: "Theorem 5.4: cones whose boundary has the form dΠ_J"
+    summary: |-
+      Let \(C=C(y)\) be a continuation cone whose boundary has the form \(\partial C=d\,\Pi_J\). Then there is \(K\subseteq S\) (with \(W_K\) finite and longest element \(w_K\)) such that \(\partial C=\Pi_K\), \(C=C(w_K)\), and every \(g\) with \(C(g)=C\) can be written \(g=pw_K\) with \(\ell(g)=\ell(p)+\ell(w_K)\), where \(p\) is the minimal representative of \(pW_K\). This is Tang's Theorem 5.4, and it holds for every such cone.
+    notes: |-
+      This is not a corollary of [the boundary roots are simple](#/item/sharp-simple): there the hypothesis is “every boundary root is a fold root”, here it is “the boundary has the form \(d\,\Pi_J\)”, for an arbitrary cone. But the same induction is simpler here.
+
+      Induction on \(\ell(d)\) proves \(\partial C\subseteq\Pi\) (`simple_of_boundary_eq`). For \(d=e\) there is nothing to prove. Otherwise take a right descent \(t\) of \(d\); by (3.4), \(d\in C\) (since \(d^{-1}\) maps the boundary roots to simple roots); \(t\notin J\) (otherwise \(d\alpha_t\) would be both positive and negative). Let \(I=J\cup\{t\}\). The elements of \(I\) are right descents of \(yd\), so \(W_I\) is finite. Let \(u=w_Iw_J\) and \(c=du^{-1}\). \(u\) maps \(\Pi_J\) to a set of simple roots \(\Pi_{J'}\) (opposition twice), so \(c^{-1}\) maps every boundary root to a simple root, and (3.4) gives \(c\in C\); the length computation is the same as in [that induction](#/item/sharp-simple) and gives \(\ell(c)<\ell(d)\); and \(\partial C=d\,\Pi_J=c\,\Pi_{J'}\). Apply the induction hypothesis to \(c\). No fold roots are needed here: all boundary roots are already known to be of the form \(d\alpha_i\).
+
+      Once \(\partial C\subseteq\Pi\), the remaining conclusions hold for every cone whose boundary roots are simple: \(\partial C=\Pi_K\) with \(K\) the right descent set of \(y\) (`boundary_eq_of_simple`); \(C(y)=C(w_K)\), since by (3.4) both consist of the \(c\) such that \(c^{-1}\) has no right descent in \(K\) (`cone_eq_cone_longest`); if \(C(g)=C\), the elements of \(K\) are right descents of \(g\), so \(g=(gw_K)w_K\) (`exists_factorization_of_cone_eq`).
+
+      Difference from the paper: the paper uses Lemmas 5.2 and 5.3 (common right suffixes, joins in the weak order). These two lemmas are not used here, and not formalized. The hypothesis “\(W_J\) is finite” in the statement is not needed in this proof.
 
   a-function:
     paper: "Abstract; Lusztig's book 13.6; Xi's question"

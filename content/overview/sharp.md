@@ -10,7 +10,7 @@ Qiyue Tang，*Lusztig's sharp bound for Hecke algebras*，预印本 hexagon:2611
 
 也就是说，\(N_L(W)\) 是界，而且是最小的界（[[sharp-bound-theorem|最优界定理]]）。这正是[问题导读](#/problem)里的猜想。由 Lusztig 2003 Lemma 13.5 及其反方向（本站在 Lean 中一并认证），同一个数也是 Kazhdan–Lusztig 基结构常数的最大次数，所以 [[a-function|\(a\)-函数]]满足 \(a(z)\le N_L(W)\)，并且对某个 \(z\) 取到等号（[Lean 条目](#/lean/item/a-function)）。
 
-**本站怎样陈述这个结论。** 定理在 Lean 里证明，并通过 comparator 认证（[Lean 条目](#/lean/item/sharp-bound)）。证明沿用 Tang 的预印本，其中通向 Proposition 5.5 的一段论证换成了本站形式化时找到的直接归纳（下面“短论证”一节）。照着 Tang 做的部分没有发现错误；被换掉的那一段没有在 Lean 里检查过，所以我们对它不作判断。这个结论目前由形式化验证，而不是由已发表的文献确立。
+**本站怎样陈述这个结论。** 定理在 Lean 里证明，并通过 comparator 认证（[Lean 条目](#/lean/item/sharp-bound)）。证明沿用 Tang 的预印本，其中通向 Proposition 5.5 的一段论证换成了本站形式化时找到的直接归纳（下面“短论证”一节）。照着 Tang 做的部分没有发现错误。被换掉的那一段，Tang 的证明没有在 Lean 里检查过，所以我们对这些证明不作判断；但其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述后来也由短论证证明并通过 comparator 认证（Lean 确认的是陈述，不是 Tang 的证明），Lemma 4.5、5.2、5.3 没有形式化。这个结论目前由形式化验证，而不是由已发表的文献确立。
 
 **证明依赖什么。** 只依赖 Chen–Hu 的 Theorem 1.3：它保证存在某个界，从而存在最小的界 \(D\)（[[chen-hu-main-theorem]]）。证明之后只在标准基 \(T_w\) 里做，不用 Kazhdan–Lusztig 基，不用任何正性猜想，对所有正权函数一视同仁。所以两篇合起来才是完整的证明：Chen–Hu 说“有界”，Tang 说“最小的界就是 \(N_L(W)\)”。
 
@@ -36,7 +36,7 @@ Qiyue Tang，*Lusztig's sharp bound for Hecke algebras*，预印本 hexagon:2611
 | D | 延拓锥与它的边界 | [[cone-boundary]] | §3，Lemma 3.1 | [sharp-cone](#/lean/item/sharp-cone) |
 | E | 最大路径上锥不变 | [[maximal-path-cone]] | Lemmas 4.1–4.2 | [sharp-maximal](#/lean/item/sharp-maximal) |
 | F | 边界根都是折叠根 | [[boundary-fold-roots]] | Lemmas 4.3–4.4 | [sharp-fold-roots](#/lean/item/sharp-fold-roots) |
-| G | 边界根都是单根（**短论证**） | [[boundary-simple-roots]] | 代替 Lemma 4.5 到 Theorem 5.4 | [sharp-simple](#/lean/item/sharp-simple) |
+| G | 边界根都是单根（**短论证**） | [[boundary-simple-roots]] | 代替 Lemma 4.5 到 Theorem 5.4；其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述由它认证 | [sharp-simple](#/lean/item/sharp-simple)、[4.6](#/lean/item/sharp-prop-4-6)、[5.1](#/lean/item/sharp-prop-5-1)、[5.4](#/lean/item/sharp-thm-5-4) |
 | H | \(y=u\,w_J\) | [[tang-prop-5-5|Proposition 5.5]] | Proposition 5.5 | [sharp-prop-5-5](#/lean/item/sharp-prop-5-5) |
 | I | 抛物压缩：\(D\le L(w_J)\) | [[parabolic-compression]] | §6 | [sharp-compression](#/lean/item/sharp-compression) |
 | J | 下界：\(D\ge N_L(W)\) | [[nlw-lower-bound|\(N_L(W)\) 不能再小]] | Lemma 6.1 | [lower-bound](#/lean/item/lower-bound) |
@@ -179,7 +179,7 @@ Tang 的原路线先证明整个边界 \(\partial C\) 是一个有限反射子�
 | 输入 | Lemma 4.4 | Lemma 4.4 |
 | 输出 | 边界是 \(\Pi_K\) | 每个边界根都是单根 |
 
-两条路线的输入和输出一样，所以证明的其余部分（Proposition 5.5 与 §6）不受影响。
+两条路线的输入和输出一样，所以证明的其余部分（Proposition 5.5 与 §6）不受影响。反过来，Tang 路线上的三条结论可以从短论证得到：Proposition 4.6 与 Proposition 5.1 的陈述是它的推论，Theorem 5.4 的陈述用同样的归纳证明（假设从“边界根都是折叠根”换成“边界形如 \(d\,\Pi_J\)”，锥是任意的）。这三条陈述都已通过 comparator 认证。Lemma 4.5、5.2、5.3 在这里用不到，没有形式化。
 
 ## 与 Chen–Hu 证明的关系
 
@@ -195,7 +195,7 @@ comparator 认证的四条命题是：`conjecture_1_1`（Chen–Hu 的 Conjectur
 
 和论文相比的差别：
 
-- **被换掉的一段**：Lemma 4.5 到 Theorem 5.4 换成上面的短论证。论文里这一段没有在 Lean 里检查。
+- **被换掉的一段**：Lemma 4.5 到 Theorem 5.4 换成上面的短论证。Tang 对这一段的证明没有在 Lean 里检查；其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述后来由短论证证明并认证，Lemma 4.5、5.2、5.3 没有形式化。
 - **次数不相消**：Lean 用的性质是“零或首项系数为正”，比论文的“\(\xi_s\) 的非负系数多项式”弱，但足够用。
 - **其余部分**（§2、Lemma 3.1、Lemmas 4.1–4.4、§6）照论文做，形式化时没有发现错误。
 
@@ -212,4 +212,4 @@ comparator 认证的四条命题是：`conjecture_1_1`（Chen–Hu 的 Conjectur
 
 ## 还没做的
 
-Tang 的预印本未经同行评审；本站的验证是形式化验证，不替代审稿。Tang 原来的 Lemma 4.5 到 Theorem 5.4 没有形式化。Chen–Hu 的 §5.2–5.3 没有形式化。Lusztig 的猜想 P1–P15 在一般不等参数情形仍然开放。最优界在何种意义上能推广到无限秩，这里没有讨论。
+Tang 的预印本未经同行评审；本站的验证是形式化验证，不替代审稿。Tang 对 Lemma 4.5 到 Theorem 5.4 的证明没有形式化（其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述已由短论证证明并认证）。Chen–Hu 的 §5.2–5.3 没有形式化。Lusztig 的猜想 P1–P15 在一般不等参数情形仍然开放。最优界在何种意义上能推广到无限秩，这里没有讨论。
