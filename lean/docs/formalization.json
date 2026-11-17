@@ -53,12 +53,17 @@
     {
       "id": "sharp",
       "title": "Conjecture 1.1 的证明：Lusztig 的最优界",
-      "summary": "Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\\(N_L(W)\\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。"
+      "summary": "Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\\(N_L(W)\\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Lemma 4.5、Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。"
     },
     {
       "id": "kl",
       "title": "Kazhdan–Lusztig 基与 a-函数",
       "summary": "Lusztig《Hecke algebras with unequal parameters》§4、§5、§13 的内容：bar 对合、Kazhdan–Lusztig 基 \\(c_w\\) 的存在唯一性（Theorem 5.2）、结构常数 \\(h_{x,y,z}\\) 与界的关系（Lemma 13.5）、a-函数。结合[最优界](#/item/sharp-bound)得到 \\(a(z)\\le N_L(W)\\)，并且 \\(\\max_z a(z)=N_L(W)\\)。"
+    },
+    {
+      "id": "p1-p15",
+      "title": "Lusztig 的猜想 P1–P15：陈述",
+      "summary": "Lusztig 书 §14 对有界的 \\((W,S,L)\\) 提出的 15 条性质，讲 a-函数、胞腔和 \\(h_{x,y,z}\\) 的首项系数 \\(\\gamma_{x,y,z}\\) 之间的关系。这一组只有陈述：P1–P15 写成了 Lean 命题，没有证明。已证并通过 comparator 的是这些陈述依赖的数据存在且唯一，以及一条简单的推论（P4、P9、P10 推出 P11）。陈述本身在一批小群上做过数值检验。"
     },
     {
       "id": "open",
@@ -119,7 +124,8 @@
       "usedBy": [
         "sharp-reduction",
         "sharp-bound",
-        "a-function"
+        "a-function",
+        "cells-kl-data"
       ]
     },
     {
@@ -4875,7 +4881,7 @@
     },
     {
       "id": "sharp-simple",
-      "title": "边界根都是单根（代替 Tang 的 Proposition 4.6–Theorem 5.4）",
+      "title": "边界根都是单根（代替 Tang 的 Lemma 4.5–Theorem 5.4）",
       "paper": "代替 Tang, Lemma 4.5、Proposition 4.6、Proposition 5.1、Lemma 5.2、Lemma 5.3、Theorem 5.4",
       "group": "sharp",
       "kind": "theorem",
@@ -5178,7 +5184,8 @@
       "summary": "每个 \\(T_w\\) 在 \\(H\\) 中可逆，\\(T_s^{-1}=T_s-\\xi_s\\)。恰有一个环同态 \\(\\bar{\\ }:H\\to H\\)，关于 \\(\\mathcal A\\) 上的对合 \\(v\\mapsto v^{-1}\\) 半线性，并把 \\(T_s\\) 映到 \\(T_s^{-1}\\)。它是对合，\\(\\overline{T_w}=T_{w^{-1}}^{-1}\\)。",
       "notes": "定义：\\(\\sum a_wT_w\\mapsto\\sum\\bar a_wT_{w^{-1}}^{-1}\\)（`barₗ`，半线性映射）。乘性归结为 \\(\\theta(T_sT_w)=\\theta(T_s)\\theta(T_w)\\)：\\(sw>w\\) 时是 \\(T_{(sw)^{-1}}^{-1}=T_s^{-1}T_{w^{-1}}^{-1}\\)；\\(sw<w\\) 时用 \\(T_sT_w=T_{sw}+\\xi_sT_w\\)、\\(\\bar\\xi_s=-\\xi_s\\) 和 \\((T_s^{-1})^2=1-\\xi_sT_s^{-1}\\)。再对 \\(\\ell(x)\\) 归纳得 \\(\\theta(T_xh)=\\theta(T_x)\\theta(h)\\)。\n\n唯一性：两个这样的同态在 \\(T_s\\) 上都取 \\(T_s\\) 的逆，于是在所有 \\(T_w\\) 上一致。可信定义 `IsBar` 把 “\\(\\theta(T_s)=T_s^{-1}\\)” 写成 \\(\\theta(T_s)T_s=1\\)。\n",
       "usedBy": [
-        "kl-basis-thm"
+        "kl-basis-thm",
+        "cells-kl-data"
       ]
     },
     {
@@ -5342,7 +5349,8 @@
       "summary": "对每个 \\(w\\in W\\)，恰有一个 \\(c_w\\in H\\) 满足 \\(\\bar c_w=c_w\\) 且 \\(c_w\\equiv T_w\\) 模 \\(H_{<0}=\\bigoplus_y\\mathcal A_{<0}T_y\\)（\\(\\mathcal A_{<0}=v^{-1}\\mathbb Z[v^{-1}]\\)）。\\(c_w\\) 中 \\(T_w\\) 的系数是 1，其余出现的 \\(T_y\\) 都有 \\(\\ell(y)<\\ell(w)\\)；\\((c_w)\\) 是 \\(H\\) 的一组 \\(\\mathcal A\\)-基。",
       "notes": "不用 Bruhat 序，用长度滤过 \\(H_{<n}\\)（\\(\\ell(y)<n\\) 的 \\(T_y\\) 张成的子模）。\n\n- \\(\\overline{T_w}\\equiv T_w\\) 模 \\(H_{<\\ell(w)}\\)（对 \\(\\ell(w)\\) 归纳，\\(\\overline{T_w}=(T_s-\\xi_s)\\overline{T_{sw}}\\)）。\n- 对满足 \\(F(T_k)\\equiv T_k\\) 模 \\(H_{<\\ell(k)}\\) 的半线性映射 \\(F\\) 和 \\(x\\in H_{<n+1}\\)：\\(F(x)\\) 在长度为 \\(n\\) 的 \\(T_z\\) 处的系数是 \\(x\\) 的相应系数的像（`repr_map_of_mem_low`）。这条引理用了三次：bar 对合、映射 \\(T_w\\mapsto c_w\\)、以及唯一性。\n- 若 \\(x\\in H_{<n}\\) 且 \\(\\bar x=-x\\)，则 \\(x=y-\\bar y\\)，\\(y\\in H_{<n}\\) 的系数在 \\(\\mathcal A_{<0}\\) 里（`exists_sub_bar_eq`）：从最长的项剥起，用到 \\(\\bar b=-b\\) 的 \\(b\\in\\mathcal A\\) 等于 \\(d-\\bar d\\)，\\(d\\) 是 \\(b\\) 的负指数部分。\n- 存在性：\\(c_w=T_w+y\\)，其中 \\(\\overline{T_w}-T_w=y-\\bar y\\)。唯一性：系数在 \\(\\mathcal A_{<0}\\) 里且被 bar 固定的元素是 0（看一个最长的项）。\n- 基：\\(T_w\\mapsto c_w\\) 对长度滤过是幂幺三角的，所以是双射。\n",
       "usedBy": [
-        "kl-lemma-13-5"
+        "kl-lemma-13-5",
+        "cells-kl-data"
       ]
     },
     {
@@ -5434,7 +5442,8 @@
       "summary": "设 \\(c_xc_y=\\sum_zh_{x,y,z}c_z\\)。\\(N\\) 是 \\((W,S,L)\\) 的界（对标准基的 \\(f_{x,y,z}\\)）当且仅当所有 \\(h_{x,y,z}\\) 的次数 \\(\\le N\\)。",
       "notes": "\\(c_w\\) 是 \\(T_y\\) 的 \\(\\mathcal A_{\\le0}\\)-组合（Theorem 5.2），反过来 \\(T_w\\) 也是 \\(c_y\\) 的 \\(\\mathcal A_{\\le0}\\)-组合：若 \\(\\sum_wg_wc_w\\) 在标准基下的系数次数都 \\(\\le n\\)，则各 \\(g_w\\) 的次数 \\(\\le n\\)（`degLE_repr_of_degLE_repr_klMap`，每次去掉一个最长的项）。所以一个元素在两组基下“系数次数 \\(\\le n\\)”是同一件事，而 \\(c_xc_y\\) 与 \\(T_xT_y\\) 的展开互相用 \\(\\mathcal A_{\\le0}\\) 系数表示。\n\nLusztig 的 Lemma 13.5 只陈述“界 ⟹ \\(h\\) 的次数 \\(\\le N\\)”这一个方向；反方向同理，这里一并证了（`bound_iff_kl_bound`）。\n",
       "usedBy": [
-        "a-function"
+        "a-function",
+        "cells-kl-data"
       ]
     },
     {
@@ -5528,7 +5537,10 @@
       ],
       "summary": "有限秩时存在函数 \\(a:W\\to\\mathbb N\\)：对每个 \\(z\\)，所有 \\(h_{x,y,z}\\) 的次数 \\(\\le a(z)\\)，并且某个 \\(h_{x,y,z}\\) 含 \\(v^{a(z)}\\)（这两条决定 \\(a\\)，即 Lusztig 的 a-函数）；\\(a(z)\\le N_L(W)\\)；并且有 \\(z\\) 使 \\(a(z)=N_L(W)\\)。",
       "notes": "论文摘要里的“a-函数有界”是 [Theorem 1.3](#/item/thm-1-3) 加 [Lemma 13.5](#/item/kl-lemma-13-5)。有了[最优界](#/item/sharp-bound)，上界可取 \\(N_L(W)\\)；\\(L=\\ell\\) 时这正是 Xi 的问题里要的界 \\(N(W)\\)。\n\n\\(a(z)\\) 定义为 \\(\\{n\\ge0\\mid v^n\\text{ 出现在某个 }h_{x,y,z}\\text{ 里}\\}\\) 的上确界（`aFun`）。这个集合含 0，因为 \\(c_e=1\\)、\\(h_{e,z,z}=1\\)；有界由 Lemma 13.5。最大值取到 \\(N_L(W)\\)：否则 \\(N_L(W)-1\\) 界住所有 \\(h\\)，由 Lemma 13.5 的反方向它是界，与 \\(N_L(W)\\) 是最小的界矛盾。\n",
-      "usedBy": []
+      "usedBy": [
+        "cells-kl-data",
+        "conj-p12"
+      ]
     },
     {
       "id": "section-5-2-3",
@@ -5643,6 +5655,702 @@
       "summary": "这个群里 \\(N(W)=6\\)（由 \\(I=\\{s_2,s_3,s_4\\}\\)，\\(A_3\\) 型取到），而有 7 元相交集，所以 \\(N'(W)\\ge7>N(W)\\)。",
       "notes": "生成元记作 \\(0,1,2,3\\)（论文的 \\(s_1,\\dots,s_4\\)），\\(m(0,1)=6\\)，\\(m(1,2)=m(1,3)=3\\)。\n\n- 含 \\(\\{0,1,2\\}\\) 或 \\(\\{0,1,3\\}\\) 的 \\(I\\)：\\(W_{\\{0,1,k\\}}\\) 固定向量 \\(\\delta=\\sqrt3\\alpha_0+2\\alpha_1+\\alpha_k\\)（它与三个单根都正交，这是仿射 \\(\\widetilde G_2\\) 的虚根方向）。若 \\(W_I\\) 有限，子群 \\(W_{\\{0,1,k\\}}\\) 有最长元 \\(w\\)，它把三个单根都变负，于是 \\(w\\delta\\) 的坐标都非正，但 \\(w\\delta=\\delta\\) 的坐标为正。矛盾。\n- \\(I\\subseteq\\{0,1\\}\\)：二面体，长度 \\(\\le m(0,1)=6\\)。\n- \\(I\\subseteq\\{1,2,3\\}\\)（\\(A_3\\)）：用坐标写出 12 个根的表，它在三个单反射下封闭，所以 \\(W_I\\) 的正根至多 6 个，长度 \\(\\le6\\)；最长元反转 \\(\\beta_1,\\dots,\\beta_6\\) 这六个不同的正根，长度恰为 6。\n- \\(I\\subseteq\\{0,2,3\\}\\)（\\(A_1^3\\)）：同样的办法，长度 \\(\\le3\\)。\n",
       "usedBy": []
+    },
+    {
+      "id": "cells-kl-data",
+      "title": "Kazhdan–Lusztig 数据：存在且唯一",
+      "paper": "Lusztig 书 4.1、5.2、13.1、13.2、13.6",
+      "group": "p1-p15",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.klData_exists_iff",
+        "LusztigBound.klData_exists",
+        "LusztigBound.klData_unique",
+        "LusztigBound.klData_a_le_nL"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.KLData",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 72,
+          "keyword": "structure",
+          "doc": "The **Kazhdan–Lusztig data** of a Hecke algebra `H` of a weighted Coxeter group `(W, S, L)`\nwhich is bounded. It consists of\n\n* the bar involution `¯ : H → H` (`bar`; Lusztig 4.1);\n* the Kazhdan–Lusztig basis `(c_w)_{w ∈ W}` (`c`; Lusztig, Theorem 5.2);\n* the structure constants `h_{x,y,z} ∈ 𝒜` defined by `c_x c_y = ∑_z h_{x,y,z} c_z` (`h`: for\n  `x, y ∈ W`, `h x y` is the finitely supported family `z ↦ h_{x,y,z}`; Lusztig 13.1);\n* the hypothesis that `(W, S, L)` is bounded (`bounded`; Lusztig 13.2), which Lusztig assumes\n  from 13.6 on and in all of §14;\n* Lusztig's **a**-function `a : W → ℕ` (`a`; Lusztig 13.6): `h_{x,y,z} ∈ v^{a(z)} ℤ[v⁻¹]` for\n  all `x, y`, and the term `v^{a(z)}` occurs in `h_{x,y,z}` for some `x, y`.\n\nEvery field is determined by the conditions imposed on it. So there is at most one such datum\n(`KLData.eq`), and there is one exactly when `(W, S, L)` is bounded (`nonempty_klData_iff`), in\nparticular whenever `S` is finite (`nonempty_klData`); these theorems are in\n`LusztigBound/KL/Cells.lean`. A statement of the form \"for every `D : KLData hb`\" is therefore a\nstatement about the Kazhdan–Lusztig basis of a bounded `(W, S, L)`.",
+          "code": "structure KLData (hb : HeckeBasis cs L H) where\n  /-- The bar involution `¯ : H → H`. -/\n  bar : H →+* H\n  /-- `bar` is the bar involution: it is semilinear and maps `T_s` to `T_s⁻¹`. -/\n  isBar : hb.IsBar bar\n  /-- The Kazhdan–Lusztig basis `c_w`, `w ∈ W`. -/\n  c : W → H\n  /-- `c` is the Kazhdan–Lusztig basis: `c̄_w = c_w` and `c_w ≡ T_w` modulo `H_{<0}`. -/\n  isKL : hb.IsKL bar c\n  /-- The structure constants: `h x y z` is `h_{x,y,z} ∈ 𝒜`. -/\n  h : W → W → (W →₀ ℤ[T;T⁻¹])\n  /-- `c_x c_y = ∑_z h_{x,y,z} c_z`. -/\n  mul_eq : ∀ x y : W, c x * c y = Finsupp.linearCombination ℤ[T;T⁻¹] c (h x y)\n  /-- `(W, S, L)` is bounded: some `N` satisfies `v^{-N} f_{x,y,z} ∈ ℤ[v⁻¹]` for all `x, y, z`. -/\n  bounded : ∃ N : ℕ, hb.IsBound N\n  /-- Lusztig's **a**-function. -/\n  a : W → ℕ\n  /-- `h_{x,y,z} ∈ v^{a(z)} ℤ[v⁻¹]`: if `v^n` occurs in `h_{x,y,z}`, then `n ≤ a(z)`. -/\n  a_bound : ∀ (x y z : W) (n : ℤ), (h x y z).coeff n ≠ 0 → n ≤ (a z : ℤ)\n  /-- The term `v^{a(z)}` occurs in `h_{x,y,z}` for some `x, y`. -/\n  a_attained : ∀ z : W, ∃ x y : W, (h x y z).coeff (a z : ℤ) ≠ 0"
+        },
+        {
+          "name": "LusztigBound.klData_exists_iff",
+          "file": "ChallengeCells.lean",
+          "line": 32,
+          "keyword": "theorem",
+          "doc": "**The Kazhdan–Lusztig datum exists exactly when `(W, S, L)` is bounded.** A datum\n`D : KLData hb` consists of the bar involution, the Kazhdan–Lusztig basis `c_w`, the structure\nconstants `h_{x,y,z}` and Lusztig's **a**-function of the Hecke algebra `H`.",
+          "code": "theorem LusztigBound.klData_exists_iff {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) :\n    Nonempty (LusztigBound.KLData hb) ↔ ∃ N : ℕ, hb.IsBound N"
+        },
+        {
+          "name": "LusztigBound.klData_exists",
+          "file": "ChallengeCells.lean",
+          "line": 40,
+          "keyword": "theorem",
+          "doc": "**In finite rank the Kazhdan–Lusztig datum exists.** So the statements P1–P15, which are\nof the form \"for every `D : KLData hb`\", are not empty for a Coxeter group of finite rank.",
+          "code": "theorem LusztigBound.klData_exists {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)\n    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) :\n    Nonempty (LusztigBound.KLData hb)"
+        },
+        {
+          "name": "LusztigBound.klData_unique",
+          "file": "ChallengeCells.lean",
+          "line": 50,
+          "keyword": "theorem",
+          "doc": "**The Kazhdan–Lusztig datum is unique.** The bar involution, the Kazhdan–Lusztig basis, the\nstructure constants `h_{x,y,z}` and the **a**-function are determined by the Hecke algebra with\nits standard basis. So P1–P15 are statements about `(W, S, L)`, not about a choice.",
+          "code": "theorem LusztigBound.klData_unique {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D D' : LusztigBound.KLData hb) :\n    D = D'"
+        },
+        {
+          "name": "LusztigBound.klData_a_le_nL",
+          "file": "ChallengeCells.lean",
+          "line": 58,
+          "keyword": "theorem",
+          "doc": "**The a-function of the datum is bounded by `N_L(W)`** in finite rank.",
+          "code": "theorem LusztigBound.klData_a_le_nL {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)\n    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) (D : LusztigBound.KLData hb) (z : W) :\n    D.a z ≤ LusztigBound.nL cs L"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.klData",
+          "file": "LusztigBound/KL/Cells.lean",
+          "line": 35,
+          "keyword": "def",
+          "doc": "The Kazhdan–Lusztig datum of a bounded `(W, S, L)`.",
+          "code": "noncomputable def klData {N : ℕ} (hN : hb.IsBound N) : KLData hb where\n  bar"
+        },
+        {
+          "name": "LusztigBound.KLData.eq",
+          "file": "LusztigBound/KL/Cells.lean",
+          "line": 80,
+          "keyword": "theorem",
+          "doc": "**The Kazhdan–Lusztig datum is unique**: the bar involution, the Kazhdan–Lusztig basis, the\nstructure constants `h_{x,y,z}` and the **a**-function are determined by the Hecke algebra with\nits standard basis.",
+          "code": "protected theorem eq (D D' : KLData hb) : D = D'"
+        },
+        {
+          "name": "LusztigBound.nonempty_klData_iff",
+          "file": "LusztigBound/KL/Cells.lean",
+          "line": 173,
+          "keyword": "theorem",
+          "doc": "**A Kazhdan–Lusztig datum exists exactly when `(W, S, L)` is bounded.**",
+          "code": "theorem nonempty_klData_iff (hb : HeckeBasis cs L H) :\n    Nonempty (KLData hb) ↔ ∃ N : ℕ, hb.IsBound N"
+        },
+        {
+          "name": "LusztigBound.nonempty_klData",
+          "file": "LusztigBound/KL/Cells.lean",
+          "line": 179,
+          "keyword": "theorem",
+          "doc": "**In finite rank the Kazhdan–Lusztig datum exists**: `(W, S, L)` is bounded by the theorem\nof Chen and Hu.",
+          "code": "theorem nonempty_klData [Finite B] (hb : HeckeBasis cs L H) : Nonempty (KLData hb)"
+        },
+        {
+          "name": "LusztigBound.KLData.a_le_nL",
+          "file": "LusztigBound/KL/Cells.lean",
+          "line": 97,
+          "keyword": "theorem",
+          "doc": "In finite rank the **a**-function is bounded by `N_L(W)`.",
+          "code": "theorem a_le_nL [Finite B] (z : W) : D.a z ≤ nL cs L"
+        }
+      ],
+      "concepts": [
+        "kl-basis",
+        "kl-structure-constants",
+        "a-function",
+        "bar-involution",
+        "lusztig-p1-p15"
+      ],
+      "uses": [
+        "kl-bar",
+        "kl-basis-thm",
+        "kl-lemma-13-5",
+        "a-function",
+        "thm-1-3"
+      ],
+      "summary": "把 bar 对合、Kazhdan–Lusztig 基 \\(c_w\\)、结构常数 \\(h_{x,y,z}\\) 和 a-函数合成一个结构 `KLData`。这样的数据存在当且仅当 \\((W,S,L)\\) 有界（有限秩时总存在），并且唯一。P1–P15 都写成“对 `KLData hb` 的每个元素 `D`”的命题。",
+      "notes": "P1–P15 同时谈到 \\(c_w\\)、\\(h_{x,y,z}\\) 和 \\(a\\)。陈述文件 `CellDefs.lean` 是可信文件，不能依赖证明，所以不能直接引用证明里构造出来的 `kl`、`aFun`。做法是把这些对象连同刻画它们的条件写成一个结构：\n\n- `bar`、`isBar`：bar 对合（半线性，\\(\\overline{T_s}=T_s^{-1}\\)）；\n- `c`、`isKL`：\\(\\bar c_w=c_w\\)，\\(c_w\\equiv T_w\\pmod{H_{<0}}\\)；\n- `h`、`mul_eq`：\\(c_xc_y=\\sum_z h_{x,y,z}c_z\\)；\n- `bounded`：\\((W,S,L)\\) 有界。这是 Lusztig 从 13.6 起、整个 §14 的前提；\n- `a`、`a_bound`、`a_attained`：\\(h_{x,y,z}\\in v^{a(z)}\\mathbb Z[v^{-1}]\\)，并且某个 \\(h_{x,y,z}\\) 含 \\(v^{a(z)}\\)。\n\n每个分量都被它的条件决定：bar 对合唯一（见 [bar 对合](#/item/kl-bar)），\\(c\\) 唯一（[Theorem 5.2](#/item/kl-basis-thm)），\\(h\\) 唯一是因为 \\((c_w)\\) 是基，\\(a\\) 唯一是因为两条性质一上一下夹住它。所以数据至多一个（`klData_unique`）。存在性是把已经构造好的对象填进去（`HeckeBasis.klData`）；有限秩时有界由 [Theorem 1.3](#/item/thm-1-3) 保证（`klData_exists`）。\n\n这两条合起来说明：“对每个 `D`”的命题说的就是 \\((W,S,L)\\) 本身，既不是空话，也不依赖选择。\n\n有限秩时 \\(a(z)\\le N_L(W)\\)（`klData_a_le_nL`），这是 [a-函数的界](#/item/a-function) 换到这个结构上的写法。\n",
+      "usedBy": [
+        "cells-preorders",
+        "cells-gamma-delta",
+        "conj-p-statement",
+        "conj-p4-p9-p10-p11-p14",
+        "conj-p12",
+        "conj-p15"
+      ]
+    },
+    {
+      "id": "cells-preorders",
+      "title": "预序 ≤_L、≤_R、≤_LR 与胞腔",
+      "paper": "Lusztig 书 8.1",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.leL",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 152,
+          "keyword": "def",
+          "doc": "`w ≤_L w'` (Lusztig 8.1): there is a chain `w = w_0, w_1, …, w_n = w'`, `n ≥ 0`, with\n`w_i ←_L w_{i+1}` for all `i`. This is a preorder on `W`. The span of the `c_w` with\n`w ≤_L w'` is the smallest left ideal of `H` which is spanned by a subset of the basis `(c_w)`\nand contains `c_{w'}` (Lusztig, Lemma 8.2).",
+          "code": "def leL : W → W → Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.arrowL",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 140,
+          "keyword": "def",
+          "doc": "`w ←_L w'` (Lusztig 8.1): `c_w` occurs in `c_s c_{w'}` for some `s ∈ S`, that is,\n`h_{s,w',w} ≠ 0`.",
+          "code": "def arrowL (w w' : W) : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.arrowR",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 145,
+          "keyword": "def",
+          "doc": "`w ←_R w'` (Lusztig 8.1): `c_w` occurs in `c_{w'} c_s` for some `s ∈ S`, that is,\n`h_{w',s,w} ≠ 0`.",
+          "code": "def arrowR (w w' : W) : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.leR",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 157,
+          "keyword": "def",
+          "doc": "`w ≤_R w'` (Lusztig 8.1): there is a chain `w = w_0, w_1, …, w_n = w'` with\n`w_i ←_R w_{i+1}` for all `i`. The same as `≤_L`, with right ideals.",
+          "code": "def leR : W → W → Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.leLR",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 162,
+          "keyword": "def",
+          "doc": "`w ≤_LR w'` (Lusztig 8.1): there is a chain `w = w_0, w_1, …, w_n = w'` such that for every\n`i` either `w_i ←_L w_{i+1}` or `w_i ←_R w_{i+1}`. The same as `≤_L`, with two-sided ideals.",
+          "code": "def leLR : W → W → Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.eqvL",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 166,
+          "keyword": "def",
+          "doc": "`w ∼_L w'`: `w ≤_L w'` and `w' ≤_L w`. The equivalence classes are the **left cells**.",
+          "code": "def eqvL (w w' : W) : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.eqvR",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 170,
+          "keyword": "def",
+          "doc": "`w ∼_R w'`: `w ≤_R w'` and `w' ≤_R w`. The equivalence classes are the **right cells**.",
+          "code": "def eqvR (w w' : W) : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.eqvLR",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 175,
+          "keyword": "def",
+          "doc": "`w ∼_LR w'`: `w ≤_LR w'` and `w' ≤_LR w`. The equivalence classes are the **two-sided\ncells**.",
+          "code": "def eqvLR (w w' : W) : Prop"
+        }
+      ],
+      "concepts": [
+        "cells",
+        "kl-structure-constants"
+      ],
+      "uses": [
+        "cells-kl-data"
+      ],
+      "summary": "\\(w\\leftarrow_L w'\\) 表示有 \\(s\\in S\\) 使 \\(c_w\\) 出现在 \\(c_sc_{w'}\\) 里。\\(\\le_L\\) 是它生成的预序，\\(\\le_R\\) 用右乘，\\(\\le_{LR}\\) 两边都用。互相可比的元素组成左胞腔、右胞腔、双边胞腔。",
+      "notes": "定义（Lusztig 8.1）：\n\n- \\(w\\leftarrow_L w'\\)：存在 \\(s\\in S\\) 使 \\(h_{s,w',w}\\ne0\\)，即 \\(c_w\\) 出现在 \\(c_sc_{w'}\\) 的展开里（`arrowL`）。\\(w\\leftarrow_R w'\\) 用 \\(c_{w'}c_s\\)（`arrowR`）。\n- \\(w\\le_L w'\\)：有链 \\(w=w_0,w_1,\\dots,w_n=w'\\)（\\(n\\ge0\\)），每一步 \\(w_i\\leftarrow_L w_{i+1}\\)（`leL`）。\\(\\le_R\\) 同理（`leR`）；\\(\\le_{LR}\\) 的每一步可以是 \\(\\leftarrow_L\\) 或 \\(\\leftarrow_R\\)（`leLR`）。\n- \\(w\\sim_L w'\\)：\\(w\\le_L w'\\) 且 \\(w'\\le_L w\\)（`eqvL`）。等价类叫左胞腔。`eqvR`、`eqvLR` 给出右胞腔和双边胞腔。\n\n怎么理解：\\(\\{c_w\\mid w\\le_L w'\\}\\) 张成 \\(H\\) 的一个左理想，而且在“由一部分 \\(c_w\\) 张成、又含 \\(c_{w'}\\)”的左理想里是最小的（Lusztig Lemma 8.2）。所以 \\(w\\le_L w'\\) 的意思是：从 \\(c_{w'}\\) 出发不断左乘，能够碰到 \\(c_w\\)。\n\n最小的例子：\\(W=\\{1,s\\}\\)。这时 \\(c_1=1\\)，\\(c_s=T_s+v^{-L(s)}\\)，\\(c_sc_s=(v^{L(s)}+v^{-L(s)})c_s\\)。于是 \\(s\\leftarrow_L1\\)（因为 \\(c_sc_1=c_s\\)），\\(s\\leftarrow_Ls\\)，而 \\(c_1\\) 不出现在任何 \\(c_sc_w\\) 里。所以 \\(s\\le_L1\\)，反过来不成立：有两个左胞腔 \\(\\{1\\}\\) 和 \\(\\{s\\}\\)，单位元在这个序里最大。\n\nLean 里预序写成 `Relation.ReflTransGen`（自反传递闭包）；链长 \\(n=0\\) 给出自反性。\n",
+      "usedBy": [
+        "conj-p-statement",
+        "conj-p2-p3-p5-p6-p13",
+        "conj-p4-p9-p10-p11-p14",
+        "conj-p7-p8",
+        "conj-p-tilde"
+      ]
+    },
+    {
+      "id": "cells-gamma-delta",
+      "title": "γ_{x,y,z}、Δ(z)、n_z 与集合 𝒟",
+      "paper": "Lusztig 书 13.6(c)、5.3、14.1",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.klData_leading_unique",
+        "LusztigBound.klData_leading_one"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.gamma",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 104,
+          "keyword": "def",
+          "doc": "The integer `γ_{x,y,z}` (Lusztig 13.6(c)): the coefficient of `v^{a(z⁻¹)}` in `h_{x,y,z⁻¹}`.\nIn Lusztig's form: `h_{x,y,z} = γ_{x,y,z⁻¹} v^{a(z)} + (lower powers of v)`. So `γ_{x,y,z⁻¹}` is\nthe coefficient of the highest power of `v` that the **a**-function allows in `h_{x,y,z}`; it\nmay be zero. These integers are the structure constants of the ring `J` of Lusztig, §18.",
+          "code": "def gamma (x y z : W) : ℤ"
+        },
+        {
+          "name": "LusztigBound.KLData.p",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 109,
+          "keyword": "def",
+          "doc": "The element `p_{y,w} ∈ 𝒜` (Lusztig 5.3): the coefficient of `T_y` in `c_w`, so that\n`c_w = ∑_y p_{y,w} T_y`. One has `p_{w,w} = 1` and `p_{y,w} ∈ 𝒜_{<0}` for `y ≠ w`.",
+          "code": "noncomputable def p (y w : W) : ℤ[T;T⁻¹]"
+        },
+        {
+          "name": "LusztigBound.KLData.IsLeading",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 119,
+          "keyword": "def",
+          "doc": "`p_{1,z} = n v^{-d} + (strictly smaller powers of v)` with `n ≠ 0` (Lusztig 14.1(a)). In\nLusztig's notation this says `Δ(z) = d` and `n_z = n`.\n\nFor each `z` there is exactly one such pair `(d, n)`. Uniqueness is immediate\n(`KLData.IsLeading.unique`); existence means `p_{1,z} ≠ 0` and is a consequence of Lusztig 5.4\n(see `HasLeadingTerms`). A relation is used here, instead of functions `Δ` and `n`, so that no\nstatement below depends on a value chosen for the case `p_{1,z} = 0`.",
+          "code": "def IsLeading (z : W) (d : ℕ) (n : ℤ) : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.distinguished",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 133,
+          "keyword": "def",
+          "doc": "The set `𝒟 = {z ∈ W | a(z) = Δ(z)}` (Lusztig 14.1): the elements `z` for which the leading\nterm of `p_{1,z}` is `n_z v^{-a(z)}`. By P1 these are the `z` for which `Δ(z)` is as small as\npossible. By P6 they are involutions (the *distinguished involutions*), and by P13 every left\ncell contains exactly one of them.",
+          "code": "def distinguished : Set W"
+        },
+        {
+          "name": "LusztigBound.KLData.HasLeadingTerms",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 126,
+          "keyword": "def",
+          "doc": "Every `p_{1,z}` has a leading term `n_z v^{-Δ(z)}` with `Δ(z) ≥ 0`, `n_z ≠ 0` (Lusztig\n14.1(a); it follows from Lusztig 5.4, which gives `p_{1,z} ≠ 0`). This is a known fact, not a\nconjecture. It is stated here because the set `𝒟` and the statements P1, P5 refer to `Δ(z)` and\n`n_z`; it is not proved in this repository.",
+          "code": "def HasLeadingTerms : Prop"
+        },
+        {
+          "name": "LusztigBound.klData_leading_unique",
+          "file": "ChallengeCells.lean",
+          "line": 67,
+          "keyword": "theorem",
+          "doc": "**`Δ(z)` and `n_z` are determined by `z`** (Lusztig 14.1(a)): if `p_{1,z}` has the leading\nterm `n v^{-d}` and also the leading term `n' v^{-d'}`, then `d = d'` and `n = n'`.",
+          "code": "theorem LusztigBound.klData_leading_unique {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) {z : W} {d d' : ℕ} {n n' : ℤ}\n    (h : D.IsLeading z d n) (h' : D.IsLeading z d' n') :\n    d = d' ∧ n = n'"
+        },
+        {
+          "name": "LusztigBound.klData_leading_one",
+          "file": "ChallengeCells.lean",
+          "line": 76,
+          "keyword": "theorem",
+          "doc": "**`Δ(1) = 0` and `n_1 = 1`** (Lusztig 14.1): `p_{1,1} = 1`.",
+          "code": "theorem LusztigBound.klData_leading_one {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) :\n    D.IsLeading 1 0 1"
+        },
+        {
+          "name": "LusztigBound.KLData.IsLeading.unique",
+          "file": "LusztigBound/KL/Cells.lean",
+          "line": 104,
+          "keyword": "theorem",
+          "doc": "`Δ(z)` and `n_z` are determined by `z`.",
+          "code": "theorem IsLeading.unique {D : KLData hb} {z : W} {d d' : ℕ} {n n' : ℤ}\n    (h : D.IsLeading z d n) (h' : D.IsLeading z d' n') : d = d' ∧ n = n'"
+        },
+        {
+          "name": "LusztigBound.KLData.isLeading_one",
+          "file": "LusztigBound/KL/Cells.lean",
+          "line": 124,
+          "keyword": "theorem",
+          "doc": "`p_{1,1} = 1`: so `Δ(1) = 0` and `n_1 = 1`.",
+          "code": "theorem isLeading_one : D.IsLeading 1 0 1"
+        }
+      ],
+      "concepts": [
+        "kl-structure-constants",
+        "kl-polynomials",
+        "a-function",
+        "asymptotic-ring-j"
+      ],
+      "uses": [
+        "cells-kl-data"
+      ],
+      "summary": "\\(\\gamma_{x,y,z}\\) 是 \\(h_{x,y,z^{-1}}\\) 里 \\(v^{a(z^{-1})}\\) 的系数。\\(\\Delta(z)\\) 和 \\(n_z\\) 由 \\(p_{1,z}=n_zv^{-\\Delta(z)}+\\text{更低次项}\\) 确定，其中 \\(p_{1,z}\\) 是 \\(c_z\\) 里 \\(T_1\\) 的系数。\\(\\mathcal D=\\{z\\mid a(z)=\\Delta(z)\\}\\)。",
+      "notes": "- \\(\\gamma_{x,y,z}\\)（`gamma`，Lusztig 13.6(c)）：\\(h_{x,y,z}=\\gamma_{x,y,z^{-1}}v^{a(z)}+\\text{低次项}\\)。它是 a-函数允许的最高次项的系数，可以是 0。第三个下标取逆是 Lusztig 的写法：这样 P7 的循环对称 \\(\\gamma_{x,y,z}=\\gamma_{y,z,x}\\) 才成立，渐近环 \\(J\\) 的乘法是 \\(t_xt_y=\\sum_z\\gamma_{x,y,z^{-1}}t_z\\)（Lusztig 18.3）。\n- \\(p_{y,w}\\)（`p`，Lusztig 5.3）：\\(c_w=\\sum_yp_{y,w}T_y\\)。\n- \\(\\Delta(z)\\) 与 \\(n_z\\)（Lusztig 14.1(a)）：\\(p_{1,z}=n_zv^{-\\Delta(z)}+\\text{更低次项}\\)，\\(n_z\\ne0\\)，\\(\\Delta(z)\\ge0\\)。Lean 里写成关系 `IsLeading z d n`，读作“\\(\\Delta(z)=d\\) 且 \\(n_z=n\\)”，没有写成两个函数。原因：函数要 \\(p_{1,z}\\ne0\\) 才有意义，这是 Lusztig 5.4 的推论，这里还没有形式化（它的陈述是 `HasLeadingTerms`）；写成关系，后面的命题就不依赖 \\(p_{1,z}=0\\) 时随手选的值。\n- \\(\\mathcal D\\)（`distinguished`，Lusztig 14.1）：\\(\\{z\\mid a(z)=\\Delta(z)\\}\\)，即 \\(p_{1,z}\\) 的首项恰好是 \\(n_zv^{-a(z)}\\)。\n\n已证并认证：给定 \\(z\\)，满足 `IsLeading z d n` 的 \\((d,n)\\) 至多一对（`klData_leading_unique`）；\\(p_{1,1}=1\\)，所以 \\(\\Delta(1)=0\\)、\\(n_1=1\\)（`klData_leading_one`）。\n\n例子 \\(W=\\{1,s\\}\\)：\\(h_{s,s,s}=v^{L(s)}+v^{-L(s)}\\)，所以 \\(a(s)=L(s)\\)，\\(\\gamma_{s,s,s}=1\\)；\\(p_{1,s}=v^{-L(s)}\\)，所以 \\(\\Delta(s)=L(s)\\)，\\(n_s=1\\)。于是 \\(a(s)=\\Delta(s)\\)，\\(s\\in\\mathcal D\\)。同样 \\(a(1)=\\Delta(1)=0\\)，\\(1\\in\\mathcal D\\)。\n",
+      "usedBy": [
+        "conj-p-statement",
+        "conj-p1",
+        "conj-p2-p3-p5-p6-p13",
+        "conj-p7-p8",
+        "conj-p-tilde"
+      ]
+    },
+    {
+      "id": "conj-p-statement",
+      "title": "Conjectures 14.2：P1–P15 的陈述（未证）",
+      "paper": "Lusztig 书 Conjectures 14.2；Chen–Hu §1.1",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.Conjectures_14_2",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 314,
+          "keyword": "def",
+          "doc": "**Conjectures 14.2** (Lusztig): the properties P1–P15 hold for the weighted Coxeter group\n`(W, S, L)`, that is, for every Hecke algebra `H` of `(W, S, L)` and its Kazhdan–Lusztig datum.\nWhen `(W, S, L)` is not bounded there is no such datum and the statement is empty, in accordance\nwith Lusztig's standing assumption in §14 that `(W, S, L)` is bounded.\n\nThis is the statement, as a proposition. It is not proved in this repository.",
+          "code": "def Conjectures_14_2 (cs : CoxeterSystem M W) (L : WeightFunction cs) : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P1_P15",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 302,
+          "keyword": "def",
+          "doc": "**P1–P15** for the Kazhdan–Lusztig datum `D`.",
+          "code": "def P1_P15 : Prop"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "asymptotic-ring-j",
+        "a-function",
+        "cells"
+      ],
+      "uses": [
+        "cells-kl-data",
+        "cells-preorders",
+        "cells-gamma-delta",
+        "conj-p1",
+        "conj-p2-p3-p5-p6-p13",
+        "conj-p4-p9-p10-p11-p14",
+        "conj-p7-p8",
+        "conj-p12",
+        "conj-p15"
+      ],
+      "summary": "Lusztig 对有界的 \\((W,S,L)\\) 提出的 15 条性质，全部写成了 Lean 命题（`KLData.P1` 到 `KLData.P15`），合起来是 `Conjectures_14_2`。本仓库没有证明它们。",
+      "notes": "15 条分成几组，各有一页：\n\n- [P1](#/item/conj-p1)：\\(a(z)\\le\\Delta(z)\\)；\n- [P2、P3、P5、P6、P13](#/item/conj-p2-p3-p5-p6-p13)：集合 \\(\\mathcal D\\)，每个左胞腔恰有一个，都是对合；\n- [P4、P9、P10、P11、P14](#/item/conj-p4-p9-p10-p11-p14)：a-函数与胞腔的预序；\n- [P7、P8](#/item/conj-p7-p8)：\\(\\gamma\\) 的循环对称；\n- [P12](#/item/conj-p12)：a-函数与抛物子群；\n- [P15](#/item/conj-p15)：两个变量的交换关系。\n\n`Conjectures_14_2 cs L` 的意思是：对 \\((W,S,L)\\) 的每个 Hecke 代数 \\(H\\) 和它的 [Kazhdan–Lusztig 数据](#/item/cells-kl-data) \\(D\\)，P1 到 P15 都成立。\\((W,S,L)\\) 无界时没有这样的数据，命题是空的，这与 Lusztig 在 §14 开头的前提“\\(W,L\\) 有界”一致。\n\n已知的情形（按 Chen–Hu §1.1 的综述）：\\(L=\\ell\\) 时，只要 \\((W,S,\\ell)\\) 有界，P1–P15 就成立（Lusztig §15，用到 Elias–Williamson 证明的正性）；quasisplit 情形同样成立（Lusztig §16）。Chen–Hu 的 [Theorem 1.3](#/item/thm-1-3) 说有限秩时总有界，所以 \\(L=\\ell\\) 时这 15 条对所有有限秩 Coxeter 群成立。一般的权函数下只在若干族里已证，总体仍是猜想。这些已知情形都没有在 Lean 里形式化；\\(L=\\ell\\) 的证明依赖 Soergel 双模的 Hodge 理论。\n\n用处：Lusztig §18 在“有界并且 P1–P15 成立”的前提下定义渐近环 \\(J\\)（[[asymptotic-ring-j]]）。\n\nLusztig 在 14.3–14.14 证明了 P4–P14 可以由 P1、P2、P3 和一条辅助命题 \\(\\tilde P\\) 推出，并在等参数情形证明了 \\(\\tilde P\\)。但 \\(\\tilde P\\) 不是猜想的一部分，不等参数时它可以不成立，见 [\\(\\tilde P\\) 与归约](#/item/conj-p-tilde)。\n\n对陈述的检验：`scripts/check_p1_p15_small_groups.py` 在 \\(A_1\\)、\\(A_1\\times A_1\\)、\\(A_2\\)、\\(A_3\\)、\\(B_2\\)、\\(B_3\\)、\\(I_2(5)\\)、\\(G_2\\) 上（含多组不等的权）直接算出 Kazhdan–Lusztig 基，逐条检验这里写下的 P1–P15，全部成立。故意写错的四个变体（P4 的不等号反向；\\(\\gamma_{x,y,z}=\\gamma_{y,x,z}\\)；P8 去掉逆；P15 去掉条件 \\(a(w)=a(y)\\)）在非交换的群上都不成立。这不是证明：它说明陈述没有写错，并且与已知结果（对称群等参数、二面体群任意权）一致。\n",
+      "usedBy": [
+        "conj-p-tilde",
+        "conj-p-reduction"
+      ]
+    },
+    {
+      "id": "conj-p1",
+      "title": "P1：a(z) ≤ Δ(z)",
+      "paper": "Lusztig 书 14.2 P1",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.P1",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 184,
+          "keyword": "def",
+          "doc": "**P1.** For any `z ∈ W` we have `a(z) ≤ Δ(z)`.\n\nWritten with the relation `IsLeading`: if the leading term of `p_{1,z}` is `n v^{-d}`, then\n`a(z) ≤ d`.",
+          "code": "def P1 : Prop"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "a-function"
+      ],
+      "uses": [
+        "cells-gamma-delta"
+      ],
+      "summary": "对每个 \\(z\\in W\\)，\\(a(z)\\le\\Delta(z)\\)。左边由所有乘积 \\(c_xc_y\\) 决定，右边只看 \\(c_z\\) 的一个系数 \\(p_{1,z}\\)。陈述已写成 Lean 命题，未证。",
+      "notes": "陈述（`KLData.P1`）：若 \\(p_{1,z}\\) 的首项是 \\(nv^{-d}\\)（`IsLeading z d n`），则 \\(a(z)\\le d\\)。\n\n两边为什么有关系：取 \\(\\tau\\colon H\\to\\mathcal A\\) 为“\\(T_1\\) 的系数”。对 \\(c_xc_y=\\sum_zh_{x,y,z}c_z\\) 取 \\(\\tau\\)，得到（Lusztig 14.5(a)）\n\\[\\sum_zh_{x,y,z}\\,p_{1,z}\\equiv\\delta_{xy,1}\\pmod{v^{-1}\\mathbb Z[v^{-1}]}.\\]\n选 \\(x,y\\) 使 \\(h_{x,y,z}\\) 含 \\(v^{a(z)}\\)，左边第 \\(z\\) 项的最高次就是 \\(v^{a(z)-\\Delta(z)}\\)。P1 说每一项单独都不超过 0 次。一般情形下高次项原则上可以互相抵消，所以这不是显然的。\\(L=\\ell\\) 时 \\(h_{x,y,z}\\) 和 \\(p_{1,z}\\) 的系数都非负，不会抵消，P1 立刻得到（Lusztig 15.2）。\n\nP1 里取等号的 \\(z\\) 组成 [\\(\\mathcal D\\)](#/item/cells-gamma-delta)。\n",
+      "usedBy": [
+        "conj-p-statement"
+      ]
+    },
+    {
+      "id": "conj-p2-p3-p5-p6-p13",
+      "title": "P2、P3、P5、P6、P13：集合 𝒟",
+      "paper": "Lusztig 书 14.2 P2、P3、P5、P6、P13",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.P3",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 192,
+          "keyword": "def",
+          "doc": "**P3.** If `y ∈ W`, there exists a unique `d ∈ 𝒟` such that `γ_{y⁻¹,y,d} ≠ 0`.",
+          "code": "def P3 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P2",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 188,
+          "keyword": "def",
+          "doc": "**P2.** If `d ∈ 𝒟` and `x, y ∈ W` satisfy `γ_{x,y,d} ≠ 0`, then `x = y⁻¹`.",
+          "code": "def P2 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P5",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 204,
+          "keyword": "def",
+          "doc": "**P5.** If `d ∈ 𝒟`, `y ∈ W` and `γ_{y⁻¹,y,d} ≠ 0`, then `γ_{y⁻¹,y,d} = n_d = ±1`.\n\nWritten with the relation `IsLeading`: `d ∈ 𝒟` with `n_d = n` means that the leading term of\n`p_{1,d}` is `n v^{-a(d)}`.",
+          "code": "def P5 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P6",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 209,
+          "keyword": "def",
+          "doc": "**P6.** If `d ∈ 𝒟`, then `d² = 1`.",
+          "code": "def P6 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P13",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 252,
+          "keyword": "def",
+          "doc": "**P13.** Any left cell `Γ` of `W` contains a unique element `d ∈ 𝒟`. We have\n`γ_{x⁻¹,x,d} ≠ 0` for all `x ∈ Γ`.\n\nThe left cell `Γ` is given by one of its elements `x`: `Γ = {d | d ∼_L x}`.",
+          "code": "def P13 : Prop"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "cells",
+        "asymptotic-ring-j"
+      ],
+      "uses": [
+        "cells-gamma-delta",
+        "cells-preorders"
+      ],
+      "summary": "\\(\\mathcal D\\) 的元素都是对合（P6），每个左胞腔恰好有一个（P13）。对每个 \\(y\\) 恰有一个 \\(d\\in\\mathcal D\\) 使 \\(\\gamma_{y^{-1},y,d}\\ne0\\)（P3），这个值是 \\(n_d=\\pm1\\)（P5）。\\(d\\in\\mathcal D\\) 且 \\(\\gamma_{x,y,d}\\ne0\\) 时 \\(x=y^{-1}\\)（P2）。陈述已写成 Lean 命题，未证。",
+      "notes": "- **P2**（`KLData.P2`）：\\(d\\in\\mathcal D\\) 且 \\(\\gamma_{x,y,d}\\ne0\\) ⟹ \\(x=y^{-1}\\)。\n- **P3**（`KLData.P3`）：对每个 \\(y\\)，存在唯一的 \\(d\\in\\mathcal D\\) 使 \\(\\gamma_{y^{-1},y,d}\\ne0\\)。\n- **P5**（`KLData.P5`）：\\(d\\in\\mathcal D\\) 且 \\(\\gamma_{y^{-1},y,d}\\ne0\\) ⟹ \\(\\gamma_{y^{-1},y,d}=n_d=\\pm1\\)。Lean 里把“\\(d\\in\\mathcal D\\) 且 \\(n_d=n\\)”写成 `IsLeading d (a d) n`。\n- **P6**（`KLData.P6`）：\\(d\\in\\mathcal D\\) ⟹ \\(d^2=1\\)。\n- **P13**（`KLData.P13`）：每个左胞腔 \\(\\Gamma\\) 恰含一个 \\(d\\in\\mathcal D\\)，并且对所有 \\(x\\in\\Gamma\\) 有 \\(\\gamma_{x^{-1},x,d}\\ne0\\)。Lean 里左胞腔用它的一个元素 \\(x\\) 给出：\\(\\Gamma=\\{d\\mid d\\sim_Lx\\}\\)。\n\n合起来的图像：\\(\\mathcal D\\) 是一组对合，每个左胞腔一个；P3 里 \\(y\\) 对应的 \\(d\\) 就是 \\(y\\) 所在左胞腔里的那一个。\\(\\mathcal D\\) 的元素叫 distinguished involution。\n\n在渐近环 \\(J\\) 里（乘法 \\(t_xt_y=\\sum_z\\gamma_{x,y,z^{-1}}t_z\\)），这几条正好说明 \\(\\sum_{d\\in\\mathcal D}n_dt_d\\) 是单位元（\\(\\mathcal D\\) 有限时）。算一下：\\(t_x\\cdot\\sum_dn_dt_d=\\sum_{d,z}n_d\\gamma_{x,d,z^{-1}}t_z\\)。由 P7，\\(\\gamma_{x,d,z^{-1}}=\\gamma_{z^{-1},x,d}\\)；由 P2，只剩 \\(z=x\\) 的项；由 P3 和 P5，恰有一个 \\(d\\) 有贡献，贡献是 \\(n_d\\cdot n_d=1\\)。\n\nLusztig 的推导：P1、P3 ⟹ P5，用恒等式 \\(\\sum_{d\\in\\mathcal D}\\gamma_{y^{-1},y,d}\\,n_d=1\\)（14.5）；P2、P3 ⟹ P6（14.6）；\\(\\tilde P\\)、P2、P3、P4、P6、P8 ⟹ P13（14.13）。\n\n例子 \\(W=\\{1,s\\}\\)：\\(\\mathcal D=\\{1,s\\}\\)，两个左胞腔各含一个；\\(\\gamma_{s,s,s}=1=n_s\\)，\\(\\gamma_{1,1,1}=1=n_1\\)。\n",
+      "usedBy": [
+        "conj-p-statement"
+      ]
+    },
+    {
+      "id": "conj-p4-p9-p10-p11-p14",
+      "title": "P4、P9、P10、P11、P14：a-函数与胞腔",
+      "paper": "Lusztig 书 14.2 P4、P9、P10、P11、P14；14.11",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.p11_of_p4_p9_p10"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.P4",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 197,
+          "keyword": "def",
+          "doc": "**P4.** If `z' ≤_LR z`, then `a(z') ≥ a(z)`. (Hence `a` is constant on every two-sided\ncell.)",
+          "code": "def P4 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P9",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 222,
+          "keyword": "def",
+          "doc": "**P9.** If `z' ≤_L z` and `a(z') = a(z)`, then `z' ∼_L z`.",
+          "code": "def P9 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P10",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 226,
+          "keyword": "def",
+          "doc": "**P10.** If `z' ≤_R z` and `a(z') = a(z)`, then `z' ∼_R z`.",
+          "code": "def P10 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P11",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 230,
+          "keyword": "def",
+          "doc": "**P11.** If `z' ≤_LR z` and `a(z') = a(z)`, then `z' ∼_LR z`.",
+          "code": "def P11 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P14",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 257,
+          "keyword": "def",
+          "doc": "**P14.** For any `z ∈ W` we have `z ∼_LR z⁻¹`.",
+          "code": "def P14 : Prop"
+        },
+        {
+          "name": "LusztigBound.p11_of_p4_p9_p10",
+          "file": "ChallengeCells.lean",
+          "line": 85,
+          "keyword": "theorem",
+          "doc": "**Lusztig 14.11**: P4, P9 and P10 imply P11. (A first consequence of the definitions; it\nchecks that the directions of `≤_L`, `≤_R`, `≤_LR` and of the inequality in P4 fit together.)",
+          "code": "theorem LusztigBound.p11_of_p4_p9_p10 {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) (h4 : D.P4) (h9 : D.P9) (h10 : D.P10) :\n    D.P11"
+        },
+        {
+          "name": "LusztigBound.KLData.P11_of_P4_P9_P10",
+          "file": "LusztigBound/KL/Cells.lean",
+          "line": 150,
+          "keyword": "theorem",
+          "doc": "**Lusztig 14.11**: P4, P9 and P10 imply P11. Along a chain from `z'` to `z` the function\n`a` decreases weakly (P4); if `a(z') = a(z)` it is constant, and P9 or P10 applies to every\nstep.",
+          "code": "theorem P11_of_P4_P9_P10 (h4 : D.P4) (h9 : D.P9) (h10 : D.P10) : D.P11"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "cells",
+        "a-function",
+        "lowest-two-sided-cell"
+      ],
+      "uses": [
+        "cells-preorders",
+        "cells-kl-data"
+      ],
+      "summary": "沿预序往下 a 不减（P4），所以 a 在每个双边胞腔上是常数。a 值相同又可比的两个元素在同一个胞腔里（P9、P10、P11）。\\(z\\) 与 \\(z^{-1}\\) 在同一个双边胞腔里（P14）。陈述已写成 Lean 命题，未证；已证并认证的是 P4、P9、P10 推出 P11。",
+      "notes": "- **P4**（`KLData.P4`）：\\(z'\\le_{LR}z\\) ⟹ \\(a(z')\\ge a(z)\\)。于是 \\(z'\\sim_{LR}z\\) 时 \\(a(z')=a(z)\\)。\n- **P9**（`KLData.P9`）：\\(z'\\le_Lz\\) 且 \\(a(z')=a(z)\\) ⟹ \\(z'\\sim_Lz\\)。\n- **P10**（`KLData.P10`）：同上，\\(L\\) 换成 \\(R\\)。\n- **P11**（`KLData.P11`）：同上，换成 \\(LR\\)。\n- **P14**（`KLData.P14`）：\\(z\\sim_{LR}z^{-1}\\)。\n\n图像：a 把 \\(W\\) 分层，在预序里越靠下的元素 a 越大。例子 \\(W=\\{1,s\\}\\)：\\(s\\le_L1\\)，\\(a(s)=L(s)>0=a(1)\\)。P9–P11 说同一层里没有严格的上下关系：层内可比就等价。于是 \\(\\{c_w\\mid a(w)\\ge a\\}\\) 张成双边理想 \\(H_{\\ge a}\\)（由 P4），而 \\(H_{\\ge a}/H_{\\ge a+1}\\) 按左胞腔分解成左模的直和（由 P9；Lusztig 在 18.2 的证明里这样用）。\n\nLusztig 的推导：\\(\\tilde P\\) ⟹ P4（14.4）；\\(\\tilde P\\)、P4、P8 ⟹ P9（14.9）；P9 ⟹ P10，对 \\(z^{-1},z'^{-1}\\) 用 P9（14.10）；P4、P9、P10 ⟹ P11（14.11）；P6、P13 ⟹ P14（14.14）。\n\n其中 14.11 已在 Lean 里证明并认证（`p11_of_p4_p9_p10`）：沿着从 \\(z'\\) 到 \\(z\\) 的链，a 逐步不增（P4），两端相等所以处处相等，每一步用 P9 或 P10。这条推论也检查了 `leL`、`leR`、`leLR` 的方向与 P4 里不等号的方向互相一致。\n",
+      "usedBy": [
+        "conj-p-statement"
+      ]
+    },
+    {
+      "id": "conj-p7-p8",
+      "title": "P7、P8：γ 的循环对称与胞腔",
+      "paper": "Lusztig 书 14.2 P7、P8",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.P7",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 213,
+          "keyword": "def",
+          "doc": "**P7.** For any `x, y, z ∈ W` we have `γ_{x,y,z} = γ_{y,z,x}`.",
+          "code": "def P7 : Prop"
+        },
+        {
+          "name": "LusztigBound.KLData.P8",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 218,
+          "keyword": "def",
+          "doc": "**P8.** Let `x, y, z ∈ W` be such that `γ_{x,y,z} ≠ 0`. Then `x ∼_L y⁻¹`, `y ∼_L z⁻¹`,\n`z ∼_L x⁻¹`.",
+          "code": "def P8 : Prop"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "asymptotic-ring-j",
+        "cells"
+      ],
+      "uses": [
+        "cells-gamma-delta",
+        "cells-preorders"
+      ],
+      "summary": "\\(\\gamma_{x,y,z}=\\gamma_{y,z,x}\\)（P7）。\\(\\gamma_{x,y,z}\\ne0\\) 时 \\(x\\sim_Ly^{-1}\\)、\\(y\\sim_Lz^{-1}\\)、\\(z\\sim_Lx^{-1}\\)（P8）。陈述已写成 Lean 命题，未证。",
+      "notes": "- **P7**（`KLData.P7`）：对所有 \\(x,y,z\\)，\\(\\gamma_{x,y,z}=\\gamma_{y,z,x}\\)。\n- **P8**（`KLData.P8`）：\\(\\gamma_{x,y,z}\\ne0\\) ⟹ \\(x\\sim_Ly^{-1}\\)，\\(y\\sim_Lz^{-1}\\)，\\(z\\sim_Lx^{-1}\\)。\n\nP7 解释了 \\(\\gamma\\) 的第三个下标为什么取逆：\\(\\gamma_{x,y,z}\\) 来自 \\(c_xc_y\\) 里 \\(c_{z^{-1}}\\) 的系数，这样写三个下标的地位才对称。P8 说 \\(\\gamma_{x,y,z}\\ne0\\) 时三个元素被胞腔绑在一起；在 \\(J\\) 里，\\(t_xt_y\\ne0\\) 只可能在 \\(x\\sim_Ly^{-1}\\) 时发生。\n\nLusztig 的推导：P2、P3、P4、P5 ⟹ P7（14.7）；P7 ⟹ P8（14.8）。后一步：\\(\\gamma_{x,y,z}\\ne0\\) 给出 \\(h_{x,y,z^{-1}}\\ne0\\)，于是 \\(z^{-1}\\le_Ly\\)、\\(z^{-1}\\le_Rx\\)；再用 P7 轮换三个下标。\n",
+      "usedBy": [
+        "conj-p-statement"
+      ]
+    },
+    {
+      "id": "conj-p12",
+      "title": "P12：a-函数与抛物子群",
+      "paper": "Lusztig 书 14.2 P12",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.P12",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 241,
+          "keyword": "def",
+          "doc": "**P12.** Let `I ⊆ S`. If `y ∈ W_I`, then `a(y)` computed in terms of `W_I` is equal to\n`a(y)` computed in terms of `W`.\n\nThe parabolic subgroup is given here as a second Coxeter system `(W', S')` with an injective\ngroup homomorphism `ι : W' → W` which maps `S'` into `S` (`ι(s'_i) = s_{f(i)}`), and with the\nweight function `L' = L ∘ ι`. Then `ι` identifies `(W', S')` with `(W_I, I)` for `I = f(B')`,\nand every `(W_I, I)` arises in this way. The statement is `a'(y) = a(ι(y))` for `y ∈ W'`, where\n`a'` is the **a**-function of a Hecke algebra `H'` of `(W', S', L')`.",
+          "code": "def P12 : Prop"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "a-function",
+        "parabolic-subgroup"
+      ],
+      "uses": [
+        "cells-kl-data",
+        "a-function"
+      ],
+      "summary": "设 \\(I\\subseteq S\\)，\\(y\\in W_I\\)。在 \\(W_I\\) 里算出的 \\(a(y)\\) 等于在 \\(W\\) 里算出的 \\(a(y)\\)。陈述已写成 Lean 命题，未证。",
+      "notes": "陈述（`KLData.P12`）。抛物子群在 Lean 里写成第二个 Coxeter 系统 \\((W',S')\\)，加一个单的群同态 \\(\\iota\\colon W'\\to W\\)，它把 \\(S'\\) 映进 \\(S\\)（\\(\\iota(s'_i)=s_{f(i)}\\)），权函数取 \\(L'=L\\circ\\iota\\)。这时 \\(\\iota\\) 把 \\((W',S')\\) 等同于 \\((W_I,I)\\)，\\(I=f(B')\\)，而每个 \\((W_I,I)\\) 都可以这样得到。命题是：对 \\(y\\in W'\\)，\\(a'(y)=a(\\iota(y))\\)，其中 \\(a'\\) 是 \\((W',S',L')\\) 的 Hecke 代数的 a-函数。这样写就不需要先建立“\\(W_I\\) 自己是 Coxeter 系统”。\n\n意义：a-函数是局部的。\\(a_I(y)\\le a(y)\\) 是容易的一边：\\(W_I\\) 的 Hecke 代数是 \\(H\\) 的子代数，\\(W_I\\) 里的 \\(h_{x,y,z}\\) 就是 \\(W\\) 里的。难的是反过来：让 \\(x,y\\) 跑遍整个 \\(W\\)，\\(h_{x,y,z}\\) 的次数不会更高。\n\n与本项目的关系：\\(W_I\\) 有限时 \\(a_I(w_I)=L(w_I)\\)（Lusztig Proposition 13.8）。所以 P12 预言 \\(a(w_I)=L(w_I)\\)，而[已认证的结果](#/item/a-function)是 \\(\\max_za(z)=N_L(W)=\\max_IL(w_I)\\)。\n\nLusztig 的推导：对 \\(W\\) 和 \\(W_I\\) 都有 P3、P4、P8 ⟹ P12（14.12）。\n",
+      "usedBy": [
+        "conj-p-statement"
+      ]
+    },
+    {
+      "id": "conj-p15",
+      "title": "P15：两个变量的交换关系",
+      "paper": "Lusztig 书 14.2 P15；14.15",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.P15",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 275,
+          "keyword": "def",
+          "doc": "**P15.** Let `v'` be a second indeterminate and let `h'_{x,y,z} ∈ ℤ[v', v'⁻¹]` be obtained\nfrom `h_{x,y,z}` by the substitution `v ↦ v'`. If `x, x', y, w ∈ W` satisfy `a(w) = a(y)`, then\n`∑_{y'} h'_{w,x',y'} h_{x,y',y} = ∑_{y'} h_{x,w,y'} h'_{y',x',y}`.\n\nBoth sides lie in `ℤ[v, v⁻¹, v', v'⁻¹]`, which is a free module over `𝒜 = ℤ[v, v⁻¹]` with basis\nthe powers `v'^m`, `m ∈ ℤ`. The identity is written here as the equality of the coefficients of\n`v'^m` for every `m`: on the left, the coefficient is `∑_{y'} (h_{w,x',y'})_m h_{x,y',y}`, on the\nright it is `∑_{y'} (h_{y',x',y})_m h_{x,w,y'}`, where `(q)_m ∈ ℤ` is the coefficient of `v^m` in\n`q ∈ 𝒜`. The sums are finite: `y'` runs over the support of `h_{w,x',·}`, respectively of\n`h_{x,w,·}`.\n\nFor `v' = v` the identity holds for all `x, x', y, w`: it is the associativity\n`(c_x c_w) c_{x'} = c_x (c_w c_{x'})`. P15 says that, up to terms of larger **a**-value, the left\naction of `H` and the right action of the copy of `H` in the variable `v'` commute (Lusztig\n14.15).",
+          "code": "def P15 : Prop"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "asymptotic-ring-j",
+        "kl-structure-constants"
+      ],
+      "uses": [
+        "cells-kl-data"
+      ],
+      "summary": "设 \\(h'_{x,y,z}\\) 是把 \\(h_{x,y,z}\\) 里的 \\(v\\) 换成第二个变量 \\(v'\\) 得到的。若 \\(a(w)=a(y)\\)，则 \\(\\sum_{y'}h'_{w,x',y'}h_{x,y',y}=\\sum_{y'}h_{x,w,y'}h'_{y',x',y}\\)。陈述已写成 Lean 命题，未证。",
+      "notes": "陈述（`KLData.P15`）。等式两边在 \\(\\mathbb Z[v^{\\pm1},v'^{\\pm1}]\\) 里。Lean 里没有引入二元 Laurent 多项式环，而是逐个比较 \\(v'^m\\) 的系数：对每个 \\(m\\in\\mathbb Z\\)，\n\\[\\sum_{y'}(h_{w,x',y'})_m\\,h_{x,y',y}=\\sum_{y'}(h_{y',x',y})_m\\,h_{x,w,y'},\\]\n其中 \\((q)_m\\in\\mathbb Z\\) 是 \\(q\\) 里 \\(v^m\\) 的系数，等式在 \\(\\mathcal A=\\mathbb Z[v,v^{-1}]\\) 里。\\(\\mathbb Z[v^{\\pm1},v'^{\\pm1}]\\) 是以 \\(v'^m\\)（\\(m\\in\\mathbb Z\\)）为基的自由 \\(\\mathcal A\\)-模，所以这与原来的等式等价。求和是有限的：\\(y'\\) 分别取遍 \\(h_{w,x',\\cdot}\\) 和 \\(h_{x,w,\\cdot}\\) 的支集。\n\n怎么理解：取以 \\(e_w\\)（\\(w\\in W\\)）为基的自由模。让 \\(H\\) 从左边作用，\\(c_x\\cdot e_w=\\sum_{y'}h_{x,w,y'}e_{y'}\\)；让变量为 \\(v'\\) 的另一份 \\(H\\) 从右边作用，\\(e_w\\cdot c'_{x'}=\\sum_{y'}h'_{w,x',y'}e_{y'}\\)。P15 的两边分别是 \\(c_x(e_wc'_{x'})\\) 和 \\((c_xe_w)c'_{x'}\\) 里 \\(e_y\\) 的系数。\\(v'=v\\) 时两者对所有 \\(y\\) 都相等，这就是结合律 \\((c_xc_w)c_{x'}=c_x(c_wc_{x'})\\)；变量不同时两个作用一般不交换。P15 说：只看 \\(a(y)=a(w)\\) 的那些 \\(y\\)，也就是在按 a 分层之后的商里，它们交换（Lusztig 14.15）。\n\n用处：在 §18 里对 \\(v'\\) 取最高次系数，\\(h'\\) 变成 \\(\\gamma\\)，得到 \\(H\\) 的作用与 \\(J\\) 的作用之间的交换关系；Lusztig 用它证明 \\(\\phi\\colon H\\to J_{\\mathcal A}\\) 是代数同态（Theorem 18.9）。\n\nP15 不在 14.4–14.14 的归约里，要单独证。Lusztig 在 14.15 里（假设 P4、P9、P10）把它化到 \\(x=s\\)、\\(x'=s'\\) 都是单反射的情形。\n",
+      "usedBy": [
+        "conj-p-statement"
+      ]
+    },
+    {
+      "id": "conj-p-tilde",
+      "title": "辅助命题 P̃ 与 Lusztig 的归约（14.3–14.14）",
+      "paper": "Lusztig 书 14.3–14.14",
+      "group": "p1-p15",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.KLData.Ptilde",
+          "file": "LusztigBound/CellDefs.lean",
+          "line": 297,
+          "keyword": "def",
+          "doc": "**The auxiliary statement `P̃`** (Lusztig 14.3). Let `x, y, z, z' ∈ W` be such that\n`γ_{x,y,z⁻¹} ≠ 0` and `z' ←_L z`. Then there exists `x' ∈ W` such that the coefficient of\n`v^{a(z)}` in `h_{x',y,z'}` is not zero. (In particular `a(z') ≥ a(z)`.)\n\nLusztig shows in 14.4–14.14 that P4–P14 follow from P1, P2, P3 and `P̃`, and he proves `P̃` in the\nsplit case (§15). In the quasisplit case (§16) he proves P1–P15 by comparison with a split case,\nwithout `P̃`.\n\n**`P̃` is not one of the conjectures, and it is false in general.** Let `W` be of type `B₂` with\n`S = {s, t}`, `L(s) = 1`, `L(t) = 2`, and take `x = sts`, `y = z = st`, `z' = tst`. Then\n`h_{sts,st,st} = v² + 2 + v⁻²` and `a(st) = 2`, so `γ_{x,y,z⁻¹} = 1`; and `z' ←_L z` because\n`c_t c_{st} = c_{tst} + (v + v⁻¹) c_t`. But the only non-zero `h_{x',st,tst}` are\n`h_{t,st,tst} = 1` and `h_{ts,st,tst} = v + v⁻¹`, and neither contains `v²`. (P1–P15 do hold for\nthis group, which is a quasisplit case: it is the fixed point group of the diagram automorphism\nof type `A₃`.) The computation is reproduced by `scripts/check_p1_p15_small_groups.py`. So the\ndeduction of P4–P14 from P1, P2, P3 and `P̃` is a tool for the cases where `P̃` holds, not a\ngeneral route.",
+          "code": "def Ptilde : Prop"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "a-function",
+        "cells"
+      ],
+      "uses": [
+        "cells-gamma-delta",
+        "cells-preorders",
+        "conj-p-statement"
+      ],
+      "summary": "\\(\\tilde P\\)：若 \\(\\gamma_{x,y,z^{-1}}\\ne0\\) 且 \\(z'\\leftarrow_Lz\\)，则存在 \\(x'\\) 使 \\(h_{x',y,z'}\\) 里 \\(v^{a(z)}\\) 的系数非零。Lusztig 证明 P4–P14 可以由 P1、P2、P3 和 \\(\\tilde P\\) 推出，并在等参数情形证明了 \\(\\tilde P\\)。它不是猜想：这里的计算表明，\\(B_2\\) 取 \\(L(s)=1\\)、\\(L(t)=2\\) 时 \\(\\tilde P\\) 不成立。陈述已写成 Lean 命题。",
+      "notes": "陈述（`KLData.Ptilde`，Lusztig 14.3）。它特别给出 \\(a(z')\\ge a(z)\\)：沿 \\(\\leftarrow_L\\) 往下走一步，最高次不会掉。\n\nLusztig 在 14.4–14.14 给出的推导：\n\n- \\(\\tilde P\\) ⟹ P4（14.4）\n- P1、P3 ⟹ P5（14.5）\n- P2、P3 ⟹ P6（14.6）\n- P2、P3、P4、P5 ⟹ P7（14.7）\n- P7 ⟹ P8（14.8）\n- \\(\\tilde P\\)、P4、P8 ⟹ P9（14.9）\n- P9 ⟹ P10（14.10）\n- P4、P9、P10 ⟹ P11（14.11）\n- P3、P4、P8（对 \\(W\\) 和 \\(W_I\\)）⟹ P12（14.12）\n- \\(\\tilde P\\)、P2、P3、P4、P6、P8 ⟹ P13（14.13）\n- P6、P13 ⟹ P14（14.14）\n\n所以在 \\(\\tilde P\\) 成立的情形，P1–P14 归结为 P1、P2、P3、\\(\\tilde P\\) 四条，P15 另外证。\\(L=\\ell\\) 时 Lusztig 在 §15 用正性证明了这四条和 P15。\n\n**\\(\\tilde P\\) 一般不成立。** 取 \\(B_2\\)，\\(S=\\{s,t\\}\\)，\\(L(s)=1\\)，\\(L(t)=2\\)，\\(x=sts\\)，\\(y=z=st\\)，\\(z'=tst\\)。这时 \\(h_{sts,st,st}=v^2+2+v^{-2}\\)，\\(a(st)=2\\)，所以 \\(\\gamma_{x,y,z^{-1}}=1\\ne0\\)；又 \\(c_tc_{st}=c_{tst}+(v+v^{-1})c_t\\)，所以 \\(z'\\leftarrow_Lz\\)。但非零的 \\(h_{x',st,tst}\\) 只有 \\(h_{t,st,tst}=1\\) 和 \\(h_{ts,st,tst}=v+v^{-1}\\)，都不含 \\(v^2\\)。在这个群上 P1–P15 是成立的：它属于 quasisplit 情形（\\(A_3\\) 的图自同构的不动点群），Lusztig 在 §16 逐条证明 P1–P15，没有经过 \\(\\tilde P\\)。\n\n原因：等参数时，\\(c_sc_x\\) 里 \\(c_{x'}\\)（\\(x'\\ne x\\)）的系数是整数；不等参数时它可以有正的次数，这里 \\(c_tc_{sts}=c_{stst}+(v+v^{-1})c_{ts}\\)。于是 \\(c_tc_xc_y\\) 里 \\(c_{z'}\\) 的系数 \\(v^2+2+v^{-2}\\) 等于 \\((v+v^{-1})\\cdot h_{ts,st,tst}=(v+v^{-1})^2\\)：\\(v^2\\) 由两个一次的因子相乘得到，而不是来自某一个 \\(h_{x',y,z'}\\)。\n\n这个反例是本项目用 `scripts/check_p1_p15_small_groups.py` 算出、再手算复核的。脚本在 \\(B_2\\)、\\(G_2\\)、\\(B_3\\) 的不等参数情形都找到反例，在等参数情形 \\(\\tilde P\\) 都成立。我们没有去查文献里是否已有记载。\n\n结论：“P1、P2、P3、\\(\\tilde P\\) 推出 P4–P14”这条路只适用于 \\(\\tilde P\\) 成立的情形（例如等参数）。一般的权函数下，P4–P14 要用别的证法。\n\nLean 里目前只做了其中的 14.11（见 [P11](#/item/conj-p4-p9-p10-p11-p14)）。其余各步是代数推导，不需要正性，见[归约的形式化](#/item/conj-p-reduction)。\n",
+      "usedBy": [
+        "conj-p-reduction"
+      ]
+    },
+    {
+      "id": "conj-p-reduction",
+      "title": "归约 14.4–14.14 的形式化：P1、P2、P3、P̃ 推出 P4–P14",
+      "paper": "Lusztig 书 14.4–14.14",
+      "group": "p1-p15",
+      "kind": "theorem",
+      "status": "planned",
+      "lean": [],
+      "concepts": [
+        "lusztig-p1-p15"
+      ],
+      "uses": [
+        "conj-p-tilde",
+        "conj-p-statement"
+      ],
+      "summary": "还没有做。Lusztig 的 14.4–14.14 是不依赖正性的代数推导，可以形式化成“若 P1、P2、P3、\\(\\tilde P\\) 成立，则 P4–P14 成立”。注意 \\(\\tilde P\\) 在不等参数下一般不成立，所以这条归约只在等参数这类情形有用。",
+      "notes": "需要先补的基础（都是书里已证的事实，还没有形式化）：\n\n- 反对合 \\(T_w\\mapsto T_{w^{-1}}\\)（Lusztig 3.4），以及由它得到的 \\(c_w\\mapsto c_{w^{-1}}\\)、\\(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\\)、\\(a(z)=a(z^{-1})\\)、\\(\\gamma_{x,y,z}=\\gamma_{y^{-1},x^{-1},z^{-1}}\\)（13.9）、\\(w\\le_Lw'\\iff w^{-1}\\le_Rw'^{-1}\\)（8.1）、\\(\\Delta(z)=\\Delta(z^{-1})\\)（14.1）。14.4、14.6、14.10、14.14 要用。\n- 迹 \\(\\tau\\)（\\(T_1\\) 的系数）在 Kazhdan–Lusztig 基上的公式 14.5(a)。标准基上的 \\(\\tau(T_xT_y)=\\delta_{xy,1}\\) 和结构常数的对称性已经有了（`LusztigBound/Sharp/Trace.lean`）。14.5 要用。\n- Lemma 8.2：\\(\\{c_w\\mid w\\le_Lw'\\}\\) 张成左理想，于是 \\(h_{x,y,z}\\ne0\\) ⟹ \\(z\\le_Ly\\) 且 \\(z\\le_Rx\\)。14.7、14.8、14.13 要用。\n- \\(p_{1,z}\\ne0\\)（Lusztig 5.4），即 `HasLeadingTerms`。\n- P12 还需要抛物子代数 \\(H_I\\subseteq H\\)，以及 \\(c_y\\)（\\(y\\in W_I\\)）在两边是同一个元素（Lusztig 9.9）。\n\n已经做了的一步是 14.11（`p11_of_p4_p9_p10`）。\n\n做这件事之前要想清楚目标：\\(\\tilde P\\) 在不等参数下有反例（见 [\\(\\tilde P\\)](#/item/conj-p-tilde)），所以这条归约证不出一般情形的 P4–P14。它的价值在等参数情形，而那里 P1、P2、P3、\\(\\tilde P\\) 本身的证明要用正性，正性目前无法形式化。\n",
+      "usedBy": []
     }
   ],
   "paperSections": [
@@ -5732,6 +6440,17 @@
         "kl-basis-thm"
       ],
       "note": "论文引用而不证明。这里按 Lusztig 的书做了 bar 对合、Kazhdan–Lusztig 基（Theorem 5.2）和 Lemma 13.5，并认证 \\(a(z)\\le N_L(W)\\)。"
+    },
+    {
+      "label": "§1.1 的应用",
+      "section": "s1",
+      "title": "猜想 P1–P15 与环 \\(J\\) 以有界性为前提（引用的背景）",
+      "status": "definition",
+      "items": [
+        "conj-p-statement",
+        "cells-kl-data"
+      ],
+      "note": "论文在引言里说明有界性是 Lusztig 的 P1–P15 和环 \\(J\\) 的前提。这里把 P1–P15 写成了 Lean 命题，并认证它们依赖的数据存在且唯一；P1–P15 本身没有证明。"
     },
     {
       "label": "(1.2)，(1.3)",
@@ -6207,9 +6926,9 @@
     }
   ],
   "source": {
-    "commit": "56206879afd57d0e4301dfdc325ddc06abfd334c",
+    "commit": "971993e30c2972813a071729025f0b3536fbe42f",
     "date": "2026-11-17",
-    "certifiedTargets": 57,
-    "leanLines": 7799
+    "certifiedTargets": 64,
+    "leanLines": 8118
   }
 }
