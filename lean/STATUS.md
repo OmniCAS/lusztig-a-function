@@ -172,8 +172,8 @@ conjectures and it fails in general: for `B₂` with `L(s) = 1`, `L(t) = 2` (a q
 where P1–P15 hold) the quadruple `(x, y, z, z') = (sts, st, st, tst)` is a counterexample; see
 the docstring of `KLData.Ptilde`. This was found with the script below and checked by hand. A
 brief search found no record of it in the literature (Geck's paper on dihedral groups with
-unequal parameters, arXiv:0711.2522, proves P1–P14 by other criteria and does not use `P̃`); the
-search was not exhaustive. So the deduction of P4–P14 from P1, P2, P3 and `P̃` is not a general
+unequal parameters, arXiv:0711.2522, proves P1–P14 by other criteria and, as far as we read it,
+does not use `P̃`); the search was not exhaustive. So the deduction of P4–P14 from P1, P2, P3 and `P̃` is not a general
 route.
 
 A test of the statements. `scripts/check_p1_p15_small_groups.py` computes the Kazhdan–Lusztig
