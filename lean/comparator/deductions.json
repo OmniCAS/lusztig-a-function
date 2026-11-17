@@ -1,0 +1,36 @@
+{
+    "challenge_module": "Challenge.Deductions",
+    "solution_module": "Solution.Deductions",
+    "theorem_names": [
+        "LusztigBound.klData_h_inv",
+        "LusztigBound.klData_le_of_h_ne_zero",
+        "LusztigBound.klData_leL_inv",
+        "LusztigBound.klData_leLR_inv",
+        "LusztigBound.klData_a_one",
+        "LusztigBound.klData_a_pos",
+        "LusztigBound.klData_a_longest",
+        "LusztigBound.klData_a_inv",
+        "LusztigBound.klData_gamma_inv",
+        "LusztigBound.klData_hasLeadingTerms",
+        "LusztigBound.klData_leading_inv",
+        "LusztigBound.klData_leading_le",
+        "LusztigBound.klData_trace",
+        "LusztigBound.p4_of_ptilde",
+        "LusztigBound.p5_of_p1_p3",
+        "LusztigBound.p6_of_p2_p3",
+        "LusztigBound.p7_of_p2_p3_p4_p5",
+        "LusztigBound.p8_of_p7",
+        "LusztigBound.p9_of_ptilde_p4_p8",
+        "LusztigBound.p10_of_p9",
+        "LusztigBound.p12_of_p3_p4_p8",
+        "LusztigBound.p13_of_ptilde_p2_p3_p4_p6_p7_p8",
+        "LusztigBound.p14_of_p6_p13",
+        "LusztigBound.p4_p14_of_p1_p2_p3_ptilde"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

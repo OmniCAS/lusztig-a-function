@@ -1,12 +1,13 @@
 # Status
 
-Last updated: 2026-11-17 (the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4;
+Last updated: 2026-11-17 (the facts of Lusztig's book behind P1–P15 and Lusztig's deductions
+14.4–14.14; the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4;
 the statements of Lusztig's conjectures P1–P15; before that: Conjecture 1.1 proved;
 Kazhdan–Lusztig basis and the **a**-function).
 
 ## Proved and accepted by comparator
 
-`scripts/comparator/run-all.sh` ends, for each of the seven configurations, with
+`scripts/comparator/run-all.sh` ends, for each of the eight configurations, with
 
 ```
 Running Lean default kernel on solution.
@@ -23,12 +24,13 @@ Your solution is okay!
 | `comparator/kl.json` (`Challenge/KL.lean`), 9 targets | `bar_involution` (the bar involution exists and is unique), `bar_involution_involutive`, `kl_basis` (Lusztig's Theorem 5.2: the Kazhdan–Lusztig basis exists and is unique), `kl_basis_triangular`, `kl_basis_is_basis`, `lemma_13_5` (a bound for the `f_{x,y,z}` is a bound for the `h_{x,y,z}`), `bound_iff_kl_bound` (and conversely), `a_function_bound` (`deg h_{x,y,z} ≤ N_L(W)`), `a_function` (Lusztig's **a**-function exists, `a(z) ≤ N_L(W)`, and `a(z) = N_L(W)` for some `z`) |
 | `comparator/cells.json` (`Challenge/Cells.lean`), 7 targets | `klData_exists_iff` (the Kazhdan–Lusztig datum behind Lusztig's conjectures P1–P15 exists exactly when `(W, S, L)` is bounded), `klData_exists` (it exists in finite rank), `klData_unique` (it is unique), `klData_a_le_nL` (`a(z) ≤ N_L(W)`), `klData_leading_unique` (`Δ(z)` and `n_z` are determined by `z`), `klData_leading_one` (`Δ(1) = 0`, `n_1 = 1`), `p11_of_p4_p9_p10` (Lusztig 14.11: P4, P9 and P10 imply P11). **P1–P15 themselves are not among the targets: they are stated, not proved.** |
 | `comparator/boundary.json` (`Challenge/Boundary.lean`), 9 targets | `tang_boundary_simple` (for the element `y` of Tang's paper, `∂C(y) = Π_K` with `K` the right descent set of `y`), `tang_proposition_4_6` (`∂C(y)` is the canonical simple system of a finite reflection subgroup), `tang_proposition_5_1` (`∂C(y) = d Π_J`), `tang_theorem_5_4` (a cone with `∂C = d Π_J` has `∂C = Π_K`, `C = C(w_K)`, and its representatives are `p w_K`), `tang_proposition_5_5` (`y = u w_J`, `C(y) = C(w_J)`, `ℓ(u w_J u⁻¹) = 2ℓ(u) + ℓ(w_J)`), `canonical_simple_system_parabolic` (the canonical simple system of `W_K` is `Π_K`). These are the statements of the paper; the proofs are not the paper's, see below. Also `tang_lemma_4_5` (Lemma 4.5: `N(w) ∩ Ψ⁺_R` is an inversion set of the subgroup `R`), `tang_lemma_5_2` (Lemma 5.2: a common additive right suffix of `q w_J` and the `q s w_J` is a suffix of every element of `q W_J`), `tang_lemma_5_3` (Lemma 5.3, existence part: `q k = p (z k z⁻¹) z` with lengths adding, `z Π_J = Π_K`, `p W_K` without common right descent). |
+| `comparator/deductions.json` (`Challenge/Deductions.lean`), 24 targets | Facts of Lusztig's book: `klData_h_inv` (`h_{x,y,z} = h_{y⁻¹,x⁻¹,z⁻¹}`), `klData_le_of_h_ne_zero` (`h_{x,y,z} ≠ 0` implies `z ≤_R x`, `z ≤_L y`), `klData_leL_inv`, `klData_leLR_inv`, `klData_a_one` (`a(1) = 0`), `klData_a_pos`, `klData_a_longest` (`a(w₀) = L(w₀)`, and `a(w) < L(w₀)` otherwise), `klData_a_inv`, `klData_gamma_inv`, `klData_hasLeadingTerms` (`p_{1,z} ≠ 0`), `klData_leading_inv`, `klData_leading_le` (`0 < Δ(z) ≤ L(z)`), `klData_trace` (14.5(a)). Lusztig's deductions: `p4_of_ptilde` (14.4), `p5_of_p1_p3` (14.5), `p6_of_p2_p3` (14.6), `p7_of_p2_p3_p4_p5` (14.7), `p8_of_p7` (14.8), `p9_of_ptilde_p4_p8` (14.9), `p10_of_p9` (14.10), `p12_of_p3_p4_p8` (14.12), `p13_of_ptilde_p2_p3_p4_p6_p7_p8` (14.13, with the hypothesis P7 added), `p14_of_p6_p13` (14.14), `p4_p14_of_p1_p2_p3_ptilde` (all together). **These are implications: their hypotheses, among them P1, P2, P3 and `P̃`, are not proved, and `P̃` fails in general.** |
 | `comparator/bounds.json` (`Challenge/Bounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
 `Classical.choice`, and they replay in the Lean kernel. `lake build` has no `sorry` outside the
-seven challenge files.
+eight challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
@@ -154,12 +156,14 @@ the solution, and an application `hb.basis.repr h y` elaborates with a different
 instance when more of Mathlib is imported. So the coefficient of `T_y` in `h` is a definition of
 the trusted file (`HeckeBasis.stdCoeff`), elaborated once.
 
-## Lusztig's conjectures P1–P15: statements only
+## Lusztig's conjectures P1–P15: statements, the facts behind them, Lusztig's deductions
 
 `LusztigBound/Defs/Cells.lean` states Lusztig's conjectures P1–P15 (G. Lusztig, *Hecke algebras
 with unequal parameters*, Conjectures 14.2) and the auxiliary statement `P̃` of 14.3 as Lean
-propositions. **They are not proved here.** What is proved, and accepted by comparator
-(`Challenge/Cells.lean`, seven statements), is that the definitions are sound.
+propositions. **They are not proved here.** What is proved, and accepted by comparator, is
+that the definitions are sound (`Challenge/Cells.lean`, seven statements), the facts of the
+book on which the statements rest, and Lusztig's deductions 14.4–14.14
+(`Challenge/Deductions.lean`, 24 statements; see below).
 
 | Lusztig's book | Here |
 | --- | --- |
@@ -170,15 +174,15 @@ propositions. **They are not proved here.** What is proved, and accepted by comp
 | Conjectures 14.2: P1–P15 | `KLData.P1`, …, `KLData.P15`; all of them: `KLData.P1_P15`, `Conjectures_14_2 cs L` |
 | 14.3: `P̃` | `KLData.Ptilde` |
 | 14.11: P4, P9, P10 imply P11 | `KLData.P11_of_P4_P9_P10` |
+| 14.4–14.10, 14.12–14.14 | `KL/Deductions.lean`, `KL/ParabolicSub.lean` (see below) |
 
 How the statements are written.
 
 - The statements are of the form "for every `D : KLData hb`". Since the datum exists and is
   unique for a bounded `(W, S, L)`, they are statements about `(W, S, L)`; for an unbounded
   `(W, S, L)` they are empty, in accordance with Lusztig's assumption in §14.
-- `Δ(z)` and `n_z` are given by a relation, not by functions: they are defined when
-  `p_{1,z} ≠ 0`, which follows from Lusztig 5.4 and is not formalized here (the statement is
-  `KLData.HasLeadingTerms`).
+- `Δ(z)` and `n_z` are given by a relation, not by functions, so that the statements do not
+  depend on `p_{1,z} ≠ 0`. This fact (Lusztig 5.4) is proved: `KLData.hasLeadingTerms`.
 - P12 speaks of a parabolic subgroup `W_I`. It is written with a second Coxeter system
   `(W', S')` and an injective homomorphism `W' → W` mapping `S'` into `S`, with the weight
   function `L' = L ∘ ι`.
@@ -188,16 +192,42 @@ How the statements are written.
 What is known: for `L = ℓ` (and in the quasisplit case) P1–P15 hold for every bounded `W`
 (Lusztig, §15 and §16, using the positivity proved by Elias and Williamson), hence for every
 Coxeter group of finite rank by Theorem 1.3. For general weights they are open in general.
-Lusztig's 14.4–14.14 deduce P4–P14 from P1, P2, P3 and `P̃` without positivity; of these
-deductions 14.9 and 14.11 are formalized.
+Lusztig's 14.4–14.14 deduce P4–P14 from P1, P2, P3 and `P̃` without positivity; these
+deductions are formalized (next paragraph).
 
-**Next stage (pending).** `Challenge/Deductions.lean` lists 24 statements to be proved: 13 facts
-of Lusztig's book on which P1–P15 rest (symmetry under inversion, Lemma 8.2, the trace
-congruence 14.5(a), `p_{1,z} ≠ 0`, Propositions 13.7 and 13.8) and the 11 deductions 14.4–14.14.
-It is not a comparator suite yet. Proved so far: 14.9 (`KLData.P9_of_Ptilde_P4_P8`,
-`KL/Deductions.lean`) and 14.11 (certified, see above). The work packages, their order and what
-each statement needs are in `docs/deductions-plan.md`. The 13 facts were evaluated on small
-groups as they are written in Lean (script below).
+**The facts and the deductions (accepted by comparator).** `Challenge/Deductions.lean` has 24
+statements: 13 facts of Lusztig's book on which P1–P15 rest, and the 11 deductions 14.4–14.14.
+The proofs are in `LusztigBound/KL/`:
+
+| File | Content (Lusztig) |
+| --- | --- |
+| `Inverse.lean` | the antiautomorphism `T_w ↦ T_{w⁻¹}` (3.4), `c_w ↦ c_{w⁻¹}` (5.6), `h_{x,y,z} = h_{y⁻¹,x⁻¹,z⁻¹}` (13.1(e)), `a(z⁻¹) = a(z)`, `γ_{x,y,z} = γ_{y⁻¹,x⁻¹,z⁻¹}` (13.9), `≤_L` and `≤_R` under inversion (8.1) |
+| `Ideals.lean` | `c_s = T_s + v^{-L(s)}` (5.5), `T_s c_w = v^{L(s)} c_w` for `sw < w` (6.6(b)), the left ideals of Lemma 8.2 and 13.1(d), one half of Lemma 8.4, `a(1) = 0` and `a(z) ≥ L(s)` (13.7) |
+| `TraceKL.lean` | the trace congruence 14.5(a) |
+| `Leading.lean` | `p_{y,w} ∈ v^{L(y)-L(w)} ℤ[v]`, and the coefficient of `v^{-L(w)}` in `p_{1,w}` is `1` (5.4(a) for `x = 1`); so `p_{1,z} ≠ 0` and `0 < Δ(z) ≤ L(z)` (14.1) |
+| `AValues.lean` | finite `W`: `a(w₀) = L(w₀)` and `a(w) < L(w₀)` for `w ≠ w₀` (13.8) |
+| `Deductions.lean` | 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10, 14.13, 14.14 and their conjunction |
+| `ParabolicSub.lean` | parabolic subgroups: `ℓ` is preserved, the embedding `H' → H` maps `c'_y` to `c_{ι(y)}` (9.10(d)), `h_{ι(x),ι(y),ι(z)} = h'_{x,y,z}`; 14.12 |
+
+Three points differ from the book.
+
+- The Kazhdan–Lusztig basis is constructed here with the length filtration, without the Bruhat
+  order and the polynomials `r_{x,y}`. So Proposition 5.4(a) is proved in another way, and only
+  for `x = 1`: the bar involution is triangular for the filtration by the weight `L`; the
+  coefficients of `T̄_z` have valuation `≥ L(y) - L(z)`; and the homomorphism `T_w ↦ v^{L(w)}`
+  commutes with the bar involutions, so `∑_y p_{y,w} v^{L(y)}` is symmetric under `v ↦ v⁻¹`.
+  Theorem 6.6(b) is proved without the elements `μ^s_{z,w}`, by the uniqueness argument of
+  Theorem 5.2.
+- 14.13 has the additional hypothesis P7. The book lists `P̃`, P2, P3, P4, P6, P8; its argument
+  passes from `γ_{x⁻¹,x,d} ≠ 0` to `γ_{x,d,x⁻¹} ≠ 0` and from `γ_{u,d,x'⁻¹} ≠ 0` to
+  `γ_{x'⁻¹,u,d} ≠ 0`, which is the cyclic symmetry P7 (the text cites P8 at these two places).
+  The conjunction of 14.4–14.14 is not affected, P7 being available there.
+- In 14.7 the Lean proof uses P6 (a consequence of P2 and P3 by 14.6) to write the leading
+  coefficient of `h_{·,·,d}`, `d ∈ 𝒟`, as `γ_{·,·,d}`.
+
+These are implications. Their hypotheses (`P̃`, P1, P2, P3) are not proved, and `P̃` fails in
+general (below), so they say nothing about P4–P14 where `P̃` fails. The 13 facts were also
+evaluated on small groups as they are written in Lean (script below).
 
 `P̃` is an auxiliary statement, proved by Lusztig in the split case. It is not one of the
 conjectures and it fails in general: for `B₂` with `L(s) = 1`, `L(t) = 2` (a quasisplit case,
@@ -267,6 +297,7 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
 | minimal coset representatives, lengths with `w_I`, opposition | `Sharp/ParabolicLength.lean` |
 | bar involution, Kazhdan–Lusztig basis, Lusztig's Lemma 13.5, **a**-function | `Defs/KL.lean`, `KL/` |
 | Lusztig's book §8.1, §13.6, §14.1–14.3: cells, `γ`, `Δ`, `𝒟`, the statements P1–P15 and `P̃` | `Defs/Cells.lean` (statements), `KL/Cells.lean` (the datum exists and is unique) |
+| Lusztig's book 3.4, 5.4–5.6, 6.6(b), 8.2, 8.4, 9.10(d), 13.1, 13.7–13.9, 14.4–14.14 | `KL/Inverse.lean`, `KL/Ideals.lean`, `KL/TraceKL.lean`, `KL/Leading.lean`, `KL/AValues.lean`, `KL/Deductions.lean`, `KL/ParabolicSub.lean` |
 | Appendix A | `Geometry/Bruhat.lean` |
 | Appendix B: Lemmas B.2, B.3, Theorem B.1 | `Roots/Dominance.lean`, `Roots/TwoSpherical.lean` |
 | Theorem 1.4 (via Appendix B), Theorem 1.3 | `Geometry/Intersecting.lean`, `Bounds/Main.lean` |
@@ -305,5 +336,6 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
 - §5.2 and §5.3 (affine type; hyperbolic type of rank 3). The paper itself omits details there;
   the arguments need affine Weyl groups and plane hyperbolic geometry.
 - Lusztig's conjectures P1–P15 (Lusztig's book, §14): stated in `LusztigBound/Defs/Cells.lean`,
-  not proved; see the section on P1–P15 above. Also not proved: Lusztig's deductions 14.4–14.10
-  and 14.12–14.14, and the fact `p_{1,z} ≠ 0` (Lusztig 5.4).
+  not proved; see the section on P1–P15 above. Lusztig's deductions 14.4–14.14 are proved, but
+  their hypotheses `P̃`, P1, P2, P3 are not; in the split case these need the positivity of the
+  `h_{x,y,z}` and `p_{y,w}`.

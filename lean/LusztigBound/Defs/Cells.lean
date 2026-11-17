@@ -32,7 +32,10 @@ is bounded and that P1–P15 hold.
 
 Lusztig shows in 14.3–14.14 that P4–P14 follow from P1, P2, P3 and the auxiliary statement `P̃`,
 and he proves `P̃` in the split case. `P̃` is not one of the conjectures, and it does not hold in
-general: it fails for the group of type `B₂` with weights `1, 2` (see `KLData.Ptilde`).
+general: it fails for the group of type `B₂` with weights `1, 2` (see `KLData.Ptilde`). These
+deductions, which are implications between the statements below, are proved in
+`LusztigBound/KL/Deductions.lean` and `LusztigBound/KL/ParabolicSub.lean` and checked by
+comparator (`Challenge/Deductions.lean`).
 
 A test of the statements: `scripts/check_p1_p15_small_groups.py` computes the Kazhdan–Lusztig
 basis of some small finite groups (types `A₁`, `A₁ × A₁`, `A₂`, `A₃`, `B₂`, `I₂(5)`, `G₂`, with
@@ -122,7 +125,8 @@ def IsLeading (z : W) (d : ℕ) (n : ℤ) : Prop :=
 /-- Every `p_{1,z}` has a leading term `n_z v^{-Δ(z)}` with `Δ(z) ≥ 0`, `n_z ≠ 0` (Lusztig
 14.1(a); it follows from Lusztig 5.4, which gives `p_{1,z} ≠ 0`). This is a known fact, not a
 conjecture. It is stated here because the set `𝒟` and the statements P1, P5 refer to `Δ(z)` and
-`n_z`; it is not proved in this repository. -/
+`n_z`. It is proved in `LusztigBound/KL/Leading.lean` (`KLData.hasLeadingTerms`) and checked by
+comparator (`klData_hasLeadingTerms` in `Challenge/Deductions.lean`). -/
 def HasLeadingTerms : Prop :=
   ∀ z : W, ∃ (d : ℕ) (n : ℤ), D.IsLeading z d n
 

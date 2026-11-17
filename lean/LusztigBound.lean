@@ -24,10 +24,16 @@ import LusztigBound.Geometry.Separation
 import LusztigBound.Geometry.Theorem31
 import LusztigBound.Geometry.TitsCone
 import LusztigBound.KL.AFunction
+import LusztigBound.KL.AValues
 import LusztigBound.KL.Bar
 import LusztigBound.KL.Basis
 import LusztigBound.KL.Cells
 import LusztigBound.KL.Deductions
+import LusztigBound.KL.Ideals
+import LusztigBound.KL.Inverse
+import LusztigBound.KL.Leading
+import LusztigBound.KL.ParabolicSub
+import LusztigBound.KL.TraceKL
 import LusztigBound.Ramsey.Gram
 import LusztigBound.Ramsey.Ramsey
 import LusztigBound.Ramsey.Theorem15

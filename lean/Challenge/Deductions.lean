@@ -1,22 +1,24 @@
 /-
-Statement file for the next stage: the facts of Lusztig's book on which the conjectures P1–P15
+Challenge file for `comparator`: the facts of Lusztig's book on which the conjectures P1–P15
 rest, and Lusztig's deductions 14.4–14.14 between them
 (G. Lusztig, *Hecke algebras with unequal parameters*, arXiv:math/0208154v2, §3.4, §5, §8, §13,
 §14).
 
-**Status: pending.** These statements are not proved yet and there is no comparator
-configuration for this file yet. `LusztigBound/KL/Deductions.lean` proves some of them; when all
-are proved, `Solution/Deductions.lean` and `comparator/deductions.json` will be added. The plan
-(order of work, what each statement needs) is in `docs/deductions-plan.md`.
+The statements are proved in `Solution/Deductions.lean`; the configuration is
+`comparator/deductions.json`. **The conjectures P1–P15 themselves are not proved**: part B
+consists of implications whose hypotheses are conjectures.
 
 Everything is stated for the Kazhdan–Lusztig datum `D : KLData hb` of a Hecke algebra of a bounded
 weighted Coxeter group `(W, S, L)` (`LusztigBound/Defs/Cells.lean`); such a datum exists in
 finite rank and is unique (`Challenge/Cells.lean`).
 
 Part A are theorems of the book. Part B are implications between the conjectures; they are
-theorems of the book too, but their hypotheses are conjectures. One of them is false as a
-standalone statement in general, namely the auxiliary statement `P̃` (see the docstring of
-`KLData.Ptilde`), so an implication with hypothesis `P̃` says nothing where `P̃` fails.
+theorems of the book too, but their hypotheses are conjectures. One of the hypotheses is false in
+general, namely the auxiliary statement `P̃` (see the docstring of `KLData.Ptilde`), so an
+implication with hypothesis `P̃` says nothing where `P̃` fails.
+
+One statement differs from the book: 14.13 has the additional hypothesis P7 here, because the
+argument of the book uses it (see `p13_of_ptilde_p2_p3_p4_p6_p7_p8`).
 -/
 import LusztigBound.Defs.Cells
 
@@ -143,8 +145,8 @@ theorem LusztigBound.klData_trace {B : Type u} {W : Type v} [Group W]
 
 /-! ### Part B: Lusztig's deductions 14.4–14.14
 
-The deduction 14.11 (P4, P9 and P10 imply P11) is already proved and checked by comparator:
-`LusztigBound.p11_of_p4_p9_p10` in `Challenge/Cells.lean`. -/
+The deduction 14.11 (P4, P9 and P10 imply P11) is `LusztigBound.p11_of_p4_p9_p10` in
+`Challenge/Cells.lean`. -/
 
 /-- **Lusztig 14.4.** `P̃` implies P4. -/
 theorem LusztigBound.p4_of_ptilde {B : Type u} {W : Type v} [Group W]
@@ -219,12 +221,17 @@ theorem LusztigBound.p12_of_p3_p4_p8 {B : Type u} {W : Type v} [Group W]
     D.P12 := by
   sorry
 
-/-- **Lusztig 14.13.** `P̃`, P2, P3, P4, P6 and P8 imply P13. -/
-theorem LusztigBound.p13_of_ptilde_p2_p3_p4_p6_p8 {B : Type u} {W : Type v} [Group W]
+/-- **Lusztig 14.13.** `P̃`, P2, P3, P4, P6, P7 and P8 imply P13.
+
+The book lists the hypotheses `P̃`, P2, P3, P4, P6, P8. Its argument also uses the cyclic
+symmetry P7, in the two places where it passes from `γ_{x⁻¹,x,d} ≠ 0` to `γ_{x,d,x⁻¹} ≠ 0` and
+from `γ_{u,d,x'⁻¹} ≠ 0` to `γ_{x'⁻¹,u,d} ≠ 0`; it cites P8 there, which gives no such statement.
+So P7 is a hypothesis here. (P8 follows from P7 by 14.8.) -/
+theorem LusztigBound.p13_of_ptilde_p2_p3_p4_p6_p7_p8 {B : Type u} {W : Type v} [Group W]
     {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)
     (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)
     (D : LusztigBound.KLData hb) (hP : D.Ptilde) (h2 : D.P2)
-    (h3 : D.P3) (h4 : D.P4) (h6 : D.P6) (h8 : D.P8) :
+    (h3 : D.P3) (h4 : D.P4) (h6 : D.P6) (h7 : D.P7) (h8 : D.P8) :
     D.P13 := by
   sorry
 

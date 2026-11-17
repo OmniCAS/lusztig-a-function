@@ -7,9 +7,10 @@
 #   comparator/kl.json        the Kazhdan-Lusztig basis, Lusztig's Lemma 13.5, the a-function and a <= N_L(W)
 #   comparator/cells.json     the data behind Lusztig's conjectures P1-P15 exists and is unique (P1-P15 are not proved)
 #   comparator/boundary.json  the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4 (proved by another argument)
+#   comparator/deductions.json  the facts of Lusztig's book behind P1-P15 and Lusztig's deductions 14.4-14.14 (P1-P15 are not proved)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/main.json comparator/geometry.json comparator/bounds.json comparator/sharp.json comparator/kl.json comparator/cells.json comparator/boundary.json; do
+for config in comparator/main.json comparator/geometry.json comparator/bounds.json comparator/sharp.json comparator/kl.json comparator/cells.json comparator/boundary.json comparator/deductions.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done

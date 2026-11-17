@@ -61,7 +61,7 @@ groups:
   summary: Lusztig《Hecke algebras with unequal parameters》§4、§5、§13 的内容：bar 对合、Kazhdan–Lusztig 基 \(c_w\) 的存在唯一性（Theorem 5.2）、结构常数 \(h_{x,y,z}\) 与界的关系（Lemma 13.5）、a-函数。结合[最优界](#/item/sharp-bound)得到 \(a(z)\le N_L(W)\)，并且 \(\max_z a(z)=N_L(W)\)。
 - id: p1-p15
   title: Lusztig 的猜想 P1–P15：陈述
-  summary: Lusztig 书 §14 对有界的 \((W,S,L)\) 提出的 15 条性质，讲 a-函数、胞腔和整数 \(\gamma_{x,y,z}\)（\(h_{x,y,z^{-1}}\) 里 \(v^{a(z^{-1})}\) 的系数）之间的关系。这一组只有陈述：P1–P15 写成了 Lean 命题，没有证明。已证并通过 comparator 的是这些陈述依赖的数据存在且唯一，以及一条简单的推论（P4、P9、P10 推出 P11）。陈述本身在一批小群上做过数值检验。
+  summary: Lusztig 书 §14 对有界的 \((W,S,L)\) 提出的 15 条性质，讲 a-函数、胞腔和整数 \(\gamma_{x,y,z}\)（\(h_{x,y,z^{-1}}\) 里 \(v^{a(z^{-1})}\) 的系数）之间的关系。P1–P15 写成了 Lean 命题，没有证明。已证并通过 comparator 的有三部分：这些陈述依赖的数据存在且唯一；书里它们依赖的 13 条基本事实；Lusztig 的推导 14.4–14.14（由 \(\tilde P\)、P1、P2、P3 推出 P4–P14，这些是蕴含关系，假设本身是猜想）。陈述本身在一批小群上做过数值检验。
 - id: open
   title: 未形式化
   summary: 论文里还没有写成 Lean 的部分，以及原因。
@@ -3255,7 +3255,7 @@ items:
 
     结论：“P1、P2、P3、\(\tilde P\) 推出 P4–P14”这条路只适用于 \(\tilde P\) 成立的情形（例如等参数）。一般的权函数下，P4–P14 要用别的证法。
 
-    Lean 里目前只做了其中的 14.11（见 [P4、P9、P10 推出 P11](#/item/conj-p11-from-p4-p9-p10)）。其余各步是代数推导，不需要正性，见[归约的形式化](#/item/conj-p-reduction)。
+    这些推导都是代数推导，不需要正性，Lean 里已经全部证明并通过 comparator，见[归约的形式化](#/item/conj-p-reduction)。
 - id: conj-p11-from-p4-p9-p10
   title: Lusztig 14.11：P4、P9、P10 推出 P11
   paper: Lusztig 书 14.11
@@ -3283,13 +3283,20 @@ items:
   notes: |
     证明：设 \(z'\le_{LR}z\) 且 \(a(z')=a(z)\)。取从 \(z'\) 到 \(z\) 的链，每一步是 \(\leftarrow_L\) 或 \(\leftarrow_R\)。由 P4，a 沿着链逐步不增；两端相等，所以处处相等。于是每一步都可以用 P9 或 P10，得到这一步的两端 \(\sim_L\) 或 \(\sim_R\)，从而 \(\sim_{LR}\)。
 
-    这是 Lusztig 的归约 14.4–14.14 里最简单的一步，也是目前唯一形式化了的一步。它不能用来检验预序或不等号的方向有没有写反：把 P4 的不等号反过来，这个证明照样成立。方向由[数值检验](#/item/conj-p-statement)里“P4 反向”这个对照来检验。
+    这是 Lusztig 的归约 14.4–14.14 里最简单的一步；其余各步见[归约的形式化](#/item/conj-p-reduction)。它不能用来检验预序或不等号的方向有没有写反：把 P4 的不等号反过来，这个证明照样成立。方向由[数值检验](#/item/conj-p-statement)里“P4 反向”这个对照来检验。
 - id: fact-inverse
   title: 基本事实：取逆下的对称性
   paper: Lusztig 书 3.4、8.1、13.1(e)、13.9、14.1
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.klData_h_inv
+  - LusztigBound.klData_leL_inv
+  - LusztigBound.klData_leLR_inv
+  - LusztigBound.klData_a_inv
+  - LusztigBound.klData_gamma_inv
+  - LusztigBound.klData_leading_inv
   lean:
   - name: LusztigBound.klData_h_inv
     file: Challenge/Deductions.lean
@@ -3303,6 +3310,18 @@ items:
     file: Challenge/Deductions.lean
   - name: LusztigBound.klData_leading_inv
     file: Challenge/Deductions.lean
+  - name: LusztigBound.HeckeBasis.flat
+    file: LusztigBound/KL/Inverse.lean
+  - name: LusztigBound.HeckeBasis.flat_mul
+    file: LusztigBound/KL/Inverse.lean
+  - name: LusztigBound.HeckeBasis.flat_bar
+    file: LusztigBound/KL/Inverse.lean
+  - name: LusztigBound.HeckeBasis.flat_kl
+    file: LusztigBound/KL/Inverse.lean
+  - name: LusztigBound.HeckeBasis.klStructConst_inv
+    file: LusztigBound/KL/Inverse.lean
+  - name: LusztigBound.KLData.leL_inv
+    file: LusztigBound/KL/Inverse.lean
   concepts:
   - lusztig-p1-p15
   - cells
@@ -3311,76 +3330,124 @@ items:
   - cells-kl-data
   - cells-preorders
   - cells-gamma-delta
-  summary: \(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\)；\(w\le_Lw'\iff w^{-1}\le_Rw'^{-1}\)；\(a(z^{-1})=a(z)\)；\(\gamma_{x,y,z}=\gamma_{y^{-1},x^{-1},z^{-1}}\)；\(\Delta(z^{-1})=\Delta(z)\)。书里的定理，陈述已写成 Lean，证明待做。
+  summary: \(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\)；\(w\le_Lw'\iff w^{-1}\le_Rw'^{-1}\)；\(a(z^{-1})=a(z)\)；\(\gamma_{x,y,z}=\gamma_{y^{-1},x^{-1},z^{-1}}\)；\(\Delta(z^{-1})=\Delta(z)\)。书里的定理，已证并通过 comparator。
   notes: |
-    都来自反自同构 \(T_w\mapsto T_{w^{-1}}\)（Lusztig 3.4）：它与 bar 对合交换、保持 \(H_{<0}\)，由 Kazhdan–Lusztig 基的唯一性把 \(c_w\) 映到 \(c_{w^{-1}}\)。
+    都来自反自同构 \(\flat:T_w\mapsto T_{w^{-1}}\)（Lusztig 3.4）。Lean 里把它定义成线性映射 `flat`，再证三件事：
 
-    这是推导 14.4、14.6、14.10、14.14 的前提。工作包 W1，见 `lean/docs/deductions-plan.md`。
+    - 它把乘积反过来，\((XY)^\flat=Y^\flat X^\flat\)（`flat_mul`）；
+    - 它与 bar 对合交换（`flat_bar`）；
+    - 它把 \(c_w\) 映到 \(c_{w^{-1}}\)（`flat_kl`）：\(c_w^\flat\) 在 bar 下不变，系数满足同样的条件，由 Kazhdan–Lusztig 基的唯一性得出。
+
+    第一件事不用重新对长度归纳。标准基的结构常数已经有两条对称性，\(f_{x,y,z}=f_{y,z^{-1},x^{-1}}\) 和 \(f_{x,y,z}=f_{x^{-1},z,y}\)（来自迹的对称性，`Sharp/Trace.lean`）；合起来就是 \(f_{x,y,w^{-1}}=f_{y^{-1},x^{-1},w}\)，也就是 \((T_xT_y)^\flat=T_{y^{-1}}T_{x^{-1}}\)。
+
+    推导 14.4、14.5、14.6、14.10、14.14 用到这些对称性。
 - id: fact-ideals
   title: 基本事实：h_{x,y,z} ≠ 0 时 z ≤_R x、z ≤_L y
   paper: Lusztig 书 Lemma 8.2、13.1(d)
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.klData_le_of_h_ne_zero
   lean:
   - name: LusztigBound.klData_le_of_h_ne_zero
     file: Challenge/Deductions.lean
+  - name: LusztigBound.HeckeBasis.kl_simple
+    file: LusztigBound/KL/Ideals.lean
+  - name: LusztigBound.KLData.mul_mem_idealL
+    file: LusztigBound/KL/Ideals.lean
+  - name: LusztigBound.KLData.le_of_h_ne_zero
+    file: LusztigBound/KL/Ideals.lean
   concepts:
   - lusztig-p1-p15
   - cells
   uses:
   - cells-preorders
-  summary: 若 \(h_{x,y,z}\ne0\)，则 \(z\le_Rx\) 且 \(z\le_Ly\)。书里的定理，陈述已写成 Lean，证明待做。
+  - fact-inverse
+  summary: 若 \(h_{x,y,z}\ne0\)，则 \(z\le_Rx\) 且 \(z\le_Ly\)。书里的定理，已证并通过 comparator。
   notes: |
-    原因是 Lemma 8.2：\(\{c_w\mid w\le_Ly\}\) 张成左理想。证明要用 \(c_s=T_s+v^{-L(s)}\) 以及 \(c_s\) 生成 \(H\)。
+    原因是 Lemma 8.2：\(\{c_w\mid w\le_Ly\}\) 张成左理想。按预序的定义，这个张成对左乘 \(c_s\) 封闭。而 \(c_s=T_s+v^{-L(s)}\)（`kl_simple`），所以它对左乘 \(T_s\) 封闭，进而对左乘每个 \(T_w\)、每个元素封闭（`mul_mem_idealL`）。右边的结论 \(z\le_Rx\) 用[取逆对称](#/item/fact-inverse)从左边得到。
 
-    这是推导 14.7、14.8、14.13 的前提。工作包 W2。
+    推导 14.7、14.8、14.13 用到它。
 - id: fact-trace
   title: 基本事实：迹的同余式 14.5(a)
   paper: Lusztig 书 14.5(a)
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.klData_trace
   lean:
   - name: LusztigBound.klData_trace
     file: Challenge/Deductions.lean
+  - name: LusztigBound.HeckeBasis.tau_mul_eq_sum
+    file: LusztigBound/KL/TraceKL.lean
+  - name: LusztigBound.HeckeBasis.isNegative_tau_kl_mul_kl
+    file: LusztigBound/KL/TraceKL.lean
+  - name: LusztigBound.KLData.trace
+    file: LusztigBound/KL/TraceKL.lean
   concepts:
   - lusztig-p1-p15
   - kl-polynomials
   uses:
   - cells-gamma-delta
-  summary: \(\sum_zh_{x,y,z}\,p_{1,z}\equiv\delta_{xy,1}\pmod{v^{-1}\mathbb Z[v^{-1}]}\)。书里的定理，陈述已写成 Lean，证明待做。
+  summary: \(\sum_zh_{x,y,z}\,p_{1,z}\equiv\delta_{xy,1}\pmod{v^{-1}\mathbb Z[v^{-1}]}\)。书里的定理，已证并通过 comparator。
   notes: |
-    对 \(c_xc_y=\sum_zh_{x,y,z}c_z\) 取 \(T_1\) 的系数；标准基上的 \(\tau(T_xT_y)=\delta_{xy,1}\) 已经有了（`Sharp/Trace.lean`）。Lean 里把同余式分成 \(xy=1\) 和 \(xy\ne1\) 两种情形写。
+    对 \(c_xc_y=\sum_zh_{x,y,z}c_z\) 取 \(T_1\) 的系数 \(\tau\)。由 \(\tau(T_xT_y)=\delta_{xy,1}\)（`Sharp/Trace.lean`）得 \(\tau(c_xc_y)=\sum_{x'}p_{x',x}\,p_{x'^{-1},y}\)。其中 \(x'=x\)、\(y=x^{-1}\) 的那一项是 1，其余各项都在 \(v^{-1}\mathbb Z[v^{-1}]\) 里。Lean 里把同余式分成 \(xy=1\) 和 \(xy\ne1\) 两种情形写。
 
-    这是推导 14.5 的前提，也是 [P1](#/item/conj-p1) 背后的恒等式。工作包 W3。
+    推导 14.5 用到它；它也是 [P1](#/item/conj-p1) 背后的恒等式。
 - id: fact-leading
   title: 基本事实：p_{1,z} ≠ 0，0 < Δ(z) ≤ L(z)
   paper: Lusztig 书 Proposition 5.4(a)、14.1
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.klData_hasLeadingTerms
+  - LusztigBound.klData_leading_le
   lean:
   - name: LusztigBound.klData_hasLeadingTerms
     file: Challenge/Deductions.lean
   - name: LusztigBound.klData_leading_le
     file: Challenge/Deductions.lean
+  - name: LusztigBound.HeckeBasis.weight_lt_of_repr_kl_ne_zero
+    file: LusztigBound/KL/Leading.lean
+  - name: LusztigBound.HeckeBasis.valGE_repr_kl
+    file: LusztigBound/KL/Leading.lean
+  - name: LusztigBound.HeckeBasis.ind
+    file: LusztigBound/KL/Leading.lean
+  - name: LusztigBound.HeckeBasis.ind_bar
+    file: LusztigBound/KL/Leading.lean
+  - name: LusztigBound.HeckeBasis.coeff_repr_kl_one
+    file: LusztigBound/KL/Leading.lean
+  - name: LusztigBound.KLData.hasLeadingTerms
+    file: LusztigBound/KL/Leading.lean
   concepts:
   - lusztig-p1-p15
   - kl-polynomials
   uses:
   - cells-gamma-delta
-  summary: 每个 \(p_{1,z}\) 非零，所以 \(\Delta(z)\)、\(n_z\) 对每个 \(z\) 都有定义；\(z\ne1\) 时 \(0<\Delta(z)\le L(z)\)。书里的定理，陈述已写成 Lean，证明待做。
+  summary: 每个 \(p_{1,z}\) 非零，所以 \(\Delta(z)\)、\(n_z\) 对每个 \(z\) 都有定义；\(z\ne1\) 时 \(0<\Delta(z)\le L(z)\)。书里的定理，已证并通过 comparator。
   notes: |
-    来自 Proposition 5.4(a)：\(p_{x,w}\) 的最低次项是 \(v^{L(x)-L(w)}\)。书里的证明用 \(r_{x,y}\)，这里的 Kazhdan–Lusztig 基是用长度滤过构造的，要另找证法。
+    来自 Proposition 5.4(a)：\(p_{x,w}\) 的最低次项是 \(v^{L(x)-L(w)}\)。书里的证明用多项式 \(r_{x,y}\) 和 Bruhat 序。这里的 Kazhdan–Lusztig 基是用长度滤过构造的，没有这两样东西，所以换了一个证法，并且只证 \(x=1\) 的情形（需要的只有这个）：\(p_{1,w}\) 在 \(v^{-L(w)}\) 处的系数是 1。
 
-    P1–P15 的推导不依赖它（\(\Delta\) 写成了关系）。工作包 W4。
+    1. bar 对合对“按权 \(L\) 的滤过”也是三角的：\(\overline{T_w}-T_w\) 是 \(L(y)<L(w)\) 的那些 \(T_y\) 的组合。再用 Theorem 5.2 的唯一性论证，得到：\(p_{y,w}\ne0\) 且 \(y\ne w\) 时 \(L(y)<L(w)\)。
+    2. \(\overline{T_z}\) 在 \(T_y\) 处的系数属于 \(v^{L(y)-L(z)}\mathbb Z[v]\)。把 \(c_w=\overline{c_w}=\sum_z\overline{p_{z,w}}\,\overline{T_z}\) 展开，得 \(p_{y,w}\in v^{L(y)-L(w)}\mathbb Z[v]\)。
+    3. 取同态 \(\mathrm{ind}:H\to\mathcal A\)，\(T_w\mapsto v^{L(w)}\)。它与两边的 bar 交换，所以 \(\mathrm{ind}(c_w)=\sum_yp_{y,w}v^{L(y)}\) 在 \(v\mapsto v^{-1}\) 下不变。它在 \(v^{L(w)}\) 处的系数是 1（由第 1 步，只有 \(y=w\) 有贡献），所以在 \(v^{-L(w)}\) 处的系数也是 1；由第 2 步，那里只有 \(y=1\) 有贡献。
+
+    于是 \(p_{1,w}\ne0\)，并且 \(\Delta(w)\le L(w)\)；\(\Delta(w)>0\) 是因为 \(w\ne1\) 时 \(p_{1,w}\in v^{-1}\mathbb Z[v^{-1}]\)。
+
+    推导 14.5 用到 \(p_{1,z}\ne0\)：这样才能对每个 \(z\) 谈 \(\Delta(z)\)，再用 P1。
 - id: fact-a-values
   title: 基本事实：a(1) = 0，a(z) ≥ min L(s)，a(w₀) = L(w₀)
   paper: Lusztig 书 Proposition 13.7、13.8
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.klData_a_one
+  - LusztigBound.klData_a_pos
+  - LusztigBound.klData_a_longest
   lean:
   - name: LusztigBound.klData_a_one
     file: Challenge/Deductions.lean
@@ -3388,31 +3455,54 @@ items:
     file: Challenge/Deductions.lean
   - name: LusztigBound.klData_a_longest
     file: Challenge/Deductions.lean
+  - name: LusztigBound.HeckeBasis.simple_mul_kl_of_isLeftDescent
+    file: LusztigBound/KL/Ideals.lean
+  - name: LusztigBound.HeckeBasis.klBasis_repr_eq_zero_of_simple_mul_eq
+    file: LusztigBound/KL/Ideals.lean
+  - name: LusztigBound.KLData.a_one
+    file: LusztigBound/KL/Ideals.lean
+  - name: LusztigBound.KLData.a_pos
+    file: LusztigBound/KL/Ideals.lean
+  - name: LusztigBound.HeckeBasis.degLE_klStructConst_of_ne_longest
+    file: LusztigBound/KL/AValues.lean
+  - name: LusztigBound.KLData.a_longest
+    file: LusztigBound/KL/AValues.lean
   concepts:
   - lusztig-p1-p15
   - a-function
   uses:
   - cells-kl-data
   - a-function
-  summary: \(a(1)=0\)；\(z\ne1\) 时 \(a(z)\ge\min_sL(s)\)；\(W\) 有限时 \(a(w_0)=L(w_0)\)，其余元素的 a 值严格更小。书里的定理，陈述已写成 Lean，证明待做。
+  - fact-inverse
+  summary: \(a(1)=0\)；\(z\ne1\) 时 \(a(z)\ge\min_sL(s)\)；\(W\) 有限时 \(a(w_0)=L(w_0)\)，其余元素的 a 值严格更小。书里的定理，已证并通过 comparator。
   notes: |
-    要用乘积 \(c_sc_w\) 的公式（Theorem 6.6）和 8.4 的理想。P1–P15 的推导不依赖它。工作包 W5。
+    核心是 Theorem 6.6(b)：\(sw<w\) 时 \(T_sc_w=v^{L(s)}c_w\)（`simple_mul_kl_of_isLeftDescent`）。这里的证明不用书里 §6 的元素 \(\mu^s_{z,w}\)。设 \(\delta=T_sc_w-v^{L(s)}c_w\)。它在 bar 下不变；它在 \(T_y\)（\(sy<y\)）处的系数属于 \(v^{-1}\mathbb Z[v^{-1}]\)；它在 \(T_y\)（\(sy>y\)）处的系数等于 \(-v^{L(s)}\) 乘以它在 \(T_{sy}\) 处的系数。所以 \(\delta\) 不可能有长度最大的项，\(\delta=0\)。
+
+    - \(a(z)\ge L(s)\)：取 \(s\) 使 \(sz<z\)，则 \(h_{s,z,z}=v^{L(s)}+v^{-L(s)}\)。
+    - \(a(1)=0\)：若 \(T_sX=v^{L(s)}X\)，则 \(X\) 是 \(sz<z\) 的那些 \(c_z\) 的组合（Lemma 8.4 的一半）。\(x\ne1\) 时 \(c_xc_y\) 就是这样的元素，而 \(s\cdot1>1\)，所以 \(h_{x,y,1}=0\)；\(y\ne1\) 的情形用取逆。于是只剩 \(h_{1,1,1}=1\)。
+    - \(W\) 有限时：\(c_xc_y\) 在 \(T_z\) 处的系数次数 \(\le L(z)\)，而 \(z\ne w_0\) 时 \(L(z)<L(w_0)\)；\(T_{w_0}\) 处的系数就是 \(h_{x,y,w_0}\)。所以 \(c_xc_y-h_{x,y,w_0}c_{w_0}\) 的系数次数都 \(<L(w_0)\)，于是 \(z\ne w_0\) 时 \(h_{x,y,z}\) 的次数 \(<L(w_0)\)。若 \(a(w_0)\) 也 \(<L(w_0)\)，则 \(L(w_0)-1\) 是界，与 \(f_{w_0,w_0,w_0}\) 含 \(v^{L(w_0)}\) 矛盾。
+
+    P1–P15 的推导不依赖这一条。
 - id: ded-14-4
   title: 14.4：P̃ 推出 P4
   paper: Lusztig 书 14.4
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p4_of_ptilde
   lean:
   - name: LusztigBound.p4_of_ptilde
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P4_of_Ptilde
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
   - conj-p-tilde
   - conj-p4-p9-p10-p11-p14
   - fact-inverse
-  summary: 若 \(\tilde P\) 成立，则 P4 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  summary: 若 \(\tilde P\) 成立，则 P4 成立。这是一条蕴含关系，已证并通过 comparator；\(\tilde P\) 在不等参数下一般不成立。
   notes: |
     \(\leftarrow_L\) 的一步直接由 \(\tilde P\) 得到；\(\leftarrow_R\) 的一步用取逆化到 \(\leftarrow_L\)，所以要 [取逆对称](#/item/fact-inverse)。
 - id: ded-14-5
@@ -3420,34 +3510,48 @@ items:
   paper: Lusztig 书 14.5
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p5_of_p1_p3
   lean:
   - name: LusztigBound.p5_of_p1_p3
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P5_of_P1_P3
+    file: LusztigBound/KL/Deductions.lean
+  - name: LusztigBound.KLData.sum_gamma_mul_coeff_eq_one
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
   - conj-p1
   - conj-p2-p3-p5-p6-p13
   - fact-trace
-  summary: 若 P1、P3 成立，则 P5 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  - fact-leading
+  - fact-inverse
+  summary: 若 P1、P3 成立，则 P5 成立。这是一条蕴含关系，已证并通过 comparator；作为假设的那几条本身没有证明。
   notes: |
-    在[迹的同余式](#/item/fact-trace)里取 \(x=y^{-1}\)，比较常数项，得 \(\sum_{d\in\mathcal D}\gamma_{y^{-1},y,d}\,n_d=1\)；再用 P3 的唯一性。
+    在[迹的同余式](#/item/fact-trace)里取 \(x=y^{-1}\)，比较常数项。由 P1，\(h_{y^{-1},y,z}\,p_{1,z}\) 的常数项是 \(\gamma_{y^{-1},y,z^{-1}}\) 乘以 \(p_{1,z}\) 在 \(v^{-a(z)}\) 处的系数；后者当 \(z\in\mathcal D\) 时是 \(n_z\)，否则是 0。于是 \(\sum_{d\in\mathcal D}\gamma_{y^{-1},y,d}\,n_d=1\)。再用 P3 的唯一性，和里只剩一项，\(\gamma_{y^{-1},y,d}\,n_d=1\)，两个整数的乘积是 1。
+
+    用到 [\(p_{1,z}\ne0\)](#/item/fact-leading) 和 \(d\in\mathcal D\Rightarrow d^{-1}\in\mathcal D\)（[取逆对称](#/item/fact-inverse)）。
 - id: ded-14-6
   title: 14.6：P2、P3 推出 P6
   paper: Lusztig 书 14.6
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p6_of_p2_p3
   lean:
   - name: LusztigBound.p6_of_p2_p3
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P6_of_P2_P3
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
   - conj-p2-p3-p5-p6-p13
   - fact-inverse
-  summary: 若 P2、P3 成立，则 P6 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  summary: 若 P2、P3 成立，则 P6 成立。这是一条蕴含关系，已证并通过 comparator；作为假设的那几条本身没有证明。
   notes: |
     用 \(\gamma_{x,y,z}=\gamma_{y^{-1},x^{-1},z^{-1}}\) 和 \(d\in\mathcal D\Rightarrow d^{-1}\in\mathcal D\)，由 P3 的唯一性得 \(d=d^{-1}\)。要 [取逆对称](#/item/fact-inverse)。
 - id: ded-14-7
@@ -3455,10 +3559,20 @@ items:
   paper: Lusztig 书 14.7
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p7_of_p2_p3_p4_p5
   lean:
   - name: LusztigBound.p7_of_p2_p3_p4_p5
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P7_of_P2_P3_P4_P5
+    file: LusztigBound/KL/Deductions.lean
+  - name: LusztigBound.KLData.assoc_coeff
+    file: LusztigBound/KL/Deductions.lean
+  - name: LusztigBound.KLData.gamma_cyclic_of
+    file: LusztigBound/KL/Deductions.lean
+  - name: LusztigBound.KLData.a_eq_of_gamma_ne_zero
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
@@ -3466,25 +3580,37 @@ items:
   - conj-p2-p3-p5-p6-p13
   - conj-p4-p9-p10-p11-p14
   - fact-ideals
-  summary: 若 P2、P3、P4、P5 成立，则 P7 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  - ded-14-6
+  - fact-inverse
+  summary: 若 P2、P3、P4、P5 成立，则 P7 成立。这是一条蕴含关系，已证并通过 comparator；作为假设的那几条本身没有证明。
   notes: |
-    归约里最长的一步：比较 \((c_xc_y)c_z\) 与 \(c_x(c_yc_z)\) 里 \(c_d\) 的系数的 \(v^{2n}\) 项，再对 \(a(z)\) 做下降归纳。要 [理想](#/item/fact-ideals)。
+    归约里最长的一步，分三段，和书里一样。
+
+    - (a) 设 \(d\in\mathcal D\)，\(\gamma_{x,y,z}\ne0\)，\(\gamma_{z^{-1},z,d}\ne0\)，\(a(d)=a(z)=n\)。比较 \((c_xc_y)c_z\) 与 \(c_x(c_yc_z)\) 里 \(c_d\) 的系数（`assoc_coeff`）的 \(v^{2n}\) 项：由[理想](#/item/fact-ideals)和 P4，两边每一项的两个因子次数都 \(\le n\)；由 P2，左边只剩 \(z'=z^{-1}\) 一项，右边只剩 \(x'=x^{-1}\) 一项。得 \(\gamma_{x,y,z}\,\gamma_{z^{-1},z,d}=\gamma_{y,z,x}\,\gamma_{x,x^{-1},d}\)，再由 P5 两边的第二个因子都是 \(n_d\)。
+    - (b) 设 \(d\in\mathcal D\)，\(\gamma_{z^{-1},z,d}\ne0\)，则 \(a(z)=a(d)\)。对 \(a(z)\) 做下降归纳（a 有上界）。
+    - 由 (a)、(b) 和 P3 得到 \(\gamma_{x,y,z}\ne0\) 时的等式；\(\gamma_{x,y,z}=0\) 的情形轮换三次得矛盾。
+
+    Lean 里在 (a) 中用了 \(d^{-1}=d\)（P6，由 P2、P3 推出，见 [14.6](#/item/ded-14-6)），把 \(h_{\cdot,\cdot,d}\) 的首项系数直接写成 \(\gamma_{\cdot,\cdot,d}\)。
 - id: ded-14-8
   title: 14.8：P7 推出 P8
   paper: Lusztig 书 14.8
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p8_of_p7
   lean:
   - name: LusztigBound.p8_of_p7
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P8_of_P7
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
   - conj-p7-p8
   - fact-ideals
   - fact-inverse
-  summary: 若 P7 成立，则 P8 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  summary: 若 P7 成立，则 P8 成立。这是一条蕴含关系，已证并通过 comparator；作为假设的那几条本身没有证明。
   notes: |
     \(\gamma_{x,y,z}\ne0\) 给出 \(h_{x,y,z^{-1}}\ne0\)，由[理想](#/item/fact-ideals)得 \(z^{-1}\le_Ly\)、\(z^{-1}\le_Rx\)；再用 P7 轮换下标，并用[取逆](#/item/fact-inverse)把 \(\le_R\) 换成 \(\le_L\)。
 - id: ded-14-10
@@ -3492,27 +3618,39 @@ items:
   paper: Lusztig 书 14.10
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p10_of_p9
   lean:
   - name: LusztigBound.p10_of_p9
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P10_of_P9
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
   - conj-p4-p9-p10-p11-p14
   - fact-inverse
-  summary: 若 P9 成立，则 P10 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  summary: 若 P9 成立，则 P10 成立。这是一条蕴含关系，已证并通过 comparator；作为假设的那几条本身没有证明。
   notes: |
     对 \(z^{-1},z'^{-1}\) 用 P9。要 [取逆对称](#/item/fact-inverse)。
 - id: ded-14-13
-  title: 14.13：P̃、P2、P3、P4、P6、P8 推出 P13
+  title: 14.13：P̃、P2、P3、P4、P6、P7、P8 推出 P13
   paper: Lusztig 书 14.13
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p13_of_ptilde_p2_p3_p4_p6_p7_p8
   lean:
-  - name: LusztigBound.p13_of_ptilde_p2_p3_p4_p6_p8
+  - name: LusztigBound.p13_of_ptilde_p2_p3_p4_p6_p7_p8
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P13_of_Ptilde_P2_P3_P4_P6_P7_P8
+    file: LusztigBound/KL/Deductions.lean
+  - name: LusztigBound.KLData.gamma_ne_zero_of_arrowL
+    file: LusztigBound/KL/Deductions.lean
+  - name: LusztigBound.KLData.gamma_ne_zero_of_leL
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
@@ -3521,25 +3659,34 @@ items:
   - conj-p4-p9-p10-p11-p14
   - conj-p7-p8
   - fact-ideals
-  summary: 若 \(\tilde P\)、P2、P3、P4、P6、P8 成立，则 P13 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  - ded-14-8
+  summary: 若 \(\tilde P\)、P2、P3、P4、P6、P7、P8 成立，则 P13 成立。这是一条蕴含关系，已证并通过 comparator。书里列的假设没有 P7，这里加上了，原因见说明。
   notes: |
-    存在性由 P3、P8、P6；唯一性沿着左胞腔里的一条 \(\leftarrow_L\) 链，用 \(\tilde P\) 逐步证明相邻元素对应同一个 \(d\)。
+    存在性：由 P3 取 \(d\in\mathcal D\) 使 \(\gamma_{x^{-1},x,d}\ne0\)，由 P8 得 \(d\sim_Lx\)。
+
+    唯一性和第二句话归结为一件事：设 \(d\in\mathcal D\)，\(\gamma_{x^{-1},x,d}\ne0\)，\(x'\sim_Lx\)，则 \(\gamma_{x'^{-1},x',d}\ne0\)。沿着左胞腔里的一条 \(\leftarrow_L\) 链走，只要处理一步 \(x'\leftarrow_Lx\)（此时 \(a(x')=a(x)\)，由 P4）：由 P7，\(\gamma_{x,d,x^{-1}}\ne0\)；由 \(\tilde P\)，有 \(u\) 使 \(\gamma_{u,d,x'^{-1}}\ne0\)；由 P7，\(\gamma_{x'^{-1},u,d}\ne0\)；由 P2，\(u=x'\)。
+
+    **关于假设 P7。** 书里 14.13 的标题列的假设是 \(\tilde P\)、P2、P3、P4、P6、P8。它的论证在上面两处用到循环对称 P7：从 \(\gamma_{x^{-1},x,d}\ne0\) 到 \(\gamma_{x,d,x^{-1}}\ne0\)，以及从 \(\gamma_{u,d,x'^{-1}}\ne0\) 到 \(\gamma_{x'^{-1},u,d}\ne0\)。书里这两处引的是 P8，而 P8 的结论是胞腔之间的关系，不含 \(\gamma\) 非零。所以这里把 P7 列为假设。P8 可以由 P7 推出（[14.8](#/item/ded-14-8)）。合起来的结论（[14.3–14.14](#/item/ded-all)）不受影响，那里 P7 已经有了。
 - id: ded-14-14
   title: 14.14：P6、P13 推出 P14
   paper: Lusztig 书 14.14
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p14_of_p6_p13
   lean:
   - name: LusztigBound.p14_of_p6_p13
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P14_of_P6_P13
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
   - conj-p2-p3-p5-p6-p13
   - conj-p4-p9-p10-p11-p14
   - fact-inverse
-  summary: 若 P6、P13 成立，则 P14 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  summary: 若 P6、P13 成立，则 P14 成立。这是一条蕴含关系，已证并通过 comparator；作为假设的那几条本身没有证明。
   notes: |
     由 P13 取 \(d\in\mathcal D\) 使 \(z\sim_Ld\)；取逆得 \(z^{-1}\sim_Rd^{-1}=d\)，所以 \(z\sim_{LR}z^{-1}\)。要 [取逆对称](#/item/fact-inverse)。
 - id: ded-14-9
@@ -3548,6 +3695,8 @@ items:
   group: p1-p15
   kind: theorem
   status: proved
+  certified:
+  - LusztigBound.p9_of_ptilde_p4_p8
   lean:
   - name: LusztigBound.KLData.P9_of_Ptilde_P4_P8
     file: LusztigBound/KL/Deductions.lean
@@ -3559,20 +3708,36 @@ items:
   - conj-p-tilde
   - conj-p4-p9-p10-p11-p14
   - conj-p7-p8
-  summary: 若 \(\tilde P\)、P4、P8 成立，则 P9 成立。这是一条蕴含关系，已证；这一组陈述还没有接入 comparator。
+  summary: 若 \(\tilde P\)、P4、P8 成立，则 P9 成立。这是一条蕴含关系，已证并通过 comparator；\(\tilde P\) 在不等参数下一般不成立。
   notes: |
     沿着从 \(z'\) 到 \(z\) 的 \(\leftarrow_L\) 链，a 逐步不增（P4），两端相等所以处处相等，于是只要处理一步 \(b\leftarrow_Lc\)、\(a(b)=a(c)\)。取 \(x,y\) 使 \(\gamma_{x,y,c^{-1}}\ne0\)；由 \(\tilde P\) 有 \(x'\) 使 \(\gamma_{x',y,b^{-1}}\ne0\)；由 P8，\(y\sim_Lc\) 且 \(y\sim_Lb\)。
 
-    这一步不需要任何还没形式化的基本事实。
+    这一步只用定义，不需要书里的基本事实。
 - id: ded-14-12
   title: 14.12：P3、P4、P8（对 W 和 W_I）推出 P12
   paper: Lusztig 书 14.12
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p12_of_p3_p4_p8
   lean:
   - name: LusztigBound.p12_of_p3_p4_p8
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P12_of_P3_P4_P8
+    file: LusztigBound/KL/ParabolicSub.lean
+  - name: LusztigBound.KLData.a_map_eq
+    file: LusztigBound/KL/ParabolicSub.lean
+  - name: LusztigBound.IsParabolicSub
+    file: LusztigBound/KL/ParabolicSub.lean
+  - name: LusztigBound.IsParabolicSub.length_map
+    file: LusztigBound/KL/ParabolicSub.lean
+  - name: LusztigBound.HeckeBasis.emb
+    file: LusztigBound/KL/ParabolicSub.lean
+  - name: LusztigBound.HeckeBasis.emb_kl
+    file: LusztigBound/KL/ParabolicSub.lean
+  - name: LusztigBound.HeckeBasis.klStructConst_map
+    file: LusztigBound/KL/ParabolicSub.lean
   concepts:
   - lusztig-p1-p15
   uses:
@@ -3580,18 +3745,30 @@ items:
   - conj-p2-p3-p5-p6-p13
   - conj-p4-p9-p10-p11-p14
   - conj-p7-p8
-  summary: 若 P3、P4、P8 对 \(W\) 和它的标准抛物子群都成立，则 P12 成立。这是一条蕴含关系；陈述已写成 Lean，证明待做。
+  summary: 若 P3、P4、P8 对 \(W\) 和它的标准抛物子群都成立，则 P12 成立。这是一条蕴含关系，已证并通过 comparator；作为假设的那几条本身没有证明。
   notes: |
-    抛物子群的写法与 [P12](#/item/conj-p12) 相同：第二个 Coxeter 系统加一个单同态。证明要用抛物子代数 \(H_I\subseteq H\)，以及 \(y\in W_I\) 时 \(c_y\) 在两边是同一个元素（Lusztig 9.9）。工作包 W6。
+    抛物子群的写法与 [P12](#/item/conj-p12) 相同：第二个 Coxeter 系统 \((W',S')\) 加一个单同态 \(\iota:W'\to W\)，\(L'=L\circ\iota\)。先证抛物子群的几件事：
+
+    - \(\iota\) 保持长度（`length_map`）：\(W_I\) 的元素的既约字的字母都在 \(I\) 里；
+    - 线性映射 \(H'\to H\)，\(T_y\mapsto T_{\iota(y)}\)（`emb`）保持乘法，与 bar 对合交换，把 \(c'_y\) 映到 \(c_{\iota(y)}\)（`emb_kl`，Lusztig 9.10(d)）；
+    - 所以 \(h_{\iota(x),\iota(y),\iota(z)}=h'_{x,y,z}\)，而 \(w\notin\iota(W')\) 时 \(h_{\iota(x),\iota(y),w}=0\)。特别地 \(a'(z)\le a(\iota(z))\)。
+
+    推导：设 \(y\in W'\)。由 P3 取 \(d\in\mathcal D\) 使 \(\gamma_{\iota(y)^{-1},\iota(y),d}\ne0\)，即 \(h_{\iota(y^{-1}),\iota(y),d^{-1}}\) 含 \(v^{a(d^{-1})}\)。于是 \(d^{-1}=\iota(e)\)，\(h'_{y^{-1},y,e}\) 含 \(v^{a(\iota(e))}\)，所以 \(a'(e)=a(\iota(e))\) 且 \(\gamma'_{y^{-1},y,e^{-1}}\ne0\)。由 P8，在 \(W'\) 里 \(y\sim_Le\)，在 \(W\) 里 \(\iota(y)\sim_L\iota(e)\)；由 P4，\(a'(y)=a'(e)\)，\(a(\iota(y))=a(\iota(e))\)。
+
+    抛物子群上只用到 P4 和 P8。
 - id: ded-all
   title: 14.3–14.14 合起来：P̃、P1、P2、P3 推出 P4–P11、P13、P14
   paper: Lusztig 书 14.3–14.14
   group: p1-p15
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - LusztigBound.p4_p14_of_p1_p2_p3_ptilde
   lean:
   - name: LusztigBound.p4_p14_of_p1_p2_p3_ptilde
     file: Challenge/Deductions.lean
+  - name: LusztigBound.KLData.P4_P14_of_P1_P2_P3_Ptilde
+    file: LusztigBound/KL/Deductions.lean
   concepts:
   - lusztig-p1-p15
   uses:
@@ -3605,18 +3782,22 @@ items:
   - conj-p11-from-p4-p9-p10
   - ded-14-13
   - ded-14-14
-  summary: 若 \(\tilde P\)、P1、P2、P3 成立，则 P4–P11、P13、P14 都成立。把各条推导合起来；陈述已写成 Lean，证明待做。
+  summary: 若 \(\tilde P\)、P1、P2、P3 成立，则 P4–P11、P13、P14 都成立。把各条推导合起来；已证并通过 comparator。\(\tilde P\)、P1、P2、P3 本身没有证明。
   notes: |
     P12 不在其中：它还要抛物子群上的假设，见 [14.12](#/item/ded-14-12)。
 
     注意 \(\tilde P\) 在不等参数下一般不成立（见 [\(\tilde P\)](#/item/conj-p-tilde)），所以这条定理只在 \(\tilde P\) 成立的情形（例如等参数）有内容。
 - id: conj-p-reduction
-  title: 归约 14.4–14.14 的形式化：进度与安排
+  title: 归约 14.4–14.14 的形式化：做了什么
   paper: Lusztig 书 14.4–14.14
   group: p1-p15
   kind: theorem
-  status: planned
-  lean: []
+  status: proved
+  lean:
+  - name: LusztigBound.KLData.P4_P14_of_P1_P2_P3_Ptilde
+    file: LusztigBound/KL/Deductions.lean
+  - name: LusztigBound.KLData.P12_of_P3_P4_P8
+    file: LusztigBound/KL/ParabolicSub.lean
   concepts:
   - lusztig-p1-p15
   uses:
@@ -3627,21 +3808,26 @@ items:
   - fact-trace
   - fact-leading
   - fact-a-values
-  summary: 目标是 `Challenge/Deductions.lean` 里的 24 条陈述：13 条书里的基本事实，11 条推导。已证的有 14.9 和 14.11；其余按工作包推进，全部证完后接入 comparator。
+  summary: "`Challenge/Deductions.lean` 的 24 条陈述全部证明并通过 comparator：13 条书里的基本事实，11 条推导。P1–P15 本身没有证明：推导的假设（\\(\\tilde P\\)、P1、P2、P3）是猜想，其中 \\(\\tilde P\\) 在不等参数下一般不成立。"
   notes: |
-    安排写在 `lean/docs/deductions-plan.md`：
+    文件都在 `lean/LusztigBound/KL/` 下：
 
-    - W1 取逆对称（[条目](#/item/fact-inverse)），之后 [14.4](#/item/ded-14-4)、[14.6](#/item/ded-14-6)、[14.10](#/item/ded-14-10)、[14.14](#/item/ded-14-14)；
-    - W2 理想（[条目](#/item/fact-ideals)），之后 [14.8](#/item/ded-14-8)、[14.13](#/item/ded-14-13)、[14.7](#/item/ded-14-7)；
-    - W3 迹（[条目](#/item/fact-trace)），之后 [14.5](#/item/ded-14-5)；
-    - W6 抛物子代数，之后 [14.12](#/item/ded-14-12)；
-    - W4（[\(p_{1,z}\ne0\)](#/item/fact-leading)）和 W5（[a 的取值](#/item/fact-a-values)）与推导无关，可以单独做。
+    - `Inverse.lean`：反自同构 \(T_w\mapsto T_{w^{-1}}\) 和[取逆对称](#/item/fact-inverse)；
+    - `Ideals.lean`：\(c_s\)、\(T_sc_w\)（\(sw<w\)）、[Lemma 8.2 的理想](#/item/fact-ideals)、\(a(1)=0\)、\(a(z)>0\)；
+    - `TraceKL.lean`：[迹的同余式](#/item/fact-trace)；
+    - `Leading.lean`：[\(p_{1,z}\) 的首项](#/item/fact-leading)；
+    - `AValues.lean`：[有限群里 \(a(w_0)=L(w_0)\)](#/item/fact-a-values)；
+    - `Deductions.lean`：推导 [14.4](#/item/ded-14-4)、[14.5](#/item/ded-14-5)、[14.6](#/item/ded-14-6)、[14.7](#/item/ded-14-7)、[14.8](#/item/ded-14-8)、[14.9](#/item/ded-14-9)、[14.10](#/item/ded-14-10)、[14.13](#/item/ded-14-13)、[14.14](#/item/ded-14-14) 和[合起来的结论](#/item/ded-all)；
+    - `ParabolicSub.lean`：抛物子群的 Hecke 代数和 [14.12](#/item/ded-14-12)；
+    - 14.11 在 `Cells.lean`（[条目](#/item/conj-p11-from-p4-p9-p10)）。
 
-    已证：[14.9](#/item/ded-14-9)、[14.11](#/item/conj-p11-from-p4-p9-p10)。
+    三处与书不同：
 
-    这些陈述连同 P1–P15、\(\tilde P\) 都在小群上按 Lean 的写法算过（`scripts/check_p1_p15_small_groups.py`）：13 条基本事实全部成立。
+    - Kazhdan–Lusztig 基是用长度滤过构造的，没有 Bruhat 序和多项式 \(r_{x,y}\)。所以 [Proposition 5.4(a)](#/item/fact-leading) 和 [Theorem 6.6(b)](#/item/fact-a-values) 换了证法。
+    - [14.13](#/item/ded-14-13) 多一个假设 P7：书里的论证用到了它。
+    - [14.7](#/item/ded-14-7) 里用了 P6（由 P2、P3 推出）来简化记号。
 
-    做这件事之前要想清楚目标：\(\tilde P\) 在不等参数下有反例（见 [\(\tilde P\)](#/item/conj-p-tilde)），所以这条归约证不出一般情形的 P4–P14。它的价值在等参数情形，而那里 P1、P2、P3、\(\tilde P\) 本身的证明要用正性，正性目前无法形式化。
+    这条归约证不出一般情形的 P4–P14：\(\tilde P\) 在不等参数下有反例（见 [\(\tilde P\)](#/item/conj-p-tilde)）。它在 \(\tilde P\) 成立的情形（例如等参数）有内容，而那里 P1、P2、P3、\(\tilde P\) 的证明要用正性，没有形式化。
 paperSections:
 - id: s1
   title: §1 Introduction
@@ -3705,7 +3891,7 @@ paperItems:
   items:
   - conj-p-statement
   - cells-kl-data
-  note: 论文在引言里说明有界性是 Lusztig 的 P1–P15 和环 \(J\) 的前提。这里把 P1–P15 写成了 Lean 命题，并认证它们依赖的数据存在且唯一；P1–P15 本身没有证明。
+  note: 论文在引言里说明有界性是 Lusztig 的 P1–P15 和环 \(J\) 的前提。这里把 P1–P15 写成了 Lean 命题，并认证了它们依赖的数据存在且唯一、书里的 13 条基本事实，以及 Lusztig 的推导 14.4–14.14（蕴含关系）；P1–P15 本身没有证明。
 - label: (1.2)，(1.3)
   section: s1
   title: 展开式与删除条件
