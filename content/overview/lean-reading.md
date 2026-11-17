@@ -53,6 +53,6 @@ v^{-N_L(W)}f_{x,y,z}\in\mathbb Z[v^{-1}]\qquad\text{对所有 }x,y,z\in W .
 
 ## 需要人来读和信任的部分
 
-陈述文件（`lean/Challenge/` 目录）里，证明的位置写的是 `sorry`，表示“此处不给证明”；完整证明在 `lean/Solution/` 里同名的文件中。comparator 核对三件事：两边的陈述完全相同；证明通过 Lean 内核的检查；只用到三条标准公理（`propext`、`Quot.sound`、`Classical.choice`，即通常的经典数学）。所以需要人来读的只有陈述和它用到的定义：`Defs/Hecke.lean`（76 行）、`Defs/Conjecture.lean`（55 行），Kazhdan–Lusztig 基的部分再加 `Defs/KL.lean`（51 行）。这些可信定义都在 `lean/LusztigBound/Defs/` 里，所以要读的就是 `Challenge/` 和 `LusztigBound/Defs/` 两个目录。证明本身不需要人来读。
+陈述文件（`lean/Challenge/` 目录）里，证明的位置写的是 `sorry`，表示“此处不给证明”；完整证明在 `lean/Solution/` 里同名的文件中。comparator 核对三件事：两边的陈述完全相同；证明通过 Lean 内核的检查；只用到三条标准公理（`propext`、`Quot.sound`、`Classical.choice`，即通常的经典数学）。所以需要人来读的只有陈述和它用到的定义：`Defs/Hecke.lean`（76 行）、`Defs/Conjecture.lean`（55 行），Kazhdan–Lusztig 基的部分再加 `Defs/KL.lean`（51 行）。这些可信定义都在 `lean/LusztigBound/Defs/` 里，所以要读的就是 `lean/Challenge/`（陈述）和 `lean/LusztigBound/Defs/`（定义）两个目录；这两个目录里的文件不引用本仓库的其他文件（除了 `LusztigBound/Defs/` 本身），清单的导出脚本会检查这一点。证明本身不需要人来读。
 
 单个概念在 Lean 里怎样定义，见概念页末尾的“Lean 里怎么表达”一节，例如 [Hecke 代数](#/c/hecke-algebra)。全部认证的陈述按论文条目列在[形式化总览](#/lean)；主命题的条目页是 [Conjecture 1.1 的认证命题](#/lean/item/sharp-bound)，证明怎样展开见[最优界的证明](#/sharp-guide)。
