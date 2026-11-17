@@ -152,7 +152,7 @@ const THEOREM_TEXT = () => tr(String.raw`
 
 **Theorem 1.3.** 若 \(S\) 有限，则存在 \(N\)，使所有[[structure-constants-f|结构常数]] \(f_{x,y,z}\) 中 \(v\) 的次数都不超过 \(N\)。这样的 \(N\) 叫做 \((W,S,L)\) 的[[boundedness-property|界]]；有界是定义 Lusztig [[a-function|a-函数]]、胞腔和渐近代数的前提。
 
-Lusztig 猜想最优的界是 \(N_L(W)=\max_IL(w_I)\)（[[lusztig-conjecture-13-4|Conjecture 1.1]]）。论文证明的是界存在，并指出它给出的界一般比 \(N_L(W)\) 大（[[example-5-3|Example 5.3]]）。本站的 Lean 形式化进一步**证明了这个猜想**，并由 comparator 认证：\(N_L(W)\) 是界，而且是最小的界（[条目](#/item/sharp-bound)）。证明沿用 Qiyue Tang 的预印本（hexagon:2611.00210，未经同行评审），其中 通向 Proposition 5.5 的一段论证换成了直接的归纳；它用到 Chen–Hu 的 Theorem 1.3。结论由形式化验证，而不是由已发表的文献确立。
+Lusztig 猜想最优的界是 \(N_L(W)=\max_IL(w_I)\)（[[lusztig-conjecture-13-4|Conjecture 1.1]]）。论文证明的是界存在，并指出它给出的界一般比 \(N_L(W)\) 大（[[example-5-3|Example 5.3]]）。本站的 Lean 形式化进一步**证明了这个猜想**，并由 comparator 认证：\(N_L(W)\) 是界，而且是最小的界（[条目](#/item/sharp-bound)）。证明沿用 Qiyue Tang 的预印本（hexagon:2611.00210，未经同行评审），其中通向 Proposition 5.5 的一段论证换成了直接的归纳；它用到 Chen–Hu 的 Theorem 1.3。结论由形式化验证，而不是由已发表的文献确立。
 `, String.raw`
 Let \((W,S)\) be a [[coxeter-system|Coxeter group]] and \(L\colon W\to\mathbb N\) a [[weight-function|positive weight function]]. The [[hecke-algebra|Hecke algebra]] \(\mathcal H\) is the algebra over \(\mathbb Z[v,v^{-1}]\) with basis \(\{T_w\}_{w\in W}\) whose multiplication is determined by \(T_wT_{w'}=T_{ww'}\) (when the lengths add) and \(T_s^2=(v^{L(s)}-v^{-L(s)})T_s+T_e\). Write the products as \(T_xT_y=\sum_zf_{x,y,z}T_z\).
 
@@ -190,6 +190,14 @@ const ROUTE = () => [
       ] },
       { id: "sharp-compression", text: tr("抛物压缩：\\(D\\le L(w_J)\\le N_L(W)\\)（Tang §6）。", "Parabolic compression: \\(D\\le L(w_J)\\le N_L(W)\\) (Tang, §6).") },
     ] },
+  ] },
+  { id: "a-function", text: tr("a-函数：\\(a(z)\\le N_L(W)\\)，最大值就是 \\(N_L(W)\\)。由最优界与 Lemma 13.5 得到。", "The a-function: \\(a(z)\\le N_L(W)\\), with maximum \\(N_L(W)\\). It follows from the sharp bound and Lemma 13.5."), children: [
+    { id: "kl-lemma-13-5", text: tr("Lemma 13.5：\\(N\\) 是界当且仅当所有 \\(h_{x,y,z}\\) 的次数 \\(\\le N\\)。", "Lemma 13.5: \\(N\\) is a bound if and only if every \\(h_{x,y,z}\\) has degree \\(\\le N\\)."), children: [
+      { id: "kl-basis-thm", text: tr("Kazhdan–Lusztig 基 \\(c_w\\) 的存在唯一性（Lusztig Theorem 5.2），用长度滤过。", "Existence and uniqueness of the Kazhdan–Lusztig basis \\(c_w\\) (Lusztig, Theorem 5.2), via the length filtration."), children: [
+        { id: "kl-bar", text: tr("bar 对合：\\(T_s\\mapsto T_s^{-1}\\)、\\(v\\mapsto v^{-1}\\) 的半线性环同态，唯一且是对合。", "The bar involution: the semilinear ring homomorphism with \\(T_s\\mapsto T_s^{-1}\\), \\(v\\mapsto v^{-1}\\); unique, and an involution.") },
+      ] },
+    ] },
+    { id: "sharp-bound", text: tr("最优界：\\(N_L(W)\\) 是最小的界（见上）。", "The sharp bound: \\(N_L(W)\\) is the least bound (above).") },
   ] }
 ];
 

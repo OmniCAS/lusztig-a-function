@@ -34,6 +34,11 @@ groups:
     title: "Proof of Conjecture 1.1: Lusztig's sharp bound"
     summary: |-
       Conjecture 1.1 (Lusztig's Conjecture 13.4) is proved and accepted by comparator: \(N_L(W)\) is a bound, and it is the least bound. The proof follows Qiyue Tang, “Lusztig's sharp bound for Hecke algebras” (hexagon:2611.00210): §2, Lemma 3.1, Lemmas 4.1–4.4 and §6 as in the paper; the part leading to Proposition 5.5 (the paper's Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4) is replaced by a direct induction.
+
+  kl:
+    title: "The Kazhdan–Lusztig basis and the a-function"
+    summary: |-
+      From Lusztig, *Hecke algebras with unequal parameters*, §4, §5 and §13: the bar involution, existence and uniqueness of the Kazhdan–Lusztig basis \(c_w\) (Theorem 5.2), the relation between the structure constants \(h_{x,y,z}\) and bounds (Lemma 13.5), and the a-function. Together with [the sharp bound](#/item/sharp-bound) this gives \(a(z)\le N_L(W)\), and \(\max_z a(z)=N_L(W)\).
   open:
     title: "Not formalized"
     summary: "The parts of the paper not yet written in Lean, and why."
@@ -767,10 +772,48 @@ items:
       By [the boundary roots are simple](#/item/sharp-simple), \(\partial C(y)=\{\alpha_i\mid i\in J\}\). \(u=yw_J\) has no right descent in \(J\), so \(u\) inverts no boundary root, and (3.4) gives \(u^{-1}\in C(y)\), i.e. \(\ell(yu^{-1})=\ell(y)+\ell(u)\); and \(yu^{-1}=uw_Ju^{-1}\), \(\ell(y)=\ell(u)+\ell(w_J)\).
 
   a-function:
-    paper: "Abstract; Lusztig's book §13"
-    title: "Boundedness of the a-function (corollary)"
+    paper: "Abstract; Lusztig's book 13.6; Xi's question"
+    title: "The a-function: a(z) ≤ N_L(W), and the maximum is N_L(W)"
     summary: |-
-      Deduce from the bound that the a-function is bounded. This first requires the Kazhdan–Lusztig basis \(C_w\) and the structure constants \(h_{x,y,z}\); in the paper this is a cited fact and not part of the proof.
+      In finite rank there is a function \(a:W\to\mathbb N\) such that for each \(z\) every \(h_{x,y,z}\) has degree \(\le a(z)\) and some \(h_{x,y,z}\) contains \(v^{a(z)}\) (these two properties determine \(a\): it is Lusztig's a-function); \(a(z)\le N_L(W)\); and \(a(z)=N_L(W)\) for some \(z\).
+    notes: |-
+      “The a-function is bounded” in the abstract of the paper is [Theorem 1.3](#/item/thm-1-3) plus [Lemma 13.5](#/item/kl-lemma-13-5). With [the sharp bound](#/item/sharp-bound) the upper bound can be taken to be \(N_L(W)\); for \(L=\ell\) this is exactly the bound \(N(W)\) asked for in Xi's question.
+
+      \(a(z)\) is defined as the supremum of \(\{n\ge0\mid v^n\text{ occurs in some }h_{x,y,z}\}\) (`aFun`). The set contains 0, since \(c_e=1\) and \(h_{e,z,z}=1\); it is bounded by Lemma 13.5. The maximum \(N_L(W)\) is attained: otherwise \(N_L(W)-1\) would bound all \(h\), hence be a bound by the converse direction of Lemma 13.5, contradicting the fact that \(N_L(W)\) is the least bound.
+
+  kl-bar:
+    paper: "Lusztig's book §3.2, §4.1"
+    title: "The bar involution (Lusztig 4.1)"
+    summary: |-
+      Every \(T_w\) is invertible in \(H\), with \(T_s^{-1}=T_s-\xi_s\). There is exactly one ring homomorphism \(\bar{\ }:H\to H\) that is semilinear with respect to the involution \(v\mapsto v^{-1}\) of \(\mathcal A\) and sends \(T_s\) to \(T_s^{-1}\). It is an involution, and \(\overline{T_w}=T_{w^{-1}}^{-1}\).
+    notes: |-
+      Definition: \(\sum a_wT_w\mapsto\sum\bar a_wT_{w^{-1}}^{-1}\) (`barₗ`, a semilinear map). Multiplicativity reduces to \(\theta(T_sT_w)=\theta(T_s)\theta(T_w)\): for \(sw>w\) this is \(T_{(sw)^{-1}}^{-1}=T_s^{-1}T_{w^{-1}}^{-1}\); for \(sw<w\) one uses \(T_sT_w=T_{sw}+\xi_sT_w\), \(\bar\xi_s=-\xi_s\) and \((T_s^{-1})^2=1-\xi_sT_s^{-1}\). Induction on \(\ell(x)\) then gives \(\theta(T_xh)=\theta(T_x)\theta(h)\).
+
+      Uniqueness: two such homomorphisms both send \(T_s\) to its inverse, hence agree on every \(T_w\). The trusted definition `IsBar` writes “\(\theta(T_s)=T_s^{-1}\)” as \(\theta(T_s)T_s=1\).
+
+  kl-basis-thm:
+    paper: "Lusztig's book Theorem 5.2"
+    title: "Existence and uniqueness of the Kazhdan–Lusztig basis (Lusztig Theorem 5.2)"
+    summary: |-
+      For every \(w\in W\) there is exactly one \(c_w\in H\) with \(\bar c_w=c_w\) and \(c_w\equiv T_w\) modulo \(H_{<0}=\bigoplus_y\mathcal A_{<0}T_y\) (\(\mathcal A_{<0}=v^{-1}\mathbb Z[v^{-1}]\)). The coefficient of \(T_w\) in \(c_w\) is 1, and every other \(T_y\) that occurs has \(\ell(y)<\ell(w)\); \((c_w)\) is an \(\mathcal A\)-basis of \(H\).
+    notes: |-
+      The Bruhat order is not used; instead the length filtration \(H_{<n}\) (the submodule spanned by the \(T_y\) with \(\ell(y)<n\)).
+
+      - \(\overline{T_w}\equiv T_w\) modulo \(H_{<\ell(w)}\) (induction on \(\ell(w)\), \(\overline{T_w}=(T_s-\xi_s)\overline{T_{sw}}\)).
+      - For a semilinear map \(F\) with \(F(T_k)\equiv T_k\) modulo \(H_{<\ell(k)}\) and \(x\in H_{<n+1}\): the coefficient of \(F(x)\) at a \(T_z\) of length \(n\) is the image of the corresponding coefficient of \(x\) (`repr_map_of_mem_low`). This lemma is used three times: for the bar involution, for the map \(T_w\mapsto c_w\), and for uniqueness.
+      - If \(x\in H_{<n}\) and \(\bar x=-x\), then \(x=y-\bar y\) with \(y\in H_{<n}\) having coefficients in \(\mathcal A_{<0}\) (`exists_sub_bar_eq`): peel off the longest terms first, using that a \(b\in\mathcal A\) with \(\bar b=-b\) equals \(d-\bar d\), where \(d\) is the part of \(b\) with negative exponents.
+      - Existence: \(c_w=T_w+y\), where \(\overline{T_w}-T_w=y-\bar y\). Uniqueness: an element with coefficients in \(\mathcal A_{<0}\) that is fixed by the bar involution is 0 (look at a longest term).
+      - Basis: \(T_w\mapsto c_w\) is unipotent triangular with respect to the length filtration, hence bijective.
+
+  kl-lemma-13-5:
+    paper: "Lusztig's book Lemma 13.5"
+    title: "Lusztig Lemma 13.5: a bound holds for the h_{x,y,z} as well, and conversely"
+    summary: |-
+      Write \(c_xc_y=\sum_zh_{x,y,z}c_z\). \(N\) is a bound for \((W,S,L)\) (for the \(f_{x,y,z}\) of the standard basis) if and only if every \(h_{x,y,z}\) has degree \(\le N\).
+    notes: |-
+      \(c_w\) is an \(\mathcal A_{\le0}\)-combination of the \(T_y\) (Theorem 5.2), and conversely \(T_w\) is an \(\mathcal A_{\le0}\)-combination of the \(c_y\): if all coefficients of \(\sum_wg_wc_w\) in the standard basis have degree \(\le n\), then so do all \(g_w\) (`degLE_repr_of_degLE_repr_klMap`, removing one longest term at a time). So “coefficients of degree \(\le n\)” means the same in the two bases, and the expansions of \(c_xc_y\) and of \(T_xT_y\) are expressed in each other with coefficients in \(\mathcal A_{\le0}\).
+
+      Lusztig's Lemma 13.5 states only the direction “bound ⟹ the \(h\) have degree \(\le N\)”; the converse is proved in the same way and is included here (`bound_iff_kl_bound`).
 
   section-5-2-3:
     title: "§5.2–5.3: affine type and hyperbolic type of rank 3"
@@ -808,7 +851,7 @@ paperItems:
     label: "Corollary on the a-function"
     title: "The bound gives an upper bound for the a-function (a cited fact)"
     note: |-
-      Requires the Kazhdan–Lusztig basis; the paper cites it without proof.
+      Cited without proof in the paper. Here the bar involution, the Kazhdan–Lusztig basis (Theorem 5.2) and Lemma 13.5 are done following Lusztig's book, and \(a(z)\le N_L(W)\) is certified.
   "(1.2)，(1.3)":
     label: "(1.2), (1.3)"
     title: "The expansion and the deletion condition"
@@ -896,7 +939,7 @@ paperItems:
     label: "Beginning of §5"
     title: '\(N''(W)\) is a bound; every bound is \(\ge N(W)\); \(N(W)\le N''(W)\)'
     note: |-
-      The paper obtains “every bound is \(\ge N(W)\)” via the a-function; here it is proved directly for the structure constants of the standard basis. “\(N'(W)\) is an upper bound for the a-function” belongs to the a-function part, which is not formalized.
+      The paper obtains “every bound is \(\ge N(W)\)” via the a-function; here it is proved directly for the structure constants of the standard basis. “\(N'(W)\) is an upper bound for the a-function” follows from [Lemma 13.5](#/item/kl-lemma-13-5).
   "§5.1":
     title: 'Finite type: \(N''(W)\le N(W)\)'
     note: |-

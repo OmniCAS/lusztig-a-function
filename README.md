@@ -1,13 +1,13 @@
 # Lusztig a-函数有界性 · 概念、证明与形式化
 
-一个中英双语的研究网站，围绕 Chen–Hu 定理：有限秩 Coxeter 群的 Lusztig a-函数有界（arXiv:2503.06432，Invent. Math. 2026）。它把三样东西放在一起：概念与结论（108 个概念、249 条依赖）、论文本身（页内阅读、逐页对照）、以及 Lean 4 形式化（`lean/`，四组 comparator 配置共认证 48 条命题）：Chen–Hu 的定理，以及沿用 Tang 的预印本对 Lusztig 最优界猜想（Conjecture 13.4）的证明。另有 9 个 Hecke 代数案例和 47 项计算实验与证明尝试。
+一个中英双语的研究网站，围绕 Chen–Hu 定理：有限秩 Coxeter 群的 Lusztig a-函数有界（arXiv:2503.06432，Invent. Math. 2026）。它把三样东西放在一起：概念与结论（108 个概念、249 条依赖）、论文本身（页内阅读、逐页对照）、以及 Lean 4 形式化（`lean/`，五组 comparator 配置共认证 57 条命题）：Chen–Hu 的定理，以及沿用 Tang 的预印本对 Lusztig 最优界猜想（Conjecture 13.4）的证明。另有 9 个 Hecke 代数案例和 47 项计算实验与证明尝试。
 
 纯静态站点：Vite 5 + 原生 JavaScript，KaTeX 排版公式，Cytoscape 画依赖图，pdf.js 读原文。构建结果可以放在任何静态文件服务上。
 
 ## 内容的来历
 
 - 概念、导读、案例与实验整理自 LeanProver 对这个问题的研究。站内标为“LeanProver 证明/证书”“LeanProver 计算证据”的结论（sandwich 必要条件、Example 5.3 的有限状态证书、秩 4 扫描、大标号尾部等）是 LeanProver 的结果，不是文献结论；其余标注文献出处。
-- `lean/` 是 Chen–Hu 论文的 Lean 4 形式化，以及 Lusztig 最优界猜想的 Lean 证明：沿用 Tang 的预印本（hexagon:2611.00210，未经同行评审），其中 通向 Proposition 5.5 的一段论证换成了直接的归纳，由 comparator 认证。
+- `lean/` 是 Chen–Hu 论文的 Lean 4 形式化，以及 Lusztig 最优界猜想的 Lean 证明：沿用 Tang 的预印本（hexagon:2611.00210，未经同行评审），其中通向 Proposition 5.5 的一段论证换成了直接的归纳，由 comparator 认证；以及按 Lusztig 的书做的 bar 对合、Kazhdan–Lusztig 基与 Lemma 13.5，由此得到 a(z) ≤ N_L(W)。
 - 论文 PDF 是第三方文件，不放进 Git（见“论文 PDF”）。
 
 ## 运行
