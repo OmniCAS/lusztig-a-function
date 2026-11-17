@@ -141,6 +141,8 @@ concepts:
     note: |-
       `hb.IsKL θ c`: for every \(w\), `c w` is fixed by `θ`, and every standard coordinate of \(c_w-T_w\) has only negative powers of \(v\) (`IsNegative`). `hb.stdCoeff h y` is the \(T_y\)-coordinate of \(h\). `kl_basis` says: given the bar involution, such a `c : W → H` exists and is unique; `kl_basis_is_basis` says that it is a basis of \(H\): every element is a unique linear combination of the `c w`.
 
+      The basis here is constructed with the length filtration, without the Bruhat order and the polynomials \(r_{x,y}\), so two results of the book are proved differently. Of Lusztig's Proposition 5.4(a) only the case \(x=1\) is proved, as `coeff_repr_kl_one`: the coefficient of \(v^{-L(w)}\) in \(p_{1,w}\) is 1. The proof: the bar involution is triangular for the filtration by the weight \(L\), and the homomorphism \(T_w\mapsto v^{L(w)}\) commutes with bar, so \(\sum_yp_{y,w}v^{L(y)}\) is invariant under \(v\mapsto v^{-1}\) ([item](#/lean/item/fact-leading)). Theorem 6.6(b) (if \(sw<w\), then \(T_sc_w=v^{L(s)}c_w\)) is `simple_mul_kl_of_isLeftDescent`, proved by the uniqueness argument of Theorem 5.2, without \(\mu\) ([item](#/lean/item/fact-a-values)).
+
   kl-polynomials:
     note: |-
       Lean uses Lusztig's normalization: `D.p y w` is the \(T_y\)-coordinate \(p_{y,w}\in\mathcal A\) of \(c_w\). The classical \(P_{y,w}(q)\) is not defined separately.
@@ -148,6 +150,8 @@ concepts:
   kl-structure-constants:
     note: |-
       `hb.klStructConst x y z` is \(h_{x,y,z}\): the coordinate of \(c_z\) when \(c_xc_y\) is expanded in the KL basis. The certified statements do not depend on this definition: they are stated for any `c` satisfying `IsKL` and any expansion `c x * c y = Finsupp.linearCombination _ c l`, where `l z` is \(h_{x,y,z}\). Lemma 13.5 is `lemma_13_5`: a bound for the structure constants of the standard basis is also a bound for the \(h_{x,y,z}\).
+
+      Two properties from 13.1 of the book are certified as well, stated for `KLData`: 13.1(e), \(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\), is `klData_h_inv`, from the anti-automorphism \(T_w\mapsto T_{w^{-1}}\) ([item](#/lean/item/fact-inverse)); 13.1(d), \(z\le_Rx\) and \(z\le_Ly\) when \(h_{x,y,z}\ne0\), is `klData_le_of_h_ne_zero` ([item](#/lean/item/fact-ideals)).
 
   boundedness-property:
     note: |-
@@ -173,6 +177,8 @@ concepts:
     note: |-
       `hb.aFun z` is the supremum `sSup` of the set `hb.aSet z` (the exponents \(n\ge0\) of \(v\) occurring in some \(h_{x,y,z}\)); \(0\) always lies in it, since \(h_{1,z,z}=1\). The certified statement `a_function` does not depend on this definition: it asserts that there is `a : W → ℕ` such that \(h_{x,y,z}\) has degree \(\le a(z)\), this degree is attained, \(a(z)\le N_L(W)\), and \(a(z)=N_L(W)\) for some \(z\).
 
+      Lusztig's Propositions 13.7 and 13.8 are certified as well, stated for the a of `KLData`: `klData_a_one` is \(a(1)=0\), `klData_a_pos` is \(a(z)\ge\min_sL(s)\) for \(z\ne1\), and `klData_a_longest` is \(a(w_0)=L(w_0)\) for a finite group, every other element having a smaller value ([item](#/lean/item/fact-a-values)).
+
   a-function-vs-degree:
     note: |-
       `bound_iff_kl_bound`: for the same \(N\), `hb.IsBound N` (a bound for the structure constants of the standard basis) holds if and only if all \(h_{x,y,z}\) have degree \(\le N\), i.e. all \(a(z)\le N\). `a_function_bound` is one direction, for \(N=N_L(W)\).
@@ -181,6 +187,8 @@ concepts:
     note: |-
       `D.arrowL w w'` says that \(h_{s,w',w}\ne0\) for some \(s\), i.e. \(c_w\) occurs in \(c_sc_{w'}\). `leL` is its reflexive transitive closure (Mathlib's `Relation.ReflTransGen`), `eqvL` is `leL` in both directions, and the left cells are the equivalence classes of `eqvL`; `leLR` combines the left and right arrows. The cells themselves are not defined as sets; P1–P15 use only these relations.
 
+      Lemma 8.2 (the \(c_w\) with \(w\le_Ly\) span a left ideal) is `mul_mem_idealL`; \(w\le_Lw'\iff w^{-1}\le_Rw'^{-1}\) from 8.1 is the certified `klData_leL_inv` ([the ideals](#/lean/item/fact-ideals), [symmetry under inversion](#/lean/item/fact-inverse)).
+
   asymptotic-ring-j:
     note: |-
       The ring \(J\) itself is not defined in Lean; P1–P15 use only its structure constants: `D.gamma x y z` is the coefficient of \(v^{a(z^{-1})}\) in \(h_{x,y,z^{-1}}\), i.e. \(\gamma_{x,y,z}\). `D.distinguished` is the set \(\mathcal D\).
@@ -188,6 +196,8 @@ concepts:
   lusztig-p1-p15:
     note: |-
       Every P is stated relative to a `D : KLData hb`, which bundles the bar involution, the KL basis, the structure constants `h`, boundedness and the a-function. `klData_exists_iff` proves that a `KLData hb` exists if and only if \((W,S,L)\) is bounded, so P1–P15 are all stated under boundedness. `Conjectures_14_2 cs L` is “for every `hb` and `D`, P1 to P15 hold”: **a statement only, not proved**. How to read them one by one: [the P1–P15 guide](#/p1-p15-guide).
+
+      Lusztig's reduction is `p4_p14_of_p1_p2_p3_ptilde`: \(\tilde P\), P1, P2 and P3 imply P4–P11, P13 and P14 (P12 has a statement of its own, with hypotheses on parabolic subgroups). It is certified, but it is an implication: its premises are not proved, and \(\tilde P\) does not hold in general for unequal parameters ([the formalization of the reduction](#/lean/item/conj-p-reduction)).
 
   deletion-sequence:
     note: |-

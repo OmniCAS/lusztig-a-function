@@ -42,7 +42,7 @@ groups:
   p1-p15:
     title: "Lusztig's conjectures P1–P15: statements"
     summary: |-
-      The 15 properties proposed in §14 of Lusztig's book for bounded \((W,S,L)\), on the relations between the a-function, the cells and the integers \(\gamma_{x,y,z}\) (the coefficient of \(v^{a(z^{-1})}\) in \(h_{x,y,z^{-1}}\)). This group contains only statements: P1–P15 are written as Lean propositions and are not proved. What is proved and accepted by comparator is that the data these statements depend on exists and is unique, together with one simple implication (P4, P9, P10 imply P11). The statements themselves were tested numerically on a number of small groups.
+      The 15 properties proposed in §14 of Lusztig's book for bounded \((W,S,L)\), on the relations between the a-function, the cells and the integers \(\gamma_{x,y,z}\) (the coefficient of \(v^{a(z^{-1})}\) in \(h_{x,y,z^{-1}}\)). P1–P15 are written as Lean propositions and are not proved. Three parts are proved and accepted by comparator: the data these statements depend on exists and is unique; the 13 basic facts of the book that they rest on; and Lusztig's deductions 14.4–14.14 (P4–P14 from \(\tilde P\), P1, P2, P3; these are implications, and the hypotheses themselves are conjectures). The statements themselves were tested numerically on a number of small groups.
   open:
     title: "Not formalized"
     summary: "The parts of the paper not yet written in Lean, and why."
@@ -1102,7 +1102,7 @@ items:
 
       Conclusion: the route “P1, P2, P3, \(\tilde P\) imply P4–P14” applies only in the cases where \(\tilde P\) holds (for example, equal parameters). For general weight functions, P4–P14 need other proofs.
 
-      In Lean only 14.11 has been done so far (see [P4, P9, P10 imply P11](#/item/conj-p11-from-p4-p9-p10)). The remaining steps are algebraic derivations that do not need positivity; see [the formalization of the reduction](#/item/conj-p-reduction).
+      These deductions are algebraic and do not need positivity; in Lean they are all proved and accepted by comparator, see [the formalization of the reduction](#/item/conj-p-reduction).
 
   conj-p11-from-p4-p9-p10:
     paper: "Lusztig's book 14.11"
@@ -1112,81 +1112,104 @@ items:
     notes: |-
       Proof: let \(z'\le_{LR}z\) and \(a(z')=a(z)\). Take a chain from \(z'\) to \(z\) in which each step is \(\leftarrow_L\) or \(\leftarrow_R\). By P4, a does not increase from step to step along the chain; the two ends have the same value, so the value is the same everywhere. Hence P9 or P10 applies to every step and shows that the two ends of the step are \(\sim_L\) or \(\sim_R\), and therefore \(\sim_{LR}\).
 
-      This is the simplest step of Lusztig's reduction 14.4–14.14, and so far the only one that has been formalized. It cannot detect whether the direction of a preorder or of the inequality has been written the wrong way round: with the inequality of P4 reversed, this proof still goes through. The direction is tested by the “P4 reversed” control of the [numerical check](#/item/conj-p-statement).
+      This is the simplest step of Lusztig's reduction 14.4–14.14; for the other steps see [the formalization of the reduction](#/item/conj-p-reduction). It cannot detect whether the direction of a preorder or of the inequality has been written the wrong way round: with the inequality of P4 reversed, this proof still goes through. The direction is tested by the “P4 reversed” control of the [numerical check](#/item/conj-p-statement).
 
   conj-p-reduction:
     paper: "Lusztig's book 14.4–14.14"
-    title: "Formalizing the reduction 14.4–14.14: where it stands and the plan"
+    title: "The formalization of the reduction 14.4–14.14: what was done"
     summary: |-
-      The target is the 24 statements in `Challenge/Deductions.lean`: 13 basic facts of the book and 11 deductions. 14.9 and 14.11 are proved; the rest proceed by work packages, and once everything is proved the statements are added to comparator.
+      All 24 statements of `Challenge/Deductions.lean` are proved and accepted by comparator: 13 basic facts of the book and 11 deductions. P1–P15 themselves are not proved: the hypotheses of the deductions (\(\tilde P\), P1, P2, P3) are conjectures, and \(\tilde P\) does not hold in general with unequal parameters.
     notes: |-
-      The plan is in `lean/docs/deductions-plan.md`:
+      The files are in `lean/LusztigBound/KL/`:
 
-      - W1 symmetry under inversion ([item](#/item/fact-inverse)), then [14.4](#/item/ded-14-4), [14.6](#/item/ded-14-6), [14.10](#/item/ded-14-10), [14.14](#/item/ded-14-14);
-      - W2 ideals ([item](#/item/fact-ideals)), then [14.8](#/item/ded-14-8), [14.13](#/item/ded-14-13), [14.7](#/item/ded-14-7);
-      - W3 the trace ([item](#/item/fact-trace)), then [14.5](#/item/ded-14-5);
-      - W6 parabolic subalgebras, then [14.12](#/item/ded-14-12);
-      - W4 ([\(p_{1,z}\ne0\)](#/item/fact-leading)) and W5 ([the values of a](#/item/fact-a-values)) are independent of the deductions and can be done separately.
+      - `Inverse.lean`: the anti-automorphism \(T_w\mapsto T_{w^{-1}}\) and [symmetry under inversion](#/item/fact-inverse);
+      - `Ideals.lean`: \(c_s\), \(T_sc_w\) (\(sw<w\)), [the ideals of Lemma 8.2](#/item/fact-ideals), \(a(1)=0\), \(a(z)>0\);
+      - `TraceKL.lean`: [the trace congruence](#/item/fact-trace);
+      - `Leading.lean`: [the leading term of \(p_{1,z}\)](#/item/fact-leading);
+      - `AValues.lean`: [\(a(w_0)=L(w_0)\) for finite groups](#/item/fact-a-values);
+      - `Deductions.lean`: the deductions [14.4](#/item/ded-14-4), [14.5](#/item/ded-14-5), [14.6](#/item/ded-14-6), [14.7](#/item/ded-14-7), [14.8](#/item/ded-14-8), [14.9](#/item/ded-14-9), [14.10](#/item/ded-14-10), [14.13](#/item/ded-14-13), [14.14](#/item/ded-14-14) and [the combined conclusion](#/item/ded-all);
+      - `ParabolicSub.lean`: the Hecke algebras of parabolic subgroups and [14.12](#/item/ded-14-12);
+      - 14.11 is in `Cells.lean` ([item](#/item/conj-p11-from-p4-p9-p10)).
 
-      Proved: [14.9](#/item/ded-14-9), [14.11](#/item/conj-p11-from-p4-p9-p10).
+      Three differences from the book:
 
-      These statements, together with P1–P15 and \(\tilde P\), have been computed on small groups exactly as they are written in Lean (`scripts/check_p1_p15_small_groups.py`): all 13 basic facts hold.
+      - The Kazhdan–Lusztig basis is constructed with the length filtration, without the Bruhat order and the polynomials \(r_{x,y}\). So [Proposition 5.4(a)](#/item/fact-leading) and [Theorem 6.6(b)](#/item/fact-a-values) are proved differently.
+      - [14.13](#/item/ded-14-13) has one more hypothesis, P7: the argument of the book uses it.
+      - [14.7](#/item/ded-14-7) uses P6 (which follows from P2 and P3) to simplify the notation.
 
-      Before doing this work its purpose should be clear: \(\tilde P\) has counterexamples with unequal parameters (see [\(\tilde P\)](#/item/conj-p-tilde)), so this reduction cannot prove P4–P14 in general. Its value lies in the equal-parameter case, and there the proofs of P1, P2, P3 and \(\tilde P\) themselves need positivity, which cannot be formalized at present.
+      This reduction does not prove P4–P14 in general: \(\tilde P\) has counterexamples with unequal parameters (see [\(\tilde P\)](#/item/conj-p-tilde)). It has content where \(\tilde P\) holds (for example with equal parameters), and there the proofs of P1, P2, P3 and \(\tilde P\) need positivity, which is not formalized.
 
   fact-inverse:
     paper: "Lusztig's book 3.4, 8.1, 13.1(e), 13.9, 14.1"
     title: "Basic facts: symmetry under inversion"
     summary: |-
-      \(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\); \(w\le_Lw'\iff w^{-1}\le_Rw'^{-1}\); \(a(z^{-1})=a(z)\); \(\gamma_{x,y,z}=\gamma_{y^{-1},x^{-1},z^{-1}}\); \(\Delta(z^{-1})=\Delta(z)\). Theorems of the book; the statements are in Lean, the Lean proofs are still to do.
+      \(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\); \(w\le_Lw'\iff w^{-1}\le_Rw'^{-1}\); \(a(z^{-1})=a(z)\); \(\gamma_{x,y,z}=\gamma_{y^{-1},x^{-1},z^{-1}}\); \(\Delta(z^{-1})=\Delta(z)\). Theorems of the book; proved and accepted by comparator.
     notes: |-
-      All of them come from the anti-automorphism \(T_w\mapsto T_{w^{-1}}\) (Lusztig 3.4): it commutes with the bar involution and preserves \(H_{<0}\), so by uniqueness of the Kazhdan–Lusztig basis it maps \(c_w\) to \(c_{w^{-1}}\).
+      All of them come from the anti-automorphism \(\flat:T_w\mapsto T_{w^{-1}}\) (Lusztig 3.4). In Lean it is defined as a linear map `flat`, and three things are proved:
 
-      These are prerequisites of the deductions 14.4, 14.6, 14.10 and 14.14. Work package W1, see `lean/docs/deductions-plan.md`.
+      - it reverses products, \((XY)^\flat=Y^\flat X^\flat\) (`flat_mul`);
+      - it commutes with the bar involution (`flat_bar`);
+      - it maps \(c_w\) to \(c_{w^{-1}}\) (`flat_kl`): \(c_w^\flat\) is invariant under bar and its coefficients satisfy the same conditions, so this follows from the uniqueness of the Kazhdan–Lusztig basis.
+
+      The first needs no new induction on the length. The structure constants of the standard basis already have two symmetries, \(f_{x,y,z}=f_{y,z^{-1},x^{-1}}\) and \(f_{x,y,z}=f_{x^{-1},z,y}\) (from the symmetry of the trace, `Sharp/Trace.lean`); together they give \(f_{x,y,w^{-1}}=f_{y^{-1},x^{-1},w}\), that is, \((T_xT_y)^\flat=T_{y^{-1}}T_{x^{-1}}\).
+
+      The deductions 14.4, 14.5, 14.6, 14.10 and 14.14 use these symmetries.
 
   fact-ideals:
     paper: "Lusztig's book Lemma 8.2, 13.1(d)"
     title: "Basic facts: if h_{x,y,z} ≠ 0, then z ≤_R x and z ≤_L y"
     summary: |-
-      If \(h_{x,y,z}\ne0\), then \(z\le_Rx\) and \(z\le_Ly\). A theorem of the book; the statement is in Lean, the Lean proof is still to do.
+      If \(h_{x,y,z}\ne0\), then \(z\le_Rx\) and \(z\le_Ly\). A theorem of the book; proved and accepted by comparator.
     notes: |-
-      The reason is Lemma 8.2: \(\{c_w\mid w\le_Ly\}\) spans a left ideal. The proof uses \(c_s=T_s+v^{-L(s)}\) and the fact that the \(c_s\) generate \(H\).
+      The reason is Lemma 8.2: \(\{c_w\mid w\le_Ly\}\) spans a left ideal. By the definition of the preorder this span is closed under left multiplication by \(c_s\). Since \(c_s=T_s+v^{-L(s)}\) (`kl_simple`), it is closed under left multiplication by \(T_s\), hence by every \(T_w\) and by every element (`mul_mem_idealL`). The conclusion \(z\le_Rx\) on the right follows from the one on the left by [symmetry under inversion](#/item/fact-inverse).
 
-      This is a prerequisite of the deductions 14.7, 14.8 and 14.13. Work package W2.
+      The deductions 14.7, 14.8 and 14.13 use it.
 
   fact-trace:
     paper: "Lusztig's book 14.5(a)"
     title: "Basic facts: the trace congruence 14.5(a)"
     summary: |-
-      \(\sum_zh_{x,y,z}\,p_{1,z}\equiv\delta_{xy,1}\pmod{v^{-1}\mathbb Z[v^{-1}]}\). A theorem of the book; the statement is in Lean, the Lean proof is still to do.
+      \(\sum_zh_{x,y,z}\,p_{1,z}\equiv\delta_{xy,1}\pmod{v^{-1}\mathbb Z[v^{-1}]}\). A theorem of the book; proved and accepted by comparator.
     notes: |-
-      Take the coefficient of \(T_1\) in \(c_xc_y=\sum_zh_{x,y,z}c_z\); the identity \(\tau(T_xT_y)=\delta_{xy,1}\) on the standard basis is already available (`Sharp/Trace.lean`). In Lean the congruence is written as two cases, \(xy=1\) and \(xy\ne1\).
+      Take the coefficient \(\tau\) of \(T_1\) in \(c_xc_y=\sum_zh_{x,y,z}c_z\). From \(\tau(T_xT_y)=\delta_{xy,1}\) (`Sharp/Trace.lean`) one gets \(\tau(c_xc_y)=\sum_{x'}p_{x',x}\,p_{x'^{-1},y}\). The term with \(x'=x\) and \(y=x^{-1}\) is 1, and every other term lies in \(v^{-1}\mathbb Z[v^{-1}]\). In Lean the congruence is written as two cases, \(xy=1\) and \(xy\ne1\).
 
-      This is a prerequisite of the deduction 14.5, and the identity behind [P1](#/item/conj-p1). Work package W3.
+      The deduction 14.5 uses it; it is also the identity behind [P1](#/item/conj-p1).
 
   fact-leading:
     paper: "Lusztig's book Proposition 5.4(a), 14.1"
     title: "Basic facts: p_{1,z} ≠ 0, and 0 < Δ(z) ≤ L(z)"
     summary: |-
-      Every \(p_{1,z}\) is nonzero, so \(\Delta(z)\) and \(n_z\) are defined for every \(z\); for \(z\ne1\), \(0<\Delta(z)\le L(z)\). A theorem of the book; the statement is in Lean, the Lean proof is still to do.
+      Every \(p_{1,z}\) is nonzero, so \(\Delta(z)\) and \(n_z\) are defined for every \(z\); for \(z\ne1\), \(0<\Delta(z)\le L(z)\). A theorem of the book; proved and accepted by comparator.
     notes: |-
-      It comes from Proposition 5.4(a): the lowest term of \(p_{x,w}\) is \(v^{L(x)-L(w)}\). The book's proof uses \(r_{x,y}\); the Kazhdan–Lusztig basis here is constructed with the length filtration, so another proof has to be found.
+      It comes from Proposition 5.4(a): the lowest term of \(p_{x,w}\) is \(v^{L(x)-L(w)}\). The book's proof uses the polynomials \(r_{x,y}\) and the Bruhat order. The Kazhdan–Lusztig basis here is constructed with the length filtration and has neither, so the proof is different, and only the case \(x=1\) is proved (the only one needed): the coefficient of \(v^{-L(w)}\) in \(p_{1,w}\) is 1.
 
-      The deductions of P1–P15 do not depend on it (\(\Delta\) is written as a relation). Work package W4.
+      1. The bar involution is also triangular for the filtration by the weight \(L\): \(\overline{T_w}-T_w\) is a combination of the \(T_y\) with \(L(y)<L(w)\). The uniqueness argument of Theorem 5.2 then gives: if \(p_{y,w}\ne0\) and \(y\ne w\), then \(L(y)<L(w)\).
+      2. The coefficient of \(T_y\) in \(\overline{T_z}\) lies in \(v^{L(y)-L(z)}\mathbb Z[v]\). Expanding \(c_w=\overline{c_w}=\sum_z\overline{p_{z,w}}\,\overline{T_z}\) gives \(p_{y,w}\in v^{L(y)-L(w)}\mathbb Z[v]\).
+      3. Take the homomorphism \(\mathrm{ind}:H\to\mathcal A\), \(T_w\mapsto v^{L(w)}\). It commutes with the bar involutions of both sides, so \(\mathrm{ind}(c_w)=\sum_yp_{y,w}v^{L(y)}\) is invariant under \(v\mapsto v^{-1}\). Its coefficient of \(v^{L(w)}\) is 1 (by step 1 only \(y=w\) contributes), so its coefficient of \(v^{-L(w)}\) is 1 as well; by step 2 only \(y=1\) contributes there.
+
+      So \(p_{1,w}\ne0\) and \(\Delta(w)\le L(w)\); \(\Delta(w)>0\) because \(p_{1,w}\in v^{-1}\mathbb Z[v^{-1}]\) for \(w\ne1\).
+
+      The deduction 14.5 uses \(p_{1,z}\ne0\): only then is \(\Delta(z)\) defined for every \(z\), so that P1 can be applied.
 
   fact-a-values:
     paper: "Lusztig's book Propositions 13.7, 13.8"
     title: "Basic facts: a(1) = 0, a(z) ≥ min L(s), a(w₀) = L(w₀)"
     summary: |-
-      \(a(1)=0\); \(a(z)\ge\min_sL(s)\) for \(z\ne1\); if \(W\) is finite, \(a(w_0)=L(w_0)\) and every other element has a strictly smaller a-value. Theorems of the book; the statements are in Lean, the Lean proofs are still to do.
+      \(a(1)=0\); \(a(z)\ge\min_sL(s)\) for \(z\ne1\); if \(W\) is finite, \(a(w_0)=L(w_0)\) and every other element has a strictly smaller a-value. Theorems of the book; proved and accepted by comparator.
     notes: |-
-      This needs the formula for the products \(c_sc_w\) (Theorem 6.6) and the ideals of 8.4. The deductions of P1–P15 do not depend on it. Work package W5.
+      The core is Theorem 6.6(b): \(T_sc_w=v^{L(s)}c_w\) when \(sw<w\) (`simple_mul_kl_of_isLeftDescent`). The proof here does not use the elements \(\mu^s_{z,w}\) of §6 of the book. Let \(\delta=T_sc_w-v^{L(s)}c_w\). It is invariant under bar; its coefficient at \(T_y\) with \(sy<y\) lies in \(v^{-1}\mathbb Z[v^{-1}]\); its coefficient at \(T_y\) with \(sy>y\) is \(-v^{L(s)}\) times its coefficient at \(T_{sy}\). So \(\delta\) has no term of greatest length, and \(\delta=0\).
+
+      - \(a(z)\ge L(s)\): take \(s\) with \(sz<z\); then \(h_{s,z,z}=v^{L(s)}+v^{-L(s)}\).
+      - \(a(1)=0\): if \(T_sX=v^{L(s)}X\), then \(X\) is a combination of the \(c_z\) with \(sz<z\) (one half of Lemma 8.4). For \(x\ne1\), \(c_xc_y\) is such an element, and \(s\cdot1>1\), so \(h_{x,y,1}=0\); the case \(y\ne1\) follows by inversion. Only \(h_{1,1,1}=1\) is left.
+      - \(W\) finite: the coefficient of \(T_z\) in \(c_xc_y\) has degree \(\le L(z)\), and \(L(z)<L(w_0)\) for \(z\ne w_0\); the coefficient of \(T_{w_0}\) is \(h_{x,y,w_0}\). So all coefficients of \(c_xc_y-h_{x,y,w_0}c_{w_0}\) have degree \(<L(w_0)\), hence \(h_{x,y,z}\) has degree \(<L(w_0)\) for \(z\ne w_0\). If \(a(w_0)\) were also \(<L(w_0)\), then \(L(w_0)-1\) would be a bound, contradicting the fact that \(f_{w_0,w_0,w_0}\) contains \(v^{L(w_0)}\).
+
+      The deductions of P1–P15 do not depend on this item.
 
   ded-14-4:
     paper: "Lusztig's book 14.4"
     title: "14.4: P̃ implies P4"
     summary: |-
-      If \(\tilde P\) holds, then P4 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If \(\tilde P\) holds, then P4 holds. This is an implication, proved and accepted by comparator; \(\tilde P\) does not hold in general with unequal parameters.
     notes: |-
       A step \(\leftarrow_L\) follows directly from \(\tilde P\); a step \(\leftarrow_R\) is reduced to \(\leftarrow_L\) by inversion, which needs [symmetry under inversion](#/item/fact-inverse).
 
@@ -1194,15 +1217,17 @@ items:
     paper: "Lusztig's book 14.5"
     title: "14.5: P1 and P3 imply P5"
     summary: |-
-      If P1 and P3 hold, then P5 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If P1 and P3 hold, then P5 holds. This is an implication, proved and accepted by comparator; the statements it assumes are not proved themselves.
     notes: |-
-      Take \(x=y^{-1}\) in [the trace congruence](#/item/fact-trace) and compare constant terms: \(\sum_{d\in\mathcal D}\gamma_{y^{-1},y,d}\,n_d=1\); then use the uniqueness in P3.
+      Take \(x=y^{-1}\) in [the trace congruence](#/item/fact-trace) and compare constant terms. By P1, the constant term of \(h_{y^{-1},y,z}\,p_{1,z}\) is \(\gamma_{y^{-1},y,z^{-1}}\) times the coefficient of \(v^{-a(z)}\) in \(p_{1,z}\); the latter is \(n_z\) if \(z\in\mathcal D\) and 0 otherwise. Hence \(\sum_{d\in\mathcal D}\gamma_{y^{-1},y,d}\,n_d=1\). By the uniqueness in P3 only one term is left, \(\gamma_{y^{-1},y,d}\,n_d=1\): a product of two integers equal to 1.
+
+      Uses [\(p_{1,z}\ne0\)](#/item/fact-leading) and \(d\in\mathcal D\Rightarrow d^{-1}\in\mathcal D\) ([symmetry under inversion](#/item/fact-inverse)).
 
   ded-14-6:
     paper: "Lusztig's book 14.6"
     title: "14.6: P2 and P3 imply P6"
     summary: |-
-      If P2 and P3 hold, then P6 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If P2 and P3 hold, then P6 holds. This is an implication, proved and accepted by comparator; the statements it assumes are not proved themselves.
     notes: |-
       With \(\gamma_{x,y,z}=\gamma_{y^{-1},x^{-1},z^{-1}}\) and \(d\in\mathcal D\Rightarrow d^{-1}\in\mathcal D\), the uniqueness in P3 gives \(d=d^{-1}\). Needs [symmetry under inversion](#/item/fact-inverse).
 
@@ -1210,15 +1235,21 @@ items:
     paper: "Lusztig's book 14.7"
     title: "14.7: P2, P3, P4 and P5 imply P7"
     summary: |-
-      If P2, P3, P4 and P5 hold, then P7 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If P2, P3, P4 and P5 hold, then P7 holds. This is an implication, proved and accepted by comparator; the statements it assumes are not proved themselves.
     notes: |-
-      The longest step of the reduction: compare the \(v^{2n}\) terms of the coefficients of \(c_d\) in \((c_xc_y)c_z\) and in \(c_x(c_yc_z)\), then use descending induction on \(a(z)\). Needs [the ideals](#/item/fact-ideals).
+      The longest step of the reduction, in three parts as in the book.
+
+      - (a) Let \(d\in\mathcal D\), \(\gamma_{x,y,z}\ne0\), \(\gamma_{z^{-1},z,d}\ne0\) and \(a(d)=a(z)=n\). Compare the \(v^{2n}\) terms of the coefficient of \(c_d\) in \((c_xc_y)c_z\) and in \(c_x(c_yc_z)\) (`assoc_coeff`): by [the ideals](#/item/fact-ideals) and P4, both factors of every term on either side have degree \(\le n\); by P2, only the term \(z'=z^{-1}\) is left on the left and only \(x'=x^{-1}\) on the right. This gives \(\gamma_{x,y,z}\,\gamma_{z^{-1},z,d}=\gamma_{y,z,x}\,\gamma_{x,x^{-1},d}\), and by P5 the second factor on both sides is \(n_d\).
+      - (b) If \(d\in\mathcal D\) and \(\gamma_{z^{-1},z,d}\ne0\), then \(a(z)=a(d)\). Descending induction on \(a(z)\) (a is bounded above).
+      - (a), (b) and P3 give the equality when \(\gamma_{x,y,z}\ne0\); when \(\gamma_{x,y,z}=0\), rotating three times gives a contradiction.
+
+      In (a) the Lean proof uses \(d^{-1}=d\) (P6, which follows from P2 and P3, see [14.6](#/item/ded-14-6)) to write the leading coefficient of \(h_{\cdot,\cdot,d}\) directly as \(\gamma_{\cdot,\cdot,d}\).
 
   ded-14-8:
     paper: "Lusztig's book 14.8"
     title: "14.8: P7 implies P8"
     summary: |-
-      If P7 holds, then P8 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If P7 holds, then P8 holds. This is an implication, proved and accepted by comparator; the statements it assumes are not proved themselves.
     notes: |-
       \(\gamma_{x,y,z}\ne0\) gives \(h_{x,y,z^{-1}}\ne0\), and [the ideals](#/item/fact-ideals) give \(z^{-1}\le_Ly\) and \(z^{-1}\le_Rx\); then rotate the indices with P7, and use [inversion](#/item/fact-inverse) to turn \(\le_R\) into \(\le_L\).
 
@@ -1226,17 +1257,17 @@ items:
     paper: "Lusztig's book 14.9"
     title: "14.9: P̃, P4 and P8 imply P9"
     summary: |-
-      If \(\tilde P\), P4 and P8 hold, then P9 holds. This is an implication, and it is proved; this group of statements is not yet checked by comparator.
+      If \(\tilde P\), P4 and P8 hold, then P9 holds. This is an implication, proved and accepted by comparator; \(\tilde P\) does not hold in general with unequal parameters.
     notes: |-
       Along a chain of steps \(\leftarrow_L\) from \(z'\) to \(z\), a does not increase (P4); the two ends are equal, so it is constant, and it suffices to handle one step \(b\leftarrow_Lc\) with \(a(b)=a(c)\). Take \(x,y\) with \(\gamma_{x,y,c^{-1}}\ne0\); by \(\tilde P\) there is \(x'\) with \(\gamma_{x',y,b^{-1}}\ne0\); by P8, \(y\sim_Lc\) and \(y\sim_Lb\).
 
-      This step needs none of the basic facts that are not yet formalized.
+      This step uses only the definitions, none of the basic facts of the book.
 
   ded-14-10:
     paper: "Lusztig's book 14.10"
     title: "14.10: P9 implies P10"
     summary: |-
-      If P9 holds, then P10 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If P9 holds, then P10 holds. This is an implication, proved and accepted by comparator; the statements it assumes are not proved themselves.
     notes: |-
       Apply P9 to \(z^{-1}\) and \(z'^{-1}\). Needs [symmetry under inversion](#/item/fact-inverse).
 
@@ -1244,23 +1275,35 @@ items:
     paper: "Lusztig's book 14.12"
     title: "14.12: P3, P4, P8 (for W and W_I) imply P12"
     summary: |-
-      If P3, P4 and P8 hold for \(W\) and for its standard parabolic subgroups, then P12 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If P3, P4 and P8 hold for \(W\) and for its standard parabolic subgroups, then P12 holds. This is an implication, proved and accepted by comparator; the statements it assumes are not proved themselves.
     notes: |-
-      Parabolic subgroups are written as in [P12](#/item/conj-p12): a second Coxeter system with an injective homomorphism. The proof needs the parabolic subalgebra \(H_I\subseteq H\), and the fact that for \(y\in W_I\) the element \(c_y\) is the same on both sides (Lusztig 9.9). Work package W6.
+      Parabolic subgroups are written as in [P12](#/item/conj-p12): a second Coxeter system \((W',S')\) with an injective homomorphism \(\iota:W'\to W\), and \(L'=L\circ\iota\). First some facts about parabolic subgroups:
+
+      - \(\iota\) preserves the length (`length_map`): the letters of a reduced word of an element of \(W_I\) all lie in \(I\);
+      - the linear map \(H'\to H\), \(T_y\mapsto T_{\iota(y)}\) (`emb`), preserves multiplication, commutes with the bar involution and maps \(c'_y\) to \(c_{\iota(y)}\) (`emb_kl`, Lusztig 9.10(d));
+      - hence \(h_{\iota(x),\iota(y),\iota(z)}=h'_{x,y,z}\), and \(h_{\iota(x),\iota(y),w}=0\) for \(w\notin\iota(W')\). In particular \(a'(z)\le a(\iota(z))\).
+
+      The deduction: let \(y\in W'\). By P3 take \(d\in\mathcal D\) with \(\gamma_{\iota(y)^{-1},\iota(y),d}\ne0\), that is, \(h_{\iota(y^{-1}),\iota(y),d^{-1}}\) contains \(v^{a(d^{-1})}\). Then \(d^{-1}=\iota(e)\), and \(h'_{y^{-1},y,e}\) contains \(v^{a(\iota(e))}\), so \(a'(e)=a(\iota(e))\) and \(\gamma'_{y^{-1},y,e^{-1}}\ne0\). By P8, \(y\sim_Le\) in \(W'\) and \(\iota(y)\sim_L\iota(e)\) in \(W\); by P4, \(a'(y)=a'(e)\) and \(a(\iota(y))=a(\iota(e))\).
+
+      On the parabolic subgroups only P4 and P8 are used.
 
   ded-14-13:
     paper: "Lusztig's book 14.13"
-    title: "14.13: P̃, P2, P3, P4, P6 and P8 imply P13"
+    title: "14.13: P̃, P2, P3, P4, P6, P7 and P8 imply P13"
     summary: |-
-      If \(\tilde P\), P2, P3, P4, P6 and P8 hold, then P13 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If \(\tilde P\), P2, P3, P4, P6, P7 and P8 hold, then P13 holds. This is an implication, proved and accepted by comparator. The hypotheses listed in the book do not include P7; it is added here, for the reason given below.
     notes: |-
-      Existence from P3, P8 and P6; uniqueness along a chain of steps \(\leftarrow_L\) in a left cell, using \(\tilde P\) to show step by step that neighbouring elements correspond to the same \(d\).
+      Existence: by P3 take \(d\in\mathcal D\) with \(\gamma_{x^{-1},x,d}\ne0\); by P8, \(d\sim_Lx\).
+
+      Uniqueness and the second sentence come down to one statement: if \(d\in\mathcal D\), \(\gamma_{x^{-1},x,d}\ne0\) and \(x'\sim_Lx\), then \(\gamma_{x'^{-1},x',d}\ne0\). Walking along a chain of steps \(\leftarrow_L\) inside the left cell, it suffices to handle one step \(x'\leftarrow_Lx\) (then \(a(x')=a(x)\), by P4): by P7, \(\gamma_{x,d,x^{-1}}\ne0\); by \(\tilde P\) there is \(u\) with \(\gamma_{u,d,x'^{-1}}\ne0\); by P7, \(\gamma_{x'^{-1},u,d}\ne0\); by P2, \(u=x'\).
+
+      **On the hypothesis P7.** The heading of 14.13 in the book lists the hypotheses \(\tilde P\), P2, P3, P4, P6, P8. Its argument uses the cyclic symmetry P7 in the two places above: from \(\gamma_{x^{-1},x,d}\ne0\) to \(\gamma_{x,d,x^{-1}}\ne0\), and from \(\gamma_{u,d,x'^{-1}}\ne0\) to \(\gamma_{x'^{-1},u,d}\ne0\). In these two places the book cites P8, whose conclusion is a relation between cells and does not say that a \(\gamma\) is nonzero. So P7 is listed as a hypothesis here. P8 follows from P7 ([14.8](#/item/ded-14-8)). The combined conclusion ([14.3–14.14](#/item/ded-all)) is not affected: P7 is available there.
 
   ded-14-14:
     paper: "Lusztig's book 14.14"
     title: "14.14: P6 and P13 imply P14"
     summary: |-
-      If P6 and P13 hold, then P14 holds. This is an implication; the statement is in Lean, the Lean proof is still to do.
+      If P6 and P13 hold, then P14 holds. This is an implication, proved and accepted by comparator; the statements it assumes are not proved themselves.
     notes: |-
       By P13 take \(d\in\mathcal D\) with \(z\sim_Ld\); inversion gives \(z^{-1}\sim_Rd^{-1}=d\), so \(z\sim_{LR}z^{-1}\). Needs [symmetry under inversion](#/item/fact-inverse).
 
@@ -1268,7 +1311,7 @@ items:
     paper: "Lusztig's book 14.3–14.14"
     title: "14.3–14.14 together: P̃, P1, P2, P3 imply P4–P11, P13, P14"
     summary: |-
-      If \(\tilde P\), P1, P2 and P3 hold, then P4–P11, P13 and P14 all hold. The deductions put together; the statement is in Lean, the Lean proof is still to do.
+      If \(\tilde P\), P1, P2 and P3 hold, then P4–P11, P13 and P14 all hold. The deductions put together; proved and accepted by comparator. \(\tilde P\), P1, P2, P3 themselves are not proved.
     notes: |-
       P12 is not among them: it also needs hypotheses on parabolic subgroups, see [14.12](#/item/ded-14-12).
 
@@ -1322,7 +1365,7 @@ paperItems:
     label: "§1.1 Applications"
     title: 'Conjectures P1–P15 and the ring \(J\) presuppose boundedness (cited background)'
     note: |-
-      The introduction of the paper explains that boundedness is a premise of Lusztig's P1–P15 and of the ring \(J\). Here P1–P15 are written as Lean propositions, and the data they depend on is certified to exist and be unique; P1–P15 themselves are not proved.
+      The introduction of the paper explains that boundedness is a premise of Lusztig's P1–P15 and of the ring \(J\). Here P1–P15 are written as Lean propositions, and the following are certified: the data they depend on exists and is unique, the 13 basic facts of the book, and Lusztig's deductions 14.4–14.14 (implications); P1–P15 themselves are not proved.
   "§1.2 的常数":
     label: "§1.2 The constant"
     title: '\(N''_L(W)=N''(W)\,L_m\) is a bound'

@@ -325,6 +325,7 @@ async function viewGraph(params) {
     shown = items.filter(item => near.has(item.id));
   }
   const usedGroups = groups.filter(group => shown.some(item => item.group === group.id));
+  const statedTheoremShown = shown.some(item => item.status === "stated" && item.kind === "theorem");
   const update = changes => {
     const next = new URLSearchParams(params);
     for (const [key, value] of Object.entries(changes)) {
@@ -357,7 +358,9 @@ async function viewGraph(params) {
       </div>
       <div class="graph-legend">
         ${usedGroups.map(group => `<span class="legend-item"><i style="--c:${groupColor(group.id)}"></i>${escapeHTML(group.title)}</span>`).join("")}
-        <span class="legend-item">${tr("带缺角：comparator 认证；点线框：只有陈述（猜想，或书中已证、Lean 证明待做的定理）；虚线框：未形式化；箭头由被依赖的条目指向使用它的条目；点击节点高亮上下游", "Cut corner: comparator-certified; dotted frame: stated only (a conjecture, or a theorem of the book whose Lean proof is still to do); dashed frame: not formalized; arrows point from an item to the items that use it; click a node to highlight its dependencies and dependents")}</span>
+        <span class="legend-item">${statedTheoremShown
+          ? tr("带缺角：comparator 认证；点线框：只有陈述（猜想，或书中已证、Lean 证明待做的定理）；虚线框：未形式化；箭头由被依赖的条目指向使用它的条目；点击节点高亮上下游", "Cut corner: comparator-certified; dotted frame: stated only (a conjecture, or a theorem of the book whose Lean proof is still to do); dashed frame: not formalized; arrows point from an item to the items that use it; click a node to highlight its dependencies and dependents")
+          : tr("带缺角：comparator 认证；点线框：只有陈述；虚线框：未形式化；箭头由被依赖的条目指向使用它的条目；点击节点高亮上下游", "Cut corner: comparator-certified; dotted frame: stated only; dashed frame: not formalized; arrows point from an item to the items that use it; click a node to highlight its dependencies and dependents")}</span>
       </div>
       <div class="graph-body">
         <div id="graph" class="graph-canvas"><div class="graph-loading">${tr("布局中…", "Laying out…")}</div></div>

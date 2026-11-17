@@ -321,8 +321,12 @@ concepts:
       - HeckeBasis.stdCoeff
       - kl_basis
       - kl_basis_is_basis
+      - HeckeBasis.coeff_repr_kl_one
+      - HeckeBasis.simple_mul_kl_of_isLeftDescent
     note: |-
       `hb.IsKL θ c`：对每个 \(w\)，`c w` 在 `θ` 下不变，并且 \(c_w-T_w\) 的每个标准坐标只含 \(v\) 的负幂（`IsNegative`）。`hb.stdCoeff h y` 是 \(h\) 的 \(T_y\) 坐标。`kl_basis` 说：给定 bar 对合，这样的 `c : W → H` 存在且唯一；`kl_basis_is_basis` 说它是 \(H\) 的基，每个元素都唯一地写成 `c` 的线性组合。
+
+      这里的基是用长度滤过构造的，没有 Bruhat 序和多项式 \(r_{x,y}\)，所以书里两条结论换了证法。Lusztig Proposition 5.4(a) 只证 \(x=1\) 的情形，即 `coeff_repr_kl_one`：\(p_{1,w}\) 在 \(v^{-L(w)}\) 处的系数是 1。证法是：bar 对合对按权 \(L\) 的滤过是三角的；同态 \(T_w\mapsto v^{L(w)}\) 与 bar 交换，所以 \(\sum_yp_{y,w}v^{L(y)}\) 在 \(v\mapsto v^{-1}\) 下不变（[条目](#/lean/item/fact-leading)）。Theorem 6.6(b)（\(sw<w\) 时 \(T_sc_w=v^{L(s)}c_w\)）是 `simple_mul_kl_of_isLeftDescent`，用 Theorem 5.2 的唯一性论证证明，不用 \(\mu\)（[条目](#/lean/item/fact-a-values)）。
 
   kl-polynomials:
     decls: [KLData.p]
@@ -333,8 +337,12 @@ concepts:
     decls:
       - HeckeBasis.klStructConst
       - lemma_13_5
+      - klData_h_inv
+      - klData_le_of_h_ne_zero
     note: |-
       `hb.klStructConst x y z` 是 \(h_{x,y,z}\)：把 \(c_xc_y\) 按 KL 基展开后 \(c_z\) 的坐标。认证的陈述不依赖这个定义，而是对任意满足 `IsKL` 的 `c` 和任意展开 `c x * c y = Finsupp.linearCombination _ c l` 来陈述，其中 `l z` 就是 \(h_{x,y,z}\)。Lemma 13.5 是 `lemma_13_5`：标准基结构常数的界也是 \(h_{x,y,z}\) 的界。
+
+      书里 13.1 的两条性质也已认证，陈述在 `KLData` 上：13.1(e) \(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\) 是 `klData_h_inv`，来自反自同构 \(T_w\mapsto T_{w^{-1}}\)（[条目](#/lean/item/fact-inverse)）；13.1(d)（\(h_{x,y,z}\ne0\) 时 \(z\le_Rx\)、\(z\le_Ly\)）是 `klData_le_of_h_ne_zero`（[条目](#/lean/item/fact-ideals)）。
 
   # ---------- L4 ----------
   boundedness-property:
@@ -374,8 +382,13 @@ concepts:
       - HeckeBasis.aFun
       - { name: HeckeBasis.aSet, file: LusztigBound/KL/AFunction.lean }
       - a_function
+      - klData_a_one
+      - klData_a_pos
+      - klData_a_longest
     note: |-
       `hb.aFun z` 是集合 `hb.aSet z`（在某个 \(h_{x,y,z}\) 中出现的 \(v\) 的指数 \(n\ge0\)）的上确界 `sSup`；\(0\) 总在这个集合里，因为 \(h_{1,z,z}=1\)。认证的陈述 `a_function` 不依赖这个定义：它断言存在 `a : W → ℕ`，使 \(h_{x,y,z}\) 的次数 \(\le a(z)\)，这个次数被取到，\(a(z)\le N_L(W)\)，并且某个 \(z\) 使 \(a(z)=N_L(W)\)。
+
+      Lusztig Proposition 13.7 与 13.8 也已认证，陈述在 `KLData` 的 a 上：`klData_a_one` 是 \(a(1)=0\)，`klData_a_pos` 是 \(z\ne1\) 时 \(a(z)\ge\min_sL(s)\)，`klData_a_longest` 是有限群里 \(a(w_0)=L(w_0)\)、其余元素更小（[条目](#/lean/item/fact-a-values)）。
 
   a-function-vs-degree:
     decls:
@@ -397,8 +410,12 @@ concepts:
       - KLData.leL
       - KLData.leLR
       - KLData.eqvL
+      - KLData.mul_mem_idealL
+      - klData_leL_inv
     note: |-
       `D.arrowL w w'` 说存在 \(s\) 使 \(h_{s,w',w}\ne0\)，即 \(c_w\) 出现在 \(c_sc_{w'}\) 中。`leL` 是它的自反传递闭包（Mathlib 的 `Relation.ReflTransGen`），`eqvL` 是两个方向都成立的 `leL`，左胞腔就是 `eqvL` 的等价类；`leLR` 把左、右两种箭头合在一起。胞腔本身没有作为集合单独定义，P1–P15 只用到这些关系。
+
+      Lemma 8.2（\(w\le_Ly\) 的 \(c_w\) 张成左理想）是 `mul_mem_idealL`；8.1 的 \(w\le_Lw'\iff w^{-1}\le_Rw'^{-1}\) 是认证的 `klData_leL_inv`（[理想](#/lean/item/fact-ideals)、[取逆对称](#/lean/item/fact-inverse)）。
 
   asymptotic-ring-j:
     decls:
@@ -414,8 +431,11 @@ concepts:
       - KLData.P1
       - KLData.P1_P15
       - Conjectures_14_2
+      - p4_p14_of_p1_p2_p3_ptilde
     note: |-
       每一条 P 都相对于一个 `D : KLData hb` 来陈述，它把 bar 对合、KL 基、结构常数 `h`、有界性和 a-函数打包在一起。`klData_exists_iff` 证明 `KLData hb` 存在当且仅当 \((W,S,L)\) 有界，所以 P1–P15 都以有界为前提。`Conjectures_14_2 cs L` 是“对每个 `hb` 和 `D`，P1 到 P15 都成立”，**只有陈述，没有证明**。逐条的读法见 [P1–P15 导读](#/p1-p15-guide)。
+
+      Lusztig 的归约是 `p4_p14_of_p1_p2_p3_ptilde`：由 \(\tilde P\)、P1、P2、P3 推出 P4–P11、P13、P14（P12 另有一条，要抛物子群上的假设）。它已认证，但它是蕴含关系，前提没有证明，而且 \(\tilde P\) 在不等参数时一般不成立（[归约的形式化](#/lean/item/conj-p-reduction)）。
 
   # ---------- L5 ----------
   deletion-sequence:

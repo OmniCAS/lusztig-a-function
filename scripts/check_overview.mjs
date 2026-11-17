@@ -60,7 +60,7 @@ const V10_EQUATIONS = new Set(["1.1", "1.2", "1.3", "2.1", "3.1", "3.2", "3.3", 
 // Labels in other papers that the pages are allowed to cite (each checked against the PDF text).
 const EXTERNAL = {
   "Lusztig 2003": { labels: ["lemma 13.3", "lemma 13.5", "conjecture 13.4", "theorem 5.2", "proposition 13.8", "conjecture 14.2",
-    "lemma 8.2", "theorem 18.9"],
+    "lemma 8.2", "theorem 18.9", "proposition 5.4", "theorem 6.6"],
     sections: ["3.1", "13.2", "13.4", "13.6", "13.11", "13.12", "14.1", "14.4", "14.9", "14.13", "15", "15.1", "16", "18.1"] },
   "Lusztig 1985": { labels: ["theorem 7.2", "corollary 7.3"], sections: ["2.1", "7"] },
   "Lusztig 2020": { labels: [], sections: ["2"] },

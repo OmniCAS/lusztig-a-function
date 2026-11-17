@@ -26,7 +26,7 @@ As a control there are four deliberately wrong variants: the inequality of P4 re
 - P1–P15 hold in all cases.
 - The four wrong variants fail on every non-commutative group tested.
 - \(\tilde P\) holds in all equal-parameter cases; it has counterexamples for \(B_2\), \(G_2\), \(B_3\) with unequal parameters. The smallest one: \(B_2\), \(L(s)=1\), \(L(t)=2\), \((x,y,z,z')=(sts,st,st,tst)\), checked by hand ([What P1–P15 say](#/p1-p15-guide)).
-- The script also evaluates, exactly as written in Lean, the 13 facts of the book in part A of `Challenge/Deductions.lean` (symmetry under inversion, the ideals of Lemma 8.2, \(a(1)=0\), the trace congruence 14.5(a) and others; see [the formalization of the reduction](#/lean/item/conj-p-reduction)); they hold in all cases.
+- The script also evaluates, exactly as written in Lean, the 13 facts of the book in part A of `Challenge/Deductions.lean` (symmetry under inversion, the ideals of Lemma 8.2, \(a(1)=0\), the trace congruence 14.5(a) and others; see [the formalization of the reduction](#/lean/item/conj-p-reduction)); they hold in all cases. All 13 were later proved in Lean and certified by comparator.
 
 ## Conclusions and limitations
 

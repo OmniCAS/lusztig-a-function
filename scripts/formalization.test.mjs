@@ -158,12 +158,12 @@ test("the concept-section checks report unknown names and missing notes", () => 
 });
 
 test("a stated theorem of the book is not labelled like a stated conjecture", () => {
-  const fact = byId.get("fact-inverse");
-  const conjecture = byId.get("conj-p1");
-  assert.equal(fact.status, "stated");
-  assert.equal(fact.kind, "theorem");
-  assert.equal(conjecture.status, "stated");
+  // Constructed items: the registry need not contain a stated theorem at any given time.
+  const fact = { id: "fact-example", kind: "theorem", status: "stated" };
+  const conjecture = { id: "conj-example", kind: "conjecture", status: "stated" };
   assert.notEqual(statusLabel(fact), statusLabel(conjecture));
   assert.match(statusLabel(fact), /书中已证/);
+  assert.equal(statusLabel(conjecture), statusLabel({ ...conjecture, kind: "problem" }));
+  assert.equal(statusLabel({ ...fact, status: "proved" }), "已证明");
   assert.equal(statusLabel(byId.get("thm-1-3")), "已证明");
 });

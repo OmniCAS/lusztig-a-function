@@ -109,16 +109,19 @@ def short_argument():
 
 # Lusztig's reduction 14.4–14.14 (Hecke algebras with unequal parameters): each conclusion with the
 # statements it is deduced from. P̃ (14.3) is an auxiliary statement that can fail for unequal
-# parameters; the rows in PROVED are deductions proved in Lean (14.11 certified, 14.9 not yet).
+# parameters. All rows are proved in Lean and certified (green); they are implications, and their
+# premises are not proved. ADDED lists premises that the Lean statement adds to the book's list: the
+# argument of 14.13 uses P7, which the book does not list (drawn as a hollow dot).
 REDUCTION = {
     "P4": ["P̃"], "P5": ["P1", "P3"], "P6": ["P2", "P3"], "P7": ["P2", "P3", "P4", "P5"], "P8": ["P7"],
     "P9": ["P̃", "P4", "P8"], "P10": ["P9"], "P11": ["P4", "P9", "P10"], "P12": ["P3", "P4", "P8"],
-    "P13": ["P̃", "P2", "P3", "P4", "P6", "P8"], "P14": ["P6", "P13"],
+    "P13": ["P̃", "P2", "P3", "P4", "P6", "P7", "P8"], "P14": ["P6", "P13"],
 }
+ADDED = {"P13": ["P7"]}
 ORDER = ["P4", "P5", "P6", "P7", "P8", "P9", "P10", "P11", "P12", "P13", "P14"]  # 14.4 ... 14.14
 PREMISES = ["P1", "P2", "P3", "P̃", "P4", "P5", "P6", "P7", "P8", "P9", "P10", "P13"]
 GREEN = "#15803d"
-PROVED = {"P9", "P11"}  # 14.9 and 14.11
+PROVED = set(ORDER)  # 14.4–14.14, all certified
 
 
 def reduction():
@@ -144,7 +147,10 @@ def reduction():
             x = left + cw * j + cw / 2
             if premise in REDUCTION[conclusion]:
                 dot = OTHER if premise == "P̃" else GREEN if conclusion in PROVED else INK
-                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" fill="{dot}"/>')
+                if premise in ADDED.get(conclusion, []):
+                    out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="#ffffff" stroke="{dot}" stroke-width="2.5"/>')
+                else:
+                    out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" fill="{dot}"/>')
             elif premise == conclusion:
                 out.append(f'<text x="{x:.1f}" y="{y + 5:.1f}" text-anchor="middle" font-size="13" fill="{GRID}" {TEXT}>·</text>')
     out.append(f'<text x="{left - 14}" y="{top - 14}" text-anchor="end" font-size="13" fill="{GRID}" {TEXT}>⇐</text>')
