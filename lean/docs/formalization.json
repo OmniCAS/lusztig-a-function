@@ -63,7 +63,7 @@
     {
       "id": "p1-p15",
       "title": "Lusztig 的猜想 P1–P15：陈述",
-      "summary": "Lusztig 书 §14 对有界的 \\((W,S,L)\\) 提出的 15 条性质，讲 a-函数、胞腔和 \\(h_{x,y,z}\\) 的首项系数 \\(\\gamma_{x,y,z}\\) 之间的关系。这一组只有陈述：P1–P15 写成了 Lean 命题，没有证明。已证并通过 comparator 的是这些陈述依赖的数据存在且唯一，以及一条简单的推论（P4、P9、P10 推出 P11）。陈述本身在一批小群上做过数值检验。"
+      "summary": "Lusztig 书 §14 对有界的 \\((W,S,L)\\) 提出的 15 条性质，讲 a-函数、胞腔和整数 \\(\\gamma_{x,y,z}\\)（\\(h_{x,y,z^{-1}}\\) 里 \\(v^{a(z^{-1})}\\) 的系数）之间的关系。这一组只有陈述：P1–P15 写成了 Lean 命题，没有证明。已证并通过 comparator 的是这些陈述依赖的数据存在且唯一，以及一条简单的推论（P4、P9、P10 推出 P11）。陈述本身在一批小群上做过数值检验。"
     },
     {
       "id": "open",
@@ -5982,7 +5982,7 @@
         {
           "name": "LusztigBound.Conjectures_14_2",
           "file": "LusztigBound/CellDefs.lean",
-          "line": 314,
+          "line": 317,
           "keyword": "def",
           "doc": "**Conjectures 14.2** (Lusztig): the properties P1–P15 hold for the weighted Coxeter group\n`(W, S, L)`, that is, for every Hecke algebra `H` of `(W, S, L)` and its Kazhdan–Lusztig datum.\nWhen `(W, S, L)` is not bounded there is no such datum and the statement is empty, in accordance\nwith Lusztig's standing assumption in §14 that `(W, S, L)` is bounded.\n\nThis is the statement, as a proposition. It is not proved in this repository.",
           "code": "def Conjectures_14_2 (cs : CoxeterSystem M W) (L : WeightFunction cs) : Prop"
@@ -5990,7 +5990,7 @@
         {
           "name": "LusztigBound.KLData.P1_P15",
           "file": "LusztigBound/CellDefs.lean",
-          "line": 302,
+          "line": 305,
           "keyword": "def",
           "doc": "**P1–P15** for the Kazhdan–Lusztig datum `D`.",
           "code": "def P1_P15 : Prop"
@@ -6014,7 +6014,7 @@
         "conj-p15"
       ],
       "summary": "Lusztig 对有界的 \\((W,S,L)\\) 提出的 15 条性质，全部写成了 Lean 命题（`KLData.P1` 到 `KLData.P15`），合起来是 `Conjectures_14_2`。本仓库没有证明它们。",
-      "notes": "15 条分成几组，各有一页：\n\n- [P1](#/item/conj-p1)：\\(a(z)\\le\\Delta(z)\\)；\n- [P2、P3、P5、P6、P13](#/item/conj-p2-p3-p5-p6-p13)：集合 \\(\\mathcal D\\)，每个左胞腔恰有一个，都是对合；\n- [P4、P9、P10、P11、P14](#/item/conj-p4-p9-p10-p11-p14)：a-函数与胞腔的预序；\n- [P7、P8](#/item/conj-p7-p8)：\\(\\gamma\\) 的循环对称；\n- [P12](#/item/conj-p12)：a-函数与抛物子群；\n- [P15](#/item/conj-p15)：两个变量的交换关系。\n\n`Conjectures_14_2 cs L` 的意思是：对 \\((W,S,L)\\) 的每个 Hecke 代数 \\(H\\) 和它的 [Kazhdan–Lusztig 数据](#/item/cells-kl-data) \\(D\\)，P1 到 P15 都成立。\\((W,S,L)\\) 无界时没有这样的数据，命题是空的，这与 Lusztig 在 §14 开头的前提“\\(W,L\\) 有界”一致。\n\n已知的情形（按 Chen–Hu §1.1 的综述）：\\(L=\\ell\\) 时，只要 \\((W,S,\\ell)\\) 有界，P1–P15 就成立（Lusztig §15，用到 Elias–Williamson 证明的正性）；quasisplit 情形同样成立（Lusztig §16）。Chen–Hu 的 [Theorem 1.3](#/item/thm-1-3) 说有限秩时总有界，所以 \\(L=\\ell\\) 时这 15 条对所有有限秩 Coxeter 群成立。一般的权函数下只在若干族里已证，总体仍是猜想。这些已知情形都没有在 Lean 里形式化；\\(L=\\ell\\) 的证明依赖 Soergel 双模的 Hodge 理论。\n\n用处：Lusztig §18 在“有界并且 P1–P15 成立”的前提下定义渐近环 \\(J\\)（[[asymptotic-ring-j]]）。\n\nLusztig 在 14.3–14.14 证明了 P4–P14 可以由 P1、P2、P3 和一条辅助命题 \\(\\tilde P\\) 推出，并在等参数情形证明了 \\(\\tilde P\\)。但 \\(\\tilde P\\) 不是猜想的一部分，不等参数时它可以不成立，见 [\\(\\tilde P\\) 与归约](#/item/conj-p-tilde)。\n\n对陈述的检验：`scripts/check_p1_p15_small_groups.py` 在 \\(A_1\\)、\\(A_1\\times A_1\\)、\\(A_2\\)、\\(A_3\\)、\\(B_2\\)、\\(B_3\\)、\\(I_2(5)\\)、\\(G_2\\) 上（含多组不等的权）直接算出 Kazhdan–Lusztig 基，逐条检验这里写下的 P1–P15，全部成立。故意写错的四个变体（P4 的不等号反向；\\(\\gamma_{x,y,z}=\\gamma_{y,x,z}\\)；P8 去掉逆；P15 去掉条件 \\(a(w)=a(y)\\)）在非交换的群上都不成立。这不是证明：它说明陈述没有写错，并且与已知结果（对称群等参数、二面体群任意权）一致。\n",
+      "notes": "15 条分成几组，各有一页：\n\n- [P1](#/item/conj-p1)：\\(a(z)\\le\\Delta(z)\\)；\n- [P2、P3、P5、P6、P13](#/item/conj-p2-p3-p5-p6-p13)：集合 \\(\\mathcal D\\)，每个左胞腔恰有一个，都是对合；\n- [P4、P9、P10、P11、P14](#/item/conj-p4-p9-p10-p11-p14)：a-函数与胞腔的预序；\n- [P7、P8](#/item/conj-p7-p8)：\\(\\gamma\\) 的循环对称；\n- [P12](#/item/conj-p12)：a-函数与抛物子群；\n- [P15](#/item/conj-p15)：两个变量的交换关系。\n\n`Conjectures_14_2 cs L` 的意思是：对 \\((W,S,L)\\) 的每个 Hecke 代数 \\(H\\) 和它的 [Kazhdan–Lusztig 数据](#/item/cells-kl-data) \\(D\\)，P1 到 P15 都成立。\\((W,S,L)\\) 无界时没有这样的数据，命题是空的，这与 Lusztig 在 §14 开头的前提“\\(W,L\\) 有界”一致。\n\n已知的情形（按 Chen–Hu §1.1 的综述）：\\(L=\\ell\\) 时，只要 \\((W,S,\\ell)\\) 有界，P1–P15 就成立（Lusztig §15，用到 Elias–Williamson 证明的正性）；quasisplit 情形同样成立（Lusztig §16）。Chen–Hu 的 [Theorem 1.3](#/item/thm-1-3) 说有限秩时总有界，所以 \\(L=\\ell\\) 时这 15 条对所有有限秩 Coxeter 群成立。一般的权函数下只在若干族里已证，总体仍是猜想。这些已知情形都没有在 Lean 里形式化；\\(L=\\ell\\) 的证明依赖 Soergel 双模的 Hodge 理论。\n\n用处：Lusztig §18 在“有界并且 P1–P15 成立”的前提下定义渐近环 \\(J\\)（[[asymptotic-ring-j]]）。\n\nLusztig 在 14.3–14.14 证明了 P4–P14 可以由 P1、P2、P3 和一条辅助命题 \\(\\tilde P\\) 推出，并在等参数情形证明了 \\(\\tilde P\\)。但 \\(\\tilde P\\) 不是猜想的一部分，不等参数时它可以不成立，见 [\\(\\tilde P\\) 与归约](#/item/conj-p-tilde)。\n\n对陈述的检验：`scripts/check_p1_p15_small_groups.py` 在 \\(A_1\\)、\\(A_1\\times A_1\\)、\\(A_2\\)、\\(A_3\\)、\\(B_2\\)、\\(B_3\\)、\\(I_2(5)\\)、\\(G_2\\) 上（含多组不等的权）直接算出 Kazhdan–Lusztig 基，逐条检验这里写下的 P1–P15，全部成立。故意写错的四个变体（P4 的不等号反向；\\(\\gamma_{x,y,z}=\\gamma_{y,x,z}\\)；P8 去掉逆；P15 去掉条件 \\(a(w)=a(y)\\)）在测试过的每一个非交换的群上都不成立。这不是证明：在这些群上没有发现陈述写错，结果与已知结论（对称群等参数、二面体群任意权）一致。\n",
       "usedBy": [
         "conj-p-tilde",
         "conj-p-reduction"
@@ -6093,9 +6093,9 @@
         {
           "name": "LusztigBound.KLData.P13",
           "file": "LusztigBound/CellDefs.lean",
-          "line": 252,
+          "line": 255,
           "keyword": "def",
-          "doc": "**P13.** Any left cell `Γ` of `W` contains a unique element `d ∈ 𝒟`. We have\n`γ_{x⁻¹,x,d} ≠ 0` for all `x ∈ Γ`.\n\nThe left cell `Γ` is given by one of its elements `x`: `Γ = {d | d ∼_L x}`.",
+          "doc": "**P13.** Any left cell `Γ` of `W` contains a unique element `d ∈ 𝒟`. We have\n`γ_{x⁻¹,x,d} ≠ 0` for all `x ∈ Γ`.\n\nThe left cell `Γ` is not introduced separately. The statement has two parts: for every `x ∈ W`\nthere is exactly one `d ∈ 𝒟` with `d ∼_L x`; and whenever `d ∈ 𝒟` and `d ∼_L x`, we have\n`γ_{x⁻¹,x,d} ≠ 0`.",
           "code": "def P13 : Prop"
         }
       ],
@@ -6109,7 +6109,7 @@
         "cells-preorders"
       ],
       "summary": "\\(\\mathcal D\\) 的元素都是对合（P6），每个左胞腔恰好有一个（P13）。对每个 \\(y\\) 恰有一个 \\(d\\in\\mathcal D\\) 使 \\(\\gamma_{y^{-1},y,d}\\ne0\\)（P3），这个值是 \\(n_d=\\pm1\\)（P5）。\\(d\\in\\mathcal D\\) 且 \\(\\gamma_{x,y,d}\\ne0\\) 时 \\(x=y^{-1}\\)（P2）。陈述已写成 Lean 命题，未证。",
-      "notes": "- **P2**（`KLData.P2`）：\\(d\\in\\mathcal D\\) 且 \\(\\gamma_{x,y,d}\\ne0\\) ⟹ \\(x=y^{-1}\\)。\n- **P3**（`KLData.P3`）：对每个 \\(y\\)，存在唯一的 \\(d\\in\\mathcal D\\) 使 \\(\\gamma_{y^{-1},y,d}\\ne0\\)。\n- **P5**（`KLData.P5`）：\\(d\\in\\mathcal D\\) 且 \\(\\gamma_{y^{-1},y,d}\\ne0\\) ⟹ \\(\\gamma_{y^{-1},y,d}=n_d=\\pm1\\)。Lean 里把“\\(d\\in\\mathcal D\\) 且 \\(n_d=n\\)”写成 `IsLeading d (a d) n`。\n- **P6**（`KLData.P6`）：\\(d\\in\\mathcal D\\) ⟹ \\(d^2=1\\)。\n- **P13**（`KLData.P13`）：每个左胞腔 \\(\\Gamma\\) 恰含一个 \\(d\\in\\mathcal D\\)，并且对所有 \\(x\\in\\Gamma\\) 有 \\(\\gamma_{x^{-1},x,d}\\ne0\\)。Lean 里左胞腔用它的一个元素 \\(x\\) 给出：\\(\\Gamma=\\{d\\mid d\\sim_Lx\\}\\)。\n\n合起来的图像：\\(\\mathcal D\\) 是一组对合，每个左胞腔一个；P3 里 \\(y\\) 对应的 \\(d\\) 就是 \\(y\\) 所在左胞腔里的那一个。\\(\\mathcal D\\) 的元素叫 distinguished involution。\n\n在渐近环 \\(J\\) 里（乘法 \\(t_xt_y=\\sum_z\\gamma_{x,y,z^{-1}}t_z\\)），这几条正好说明 \\(\\sum_{d\\in\\mathcal D}n_dt_d\\) 是单位元（\\(\\mathcal D\\) 有限时）。算一下：\\(t_x\\cdot\\sum_dn_dt_d=\\sum_{d,z}n_d\\gamma_{x,d,z^{-1}}t_z\\)。由 P7，\\(\\gamma_{x,d,z^{-1}}=\\gamma_{z^{-1},x,d}\\)；由 P2，只剩 \\(z=x\\) 的项；由 P3 和 P5，恰有一个 \\(d\\) 有贡献，贡献是 \\(n_d\\cdot n_d=1\\)。\n\nLusztig 的推导：P1、P3 ⟹ P5，用恒等式 \\(\\sum_{d\\in\\mathcal D}\\gamma_{y^{-1},y,d}\\,n_d=1\\)（14.5）；P2、P3 ⟹ P6（14.6）；\\(\\tilde P\\)、P2、P3、P4、P6、P8 ⟹ P13（14.13）。\n\n例子 \\(W=\\{1,s\\}\\)：\\(\\mathcal D=\\{1,s\\}\\)，两个左胞腔各含一个；\\(\\gamma_{s,s,s}=1=n_s\\)，\\(\\gamma_{1,1,1}=1=n_1\\)。\n",
+      "notes": "- **P2**（`KLData.P2`）：\\(d\\in\\mathcal D\\) 且 \\(\\gamma_{x,y,d}\\ne0\\) ⟹ \\(x=y^{-1}\\)。\n- **P3**（`KLData.P3`）：对每个 \\(y\\)，存在唯一的 \\(d\\in\\mathcal D\\) 使 \\(\\gamma_{y^{-1},y,d}\\ne0\\)。\n- **P5**（`KLData.P5`）：\\(d\\in\\mathcal D\\) 且 \\(\\gamma_{y^{-1},y,d}\\ne0\\) ⟹ \\(\\gamma_{y^{-1},y,d}=n_d=\\pm1\\)。Lean 里把“\\(d\\in\\mathcal D\\) 且 \\(n_d=n\\)”写成 `IsLeading d (a d) n`。\n- **P6**（`KLData.P6`）：\\(d\\in\\mathcal D\\) ⟹ \\(d^2=1\\)。\n- **P13**（`KLData.P13`）：每个左胞腔 \\(\\Gamma\\) 恰含一个 \\(d\\in\\mathcal D\\)，并且对所有 \\(x\\in\\Gamma\\) 有 \\(\\gamma_{x^{-1},x,d}\\ne0\\)。Lean 里不单独引入 \\(\\Gamma\\)，写成两句：对每个 \\(x\\in W\\)，恰有一个 \\(d\\in\\mathcal D\\) 满足 \\(d\\sim_Lx\\)；并且只要 \\(d\\in\\mathcal D\\)、\\(d\\sim_Lx\\)，就有 \\(\\gamma_{x^{-1},x,d}\\ne0\\)。\n\n合起来的图像：\\(\\mathcal D\\) 是一组对合，每个左胞腔一个；P3 里 \\(y\\) 对应的 \\(d\\) 就是 \\(y\\) 所在左胞腔里的那一个。\\(\\mathcal D\\) 的元素叫 distinguished involution。\n\n在渐近环 \\(J\\) 里（乘法 \\(t_xt_y=\\sum_z\\gamma_{x,y,z^{-1}}t_z\\)），P2、P3、P5 加上 P7 说明 \\(\\sum_{d\\in\\mathcal D}n_dt_d\\) 是单位元（\\(\\mathcal D\\) 有限时；Lusztig 18.3）。算右乘：\\(t_x\\cdot\\sum_dn_dt_d=\\sum_{d,z}n_d\\gamma_{x,d,z^{-1}}t_z\\)。由 P7，\\(\\gamma_{x,d,z^{-1}}=\\gamma_{z^{-1},x,d}\\)；由 P2，只剩 \\(z=x\\) 的项；由 P3 和 P5，恰有一个 \\(d\\) 有贡献，贡献是 \\(n_d\\cdot n_d=1\\)。所以 \\(t_x\\cdot\\sum_dn_dt_d=t_x\\)；左乘同理。\n\nLusztig 的推导：P1、P3 ⟹ P5，用恒等式 \\(\\sum_{d\\in\\mathcal D}\\gamma_{y^{-1},y,d}\\,n_d=1\\)（14.5）；P2、P3 ⟹ P6（14.6）；\\(\\tilde P\\)、P2、P3、P4、P6、P8 ⟹ P13（14.13）。\n\n例子 \\(W=\\{1,s\\}\\)：\\(\\mathcal D=\\{1,s\\}\\)，两个左胞腔各含一个；\\(\\gamma_{s,s,s}=1=n_s\\)，\\(\\gamma_{1,1,1}=1=n_1\\)。\n",
       "usedBy": [
         "conj-p-statement"
       ]
@@ -6157,7 +6157,7 @@
         {
           "name": "LusztigBound.KLData.P14",
           "file": "LusztigBound/CellDefs.lean",
-          "line": 257,
+          "line": 260,
           "keyword": "def",
           "doc": "**P14.** For any `z ∈ W` we have `z ∼_LR z⁻¹`.",
           "code": "def P14 : Prop"
@@ -6174,7 +6174,7 @@
         "cells-kl-data"
       ],
       "summary": "沿预序往下 a 不减（P4），所以 a 在每个双边胞腔上是常数。a 值相同又可比的两个元素在同一个胞腔里（P9、P10、P11）。\\(z\\) 与 \\(z^{-1}\\) 在同一个双边胞腔里（P14）。陈述已写成 Lean 命题，未证。其中“P4、P9、P10 推出 P11”这一步已经单独证明，见 [14.11](#/item/conj-p11-from-p4-p9-p10)。",
-      "notes": "- **P4**（`KLData.P4`）：\\(z'\\le_{LR}z\\) ⟹ \\(a(z')\\ge a(z)\\)。于是 \\(z'\\sim_{LR}z\\) 时 \\(a(z')=a(z)\\)。\n- **P9**（`KLData.P9`）：\\(z'\\le_Lz\\) 且 \\(a(z')=a(z)\\) ⟹ \\(z'\\sim_Lz\\)。\n- **P10**（`KLData.P10`）：同上，\\(L\\) 换成 \\(R\\)。\n- **P11**（`KLData.P11`）：同上，换成 \\(LR\\)。\n- **P14**（`KLData.P14`）：\\(z\\sim_{LR}z^{-1}\\)。\n\n图像：a 把 \\(W\\) 分层，在预序里越靠下的元素 a 越大。例子 \\(W=\\{1,s\\}\\)：\\(s\\le_L1\\)，\\(a(s)=L(s)>0=a(1)\\)。P9–P11 说同一层里没有严格的上下关系：层内可比就等价。于是 \\(\\{c_w\\mid a(w)\\ge a\\}\\) 张成双边理想 \\(H_{\\ge a}\\)（由 P4），而 \\(H_{\\ge a}/H_{\\ge a+1}\\) 按左胞腔分解成左模的直和（由 P9；Lusztig 在 18.2 的证明里这样用）。\n\nLusztig 的推导：\\(\\tilde P\\) ⟹ P4（14.4）；\\(\\tilde P\\)、P4、P8 ⟹ P9（14.9）；P9 ⟹ P10，对 \\(z^{-1},z'^{-1}\\) 用 P9（14.10）；P4、P9、P10 ⟹ P11（14.11）；P6、P13 ⟹ P14（14.14）。\n\n其中 14.11 已在 Lean 里证明并认证，见 [P4、P9、P10 推出 P11](#/item/conj-p11-from-p4-p9-p10)。\n",
+      "notes": "- **P4**（`KLData.P4`）：\\(z'\\le_{LR}z\\) ⟹ \\(a(z')\\ge a(z)\\)。于是 \\(z'\\sim_{LR}z\\) 时 \\(a(z')=a(z)\\)。\n- **P9**（`KLData.P9`）：\\(z'\\le_Lz\\) 且 \\(a(z')=a(z)\\) ⟹ \\(z'\\sim_Lz\\)。\n- **P10**（`KLData.P10`）：同上，\\(L\\) 换成 \\(R\\)。\n- **P11**（`KLData.P11`）：同上，换成 \\(LR\\)。\n- **P14**（`KLData.P14`）：\\(z\\sim_{LR}z^{-1}\\)。\n\n图像：a 把 \\(W\\) 分层，在预序里越靠下的元素 a 越大。例子 \\(W=\\{1,s\\}\\)：\\(s\\le_L1\\)，\\(a(s)=L(s)>0=a(1)\\)。P9–P11 说同一层里没有严格的上下关系：层内可比就等价。于是对每个整数 \\(n\\)，\\(\\{c_w\\mid a(w)\\ge n\\}\\) 张成双边理想 \\(H_{\\ge n}\\)（由 P4），而 \\(H_{\\ge n}/H_{\\ge n+1}\\) 按左胞腔分解成左模的直和（由 P9；Lusztig 在 18.2 的证明里这样用）。\n\nLusztig 的推导：\\(\\tilde P\\) ⟹ P4（14.4）；\\(\\tilde P\\)、P4、P8 ⟹ P9（14.9）；P9 ⟹ P10，对 \\(z^{-1},z'^{-1}\\) 用 P9（14.10）；P4、P9、P10 ⟹ P11（14.11）；P6、P13 ⟹ P14（14.14）。\n\n其中 14.11 已在 Lean 里证明并认证，见 [P4、P9、P10 推出 P11](#/item/conj-p11-from-p4-p9-p10)。\n",
       "usedBy": [
         "conj-p-statement",
         "conj-p11-from-p4-p9-p10"
@@ -6231,9 +6231,9 @@
         {
           "name": "LusztigBound.KLData.P12",
           "file": "LusztigBound/CellDefs.lean",
-          "line": 241,
+          "line": 242,
           "keyword": "def",
-          "doc": "**P12.** Let `I ⊆ S`. If `y ∈ W_I`, then `a(y)` computed in terms of `W_I` is equal to\n`a(y)` computed in terms of `W`.\n\nThe parabolic subgroup is given here as a second Coxeter system `(W', S')` with an injective\ngroup homomorphism `ι : W' → W` which maps `S'` into `S` (`ι(s'_i) = s_{f(i)}`), and with the\nweight function `L' = L ∘ ι`. Then `ι` identifies `(W', S')` with `(W_I, I)` for `I = f(B')`,\nand every `(W_I, I)` arises in this way. The statement is `a'(y) = a(ι(y))` for `y ∈ W'`, where\n`a'` is the **a**-function of a Hecke algebra `H'` of `(W', S', L')`.",
+          "doc": "**P12.** Let `I ⊆ S`. If `y ∈ W_I`, then `a(y)` computed in terms of `W_I` is equal to\n`a(y)` computed in terms of `W`.\n\nThe parabolic subgroup is given here as a second Coxeter system `(W', S')` with an injective\ngroup homomorphism `ι : W' → W` which maps `S'` into `S` (`S' = {s'_i | i ∈ B'}` and\n`ι(s'_i) = s_{f(i)}` for a map `f : B' → B`), and with the weight function `L' = L ∘ ι`. Then `ι`\nidentifies `(W', S')` with `(W_I, I)` for `I = {s_{f(i)} | i ∈ B'}`, and every `(W_I, I)` arises\nin this way. The statement is `a'(y) = a(ι(y))` for `y ∈ W'`, where\n`a'` is the **a**-function of a Hecke algebra `H'` of `(W', S', L')`.",
           "code": "def P12 : Prop"
         }
       ],
@@ -6247,7 +6247,7 @@
         "a-function"
       ],
       "summary": "设 \\(I\\subseteq S\\)，\\(y\\in W_I\\)。在 \\(W_I\\) 里算出的 \\(a(y)\\) 等于在 \\(W\\) 里算出的 \\(a(y)\\)。陈述已写成 Lean 命题，未证。",
-      "notes": "陈述（`KLData.P12`）。抛物子群在 Lean 里写成第二个 Coxeter 系统 \\((W',S')\\)，加一个单的群同态 \\(\\iota\\colon W'\\to W\\)，它把 \\(S'\\) 映进 \\(S\\)（\\(\\iota(s'_i)=s_{f(i)}\\)），权函数取 \\(L'=L\\circ\\iota\\)。这时 \\(\\iota\\) 把 \\((W',S')\\) 等同于 \\((W_I,I)\\)，\\(I=f(B')\\)，而每个 \\((W_I,I)\\) 都可以这样得到。命题是：对 \\(y\\in W'\\)，\\(a'(y)=a(\\iota(y))\\)，其中 \\(a'\\) 是 \\((W',S',L')\\) 的 Hecke 代数的 a-函数。这样写就不需要先建立“\\(W_I\\) 自己是 Coxeter 系统”。\n\n意义：a-函数是局部的。\\(a_I(y)\\le a(y)\\) 是容易的一边：\\(W_I\\) 的 Hecke 代数是 \\(H\\) 的子代数，\\(W_I\\) 里的 \\(h_{x,y,z}\\) 就是 \\(W\\) 里的。难的是反过来：\\(a(y)\\) 要看所有 \\(x,x'\\in W\\) 的 \\(h_{x,x',y}\\)，而 \\(a_I(y)\\) 只看 \\(x,x'\\in W_I\\)；P12 说多出来的那些不会让次数更高。\n\n与本项目的关系：\\(W_I\\) 有限时 \\(a_I(w_I)=L(w_I)\\)（Lusztig Proposition 13.8）。所以 P12 预言 \\(a(w_I)=L(w_I)\\)，而[已认证的结果](#/item/a-function)是 \\(\\max_za(z)=N_L(W)=\\max_IL(w_I)\\)。\n\nLusztig 的推导：对 \\(W\\) 和 \\(W_I\\) 都有 P3、P4、P8 ⟹ P12（14.12）。\n",
+      "notes": "陈述（`KLData.P12`）。抛物子群在 Lean 里写成第二个 Coxeter 系统 \\((W',S')\\)，加一个单的群同态 \\(\\iota\\colon W'\\to W\\)，它把 \\(S'\\) 映进 \\(S\\)（\\(S'=\\{s'_i\\mid i\\in B'\\}\\)，\\(\\iota(s'_i)=s_{f(i)}\\)，\\(f\\colon B'\\to B\\)），权函数取 \\(L'=L\\circ\\iota\\)。这时 \\(\\iota\\) 把 \\((W',S')\\) 等同于 \\((W_I,I)\\)，\\(I=\\{s_{f(i)}\\mid i\\in B'\\}\\)，而每个 \\((W_I,I)\\) 都可以这样得到。命题是：对 \\(y\\in W'\\)，\\(a'(y)=a(\\iota(y))\\)，其中 \\(a'\\) 是 \\((W',S',L')\\) 的 Hecke 代数的 a-函数。这样写就不需要先建立“\\(W_I\\) 自己是 Coxeter 系统”。\n\n意义：a-函数是局部的。\\(a_I(y)\\le a(y)\\) 是容易的一边：\\(W_I\\) 的 Hecke 代数是 \\(H\\) 的子代数，\\(W_I\\) 里的 \\(h_{x,y,z}\\) 就是 \\(W\\) 里的。难的是反过来：\\(a(y)\\) 要看所有 \\(x,x'\\in W\\) 的 \\(h_{x,x',y}\\)，而 \\(a_I(y)\\) 只看 \\(x,x'\\in W_I\\)；P12 说多出来的那些不会让次数更高。\n\n与本项目的关系：\\(W_I\\) 有限时 \\(a_I(w_I)=L(w_I)\\)（Lusztig Proposition 13.8）。所以 P12 预言 \\(a(w_I)=L(w_I)\\)，而[已认证的结果](#/item/a-function)是 \\(\\max_za(z)=N_L(W)=\\max_IL(w_I)\\)。\n\nLusztig 的推导：对 \\(W\\) 和 \\(W_I\\) 都有 P3、P4、P8 ⟹ P12（14.12）。\n",
       "usedBy": [
         "conj-p-statement"
       ]
@@ -6263,7 +6263,7 @@
         {
           "name": "LusztigBound.KLData.P15",
           "file": "LusztigBound/CellDefs.lean",
-          "line": 275,
+          "line": 278,
           "keyword": "def",
           "doc": "**P15.** Let `v'` be a second indeterminate and let `h'_{x,y,z} ∈ ℤ[v', v'⁻¹]` be obtained\nfrom `h_{x,y,z}` by the substitution `v ↦ v'`. If `x, x', y, w ∈ W` satisfy `a(w) = a(y)`, then\n`∑_{y'} h'_{w,x',y'} h_{x,y',y} = ∑_{y'} h_{x,w,y'} h'_{y',x',y}`.\n\nBoth sides lie in `ℤ[v, v⁻¹, v', v'⁻¹]`, which is a free module over `𝒜 = ℤ[v, v⁻¹]` with basis\nthe powers `v'^m`, `m ∈ ℤ`. The identity is written here as the equality of the coefficients of\n`v'^m` for every `m`: on the left, the coefficient is `∑_{y'} (h_{w,x',y'})_m h_{x,y',y}`, on the\nright it is `∑_{y'} (h_{y',x',y})_m h_{x,w,y'}`, where `(q)_m ∈ ℤ` is the coefficient of `v^m` in\n`q ∈ 𝒜`. The sums are finite: `y'` runs over the support of `h_{w,x',·}`, respectively of\n`h_{x,w,·}`.\n\nFor `v' = v` the identity holds for all `x, x', y, w`: it is the associativity\n`(c_x c_w) c_{x'} = c_x (c_w c_{x'})`. P15 says that, up to terms of larger **a**-value, the left\naction of `H` and the right action of the copy of `H` in the variable `v'` commute (Lusztig\n14.15).",
           "code": "def P15 : Prop"
@@ -6294,7 +6294,7 @@
         {
           "name": "LusztigBound.KLData.Ptilde",
           "file": "LusztigBound/CellDefs.lean",
-          "line": 297,
+          "line": 300,
           "keyword": "def",
           "doc": "**The auxiliary statement `P̃`** (Lusztig 14.3). Let `x, y, z, z' ∈ W` be such that\n`γ_{x,y,z⁻¹} ≠ 0` and `z' ←_L z`. Then there exists `x' ∈ W` such that the coefficient of\n`v^{a(z)}` in `h_{x',y,z'}` is not zero. (In particular `a(z') ≥ a(z)`.)\n\nLusztig shows in 14.4–14.14 that P4–P14 follow from P1, P2, P3 and `P̃`, and he proves `P̃` in the\nsplit case (§15). In the quasisplit case (§16) he proves P1–P15 by comparison with a split case,\nwithout `P̃`.\n\n**`P̃` is not one of the conjectures, and it is false in general.** Let `W` be of type `B₂` with\n`S = {s, t}`, `L(s) = 1`, `L(t) = 2`, and take `x = sts`, `y = z = st`, `z' = tst`. Then\n`h_{sts,st,st} = v² + 2 + v⁻²` and `a(st) = 2`, so `γ_{x,y,z⁻¹} = 1`; and `z' ←_L z` because\n`c_t c_{st} = c_{tst} + (v + v⁻¹) c_t`. But the only non-zero `h_{x',st,tst}` are\n`h_{t,st,tst} = 1` and `h_{ts,st,tst} = v + v⁻¹`, and neither contains `v²`. (P1–P15 do hold for\nthis group, which is a quasisplit case: it is the fixed point group of the diagram automorphism\nof type `A₃`.) The computation is reproduced by `scripts/check_p1_p15_small_groups.py`. So the\ndeduction of P4–P14 from P1, P2, P3 and `P̃` is a tool for the cases where `P̃` holds, not a\ngeneral route.",
           "code": "def Ptilde : Prop"
@@ -6332,7 +6332,7 @@
           "file": "ChallengeCells.lean",
           "line": 85,
           "keyword": "theorem",
-          "doc": "**Lusztig 14.11**: P4, P9 and P10 imply P11. (A first consequence of the definitions; it\nchecks that the directions of `≤_L`, `≤_R`, `≤_LR` and of the inequality in P4 fit together.)",
+          "doc": "**Lusztig 14.11**: P4, P9 and P10 imply P11. This is an implication between unproved\nstatements; it is the simplest step of Lusztig's deductions 14.4–14.14.",
           "code": "theorem LusztigBound.p11_of_p4_p9_p10 {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) (h4 : D.P4) (h9 : D.P9) (h10 : D.P10) :\n    D.P11"
         },
         {
@@ -6369,7 +6369,7 @@
         "cells-preorders"
       ],
       "summary": "若 P4、P9、P10 成立，则 P11 成立。这是一条蕴含关系，已证并通过 comparator；P4、P9、P10 本身没有证明。",
-      "notes": "证明：设 \\(z'\\le_{LR}z\\) 且 \\(a(z')=a(z)\\)。取从 \\(z'\\) 到 \\(z\\) 的链，每一步是 \\(\\leftarrow_L\\) 或 \\(\\leftarrow_R\\)。由 P4，a 沿着链逐步不增；两端相等，所以处处相等。于是每一步都可以用 P9 或 P10，得到这一步的两端 \\(\\sim_L\\) 或 \\(\\sim_R\\)，从而 \\(\\sim_{LR}\\)。\n\n这是 Lusztig 的归约 14.4–14.14 里最简单的一步，也是目前唯一形式化了的一步。它同时检查了 `leL`、`leR`、`leLR` 的方向与 P4 里不等号的方向互相一致。\n",
+      "notes": "证明：设 \\(z'\\le_{LR}z\\) 且 \\(a(z')=a(z)\\)。取从 \\(z'\\) 到 \\(z\\) 的链，每一步是 \\(\\leftarrow_L\\) 或 \\(\\leftarrow_R\\)。由 P4，a 沿着链逐步不增；两端相等，所以处处相等。于是每一步都可以用 P9 或 P10，得到这一步的两端 \\(\\sim_L\\) 或 \\(\\sim_R\\)，从而 \\(\\sim_{LR}\\)。\n\n这是 Lusztig 的归约 14.4–14.14 里最简单的一步，也是目前唯一形式化了的一步。它不能用来检验预序或不等号的方向有没有写反：把 P4 的不等号反过来，这个证明照样成立。方向由[数值检验](#/item/conj-p-statement)里“P4 反向”这个对照来检验。\n",
       "usedBy": []
     },
     {
@@ -6965,9 +6965,9 @@
     }
   ],
   "source": {
-    "commit": "1a61f5babd4e19eae1ad4fd88ac0a04c7d6f0389",
+    "commit": "be966856039551f90db19c74f7b42a30adbb623d",
     "date": "2026-11-17",
     "certifiedTargets": 64,
-    "leanLines": 8118
+    "leanLines": 8121
   }
 }
