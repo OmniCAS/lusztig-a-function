@@ -868,6 +868,30 @@ experiments:
       P1–P15 hold in all cases; the four wrong variants fail on every non-commutative group tested. \(\tilde P\)
       holds in all equal-parameter cases and has counterexamples for \(B_2\), \(G_2\), \(B_3\) with unequal
       parameters; the smallest one (\(B_2\), \(L(s)=1\), \(L(t)=2\)) was checked by hand.
+  extensions-numerics:
+    title: "Where the problem goes next: numerical experiments on the local bound, extremal triples, leading coefficients and P̃"
+    question: >-
+      Do the generalizations and conjectures proposed after the proof of the sharp bound
+      ([Where the problem goes next](#/extensions-guide)) hold on groups where everything can be computed:
+      the local sharp bound \(\deg f_{x,y,z}\le N_L(W_{\mathrm{supp}(x)\cap\mathrm{supp}(y)})\); whether
+      the \(z\) of every \(f_{x,y,z}\) of maximal degree has the form \(x\cdot w_I\cdot y\) (lengths adding);
+      whether the coefficient of \(v^{N_L(W)}\) is always 0 or 1; the local bound for the \(a\)-function; the
+      version of \(\tilde P\) restricted to \(a(z')=a(z)\)?
+    method: >-
+      For finite groups the Hecke algebra code of the P1–P15 test script computes \(f_{x,y,z}\), the
+      Kazhdan–Lusztig basis and \(h_{x,y,z}\) directly; infinite groups are realized as Weyl groups of
+      generalized Cartan matrices (integer matrices), and \(T_xT_y\) is computed for all \(x,y\) up to a given
+      length; in rank 4, \(x,y\) are also drawn at random from \(\Lambda\).
+    scale: >-
+      16 cases of finite groups (\(A_1\times A_1\), \(A_2\), \(A_3\), \(B_2\) with four weight functions,
+      \(G_2\) with three, \(I_2(8)\), \(B_3\) with five); 11 cases of infinite groups of rank 3, exhaustive up to
+      length 6 to 8; five cases of rank 4, exhaustive up to length 6, and four cases with 20,000 random pairs each;
+      each script takes less than half a minute.
+    result: >-
+      The local sharp bound is never violated in the 32 cases. The shape of the extremal triples (Conjecture D1)
+      has no counterexample. In affine \(\tilde A_2\) the leading coefficient can be 2: for
+      \(x=s_0s_1s_0s_2s_0s_1s_0\), \(f_{x,x,x}=2\xi^3+\xi\). \(\tilde P_=\) has 8 counterexamples on \(B_3\)
+      with weight 2 on the generator of the double bond (a computation, not checked by hand) and holds in the other cases.
 archives:
   "数学形式化库关联分析报告（2026-10-15）": "Analysis of links to mathematical formalization libraries (2026-10-15)"
   "数学形式化库检索记录（2026-10-15）": "Search log of mathematical formalization libraries (2026-10-15)"

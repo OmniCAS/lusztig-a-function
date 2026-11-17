@@ -75,6 +75,7 @@ function siteNav() {
       { route: "sharp-guide", href: "#/sharp-guide", label: tr("最优界的证明", "The sharp bound"), hint: tr("Conjecture 13.4 怎样被证明：路线、短论证与形式化", "How Conjecture 13.4 is proved: the route, the short argument, the formalization") },
       { route: "p1-p15-guide", href: "#/p1-p15-guide", label: tr("P1–P15 在说什么", "What P1–P15 say"), hint: tr("Lusztig 的 15 条猜想：三个对象、六组性质、归约与例子", "Lusztig's fifteen conjectures: three objects, six groups, the reduction, examples") },
       { route: "lean-reading", href: "#/lean-reading", label: tr("怎么读 Lean 陈述", "Reading the Lean statements"), hint: tr("给不读 Lean 的数学家：逐项对照主命题", "For mathematicians who do not read Lean: the main statement term by term") },
+      { route: "extensions-guide", href: "#/extensions-guide", label: tr("问题的延伸", "Where the problem goes next"), hint: tr("最优界之后：推广、变成无条件的结论、相关的猜想", "After the sharp bound: generalizations, consequences, related conjectures") },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念", "All concepts, filtered by layer, kind and status") },
@@ -155,7 +156,7 @@ const OVERVIEW_DOCS = {
     get crumb() { return tr("最优界的证明", "The sharp bound"); },
     get title() { return tr("最优界的证明：Conjecture 13.4 是怎样证明的", "The sharp bound: how Conjecture 13.4 is proved"); },
     get subtitle() { return tr("从一个达到最大次数的闭系数出发，经过路径、锥与边界根，压缩到一个有限抛物子群", "From a closed coefficient of maximal degree, through paths, cones and boundary roots, down to a finite parabolic subgroup"); },
-    get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")]]; },
+    get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")], ["extensions-guide", tr("问题的延伸：推广、推论与相关猜想", "Where the problem goes next: generalizations, consequences, related conjectures")]]; },
     concepts: ["sharp-bound-theorem", "closed-coefficient", "fold-paths", "cone-boundary", "boundary-fold-roots", "boundary-simple-roots", "tang-prop-5-5", "parabolic-compression"],
   },
   "p1-p15-guide": {
@@ -163,7 +164,7 @@ const OVERVIEW_DOCS = {
     get crumb() { return tr("P1–P15 在说什么", "What P1–P15 say"); },
     get title() { return tr("P1–P15 在说什么：Lusztig 的 15 条猜想", "What P1–P15 say: Lusztig's fifteen conjectures"); },
     get subtitle() { return tr("a-函数、胞腔与首项系数 γ 之间的 15 条性质：陈述已写成 Lean，没有证明", "Fifteen properties relating the a-function, cells and the leading coefficients γ: stated in Lean, not proved"); },
-    get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["lean-reading", tr("怎么读 Lean 陈述", "How to read the Lean statements")]]; },
+    get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["lean-reading", tr("怎么读 Lean 陈述", "How to read the Lean statements")], ["extensions-guide", tr("问题的延伸：推广、推论与相关猜想", "Where the problem goes next: generalizations, consequences, related conjectures")]]; },
     concepts: ["lusztig-p1-p15", "cells", "a-function", "kl-basis", "kl-structure-constants", "asymptotic-ring-j", "lowest-two-sided-cell", "bar-involution"],
   },
   "lean-reading": {
@@ -173,6 +174,14 @@ const OVERVIEW_DOCS = {
     get subtitle() { return tr("写给不读 Lean 的数学家：一条陈述怎样读成数学，哪些部分需要人来读和信任", "For mathematicians who do not read Lean: how a statement reads as mathematics, and which parts a human has to read and trust"); },
     get other() { return [["sharp-guide", tr("最优界的证明", "The proof of the sharp bound")], ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")]]; },
     concepts: ["lusztig-conjecture-13-4", "hecke-algebra", "structure-constants-f", "weight-function", "coxeter-system", "nlw-candidate", "boundedness-property"],
+  },
+  "extensions-guide": {
+    file: "extensions",
+    get crumb() { return tr("问题的延伸", "Where the problem goes next"); },
+    get title() { return tr("问题的延伸：推广、推论与相关猜想", "Where the problem goes next: generalizations, consequences, related conjectures"); },
+    get subtitle() { return tr("最优界之后：能证明的推广（未形式化）、变成无条件的结论、相关的已有猜想，以及我们提出的猜想", "After the sharp bound: generalizations that can be proved (not formalized), results that are now unconditional, related conjectures, and conjectures of our own"); },
+    get other() { return [["sharp-guide", tr("最优界的证明", "The proof of the sharp bound")], ["p1-p15-guide", tr("P1–P15 在说什么：Lusztig 的 15 条猜想", "What P1–P15 say: Lusztig's fifteen conjectures")]]; },
+    concepts: ["sharp-bound-theorem", "lowest-two-sided-cell", "lusztig-p1-p15", "asymptotic-ring-j", "cone-types", "sandwich-necessary", "intersecting-invariant", "open-directions"],
   },
 };
 
@@ -1666,6 +1675,7 @@ function render() {
     "sharp-guide": () => viewOverviewDoc("sharp-guide"),
     "lean-reading": () => viewOverviewDoc("lean-reading"),
     "p1-p15-guide": () => viewOverviewDoc("p1-p15-guide"),
+    "extensions-guide": () => viewOverviewDoc("extensions-guide"),
     results: () => viewResults(route.params),
     list: () => viewList(route.params),
     c: () => viewConcept(route.arg, route.params),

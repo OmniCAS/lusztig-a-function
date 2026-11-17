@@ -1107,9 +1107,9 @@ concepts:
     layer: L7
     kind: idea
     status: idea
-    summary: "只研究可实现的相交集、建立加权相交不变量、替换 Ramsey 粗界、分类 N'(W) > N(W) 的最小现象。"
-    deps: [chen-hu-main-theorem, example-5-3, lusztig-conjecture-13-4, example-5-3-certificate]
-    sources: ["项目报告 conjectures-and-next-questions.md", "项目报告 lusztig-strong-conjecture.md §8", "项目报告 computational-verification.md §12"]
+    summary: "最优界证明之后：能证明的推广、变成无条件的结论、相关的已有猜想与本项目的猜想（详见“问题的延伸”导读）；另保留更早的改进 Chen–Hu 方法的方向：可实现的相交集、加权相交不变量、替换 Ramsey 粗界、N'(W) > N(W) 的最小现象。"
+    deps: [chen-hu-main-theorem, example-5-3, lusztig-conjecture-13-4, example-5-3-certificate, lowest-two-sided-cell]
+    sources: ["项目报告 11-17-extensions.md（导读“问题的延伸”）", "项目报告 conjectures-and-next-questions.md", "项目报告 lusztig-strong-conjecture.md §8", "项目报告 computational-verification.md §12"]
 
   - id: degree-no-cancellation
     title: "次数不相消"

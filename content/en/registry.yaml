@@ -299,7 +299,7 @@ concepts:
   dominance-antichain-filter:
     summary: By Theorem B.1, a sandwich counterexample needs a term of T_{xw_I}T_{w_Iy} for which N(w_Iy) ∩ N(z) contains a dominance antichain of size ≥ N(W)+1; usable as a necessary-condition filter for the mixed cases.
   open-directions:
-    summary: Study only realizable intersecting sets, build weighted intersection invariants, replace the coarse Ramsey bound, classify the minimal phenomena with N'(W) > N(W).
+    summary: "After the proof of the sharp bound: generalizations that can be proved, results that are now unconditional, related existing conjectures and conjectures of this project (in detail in the guide “Where the problem goes next”); kept from before: improving Chen–Hu's method with realizable intersecting sets, weighted intersection invariants, a replacement for the coarse Ramsey bound, the minimal phenomena with N'(W) > N(W)."
 
 # English versions of the concepts' `sources` entries that contain Chinese (key: the Chinese entry).
 sources:
@@ -331,6 +331,7 @@ sources:
   "项目报告 computational-verification.md": "Project report computational-verification.md"
   "项目报告 computational-verification.md §12": "Project report computational-verification.md §12"
   "项目报告 computational-verification.md §7": "Project report computational-verification.md §7"
+  "项目报告 11-17-extensions.md（导读“问题的延伸”）": "Project report 11-17-extensions.md (the guide “Where the problem goes next”)"
   "项目报告 conjectures-and-next-questions.md": "Project report conjectures-and-next-questions.md"
   "项目报告 example-5.3-finite-state-proof.md": "Project report example-5.3-finite-state-proof.md"
   "项目报告 lusztig-strong-conjecture.md": "Project report lusztig-strong-conjecture.md"

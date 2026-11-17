@@ -1,6 +1,13 @@
 ## Content
 
-This page collects follow-up directions proposed by LeanProver that are **not yet verified**. They are research suggestions, not theorems, and not formal conjectures either. The background: the bound given by [[chen-hu-main-theorem]] is \(N'_L(W)=N'(W)\cdot\max_sL(s)\), whereas [[lusztig-conjecture-13-4]] asks for \(N_L(W)\) (the latter is now proved, by a different method, see [[sharp-bound-theorem|the sharp bound theorem]]; the directions below are about improving Chen–Hu's method itself). Between the two there are two losses of information:
+**After the proof of the sharp bound (November 2026).** [[sharp-bound-theorem|The sharp bound]] is now proved by the Lean formalization of this site, and the focus of the problem moves. The page [Where the problem goes next](#/extensions-guide) collects four kinds of follow-up material, each with its status:
+
+- **Generalizations that can be proved** (proof sketches only, not formalized): the local sharp bound \(\deg f_{x,y,z}\le N_L(W_{\mathrm{supp}(x)\cap\mathrm{supp}(y)})\), arbitrary rank, a multi-parameter form with Newton polytopes;
+- **Results that are now unconditional**: every positively weighted \((W,S,L)\) of finite rank has a [[lowest-two-sided-cell|lowest two-sided cell]] (from the sharp bound and the deductions of Xi and Xie; the deduction itself is not formalized); problem (c) of Lusztig 2020 is now meaningful in all finite ranks;
+- **Related existing conjectures**: P1–P15, Xi's conjectures on the lowest two-sided cell, Lusztig's conjecture that there are only finitely many two-sided cells, Bonnafé's semicontinuity conjecture, conjectures on cone types and automata;
+- **Conjectures and questions of this project**: whether the \(z\) of every \(f_{x,y,z}\) of maximal degree has the form \(x\cdot w_I\cdot y\) (with numerical evidence); the leading coefficient can be 2; a local bound for the \(a\)-function; the version of \(\tilde P\) restricted to equal \(a\)-values also has counterexamples (a computation, not checked by hand).
+
+**Earlier directions: improving Chen–Hu's method (written before the proof of the sharp bound).** What follows collects directions proposed at the time by LeanProver that are **not yet verified**. They are research suggestions, not theorems, and not formal conjectures either. The background: the bound given by [[chen-hu-main-theorem]] is \(N'_L(W)=N'(W)\cdot\max_sL(s)\), whereas [[lusztig-conjecture-13-4]] asks for \(N_L(W)\) (the latter is now proved, by a different method, see [[sharp-bound-theorem|the sharp bound theorem]]; the directions below are about improving Chen–Hu's method itself). Between the two there are two losses of information:
 
 1. “the walls that can really be realized by Hecke deletions” are relaxed to “all pairwise intersecting walls” ([[chen-hu-thm-1-4]] has only the one direction “deletion sequence \(\Rightarrow\) intersecting set”);
 2. the true weight \(L(s_{i_n})\) of each deletion is relaxed to \(\max_sL(s)\).
@@ -35,7 +42,7 @@ Example 5.3 is the common touchstone of all directions: \(N(W)=6\), \(N'(W)\ge7\
 
 ## Role in the problem
 
-These directions mark possible paths from “some bound exists” (Chen–Hu) to “the optimal bound \(N_L(W)\)” (Lusztig); see also [[bound-hierarchy]]. So far none of the directions has produced a new general theorem.
+These directions mark possible paths from “some bound exists” (Chen–Hu) to “the optimal bound \(N_L(W)\)” (Lusztig); see also [[bound-hierarchy]]. None of directions 1–6 has produced a new general theorem; the sharp bound was proved by a different method (Tang's paths and cones).
 
 ## Common pitfalls
 

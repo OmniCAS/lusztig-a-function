@@ -212,4 +212,4 @@ comparator 认证的四条命题是：`conjecture_1_1`（Chen–Hu 的 Conjectur
 
 ## 还没做的
 
-Tang 的预印本未经同行评审；本站的验证是形式化验证，不替代审稿。Tang 对 Lemma 4.5 到 Theorem 5.4 的证明没有形式化（其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述已由短论证证明并认证）。Chen–Hu 的 §5.2–5.3 没有形式化。Lusztig 的猜想 P1–P15 在一般不等参数情形仍然开放。最优界在何种意义上能推广到无限秩，这里没有讨论。
+Tang 的预印本未经同行评审；本站的验证是形式化验证，不替代审稿。Tang 对 Lemma 4.5 到 Theorem 5.4 的证明没有形式化（其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述已由短论证证明并认证）。Chen–Hu 的 §5.2–5.3 没有形式化。Lusztig 的猜想 P1–P15 在一般不等参数情形仍然开放。最优界还能推广到任意秩、局部的形式和多个参数（只有证明思路，没有形式化）；这些推广、由它变成无条件的结论以及相关的猜想，见[问题的延伸](#/extensions-guide)。

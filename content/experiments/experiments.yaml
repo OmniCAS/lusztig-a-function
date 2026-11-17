@@ -1451,3 +1451,40 @@ experiments:
     reproduce: >-
       cd lean &&
       python3 scripts/check_p1_p15_small_groups.py
+
+  - id: extensions-numerics
+    title: "问题的延伸：局部最优界、极值三元组、首项系数与 P̃ 的数值实验"
+    category: hecke-verification
+    period: {start: 2026-11-17, end: 2026-11-17}
+    question: >-
+      最优界证明之后提出的几条推广与猜想（[问题的延伸](#/extensions-guide)）在可以计算的群上是否成立：
+      局部最优界 \(\deg f_{x,y,z}\le N_L(W_{\mathrm{supp}(x)\cap\mathrm{supp}(y)})\)；
+      达到最大次数的 \(f_{x,y,z}\) 中 \(z\) 是否都形如 \(x\cdot w_I\cdot y\)（长度相加）；
+      \(v^{N_L(W)}\) 的系数是否总是 0 或 1；局部的 \(a\)-函数界；\(\tilde P\) 只保留 \(a(z')=a(z)\) 的版本。
+    method: >-
+      有限群用 P1–P15 检验脚本里的 Hecke 代数代码直接计算 \(f_{x,y,z}\)、Kazhdan–Lusztig 基与 \(h_{x,y,z}\)；
+      无限群把 Coxeter 群实现为广义 Cartan 矩阵的 Weyl 群（整数矩阵），对长度不超过给定值的 \(x,y\) 计算 \(T_xT_y\)；
+      秩 4 另从 \(\Lambda\) 中随机抽取 \(x,y\)。
+    scale: >-
+      有限群 16 种情形（\(A_1\times A_1\)、\(A_2\)、\(A_3\)、\(B_2\) 四组权、\(G_2\) 三组权、\(I_2(8)\)、\(B_3\) 五组权）；
+      秩 3 无限群 11 种情形，长度不超过 6 到 8 穷举；秩 4 五种情形，长度不超过 6 穷举，另有四种情形各抽 2 万对；
+      每个脚本不到半分钟。
+    result: >-
+      局部最优界在全部 32 种情形没有违反。极值三元组的形状（猜想 D1）没有反例。
+      仿射 \(\tilde A_2\) 里首项系数可以是 2：\(x=s_0s_1s_0s_2s_0s_1s_0\) 时 \(f_{x,x,x}=2\xi^3+\xi\)。
+      \(\tilde P_=\) 在 \(B_3\)、双键生成元的权为 2 时有 8 个反例（计算结果，没有手算复核），其余情形成立。
+    outcome: evidence
+    code:
+      - site:scripts/experiments/extensions/candidates.py
+      - site:scripts/experiments/extensions/infinite_f.py
+      - site:scripts/experiments/extensions/rank4.py
+      - site:scripts/experiments/extensions/rank4_sample.py
+      - site:scripts/experiments/extensions/peq_detail.py
+      - site:scripts/experiments/extensions/coeff2.py
+    artifacts:
+      - site:scripts/experiments/extensions/output
+    reports: []
+    concepts: [lowest-two-sided-cell, lusztig-p1-p15, structure-constants-f, a-function, sandwich-necessary, nlw-candidate]
+    reproduce: >-
+      cd scripts/experiments/extensions &&
+      for f in candidates infinite_f rank4 rank4_sample peq_detail coeff2; do python3 -B $f.py; done

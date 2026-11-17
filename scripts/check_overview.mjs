@@ -24,6 +24,7 @@ const PAGES = {
   "sharp.md": ["结论与现状", "证明路线", "短论证", "与 Chen–Hu 证明的关系", "论文与形式化"],
   "lean-reading.md": ["主命题", "逐项对照", "通用的读法", "需要人来读和信任的部分"],
   "p1-p15.md": ["现状", "三个对象", "十五条性质", "两个例子", "Lusztig 的归约", "在 Lean 里怎么写"],
+  "extensions.md": ["起点", "能证明的推广", "变成无条件的结论", "相关的已有猜想", "我们提出的猜想与问题", "下一步"],
 };
 // The paper a bare label refers to on each page (default: Chen–Hu v10). On the guide to the sharp
 // bound bare labels are Tang's, and Chen–Hu labels carry "Chen–Hu".
@@ -60,16 +61,17 @@ const V10_EQUATIONS = new Set(["1.1", "1.2", "1.3", "2.1", "3.1", "3.2", "3.3", 
 const EXTERNAL = {
   "Lusztig 2003": { labels: ["lemma 13.3", "lemma 13.5", "conjecture 13.4", "theorem 5.2", "proposition 13.8", "conjecture 14.2",
     "lemma 8.2", "theorem 18.9"],
-    sections: ["3.1", "13.2", "13.4", "13.6", "13.11", "14.1", "15", "15.1", "16", "18.1"] },
+    sections: ["3.1", "13.2", "13.4", "13.6", "13.11", "13.12", "14.1", "14.4", "14.9", "14.13", "15", "15.1", "16", "18.1"] },
   "Lusztig 1985": { labels: ["theorem 7.2", "corollary 7.3"], sections: ["2.1", "7"] },
   "Lusztig 2020": { labels: [], sections: ["2"] },
-  "Xi 2012": { labels: ["theorem 1.5"], sections: ["1.4", "1.8"] },
+  "Xi 2012": { labels: ["theorem 1.5", "corollary 1.6"], sections: ["1.4", "1.8", "4.2"] },
   "Xi 1994": { labels: ["question 1.13"], sections: [] },
   "Xie 2017": { labels: ["theorem 2.1"], sections: [] },
   "Zhou 2013": { labels: [], sections: ["1.2"] },
   "Li–Shi 2019": { labels: ["lemma 2.1"], sections: [] },
   "Hu arXiv:2309.00593": { labels: ["corollary 2.14", "proposition 2.13"], sections: ["1"] },
   "Björner–Brenti 2005": { labels: ["proposition 4.5.5"], sections: [] },
+  "Parkinson–Yau 2022": { labels: ["conjecture 1", "conjecture 2"], sections: [] },
   "Tang 2026": { labels: ["theorem 1.1", "lemma 2.1", "lemma 2.2", "lemma 3.1", "lemma 4.1", "lemma 4.2", "lemma 4.3",
     "lemma 4.4", "lemma 4.5", "proposition 4.6", "proposition 5.1", "lemma 5.2", "lemma 5.3", "theorem 5.4", "proposition 5.5",
     "lemma 6.1", "lemma 6.2", "proposition 6.3", "lemma 6.4", "lemma 6.5", "proposition 6.6", "lemma 6.7"],

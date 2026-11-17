@@ -1,0 +1,16 @@
+x=stsus y=sust z=stu z'=tstu a=3  gamma=1  same-cell(z,z')=True  h_(x,y,z)=1v^3 + 2v^1 + 2v^-1 + 1v^-3  other y works=True
+    h_(x',y,z') nonzero: {}
+x=stsus y=sust z=stsust z'=tstu a=3  gamma=1  same-cell(z,z')=True  h_(x,y,z)=1v^3 + 2v^1 + 2v^-1 + 1v^-3  other y works=True
+    h_(x',y,z') nonzero: {}
+x=stsus y=susts z=stus z'=tstus a=3  gamma=1  same-cell(z,z')=True  h_(x,y,z)=1v^3 + 2v^1 + 2v^-1 + 1v^-3  other y works=True
+    h_(x',y,z') nonzero: {}
+x=stsus y=susts z=stsusts z'=tstus a=3  gamma=1  same-cell(z,z')=True  h_(x,y,z)=1v^3 + 2v^1 + 2v^-1 + 1v^-3  other y works=True
+    h_(x',y,z') nonzero: {}
+x=stust y=tstu z=stu z'=sust a=3  gamma=1  same-cell(z,z')=True  h_(x,y,z)=1v^3 + 1v^1 + 1v^-1 + 1v^-3  other y works=True
+    h_(x',y,z') nonzero: {}
+x=stust y=tstu z=stsust z'=sust a=3  gamma=-1  same-cell(z,z')=True  h_(x,y,z)=-1v^3 + -1v^1 + -1v^-1 + -1v^-3  other y works=True
+    h_(x',y,z') nonzero: {}
+x=stust y=tstus z=stus z'=susts a=3  gamma=1  same-cell(z,z')=True  h_(x,y,z)=1v^3 + 1v^1 + 1v^-1 + 1v^-3  other y works=True
+    h_(x',y,z') nonzero: {}
+x=stust y=tstus z=stsusts z'=susts a=3  gamma=-1  same-cell(z,z')=True  h_(x,y,z)=-1v^3 + -1v^1 + -1v^-1 + -1v^-3  other y works=True
+    h_(x',y,z') nonzero: {}

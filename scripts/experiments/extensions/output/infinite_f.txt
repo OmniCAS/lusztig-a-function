@@ -1,0 +1,33 @@
+affine A2: L=[1, 1, 1], N_L(W)=3, top I=[(0, 1), (0, 2), (1, 2)], |ball(R=8)|=109
+  T1 violations 0; T4 violations 0; triples with deg = N: 1419
+  T2 coefficients of v^N: {1: 1404, 2: 15}; T3 violations 0
+affine C2 = B2~ (1,1,1): L=[1, 1, 1], N_L(W)=4, top I=[(0, 1), (1, 2)], |ball(R=8)|=97
+  T1 violations 0; T4 violations 0; triples with deg = N: 206
+  T2 coefficients of v^N: {1: 206}; T3 violations 0
+affine C2 (2,1,2): L=[2, 1, 2], N_L(W)=6, top I=[(0, 1), (1, 2)], |ball(R=8)|=97
+  T1 violations 0; T4 violations 0; triples with deg = N: 206
+  T2 coefficients of v^N: {1: 206}; T3 violations 0
+affine C2 (1,2,3): L=[1, 2, 3], N_L(W)=10, top I=[(1, 2)], |ball(R=8)|=97
+  T1 violations 0; T4 violations 0; triples with deg = N: 94
+  T2 coefficients of v^N: {1: 94}; T3 violations 0
+affine G2 (1,1,1): L=[1, 1, 1], N_L(W)=6, top I=[(0, 1)], |ball(R=8)|=88
+  T1 violations 0; T4 violations 0; triples with deg = N: 14
+  T2 coefficients of v^N: {1: 14}; T3 violations 0
+affine G2 (2,1,1): L=[2, 1, 1], N_L(W)=9, top I=[(0, 1)], |ball(R=8)|=88
+  T1 violations 0; T4 violations 0; triples with deg = N: 14
+  T2 coefficients of v^N: {1: 14}; T3 violations 0
+hyperbolic (3,3,4): L=[1, 1, 1], N_L(W)=4, top I=[(1, 2)], |ball(R=7)|=132
+  T1 violations 0; T4 violations 0; triples with deg = N: 62
+  T2 coefficients of v^N: {1: 62}; T3 violations 0
+hyperbolic (4,4,4): L=[1, 1, 1], N_L(W)=4, top I=[(0, 1), (0, 2), (1, 2)], |ball(R=7)|=250
+  T1 violations 0; T4 violations 0; triples with deg = N: 276
+  T2 coefficients of v^N: {1: 276}; T3 violations 0
+(2,4,inf) (1,2,1): L=[1, 2, 1], N_L(W)=4, top I=[(0, 2)], |ball(R=7)|=108
+  T1 violations 0; T4 violations 0; triples with deg = N: 40
+  T2 coefficients of v^N: {1: 40}; T3 violations 0
+universal 3 (1,2,3): L=[1, 2, 3], N_L(W)=3, top I=[(2,)], |ball(R=6)|=190
+  T1 violations 0; T4 violations 0; triples with deg = N: 7359
+  T2 coefficients of v^N: {1: 7359}; T3 violations 0
+(3,inf,inf) (1,1,2): L=[1, 1, 2], N_L(W)=3, top I=[(0, 1)], |ball(R=7)|=271
+  T1 violations 0; T4 violations 0; triples with deg = N: 344
+  T2 coefficients of v^N: {1: 344}; T3 violations 0
