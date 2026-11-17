@@ -52,8 +52,8 @@
     },
     {
       "id": "sharp",
-      "title": "Conjecture 1.1 的证明（Tang，进行中）",
-      "summary": "Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）声称证明了 Conjecture 1.1。这里是它的形式化：§2 与 §6 已证，§3–§5（Proposition 5.5）还没有做，所以猜想在 Lean 里还没有被证明。"
+      "title": "Conjecture 1.1 的证明：Lusztig 的最优界",
+      "summary": "Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\\(N_L(W)\\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。"
     },
     {
       "id": "open",
@@ -113,6 +113,7 @@
       "notes": "证明只有三步，对应论文 §1.2：\n\n1. [次数估计](#/item/degree-bound)：\\(f_{x,y,z}\\) 里出现的单项 \\(v^n\\) 都满足 \\(n\\le p\\,L_m\\)，其中 \\(p\\) 是某条从 \\(x\\) 到 \\(z\\) 的[删除路径](#/item/deletion-paths)的停留次数，\\(L_m=\\max_s L(s)\\)。\n2. [Theorem B.1](#/item/thm-b1)：停留 \\(p\\) 次的删除路径给出大小为 \\(p\\) 的 2-spherical 集。\n3. [Theorem 1.5](#/item/thm-1-5-roots)：2-spherical 集的大小有一致上界 \\(K\\)。\n\n于是 \\(N=K\\cdot L_m\\) 是界。Lean 里 \\(N\\) 在 \\(H\\) 之前取定，所以它只依赖 \\((W,S,L)\\)。\n",
       "usedBy": [
         "sharp-reduction",
+        "sharp-bound",
         "a-function"
       ]
     },
@@ -3231,13 +3232,14 @@
       "uses": [
         "def-hecke-basis"
       ],
-      "summary": "\\(N_L(W)=\\max_I L(w_I)\\)，\\(I\\) 取遍使 \\(W_I\\) 有限的子集。猜想：\\(N_L(W)\\) 是界。这里只有陈述（`Conjecture_1_1 : Prop`），猜想本身是开放问题。",
-      "notes": "“最长元”写成谓词 `IsLongest`：在 \\(W_I\\) 中且长度最大。这样定义 \\(N_L(W)\\) 不需要先证最长元唯一。\n\n认证的命题 `nL_isGreatest`：有限秩时 \\(N_L(W)\\) 确实是这些 \\(L(w_I)\\) 中的最大值（集合非空：\\(I=\\varnothing\\) 给出 0；集合有限：\\(S\\) 的子集有限，每个有限的 \\(W_I\\) 只有有限多个元素）。\n\n另外已证：任何界都 \\(\\ge N_L(W)\\)（[下界](#/item/lower-bound)），所以猜想等价于“最小的界等于 \\(N_L(W)\\)”；\\(W\\) 有限时猜想成立（[有限群](#/item/finite-case)）。一般情形见 [Tang 的证明](#/item/sharp-reduction)，还没有完成。仿射、秩 3 等已知情形没有做。\n",
+      "summary": "\\(N_L(W)=\\max_I L(w_I)\\)，\\(I\\) 取遍使 \\(W_I\\) 有限的子集。猜想：\\(N_L(W)\\) 是界。这一条是陈述（`Conjecture_1_1 : Prop`）和 \\(N_L(W)\\) 的定义；猜想的证明见[最优界](#/item/sharp-bound)。",
+      "notes": "“最长元”写成谓词 `IsLongest`：在 \\(W_I\\) 中且长度最大。这样定义 \\(N_L(W)\\) 不需要先证最长元唯一。\n\n认证的命题 `nL_isGreatest`：有限秩时 \\(N_L(W)\\) 确实是这些 \\(L(w_I)\\) 中的最大值（集合非空：\\(I=\\varnothing\\) 给出 0；集合有限：\\(S\\) 的子集有限，每个有限的 \\(W_I\\) 只有有限多个元素）。\n\n任何界都 \\(\\ge N_L(W)\\)（[下界](#/item/lower-bound)），所以猜想等价于“最小的界等于 \\(N_L(W)\\)”。\\(W\\) 有限时是 Lusztig 的 Lemma 13.3（[有限群](#/item/finite-case)）；一般情形已证，见[最优界](#/item/sharp-bound)。\n",
       "usedBy": [
         "section-5-1",
         "parabolic-basics",
         "lower-bound",
         "finite-case",
+        "sharp-bound",
         "section-5-2-3",
         "example-5-3-nw"
       ]
@@ -3791,6 +3793,7 @@
       "usedBy": [
         "lower-bound",
         "sharp-longest",
+        "sharp-parabolic-length",
         "example-5-3-nw"
       ]
     },
@@ -3883,7 +3886,8 @@
       "usedBy": [
         "finite-case",
         "sharp-longest",
-        "sharp-reduction"
+        "sharp-reduction",
+        "sharp-bound"
       ]
     },
     {
@@ -4256,7 +4260,8 @@
       "notes": "唯一性：两个最长元 \\(x,w\\) 都反转 \\(W_I\\) 的全部正根，于是 \\(w^{-1}x\\) 没有反演。\\(f_{w,b,w}\\) 的次数同[下界](#/item/lower-bound)的证明；另外两个由迹的对称性转过去。\n",
       "usedBy": [
         "sharp-demazure",
-        "sharp-compression"
+        "sharp-compression",
+        "sharp-parabolic-length"
       ]
     },
     {
@@ -4465,9 +4470,11 @@
         "thm-1-3",
         "lower-bound"
       ],
-      "summary": "若最小的界 \\(D\\) 满足 Proposition 5.5 的结构结论（`MinimalStructure`），则 \\(N_L(W)\\) 是界，并且是最小的界。结构结论本身（§3–§5）还没有证明，所以这不是 Conjecture 1.1 的证明。",
+      "summary": "若最小的界 \\(D\\) 满足 Proposition 5.5 的结构结论（`MinimalStructure`），则 \\(N_L(W)\\) 是界，并且是最小的界。结构结论本身是 [Proposition 5.5](#/item/sharp-prop-5-5)。",
       "notes": "\\(D\\) 存在是 Chen–Hu 的 Theorem 1.3。\\(D\\) 被某个 \\(f_{x,y,z}\\) 取到（否则 \\(D-1\\) 也是界）；取 \\(T_{x^{-1}}(T_xT_y)=(T_{x^{-1}}T_x)T_y\\) 中 \\(T_y\\) 的系数，得 \\(\\sum_zf_{x,y,z}^2=\\sum_af_{x^{-1},x,a}f_{a,y,y}\\)，左边次数 \\(2D\\)，所以某个 \\(f_{a,y,y}\\) 的次数是 \\(D\\)（Tang Lemma 2.2）。取最短的这样的 \\(y\\)，由结构结论和[抛物压缩](#/item/sharp-compression)得 \\(D\\le L(w_J)\\le N_L(W)\\)。\n",
-      "usedBy": []
+      "usedBy": [
+        "sharp-bound"
+      ]
     },
     {
       "id": "sharp-cone",
@@ -4555,7 +4562,9 @@
       "notes": "长度公式对 \\(c\\) 的约化字归纳，每步用“\\(\\beta\\) 是 \\(w\\) 的反演当且仅当点 \\(w^{-1}C\\) 在 \\(H_\\beta\\) 的负侧”。\n\n边界按论文的定义：\\(\\gamma\\) 是正根，存在 \\(c\\notin C\\)、\\(cs\\in C\\) 使 \\(r_\\gamma=csc^{-1}\\)。Lemma 3.1(i)：这时 \\(w\\,cs\\) 与 \\(w\\,c\\) 只差反演 \\(w\\gamma\\) 的那一步，由此得到 \\(\\gamma\\in N(w)\\) 和 \\(\\ell(wr_\\gamma)=\\ell(w)-1\\)。(3.4) 的证明沿 \\(c\\) 的约化字找第一次离开锥的位置。\n",
       "usedBy": [
         "sharp-maximal",
-        "sharp-prop-5-5"
+        "sharp-fold-roots",
+        "sharp-parabolic-length",
+        "sharp-simple"
       ]
     },
     {
@@ -4700,17 +4709,215 @@
       "summary": "计算 \\(T_aT_y\\)（\\(a=s_m\\cdots s_1\\) 约化）：从 \\(y\\) 出发依次左乘 \\(s_1,\\dots,s_m\\)，每步或者穿越（状态 \\(w\\mapsto sw\\)），或者在 \\(sw<w\\) 时折叠（状态不变，贡献 \\(\\xi_s\\)）。\\(T_z\\) 的系数的次数等于从 \\(y\\) 到 \\(z\\) 的路径的最大折叠权。折叠权为 \\(D\\) 的路径的每个状态与起点有相同的延拓锥。",
       "notes": "路径是步骤 \\((s,\\text{是否折叠})\\) 的表。两个方向分开证：一条折叠权为 \\(n\\) 的路径给出次数 \\(\\ge n\\) 的项（首项不相消）；系数的次数为 \\(n\\) 时有一条折叠权恰为 \\(n\\) 的路径（对字归纳，每步看首项来自哪一支）。\n\n把路径在任一位置切开，前后两段的次数之和是 \\(D\\)，于是[Lemma 4.2](#/item/sharp-maximal)给出中间状态的锥。`IsLPath.mul_right`：若每次折叠 \\((w,s)\\) 都有 \\(swc<wc\\)，把所有状态右乘 \\(c\\) 仍是路径；这是 Lemma 4.4 要用的变换。\n",
       "usedBy": [
+        "sharp-fold-roots"
+      ]
+    },
+    {
+      "id": "sharp-fold-roots",
+      "title": "折叠根：Lemma 4.3、Lemma 4.4",
+      "paper": "Tang, Lemma 4.3、Lemma 4.4",
+      "group": "sharp",
+      "kind": "lemma",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.HeckeBasis.exists_fold_of_mem_boundary",
+          "file": "LusztigBound/Sharp/FoldRoots.lean",
+          "line": 128,
+          "keyword": "theorem",
+          "doc": "**Lemma 4.4.** Let `D` be a bound and let `f_{a,y,y}` have degree `D`, with `y` of minimal\nlength. Then every boundary root `γ` of `C(y)` is a fold root of a path of fold weight `D` from\n`y` to `y`: there are `w` with `C(w) = C(y)` and `s ∈ S` with `w γ = -α_s`.\n\nOtherwise multiply every state of the path on the right by `r_γ`: by Lemma 4.3 every fold\nsurvives, so `f_{a, y r_γ, y r_γ}` has degree `D`, while `ℓ(y r_γ) = ℓ(y) - 1`.",
+          "code": "theorem exists_fold_of_mem_boundary {D : ℕ} (hD : hb.IsBound D) {a y : W}\n    (htop : Top (hb.structConst a y y) D)\n    (hmin : ∀ a' y' : W, Top (hb.structConst a' y' y') D → cs.length y ≤ cs.length y')\n    {γ : B →₀ ℝ} (hγ : γ ∈ boundary cs (cone cs y)) :\n    ∃ (w : W) (s : B), cone cs w = cone cs y ∧ rho cs w γ = -simpleRoot s"
+        },
+        {
+          "name": "LusztigBound.nonneg_refl_foldRoot",
+          "file": "LusztigBound/Sharp/FoldRoots.lean",
+          "line": 52,
+          "keyword": "theorem",
+          "doc": "**Lemma 4.3.** Let `γ` be a boundary root of `C(w)`, and let `η = -w⁻¹ α_s` be the fold root\nat a left descent `s` of `w`. If `η ≠ γ`, then `r_γ η` is a positive root.",
+          "code": "theorem nonneg_refl_foldRoot {w : W} {s : B} {γ : B →₀ ℝ}\n    (hγ : γ ∈ boundary cs (cone cs w)) (hs : cs.IsLeftDescent w s)\n    (hne : -(rho cs w⁻¹ (simpleRoot s)) ≠ γ) :\n    Nonneg (refl M γ (-(rho cs w⁻¹ (simpleRoot s))))"
+        },
+        {
+          "name": "LusztigBound.nonneg_rho_of_add_eq_smul",
+          "file": "LusztigBound/Sharp/FoldRoots.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "The complement of an inversion set is closed under positive combinations: if `u β₁` and\n`u β₂` are nonnegative and `β₁ + β₂ = c γ` with `c > 0`, then `u γ` is nonnegative.",
+          "code": "theorem nonneg_rho_of_add_eq_smul {u : W} {β₁ β₂ γ : B →₀ ℝ} {c : ℝ} (hc : 0 < c)\n    (h : β₁ + β₂ = c • γ) (h₁ : Nonneg (rho cs u β₁)) (h₂ : Nonneg (rho cs u β₂)) :\n    Nonneg (rho cs u γ)"
+        },
+        {
+          "name": "LusztigBound.nonneg_rho_of_not_isInversion",
+          "file": "LusztigBound/Sharp/FoldRoots.lean",
+          "line": 27,
+          "keyword": "theorem",
+          "doc": "A positive root which is not an inversion of `u` is mapped by `u` to a positive root.",
+          "code": "theorem nonneg_rho_of_not_isInversion {u : W} {β : B →₀ ℝ} (hβ : IsPosRoot cs β)\n    (h : ¬IsInversion cs u β) : Nonneg (rho cs u β)"
+        }
+      ],
+      "concepts": [
+        "cone-types",
+        "inversion-set",
+        "reflections"
+      ],
+      "uses": [
+        "sharp-paths",
+        "sharp-cone"
+      ],
+      "summary": "在状态 \\(w\\)、字母 \\(s\\) 处折叠（\\(sw<w\\)）的折叠根是 \\(\\eta=-w^{-1}\\alpha_s\\in N(w)\\)。Lemma 4.3：\\(\\gamma\\in\\partial C(w)\\)、\\(\\eta\\ne\\gamma\\) 时 \\(r_\\gamma\\eta\\) 是正根。Lemma 4.4：设 \\(D\\) 是界，\\(f_{a,y,y}\\) 的次数为 \\(D\\)，\\(y\\) 是这样的元素里最短的；则 \\(C(y)\\) 的每个边界根都是某条折叠权为 \\(D\\) 的路径的折叠根，即形如 \\(-w^{-1}\\alpha_s\\)，\\(C(w)=C(y)\\)。",
+      "notes": "Lemma 4.3：设 \\(\\delta=-r_\\gamma\\eta\\) 是正根，则 \\(\\eta+\\delta=2(\\gamma,\\eta)\\gamma\\)，系数为正。\\(N(sw)=N(w)\\setminus\\{\\eta\\}\\) 与 \\(\\mathrm{Inv}(c_\\gamma)\\) 都含 \\(\\gamma\\) 而不含 \\(\\eta\\)（\\(c_\\gamma\\) 是 [Lemma 3.1](#/item/sharp-cone) 的见证）；反演集的补对正组合封闭，所以 \\(\\delta\\) 在这两个集合里，于是 \\(\\delta\\in N(w)\\cap\\mathrm{Inv}(c_\\gamma)=\\{\\gamma\\}\\)，推出 \\(\\eta=\\gamma\\)。\n\nLemma 4.4：若 \\(\\gamma\\) 不是折叠根，把[路径](#/item/sharp-paths)的每个状态右乘 \\(r_\\gamma\\)。由 Lemma 4.3 每次折叠仍是折叠，所以 \\(f_{a,yr_\\gamma,yr_\\gamma}\\) 的次数也是 \\(D\\)，而 \\(\\ell(yr_\\gamma)=\\ell(y)-1\\)，与 \\(y\\) 最短矛盾。\n",
+      "usedBy": [
+        "sharp-simple",
+        "sharp-prop-5-5"
+      ]
+    },
+    {
+      "id": "sharp-parabolic-length",
+      "title": "抛物子群：最短陪集代表、最长元的长度公式、opposition",
+      "paper": "经典（Humphreys §1.10；Björner–Brenti §2.4）",
+      "group": "sharp",
+      "kind": "lemma",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.IsLongest.exists_rho_simpleRoot",
+          "file": "LusztigBound/Sharp/ParabolicLength.lean",
+          "line": 138,
+          "keyword": "theorem",
+          "doc": "**Opposition.** The longest element of `W_I` maps each simple root `α_i`, `i ∈ I`, to\n`-α_j` for some `j ∈ I`: the element `w_I s_i w_I` has length `1`.",
+          "code": "theorem IsLongest.exists_rho_simpleRoot {I : Set B} {wI : W} (hw : IsLongest cs I wI) {i : B}\n    (hi : i ∈ I) : ∃ j ∈ I, rho cs wI (simpleRoot i) = -simpleRoot j"
+        },
+        {
+          "name": "LusztigBound.IsLongest.length_mul",
+          "file": "LusztigBound/Sharp/ParabolicLength.lean",
+          "line": 113,
+          "keyword": "theorem",
+          "doc": "`ℓ(w_I k) = ℓ(w_I) - ℓ(k)` for `k ∈ W_I`.",
+          "code": "theorem IsLongest.length_mul {I : Set B} {wI k : W} (hw : IsLongest cs I wI)\n    (hk : k ∈ parabolic cs I) : cs.length (wI * k) + cs.length k = cs.length wI"
+        },
+        {
+          "name": "LusztigBound.IsLongest.length_mul'",
+          "file": "LusztigBound/Sharp/ParabolicLength.lean",
+          "line": 129,
+          "keyword": "theorem",
+          "doc": "`ℓ(k w_I) = ℓ(w_I) - ℓ(k)` for `k ∈ W_I`.",
+          "code": "theorem IsLongest.length_mul' {I : Set B} {wI k : W} (hw : IsLongest cs I wI)\n    (hk : k ∈ parabolic cs I) : cs.length (k * wI) + cs.length k = cs.length wI"
+        },
+        {
+          "name": "LusztigBound.length_mul_of_forall_not_isRightDescent",
+          "file": "LusztigBound/Sharp/ParabolicLength.lean",
+          "line": 75,
+          "keyword": "theorem",
+          "doc": "If no `s ∈ I` is a right descent of `q`, then `ℓ(q k) = ℓ(q) + ℓ(k)` for all `k ∈ W_I`:\n`q` is the minimal representative of the coset `q W_I`.",
+          "code": "theorem length_mul_of_forall_not_isRightDescent {I : Set B} {q : W}\n    (hq : ∀ i ∈ I, ¬cs.IsRightDescent q i) {k : W} (hk : k ∈ parabolic cs I) :\n    cs.length (q * k) = cs.length q + cs.length k"
+        },
+        {
+          "name": "LusztigBound.not_isRightDescent_mul_longest",
+          "file": "LusztigBound/Sharp/ParabolicLength.lean",
+          "line": 88,
+          "keyword": "theorem",
+          "doc": "If every `s ∈ I` is a right descent of `x` and `w_I` is the longest element of `W_I`, then\n`x w_I` has no right descent in `I`.",
+          "code": "theorem not_isRightDescent_mul_longest {I : Set B} {x wI : W}\n    (hd : ∀ i ∈ I, cs.IsRightDescent x i) (hw : IsLongest cs I wI) {i : B} (hi : i ∈ I) :\n    ¬cs.IsRightDescent (x * wI) i"
+        },
+        {
+          "name": "LusztigBound.finite_parabolic_of_forall_isRightDescent",
+          "file": "LusztigBound/Sharp/ParabolicLength.lean",
+          "line": 49,
+          "keyword": "theorem",
+          "doc": "If every `s ∈ I` is a right descent of `x`, then `W_I` is finite (for `S` finite). In\nparticular the right descent set of an element is spherical.",
+          "code": "theorem finite_parabolic_of_forall_isRightDescent [Finite B] {I : Set B} {x : W}\n    (hd : ∀ i ∈ I, cs.IsRightDescent x i) : (parabolic cs I : Set W).Finite"
+        },
+        {
+          "name": "LusztigBound.eq_simpleRoot_of_rho_eq_simpleRoot",
+          "file": "LusztigBound/Sharp/ParabolicLength.lean",
+          "line": 176,
+          "keyword": "theorem",
+          "doc": "Let `q` have no right descent in `I`, and let `δ` be a positive root of `W_I` such that\n`q δ` is a simple root. Then `δ` is a simple root `α_i`, `i ∈ I`.\n\nWrite `δ = ∑_{i ∈ I} c_i α_i` with `c_i ≥ 0`. The vectors `q α_i` are nonnegative, so each\n`q α_i` with `c_i > 0` is a multiple of the simple root `q δ`, hence equal to it.",
+          "code": "theorem eq_simpleRoot_of_rho_eq_simpleRoot {I : Set B} {q : W}\n    (hq : ∀ i ∈ I, ¬cs.IsRightDescent q i) {δ : B →₀ ℝ} (hδI : δ ∈ parabolicRoots cs I)\n    (hδ : IsPosRoot cs δ) {t : B} (h : rho cs q δ = simpleRoot t) :\n    ∃ i ∈ I, δ = simpleRoot i"
+        }
+      ],
+      "concepts": [
+        "parabolic-subgroup",
+        "coset-representatives",
+        "spherical-subset",
+        "descent-set"
+      ],
+      "uses": [
+        "parabolic-basics",
+        "sharp-longest",
+        "sharp-cone"
+      ],
+      "summary": "若 \\(I\\) 的元素都是 \\(x\\) 的右下降，则 \\(W_I\\) 有限，且 \\(xw_I\\) 没有 \\(I\\) 中的右下降。没有 \\(I\\) 中右下降的 \\(q\\) 把 \\(W_I\\) 的正根映到正根，并且 \\(\\ell(qk)=\\ell(q)+\\ell(k)\\)（\\(k\\in W_I\\)）。\\(\\ell(w_Ik)=\\ell(kw_I)=\\ell(w_I)-\\ell(k)\\)。\\(w_I\\alpha_i=-\\alpha_j\\)，\\(j\\in I\\)。若这样的 \\(q\\) 把 \\(W_I\\) 的正根 \\(\\delta\\) 映到单根，则 \\(\\delta\\) 是单根。",
+      "notes": "长度公式都从 \\(\\ell(wc)+2|N(w)\\cap\\mathrm{Inv}(c)|=\\ell(w)+\\ell(c)\\)（[延拓锥](#/item/sharp-cone)）读出：\\(N(w_I)\\) 包含 \\(W_I\\) 的全部正根。opposition：\\(\\ell(w_Is_iw_I)=1\\)，所以它是单反射 \\(s_j\\)，而它是正根 \\(-w_I\\alpha_i\\) 的反射。\n\n最后一条：写 \\(\\delta=\\sum_{i\\in I}c_i\\alpha_i\\)，\\(c_i\\ge0\\)。各 \\(q\\alpha_i\\) 非负，它们的非负组合是单根 \\(\\alpha_t\\)，所以 \\(c_i>0\\) 的 \\(q\\alpha_i\\) 只有第 \\(t\\) 个坐标，是根，故等于 \\(\\alpha_t=q\\delta\\)。\n",
+      "usedBy": [
+        "sharp-simple",
+        "sharp-prop-5-5"
+      ]
+    },
+    {
+      "id": "sharp-simple",
+      "title": "边界根都是单根（代替 Tang 的 Proposition 4.6–Theorem 5.4）",
+      "paper": "代替 Tang, Lemma 4.5、Proposition 4.6、Proposition 5.1、Lemma 5.2、Lemma 5.3、Theorem 5.4",
+      "group": "sharp",
+      "kind": "theorem",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.simple_of_mem_boundary",
+          "file": "LusztigBound/Sharp/Simple.lean",
+          "line": 181,
+          "keyword": "theorem",
+          "doc": "Let `C = C(y)`, and suppose that every boundary root `η ∈ ∂C` has the form `-w⁻¹ α_s` with\n`C(w) = C`. Then every boundary root of `C` is a simple root.",
+          "code": "theorem simple_of_mem_boundary [Finite B] {y : W}\n    (hfold : ∀ γ ∈ boundary cs (cone cs y), ∃ (w : W) (s : B),\n      cone cs w = cone cs y ∧ rho cs w γ = -simpleRoot s)\n    {γ : B →₀ ℝ} (hγ : γ ∈ boundary cs (cone cs y)) : ∃ i, γ = simpleRoot i"
+        },
+        {
+          "name": "LusztigBound.simple_of_rho_mem_boundary_aux",
+          "file": "LusztigBound/Sharp/Simple.lean",
+          "line": 41,
+          "keyword": "theorem",
+          "doc": "The induction on `ℓ(d)`: if `d ∈ C(y)` and `d α_j` is a boundary root, then `d α_j` is a\nsimple root.",
+          "code": "theorem simple_of_rho_mem_boundary_aux [Finite B] {y : W}\n    (hfold : ∀ γ ∈ boundary cs (cone cs y), ∃ (w : W) (s : B),\n      cone cs w = cone cs y ∧ rho cs w γ = -simpleRoot s) :\n    ∀ (n : ℕ) (d : W), cs.length d = n → d ∈ cone cs y → ∀ j : B,\n      rho cs d (simpleRoot j) ∈ boundary cs (cone cs y) →\n      ∃ i, rho cs d (simpleRoot j) = simpleRoot i"
+        }
+      ],
+      "concepts": [
+        "cone-types",
+        "parabolic-subgroup",
+        "coset-representatives"
+      ],
+      "uses": [
+        "sharp-fold-roots",
+        "sharp-parabolic-length",
+        "sharp-cone"
+      ],
+      "summary": "设 \\(C=C(y)\\)，并且每个边界根 \\(\\eta\\in\\partial C\\) 都形如 \\(-w^{-1}\\alpha_s\\)，\\(C(w)=C\\)（[Lemma 4.4](#/item/sharp-fold-roots) 对论文里的 \\(y\\) 给出这一点）。则 \\(\\partial C\\) 的每个元素都是单根。",
+      "notes": "论文的路线：\\(\\partial C\\) 是一个有限反射子群的单根系（Proposition 4.6，用 Dyer 的反射子群理论）；\\(\\partial C=d\\Pi_J\\)（Proposition 5.1，用“有限子群含于有限抛物子群的共轭”）；再由 Lemma 5.2、5.3（Bruhat 子字性质、弱序中的并）和 Theorem 5.4 得 \\(\\partial C=\\Pi_K\\)。这里用一个直接的归纳，只用 [Lemma 3.1](#/item/sharp-cone)、Lemma 4.4 和[有限抛物子群的标准事实](#/item/sharp-parabolic-length)。\n\n边界根可写成 \\(\\gamma=d\\alpha_j\\)，\\(d\\in C\\)（边界定义里的那一对）。对 \\(\\ell(d)\\) 归纳。若 \\(d\\ne e\\)，取 \\(d\\) 的右下降 \\(t\\)，令 \\(J=\\{i\\mid d\\alpha_i\\in\\partial C\\}\\)，\\(I=J\\cup\\{t\\}\\)。\n\n- 对每个 \\(C(w)=C\\) 的 \\(w\\)，\\(wd\\) 以 \\(I\\) 的元素为右下降（\\(d\\in C(w)\\)，且 \\(\\partial C\\subseteq N(w)\\)）。所以 \\(W_I\\) 有限，\\(wd=qw_I\\)，\\(q\\) 是 \\(qW_I\\) 的最短代表。令 \\(u=w_Iw_J\\)。\n- 对每个 \\(\\eta\\in\\partial C\\)，\\(u\\,d^{-1}\\eta\\) 是正根。否则 \\(\\beta=d^{-1}\\eta\\) 是 \\(W_I\\) 的正根；取 \\(w\\) 使 \\(C(w)=C\\)、\\(w\\eta=-\\alpha_{t'}\\)，写 \\(wd=qw_I\\)，则 \\(q\\) 把 \\(W_I\\) 的正根 \\(-w_I\\beta\\) 映到单根 \\(\\alpha_{t'}\\)，所以 \\(-w_I\\beta\\) 是单根，由 opposition \\(\\beta\\) 是单根 \\(\\alpha_{i}\\)，于是 \\(i\\in J\\)，而 \\(u\\alpha_i\\) 是正的。\n- 因此由 (3.4)，\\(c=du^{-1}\\in C\\)，\\(\\ell(yc)=\\ell(y)+\\ell(c)\\)。又 \\(yc=(ydw_I)(w_Iw_Jw_I)\\)，算出 \\(\\ell(c)=\\ell(d)-(\\ell(w_I)-\\ell(w_J))<\\ell(d)\\)。\n- \\(\\gamma=c\\,(u\\alpha_j)\\)，\\(u\\alpha_j\\) 是单根（两次 opposition）。对 \\(c\\) 用归纳假设。\n",
+      "usedBy": [
         "sharp-prop-5-5"
       ]
     },
     {
       "id": "sharp-prop-5-5",
-      "title": "Proposition 5.5：最短的 y 形如 u·w_J（未形式化）",
-      "paper": "Tang, §3–§5",
+      "title": "Proposition 5.5：最短的 y 形如 u·w_J",
+      "paper": "Tang, Proposition 5.5",
       "group": "sharp",
       "kind": "theorem",
-      "status": "planned",
-      "lean": [],
+      "status": "proved",
+      "lean": [
+        {
+          "name": "LusztigBound.HeckeBasis.minimalStructure",
+          "file": "LusztigBound/Sharp/Main.lean",
+          "line": 37,
+          "keyword": "theorem",
+          "doc": "**Proposition 5.5.** Let `D` be a bound and let `f_{a,y,y}` have degree `D`, with `y` of\nminimal length among the elements with this property. Then `y = u w_J` for a finite standard\nparabolic subgroup `W_J` with longest element `w_J`, where `u` is the minimal representative of\n`u W_J` and `ℓ(u w_J u⁻¹) = 2 ℓ(u) + ℓ(w_J)`.",
+          "code": "theorem minimalStructure [Finite B] {D : ℕ} (hD : hb.IsBound D) : hb.MinimalStructure D"
+        },
+        {
+          "name": "LusztigBound.exists_parabolic_factorization",
+          "file": "LusztigBound/Sharp/Simple.lean",
+          "line": 201,
+          "keyword": "theorem",
+          "doc": "**Proposition 5.5** (the Coxeter group part). If every boundary root of `C(y)` is simple,\nthen `y = u w_J`, where `J` is the right descent set of `y`, `W_J` is finite with longest\nelement `w_J`, `u` is the minimal representative of `y W_J`, and\n`ℓ(u w_J u⁻¹) = 2 ℓ(u) + ℓ(w_J)`.",
+          "code": "theorem exists_parabolic_factorization [Finite B] {y : W}\n    (hsimple : ∀ γ ∈ boundary cs (cone cs y), ∃ i, γ = simpleRoot i) :\n    ∃ (J : Set B) (u w : W), (parabolic cs J : Set W).Finite ∧ IsLongest cs J w ∧\n      (∀ k ∈ parabolic cs J, cs.length (u * k) = cs.length u + cs.length k) ∧\n      y = u * w ∧ cs.length (u * w * u⁻¹) = 2 * cs.length u + cs.length w"
+        }
+      ],
       "concepts": [
         "cone-types",
         "coset-representatives",
@@ -4718,11 +4925,110 @@
         "lusztig-conjecture-13-4"
       ],
       "uses": [
-        "sharp-paths",
-        "sharp-cone"
+        "sharp-simple",
+        "sharp-fold-roots",
+        "sharp-parabolic-length"
       ],
-      "summary": "论证的几何一半里还没有写成 Lean 的部分：锥的每个边界根都出现在折叠处；边界根生成有限反射子群，落在一个有限抛物子群的共轭里；两条公共后缀引理给出 \\(y=uw_J\\)。",
-      "notes": "已证的部分见[延拓锥与边界](#/item/sharp-cone)、[Lemma 4.1、4.2](#/item/sharp-maximal)、[路径](#/item/sharp-paths)。剩下：Lemma 4.3–4.5；Proposition 4.6（论文引 Dyer 的反射子群判据）；Proposition 5.1（有限子群含于有限抛物子群的共轭）；Lemma 5.2、5.3（Bruhat 子字性质、弱序中的并）；Theorem 5.4；Proposition 5.5。\n",
+      "summary": "设 \\(D\\) 是界，\\(f_{a,y,y}\\) 的次数为 \\(D\\)，\\(y\\) 是这样的元素里最短的。则 \\(y=uw_J\\)：\\(J\\) 是 \\(y\\) 的右下降集，\\(W_J\\) 有限，\\(u\\) 是 \\(yW_J\\) 的最短代表，并且 \\(\\ell(uw_Ju^{-1})=2\\ell(u)+\\ell(w_J)\\)。",
+      "notes": "由[边界根都是单根](#/item/sharp-simple)，\\(\\partial C(y)=\\{\\alpha_i\\mid i\\in J\\}\\)。\\(u=yw_J\\) 没有 \\(J\\) 中的右下降，所以 \\(u\\) 不反转任何边界根，由 (3.4) 得 \\(u^{-1}\\in C(y)\\)，即 \\(\\ell(yu^{-1})=\\ell(y)+\\ell(u)\\)；而 \\(yu^{-1}=uw_Ju^{-1}\\)，\\(\\ell(y)=\\ell(u)+\\ell(w_J)\\)。\n",
+      "usedBy": [
+        "sharp-bound"
+      ]
+    },
+    {
+      "id": "sharp-bound",
+      "title": "Conjecture 1.1 成立：N_L(W) 是界，而且是最小的界",
+      "paper": "Conjecture 1.1；Tang, Theorem 1.1",
+      "group": "sharp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.conjecture_1_1",
+        "LusztigBound.sharp_bound",
+        "LusztigBound.sharp_bound_attained",
+        "LusztigBound.sharp_bound_isLeast"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.conjecture_1_1",
+          "file": "ChallengeSharp.lean",
+          "line": 34,
+          "keyword": "theorem",
+          "doc": "**Conjecture 1.1** (Lusztig, Conjecture 13.4; Tang, Theorem 1.1). For any positively\nweighted Coxeter group `(W, S, L)` of finite rank, the number `N_L(W)` is a bound: for every\nHecke algebra `H` of `(W, S, L)` with standard basis `T_w`, the structure constants `f_{x,y,z}`\ndefined by `T_x T_y = ∑_z f_{x,y,z} T_z` satisfy `v^{-N_L(W)} f_{x,y,z} ∈ ℤ[v⁻¹]`.",
+          "code": "theorem LusztigBound.conjecture_1_1 {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    [Finite B] (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) :\n    LusztigBound.Conjecture_1_1.{u, v, w} cs L"
+        },
+        {
+          "name": "LusztigBound.sharp_bound",
+          "file": "ChallengeSharp.lean",
+          "line": 41,
+          "keyword": "theorem",
+          "doc": "**Conjecture 1.1, written out.** If `v^n` occurs in a structure constant `f_{x,y,z}` of a\nHecke algebra of `(W, S, L)`, then `n ≤ N_L(W)`.",
+          "code": "theorem LusztigBound.sharp_bound {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    [Finite B] (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w)\n    [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) {x y z : W} {n : ℤ}\n    (h : (hb.structConst x y z).coeff n ≠ 0) : n ≤ (LusztigBound.nL cs L : ℤ)"
+        },
+        {
+          "name": "LusztigBound.sharp_bound_attained",
+          "file": "ChallengeSharp.lean",
+          "line": 49,
+          "keyword": "theorem",
+          "doc": "**The bound is attained.** Some structure constant `f_{x,x,x}` has the term `v^{N_L(W)}`,\nwith coefficient `1`.",
+          "code": "theorem LusztigBound.sharp_bound_attained {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)\n    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) :\n    ∃ x : W, (hb.structConst x x x).coeff (LusztigBound.nL cs L : ℤ) = 1"
+        },
+        {
+          "name": "LusztigBound.sharp_bound_isLeast",
+          "file": "ChallengeSharp.lean",
+          "line": 58,
+          "keyword": "theorem",
+          "doc": "**Lusztig's sharp bound** (Tang, Theorem 1.1): `max deg f_{x,y,z} = N_L(W)`. The number\n`N_L(W)` is the least bound for `(W, S, L)`.",
+          "code": "theorem LusztigBound.sharp_bound_isLeast {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)\n    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) :\n    IsLeast {N : ℕ | hb.IsBound N} (LusztigBound.nL cs L)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.isLeast_nL",
+          "file": "LusztigBound/Sharp/Main.lean",
+          "line": 45,
+          "keyword": "theorem",
+          "doc": "**Lusztig's sharp bound** (Tang, Theorem 1.1): `max deg f_{x,y,z} = N_L(W)`. The number\n`N_L(W)` is a bound, and it is the least bound.",
+          "code": "theorem isLeast_nL [Finite B] : IsLeast {N | hb.IsBound N} (nL cs L)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.isBound_nL",
+          "file": "LusztigBound/Sharp/Main.lean",
+          "line": 49,
+          "keyword": "theorem",
+          "doc": "`N_L(W)` is a bound.",
+          "code": "theorem isBound_nL [Finite B] : hb.IsBound (nL cs L)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.exists_coeff_nL_eq_one",
+          "file": "LusztigBound/Sharp/Main.lean",
+          "line": 54,
+          "keyword": "theorem",
+          "doc": "The bound `N_L(W)` is attained: for a suitable longest element `x = w_I`, the coefficient of\n`v^{N_L(W)}` in `f_{x,x,x}` is `1`.",
+          "code": "theorem exists_coeff_nL_eq_one [Finite B] :\n    ∃ x : W, (hb.structConst x x x).coeff (nL cs L : ℤ) = 1"
+        },
+        {
+          "name": "LusztigBound.conjecture_1_1_holds",
+          "file": "LusztigBound/Sharp/Main.lean",
+          "line": 63,
+          "keyword": "theorem",
+          "doc": "**Conjecture 1.1** (Lusztig, Conjecture 13.4) holds for every positively weighted Coxeter\ngroup of finite rank.",
+          "code": "theorem conjecture_1_1_holds [Finite B] (cs : CoxeterSystem M W) (L : WeightFunction cs) :\n    Conjecture_1_1.{u₁, v₁, w₁} cs L"
+        }
+      ],
+      "concepts": [
+        "lusztig-conjecture-13-4",
+        "nlw-candidate",
+        "bound-hierarchy",
+        "structure-constants-f"
+      ],
+      "uses": [
+        "sharp-reduction",
+        "sharp-prop-5-5",
+        "conjecture-1-1",
+        "thm-1-3",
+        "lower-bound"
+      ],
+      "summary": "对任意有限秩的正权 Coxeter 群 \\((W,S,L)\\)：若 \\(v^n\\) 出现在某个结构常数 \\(f_{x,y,z}\\) 里，则 \\(n\\le N_L(W)\\)；\\(v^{N_L(W)}\\) 以系数 1 出现在某个 \\(f_{x,x,x}\\) 里；所以 \\(N_L(W)\\) 是最小的界，\\(\\max\\deg f_{x,y,z}=N_L(W)\\)。这是 Conjecture 1.1（Lusztig 的 Conjecture 13.4）。",
+      "notes": "四条认证的命题：`conjecture_1_1`（命题 `Conjecture_1_1` 成立）、`sharp_bound`（同一件事，展开写）、`sharp_bound_attained`、`sharp_bound_isLeast`。它们只依赖 `Defs.lean` 和 `ConjectureDefs.lean` 里的定义。\n\n证明的骨架（Tang）：设 \\(D\\) 是最小的界（存在性是 Chen–Hu 的 [Theorem 1.3](#/item/thm-1-3)）。某个 \\(f_{a,y,y}\\) 的次数是 \\(D\\)，取最短的这样的 \\(y\\)（[约化](#/item/sharp-reduction)）。[Proposition 5.5](#/item/sharp-prop-5-5) 给出 \\(y=uw_J\\)，[抛物压缩](#/item/sharp-compression)给出 \\(D\\le L(w_J)\\le N_L(W)\\)。反向不等式是[下界](#/item/lower-bound)。\n\n与论文不同的一段是 Proposition 5.5 的证明，见[边界根都是单根](#/item/sharp-simple)。\n",
       "usedBy": []
     },
     {
@@ -4904,11 +5210,12 @@
       "label": "Conjecture 1.1",
       "section": "s1",
       "title": "\\(N_L(W)\\) 是界",
-      "status": "definition",
+      "status": "certified",
       "items": [
+        "sharp-bound",
         "conjecture-1-1"
       ],
-      "note": "猜想是开放问题；陈述已写成 Lean（`Conjecture_1_1`），并认证了 \\(N_L(W)\\) 是良定义的最大值。"
+      "note": "论文里是猜想（Lusztig 的 Conjecture 13.4）。这里已证并认证：\\(N_L(W)\\) 是界，而且是最小的界；证明按 Tang（hexagon:2611.00210），其中一段换成了直接的归纳。"
     },
     {
       "label": "Remark 1.2",
@@ -5419,9 +5726,9 @@
     }
   ],
   "source": {
-    "commit": "main",
+    "commit": "552da15d426ebe68943813bd0dd420b2792c304c",
     "date": "2026-11-16",
-    "certifiedTargets": 44,
+    "certifiedTargets": 48,
     "leanLines": 7744
   }
 }
