@@ -89,6 +89,7 @@ export function mountGraph(container, options) {
       },
       { selector: "node.conjecture", style: { shape: "cut-rectangle", "border-width": 3 } },
       { selector: "node.idea", style: { "border-style": "dashed" } },
+      { selector: "node.stated", style: { "border-style": "dotted", "border-width": 3 } },
       { selector: "node.project-evidence", style: { "border-style": "dashed" } },
       { selector: "node.project-proved", style: { shape: "round-tag" } },
       { selector: "node.lean", style: { "background-color": leanFill } },

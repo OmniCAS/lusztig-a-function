@@ -94,11 +94,13 @@ pre.lean code {
 .status-f-planned { background: #f3e8ff; color: #7e22ce; }
 .status-f-not-planned { background: #e7ecf3; color: #475569; }
 .status-f-certified { background: #dbeafe; color: #1d4ed8; }
+.status-f-stated { background: #fef3c7; color: #b45309; }
 
 :root[data-theme="dark"] .status-f-proved,
 :root[data-theme="dark"] .status-f-planned,
 :root[data-theme="dark"] .status-f-not-planned,
-:root[data-theme="dark"] .status-f-certified {
+:root[data-theme="dark"] .status-f-certified,
+:root[data-theme="dark"] .status-f-stated {
   filter: brightness(0.82) saturate(1.2);
 }
 

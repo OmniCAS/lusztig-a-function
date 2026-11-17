@@ -233,6 +233,7 @@ function coverageLegend() {
 
 function viewHome() {
   const proved = items.filter(item => item.status === "proved");
+  const stated = items.filter(item => item.status === "stated");
   const targets = items.flatMap(item => certifiedTargets(item).map(target => ({ item, target })));
   const { formal, total } = coverage(paperItems);
   const main = itemById.get("thm-1-3")?.lean?.[0];
@@ -256,7 +257,7 @@ function viewHome() {
         <dl class="stats f-stats">
           <div><dt>${formal}/${total}</dt><dd>${tr("论文条目已写成 Lean", "paper items written in Lean")}</dd></div>
           <div><dt>${targets.length}</dt><dd>${tr("comparator 认证的命题", "comparator-certified statements")}</dd></div>
-          <div><dt>${proved.length}/${items.length}</dt><dd>${tr("清单条目已证明", "items proved")}</dd></div>
+          <div><dt>${proved.length}/${items.length}</dt><dd>${stated.length ? tr(`清单条目已证明（另有 ${stated.length} 条只有陈述）`, `items proved (${stated.length} more stated only)`) : tr("清单条目已证明", "items proved")}</dd></div>
           <div><dt>${data.source.leanLines}</dt><dd>${tr("行 Lean", "lines of Lean")}</dd></div>
         </dl>
       </section>
@@ -350,7 +351,7 @@ async function viewGraph(params) {
       </div>
       <div class="graph-legend">
         ${usedGroups.map(group => `<span class="legend-item"><i style="--c:${groupColor(group.id)}"></i>${escapeHTML(group.title)}</span>`).join("")}
-        <span class="legend-item">${tr("带缺角：comparator 认证；虚线框：未形式化；箭头由被依赖的条目指向使用它的条目；点击节点高亮上下游", "Cut corner: comparator-certified; dashed frame: not formalized; arrows point from an item to the items that use it; click a node to highlight its dependencies and dependents")}</span>
+        <span class="legend-item">${tr("带缺角：comparator 认证；点线框：只有陈述，未证明；虚线框：未形式化；箭头由被依赖的条目指向使用它的条目；点击节点高亮上下游", "Cut corner: comparator-certified; dotted frame: stated, not proved; dashed frame: not formalized; arrows point from an item to the items that use it; click a node to highlight its dependencies and dependents")}</span>
       </div>
       <div class="graph-body">
         <div id="graph" class="graph-canvas"><div class="graph-loading">${tr("布局中…", "Laying out…")}</div></div>
@@ -396,7 +397,7 @@ async function viewGraph(params) {
       id: item.id,
       title: item.title,
       layer: item.group,
-      status: certifiedTargets(item).length ? "project-proved" : item.status === "proved" ? "proved" : "idea",
+      status: item.status === "stated" ? "stated" : certifiedTargets(item).length ? "project-proved" : item.status === "proved" ? "proved" : "idea",
       deps: item.uses ?? [],
     })),
     focusId: focus,
@@ -482,7 +483,7 @@ function viewItem(id) {
           <p class="lead">${summaryHTML(item.summary)}</p>
         </header>
         <div class="prose">
-          ${notes ? `<h2>${tr("证明怎么展开", "How the proof unfolds")}</h2>${notes}` : ""}
+          ${notes ? `<h2>${item.status === "proved" ? tr("证明怎么展开", "How the proof unfolds") : tr("说明", "Notes")}</h2>${notes}` : ""}
           <h2>${tr("Lean 声明", "Lean declarations")} <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></h2>
           ${declarations || `<p class="muted-text">${tr("还没有对应的 Lean 声明。", "No Lean declarations yet.")}</p>`}
         </div>

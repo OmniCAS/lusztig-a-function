@@ -13,6 +13,8 @@ function labelMap(pairs) {
 
 export const STATUS_LABEL = labelMap({
   proved: ["已证明", "Proved"],
+  // Written in Lean as a statement, with no proof (Lusztig's conjectures P1–P15); never certified.
+  stated: ["只有陈述（未证）", "Stated, not proved"],
   planned: ["未形式化", "Not formalized"],
   "not-planned": ["不按此路线", "Not on this route"],
 });
@@ -22,6 +24,7 @@ export const KIND_LABEL = labelMap({
   lemma: ["引理", "Lemma"],
   definition: ["定义", "Definition"],
   construction: ["构造", "Construction"],
+  conjecture: ["猜想", "Conjecture"],
 });
 
 /** Status of a numbered item of the paper (the `paperItems` inventory). */
