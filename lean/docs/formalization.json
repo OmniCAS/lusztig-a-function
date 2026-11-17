@@ -5352,7 +5352,7 @@
         "sharp-parabolic-length"
       ],
       "summary": "设 \\(W_J\\) 有限，\\(q\\) 是 \\(qW_J\\) 的最短代表。若 \\(d\\) 是 \\(qw_J\\) 和每个 \\(qsw_J\\)（\\(s\\in J\\)）的加性右后缀，则 \\(d\\) 是 \\(qW_J\\) 中每个元素的加性右后缀。",
-      "notes": "记号：\\(d\\preccurlyeq x\\)（\\(d\\) 是 \\(x\\) 的加性右后缀）指 \\(x=hd\\) 且 \\(\\ell(x)=\\ell(h)+\\ell(d)\\)（可信定义 `IsSuffix`）。\n\n论文的证明用一条从 \\(d\\) 到 \\(qw_J\\) 的约化 gallery，再用 Bruhat 子字性质删掉其中的一部分。这里改用反演集，不需要子字性质：\n\n- \\(d\\preccurlyeq x\\iff N(d)\\subseteq N(x)\\)（`isSuffix_iff`，由 continuation cone 的判别法 (3.3)）。\n- 由关于 \\(qsw_J\\) 的假设，\\(d\\) 没有 \\(J\\) 中的右下降（论文证明的第一段）。\n- 于是对 \\(p\\in W_J\\)：\\(d\\preccurlyeq qp\\iff p\\,N(d)\\subseteq N(q)\\)（`isSuffix_mul_iff`）。\n- 若 \\(p\\,N(d)\\subseteq N(q)\\)，\\(t\\in J\\) 是 \\(p\\) 的左下降，则 \\((tp)\\,N(d)\\subseteq N(q)\\)（`forall_isInversion_simple_mul`）。设 \\(\\beta\\in N(d)\\)，\\(\\gamma=p\\beta\\)。若 \\((\\gamma,\\alpha_t)\\ge0\\)，则 \\(q(t\\gamma)=q\\gamma-2(\\gamma,\\alpha_t)q\\alpha_t\\) 是负根；否则 \\(\\beta'=p^{-1}tp\\beta=\\beta-2(\\gamma,\\alpha_t)p^{-1}\\alpha_t\\) 仍在 \\(N(d)\\) 里（\\(-p^{-1}\\alpha_t\\) 是 \\(W_J\\) 的正根，\\(d\\) 把它映成正根），而 \\(p\\beta'=t\\gamma\\)。\n- 从 \\(p=w_J\\) 出发（假设 \\(d\\preccurlyeq qw_J\\)），每个 \\(k\\in W_J\\) 都可以由逐个去掉左边的字母得到，所以 \\(d\\preccurlyeq qk\\)。\n\n这个证法在原 Lean 会话的讨论里给出（2026-11-17）。\n",
+      "notes": "记号：\\(d\\preccurlyeq x\\)（\\(d\\) 是 \\(x\\) 的加性右后缀）指 \\(x=hd\\) 且 \\(\\ell(x)=\\ell(h)+\\ell(d)\\)（可信定义 `IsSuffix`）。\n\n论文的证明用一条从 \\(d\\) 到 \\(qw_J\\) 的约化 gallery，再用 Bruhat 子字性质删掉其中的一部分。这里改用反演集，不需要子字性质：\n\n- \\(d\\preccurlyeq x\\iff N(d)\\subseteq N(x)\\)（`isSuffix_iff`，由 continuation cone 的判别法 (3.3)）。\n- 由关于 \\(qsw_J\\) 的假设，\\(d\\) 没有 \\(J\\) 中的右下降（论文证明的第一段）。\n- 于是对 \\(p\\in W_J\\)：\\(d\\preccurlyeq qp\\iff p\\,N(d)\\subseteq N(q)\\)（`isSuffix_mul_iff`）。\n- 若 \\(p\\,N(d)\\subseteq N(q)\\)，\\(t\\in J\\) 是 \\(p\\) 的左下降，则 \\((tp)\\,N(d)\\subseteq N(q)\\)（`forall_isInversion_simple_mul`）。设 \\(\\beta\\in N(d)\\)，\\(\\gamma=p\\beta\\)。若 \\((\\gamma,\\alpha_t)\\ge0\\)，则 \\(q(t\\gamma)=q\\gamma-2(\\gamma,\\alpha_t)q\\alpha_t\\) 是负根；否则 \\(\\beta'=p^{-1}tp\\beta=\\beta-2(\\gamma,\\alpha_t)p^{-1}\\alpha_t\\) 仍在 \\(N(d)\\) 里（\\(-p^{-1}\\alpha_t\\) 是 \\(W_J\\) 的正根，\\(d\\) 把它映成正根），而 \\(p\\beta'=t\\gamma\\)。\n- 从 \\(p=w_J\\) 出发（假设 \\(d\\preccurlyeq qw_J\\)），每个 \\(k\\in W_J\\) 都可以由逐个去掉左边的字母得到，所以 \\(d\\preccurlyeq qk\\)。\n\n这个证法由 LeanProver 给出（2026-11-17）。\n",
       "usedBy": []
     },
     {
@@ -5401,7 +5401,7 @@
         "sharp-parabolic-length"
       ],
       "summary": "设 \\(W_J\\) 有限，\\(q\\) 是 \\(qW_J\\) 的最短代表。存在 \\(K\\subseteq S\\)（\\(W_K\\) 有限）和 \\(p,z\\in W\\)，使 \\(z\\Pi_J=\\Pi_K\\)，\\(p\\) 是 \\(pW_K\\) 的最短代表且 \\(pW_K\\) 没有公共的单右下降，并且对每个 \\(k\\in W_J\\)：\\(qk=p\\,(zkz^{-1})\\,z\\)，\\(\\ell(qk)=\\ell(p)+\\ell(k)+\\ell(z)\\)。特别地 \\(z\\) 是 \\(qW_J\\) 的公共加性右后缀。论文还断言 \\(z\\) 是最大的公共后缀，这一部分没有形式化。",
-      "notes": "证明按论文的缩短步骤，对 \\(\\ell(q)\\) 归纳。若 \\(qW_J\\) 有公共的单右下降 \\(t\\)，则 \\(t\\notin J\\)，\\(I=J\\cup\\{t\\}\\) 是 \\(qw_J\\) 的右下降集的子集，所以 \\(W_I\\) 有限；写 \\(qw_J=rw_I\\)，\\(r\\) 是 \\(rW_I\\) 的最短代表；令 \\(u=w_Iw_J\\)，\\(J'=w_IJw_I\\)，则 \\(u\\Pi_J=\\Pi_{J'}\\)（两次 opposition），\\(q=ru\\)，\\(qk=r(uku^{-1})u\\)，并且 \\(\\ell(r)<\\ell(q)\\)。对 \\(r\\) 和 \\(J'\\) 用归纳假设，再把 \\(u\\) 并进 \\(z\\)；长度的可加性由 \\(\\ell(q)\\le\\ell(p)+\\ell(z)\\le\\ell(p)+\\ell(z_1)+\\ell(u)=\\ell(q)\\) 得到。若没有公共右下降，取 \\(K=J\\)、\\(p=q\\)、\\(z=e\\)。\n\n没有形式化的部分：论文说 \\(z\\) 是 \\(qW_J\\) 的**最大**公共加性右后缀，并由此得到 (5.3)。论文用弱序中有上界的集合存在并（Björner–Brenti Theorem 3.2.1）来证明。用反演集求交集的办法不行：“\\(\\bigcap_kN(pk)\\ne\\emptyset\\) 推出 \\(pW_K\\) 有公共右下降”是错的，原 Lean 会话在 \\(A_3\\)、\\(B_2\\)、\\(G_2\\)、\\(B_3\\)、\\(A_4\\)、\\(D_4\\) 里找到了反例。\n",
+      "notes": "证明按论文的缩短步骤，对 \\(\\ell(q)\\) 归纳。若 \\(qW_J\\) 有公共的单右下降 \\(t\\)，则 \\(t\\notin J\\)，\\(I=J\\cup\\{t\\}\\) 是 \\(qw_J\\) 的右下降集的子集，所以 \\(W_I\\) 有限；写 \\(qw_J=rw_I\\)，\\(r\\) 是 \\(rW_I\\) 的最短代表；令 \\(u=w_Iw_J\\)，\\(J'=w_IJw_I\\)，则 \\(u\\Pi_J=\\Pi_{J'}\\)（两次 opposition），\\(q=ru\\)，\\(qk=r(uku^{-1})u\\)，并且 \\(\\ell(r)<\\ell(q)\\)。对 \\(r\\) 和 \\(J'\\) 用归纳假设，再把 \\(u\\) 并进 \\(z\\)；长度的可加性由 \\(\\ell(q)\\le\\ell(p)+\\ell(z)\\le\\ell(p)+\\ell(z_1)+\\ell(u)=\\ell(q)\\) 得到。若没有公共右下降，取 \\(K=J\\)、\\(p=q\\)、\\(z=e\\)。\n\n没有形式化的部分：论文说 \\(z\\) 是 \\(qW_J\\) 的**最大**公共加性右后缀，并由此得到 (5.3)。论文用弱序中有上界的集合存在并（Björner–Brenti Theorem 3.2.1）来证明。用反演集求交集的办法不行：“\\(\\bigcap_kN(pk)\\ne\\emptyset\\) 推出 \\(pW_K\\) 有公共右下降”是错的，LeanProver在 \\(A_3\\)、\\(B_2\\)、\\(G_2\\)、\\(B_3\\)、\\(A_4\\)、\\(D_4\\) 里找到了反例。\n",
       "usedBy": []
     },
     {
@@ -8026,7 +8026,7 @@
     }
   ],
   "source": {
-    "commit": "93798d210ac082b7fb720c15066b3755e71f18d5",
+    "commit": "dad8e6ea9a4ecba0677bb688dbca232cd4efa91e",
     "date": "2026-11-17",
     "certifiedTargets": 73,
     "leanLines": 14395
