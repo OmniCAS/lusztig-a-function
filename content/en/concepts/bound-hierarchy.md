@@ -25,7 +25,7 @@ The real dividing line lies between “some bound exists” and “the bound is 
 |---|---|---|
 | A | \(a\) is uniformly bounded | Proved (follows from B) |
 | B | A bound exists | Proved: Chen–Hu Theorem 1.3, with bound \(N'_L(W)\) |
-| C | \(N_L(W)\) is a bound | Open; for the known cases see [[lusztig-conjecture-13-4]] |
+| C | \(N_L(W)\) is a bound | Proved (Tang's preprint, verified by this site's Lean formalization); see [[lusztig-conjecture-13-4]] |
 
 ## Examples
 
@@ -35,7 +35,7 @@ The real dividing line lies between “some bound exists” and “the bound is 
 
 ## Role in the problem
 
-- It states precisely what Chen–Hu achieved: B (and hence A) holds for all systems of finite rank; C remains open in general.
+- It states precisely what Chen–Hu achieved: B (and hence A) holds for all systems of finite rank; C was then open in general, and was later proved by Tang's preprint and verified by this site's Lean formalization ([[lusztig-conjecture-13-4]]).
 - From B to C there are two losses (`lusztig-strong-conjecture.md` §8): the realizable deletion sequences are relaxed to all [[intersecting-set|intersecting sets]] (\(N'(W)\) can be larger than \(N(W)\), see [[example-5-3]]); and the actual weight sum \(\sum_jL(s_{i_j})\) is relaxed to \(p\cdot L_m\). For further directions see [[open-directions]].
 
 ## Common pitfalls

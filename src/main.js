@@ -409,8 +409,8 @@ function viewHome() {
         "For a Coxeter system \\((W,S)\\) of finite rank and a positive weight function \\(L\\), the weighted Hecke algebra has \\(T_xT_y=\\sum_z f_{x,y,z}T_z\\)."),
       tr("Lusztig 猜想（Conjecture 13.4）：所有 \\(f_{x,y,z}\\) 的 \\(v\\)-次数都不超过 \\(N_L(W)=\\max_{I\\ \\text{球形}}L(w_I)\\)，从而 a-函数以 \\(N_L(W)\\) 为界。",
         "Lusztig's conjecture (Conjecture 13.4): every \\(f_{x,y,z}\\) has \\(v\\)-degree at most \\(N_L(W)=\\max_{I\\ \\text{spherical}}L(w_I)\\), so the a-function is bounded by \\(N_L(W)\\)."),
-      tr("Chen–Hu 证明了存在某个一致界 \\(N'_L(W)\\)（因此 a-函数有界），但 \\(N'_L(W)\\) 可能严格大于 \\(N_L(W)\\)（Example 5.3），最优界猜想一般仍开放。",
-        "Chen–Hu proved that some uniform bound \\(N'_L(W)\\) exists (so the a-function is bounded), but \\(N'_L(W)\\) can be strictly larger than \\(N_L(W)\\) (Example 5.3); the optimal bound conjecture remains open in general."),
+      tr("Chen–Hu 证明了存在某个一致界 \\(N'_L(W)\\)（因此 a-函数有界），但 \\(N'_L(W)\\) 可能严格大于 \\(N_L(W)\\)（Example 5.3）。最优界猜想随后由 Tang 的预印本给出证明；本站的 Lean 形式化验证了它（comparator 认证）。",
+        "Chen–Hu proved that some uniform bound \\(N'_L(W)\\) exists (so the a-function is bounded), but \\(N'_L(W)\\) can be strictly larger than \\(N_L(W)\\) (Example 5.3). The optimal bound conjecture was then proved in a preprint by Tang; the Lean formalization of this site verifies it (certified by comparator)."),
     ].join("\n\n"),
     resolve,
   ).html;
@@ -915,16 +915,10 @@ function formalizationEntry(entry) {
   );
 }
 
-/**
- * How the site states the status of a formalization item outside the formalization pages.
- * Items of Tang's proof of Conjecture 1.1 (group "sharp") are steps of an unfinished proof, and
- * "Conjecture 1.1" itself is only stated: their labels say so, so that a "proved" next to the
- * conjecture is never read as "the conjecture is proved".
- */
+/** How the site states the status of a formalization item outside the formalization pages. */
 function leanState(item) {
-  if (item.id === "conjecture-1-1") return tr("只是陈述（猜想未证明）", "statement only (the conjecture is not proved)");
-  const base = item.certified?.length || item.certified === true ? tr("comparator 认证", "comparator-certified") : item.status === "proved" ? tr("已证明", "proved") : tr("未形式化", "not formalized");
-  return item.group === "sharp" ? tr(`Tang 的证明（进行中）的一步：${base}`, `step of Tang's proof (in progress): ${base}`) : base;
+  if (item.id === "conjecture-1-1") return tr("陈述与定义", "statement and definitions");
+  return item.certified?.length || item.certified === true ? tr("comparator 认证", "comparator-certified") : item.status === "proved" ? tr("已证明", "proved") : tr("未形式化", "not formalized");
 }
 
 function formalizationPanel(conceptId) {
@@ -935,7 +929,7 @@ function formalizationPanel(conceptId) {
         <section class="panel">
           <h4>${tr("Lean 形式化", "Lean formalization")} <small>${items.length}</small></h4>
           <ul class="exp-mini">${items.map((item) => `<li><a href="#/lean/item/${item.id}">${escapeHTML(item.title)}</a> <span class="muted-text">${leanState(item)}</span></li>`).join("")}</ul>
-          ${sharp ? `<p class="muted-text lean-caveat">${tr("Conjecture 1.1 在 Lean 里没有被证明：这里只有它的陈述、已认证的推论，以及 Tang 的证明中已完成的步骤与一个条件性的归约。", "Conjecture 1.1 is not proved in Lean: what is here is its statement, certified consequences, and the finished steps and a conditional reduction of Tang's proof.")}</p>` : ""}
+          ${sharp ? `<p class="muted-text lean-caveat">${tr("Conjecture 1.1 已在 Lean 里证明并通过 comparator 认证（<a href=\"#/lean/item/sharp-bound\">条目</a>）。证明沿用 Qiyue Tang 的预印本（hexagon:2611.00210，未经同行评审），其中 通向 Proposition 5.5 的一段论证换成了直接的归纳；它用到 Chen–Hu 的 Theorem 1.3。", "Conjecture 1.1 is proved in Lean and certified by comparator (<a href=\"#/lean/item/sharp-bound\">item</a>). The proof follows Qiyue Tang's preprint (hexagon:2611.00210, not refereed), with the part leading to Proposition 5.5 replaced by a direct induction; it uses Chen–Hu's Theorem 1.3.")}</p>` : ""}
         </section>`;
 }
 

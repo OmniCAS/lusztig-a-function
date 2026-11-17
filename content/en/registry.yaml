@@ -186,11 +186,11 @@ concepts:
   lowest-two-sided-cell:
     summary: In an affine Weyl group with equal parameters, the elements where a takes its maximal value ν are exactly the length-additive products x·w_J·y with ℓ(w_J) = ν (Shi); the same shape as LeanProver's sandwich statement.
   lusztig-conjecture-13-4:
-    summary: For every positively weighted Coxeter group of finite rank, N_L(W) is a bound; open in general.
+    summary: For every positively weighted Coxeter group of finite rank, N_L(W) is a bound. Tang's preprint (hexagon:2611.00210) gives a proof, which the Lean formalization of this site verifies (certified by comparator).
   lusztig-problem-existence:
     summary: Lusztig 2020 asked only whether some bound exists; Chen–Hu's Theorem 1.3 answers yes.
   bound-hierarchy:
-    summary: Level A (the a-function is bounded) and level B (the f_{x,y,z} have a uniform bound) are equivalent, with the same constant; level C (N_L(W) itself is a bound) is stronger and open in general. Chen–Hu reach A/B.
+    summary: Level A (the a-function is bounded) and level B (the f_{x,y,z} have a uniform bound) are equivalent, with the same constant; level C (N_L(W) itself is a bound) is stronger; it was proved by Tang's preprint and verified by this site's Lean formalization. Chen–Hu reach A/B.
   running-example-dihedral:
     summary: 'On A₂ and Ã₁, everything computed by hand: lengths, the two orders, Hecke multiplication, the deletion expansion, f_{x,y,z}, the KL basis, a-values and N_L(W). For A₂ an exhaustive check gives max deg f = 3 = N(W); in Ã₁ every product deletes at most once, so deg f ≤ max{L(s), L(t)} = N_L(W).'
   pairwise-intersection:
@@ -250,7 +250,7 @@ concepts:
   sandwich-necessary:
     summary: If N(W) is a bound, then ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y) for ℓ(w_I) = N(W), x ∈ W^I, y ∈ ^IW; necessary, not sufficient.
   sandwich-open-question:
-    summary: 'Question: for ℓ(w_I) = N(W), x ∈ W^I, y ∈ ^IW, is ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y) always? It is a necessary condition for the optimal-bound conjecture, so a counterexample would disprove Conjecture 13.4. There is none in the graph classes already proved, in Example 5.3, or in rank 4 with finite labels ≤ 23; the general case is unknown.'
+    summary: 'Question: for ℓ(w_I) = N(W), x ∈ W^I, y ∈ ^IW, is ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y) always? It is a necessary condition for the optimal-bound conjecture, so a counterexample would disprove Conjecture 13.4. There is none in the graph classes already proved, in Example 5.3, or in rank 4 with finite labels ≤ 23. The answer is yes: Conjecture 13.4 has been proved (verified by the Lean formalization), and the necessity theorem gives it.'
   sandwich-cone-type:
     summary: The sandwich statement is equivalent to 𝒯(x w_I) = 𝒯(w_I), and also to w_I being the unique shortest representative of its cone type with right descent set exactly I.
   example-5-3-certificate:

@@ -2,6 +2,8 @@
 
 **Lusztig 2003 Conjecture 13.4.** In the general case, \((W,L)\) has the bound \(N=\max_I L(w_0^I)\), where \(I\) runs over the subsets for which \(W_I\) is finite, and \(w_0^I\) is the longest element of \(W_I\).
 
+**Status (November 2026).** The conjecture has been proved. Qiyue Tang's preprint *Lusztig's sharp bound for Hecke algebras* (hexagon:2611.00210, not refereed) gives a proof; the Lean formalization of this site follows that proof (with the part leading to Proposition 5.5 replaced by a direct induction), verifies it completely and is certified by comparator: \(N_L(W)\) is a bound, and it is the least bound (see the [formalization item](#/lean/item/sharp-bound)). It uses Chen–Hu's Theorem 1.3. The statement is verified by the formalization, not settled by published literature; the rest of this page was written before the proof appeared.
+
 **Chen–Hu v10 Conjecture 1.1** (the same conjecture, restricted to finite rank): for every positively weighted Coxeter group \((W,S,L)\) of finite rank, [[nlw-candidate|\(N_L(W)\)]] is a bound, i.e.
 
 \[

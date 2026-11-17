@@ -25,7 +25,7 @@ N_L(W)\ \le\ b(W)\ \le\ N'_L(W)=N'(W)\cdot L_m ,
 |---|---|---|
 | A | \(a\) 一致有界 | 已证（由 B 推出） |
 | B | 存在 bound | 已证：Chen–Hu Theorem 1.3，bound 为 \(N'_L(W)\) |
-| C | \(N_L(W)\) 是 bound | 开放；已知情形见 [[lusztig-conjecture-13-4]] |
+| C | \(N_L(W)\) 是 bound | 已证明（Tang 的预印本，本站 Lean 形式化验证）；见 [[lusztig-conjecture-13-4]] |
 
 ## 例子
 
@@ -35,7 +35,7 @@ N_L(W)\ \le\ b(W)\ \le\ N'_L(W)=N'(W)\cdot L_m ,
 
 ## 在本问题中的作用
 
-- 准确说明 Chen–Hu 做到了什么：B（从而 A）对全部有限秩系统成立；C 一般仍开放。
+- 准确说明 Chen–Hu 做到了什么：B（从而 A）对全部有限秩系统成立；C 当时一般仍开放，后来由 Tang 的预印本证明，并由本站的 Lean 形式化验证（[[lusztig-conjecture-13-4]]）。
 - 从 B 到 C 有两处损失（`lusztig-strong-conjecture.md` §8）：把可实现的删除序列放宽成全部[[intersecting-set|相交集]]（\(N'(W)\) 可以大于 \(N(W)\)，见 [[example-5-3]]）；把真实权重和 \(\sum_jL(s_{i_j})\) 放宽成 \(p\cdot L_m\)。后续方向见 [[open-directions]]。
 
 ## 常见误区

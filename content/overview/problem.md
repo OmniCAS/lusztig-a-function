@@ -21,7 +21,7 @@ a(z)\le N_L(W)\qquad\text{对所有 }z\in W .
 **两种形式的关系。** 对任意整数 \(c\ge0\)，“\(\deg_vf_{x,y,z}\le c\) 对所有 \(x,y,z\) 成立”与“\(\deg_vh_{x,y,z}\le c\) 对所有 \(x,y,z\) 成立”等价。前者推出后者是 Lusztig 2003 Lemma 13.5；反方向用同一组三角基变换即可，Xi 2012 §1.4(a) 与 Zhou 2013 §1.2 在等参数下把它作为已知事实陈述。所以两种形式是同一个猜想，连常数都相同（[[a-function-vs-degree]]）。按[[bound-hierarchy|有界性的层级]]来说：
 
 - **层级 A**（\(a\) 有某个上界）与**层级 B**（\(f_{x,y,z}\) 有某个统一的次数界）等价，且常数相同。Chen–Hu 证明了它们（[[chen-hu-main-theorem]]）。
-- **层级 C**（界可以取 \(N_L(W)\)）就是上面的猜想。它比 A、B 更强，一般情形仍然开放。
+- **层级 C**（界可以取 \(N_L(W)\)）就是上面的猜想。它比 A、B 更强；Tang 的预印本给出证明，本站的 Lean 形式化验证了它（见下文“研究现状”）。
 
 有两点要注意。第一，这个等价只在全局成立，不能逐个 \(z\) 比较：\(A_2\) 中 \(\max_{x,y}\deg_vf_{x,y,st}=2\)，而 \(a(st)=1\)。第二，Lusztig 2003 只在有界的前提下定义 \(a\)（Lusztig 2003 §13.6）；不预设有界时，可以把 \(a(z)\) 理解为 \(\sup_{x,y}\deg_vh_{x,y,z}\in\mathbb N\cup\{\infty\}\)，这正是 Lusztig 1985 §2.1 的原始定义。Chen–Hu 证明有界之后，两种理解不再有区别。
 
@@ -173,7 +173,7 @@ T_{w_I}T_{w_I}=T_{w_I}T_{s_1}T_{s_2}\cdots T_{s_m}.
 
 仿射情形的证明借助 alcove 几何（Lusztig 1985 §7）；Xi、Zhou、Shi–Yang、Li–Shi 的证明则针对各自的图类分析约化表达式，依赖只涉及三四个生成元的局部禁止前缀引理（[[forbidden-prefix-lemmas]]）。这些方法都只覆盖特定的图类，一般情形至今没有证明。
 
-### Chen–Hu：存在性已经解决，最优界仍开放
+### Chen–Hu：存在性已经解决
 
 Chen–Hu 证明每个有限秩正权 Coxeter 群都有 bound \(N'_L(W)=N'(W)\cdot\max_sL(s)\)，其中 \(N'(W)\) 是 Tits 锥内部两两相交的根超平面族的最大大小（Chen–Hu v10 Theorem 1.3；[[chen-hu-main-theorem]]、[[intersecting-invariant|\(N'(W)\) 与 \(N'_L(W)\)]]）。记最小 bound 为 \(b(W)=\max_{x,y,z}\deg_vf_{x,y,z}\)，现在知道
 
@@ -182,6 +182,10 @@ N_L(W)\ \le\ b(W)\ \le\ N'_L(W),
 \]
 
 猜想就是左边取等号。右边一般不能取等号：Example 5.3 中等参数时 \(N'(W)\ge7>6=N(W)\)（[[example-5-3]]）；即使在有限型 \(B_2\) 中，取 \(L(s)=1\)、\(L(t)=2\)，也有 \(N'_L(W)=8>6=N_L(W)\)。所以 Chen–Hu 的定理既没有证明、也没有否定最优界猜想。特别地，Example 5.3 **不是**反例：要否定猜想，必须找到具体的 \(x,y,z\) 使 \(\deg_vf_{x,y,z}>N_L(W)\)。论文本身的证明思路见[论文导读](#/paper-guide)页。
+
+### 最优界：Tang 的证明与 Lean 验证（2026-11）
+
+最优界猜想后来被证明了。Qiyue Tang 的预印本 *Lusztig's sharp bound for Hecke algebras*（hexagon:2611.00210，未经同行评审）给出证明；本站的 Lean 形式化沿用这个证明（其中通向 Tang 2026 Proposition 5.5 的一段论证换成了直接的归纳），完整地验证了它，并通过 comparator 认证：\(N_L(W)\) 是界，而且是最小的界（见[形式化条目](#/lean/item/sharp-bound)）。它用到 Chen–Hu 的 Theorem 1.3。结论由形式化验证，而不是由已发表的文献确立；下面关于 sandwich 的讨论写于证明出现之前；按 [[sandwich-necessary]]，猜想成立意味着 sandwich 命题对一切有限秩 Coxeter 群成立。
 
 ### 一个必要条件：最大球形 sandwich
 

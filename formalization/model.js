@@ -1,5 +1,6 @@
 // Pure helpers of the formalization module (no DOM), shared with the checks and tests.
 import { tr } from "../src/i18n.js";
+import { englishPaperRef } from "./english.js";
 
 /** `{ key: [zh, en] }` as an object whose values are getters following the language. */
 function labelMap(pairs) {
@@ -192,7 +193,7 @@ export function searchIndex(data, english = {}) {
     title: item.title,
     ...withEnglish("title", english.items?.[item.id]?.title),
     paper: item.paper,
-    ...withEnglish("paper", english.items?.[item.id]?.paper),
+    ...withEnglish("paper", english.items?.[item.id]?.paper ?? englishPaperRef(item.paper)),
     group: item.group,
     status: item.status,
     summary: item.summary,

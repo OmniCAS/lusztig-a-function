@@ -31,8 +31,9 @@ groups:
     title: "The value of the bound: N′(W)·L_m, N_L(W), finite groups, Example 5.3"
     summary: "The claims of §1.1, §1.2 and §5 of the paper about the concrete value of the bound: the explicit bound \\(N'_L(W)=N'(W)L_m\\), every bound is at least \\(N_L(W)\\), \\(N_L(W)\\) is a bound when the group is finite, and \\(N(W)=6\\) in Example 5.3."
   sharp:
-    title: "The proof of Conjecture 1.1 (Tang, in progress)"
-    summary: "Qiyue Tang, “Lusztig's sharp bound for Hecke algebras” (hexagon:2611.00210), claims a proof of Conjecture 1.1. This is its formalization: §2 and §6 are proved, §3–§5 (Proposition 5.5) have not been done yet, so the conjecture has not yet been proved in Lean."
+    title: "Proof of Conjecture 1.1: Lusztig's sharp bound"
+    summary: |-
+      Conjecture 1.1 (Lusztig's Conjecture 13.4) is proved and accepted by comparator: \(N_L(W)\) is a bound, and it is the least bound. The proof follows Qiyue Tang, “Lusztig's sharp bound for Hecke algebras” (hexagon:2611.00210): §2, Lemma 3.1, Lemmas 4.1–4.4 and §6 as in the paper; the part leading to Proposition 5.5 (the paper's Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4) is replaced by a direct induction.
   open:
     title: "Not formalized"
     summary: "The parts of the paper not yet written in Lean, and why."
@@ -514,15 +515,16 @@ items:
       As in §4 of the paper: colour the edges by \(B(\alpha,\beta)\); [there are finitely many colours](#/item/lemma-2-6); if \(|Q|\ge R(\dim V+2;m)\), [Ramsey](#/item/ramsey) gives \(\dim V+2\) roots with pairwise equal values of \(B\) (and \(\ne1\)), contradicting the [Gram estimate](#/item/gram).
 
   conjecture-1-1:
+    paper: "Conjecture 1.1, §1.1"
     title: "The statement of Conjecture 1.1 and N_L(W)"
     summary: |-
-      \(N_L(W)=\max_I L(w_I)\), where \(I\) ranges over the subsets for which \(W_I\) is finite. The conjecture: \(N_L(W)\) is a bound. Only the statement is here (`Conjecture_1_1 : Prop`); the conjecture itself is an open problem.
+      \(N_L(W)=\max_I L(w_I)\), with \(I\) running over the subsets for which \(W_I\) is finite. The conjecture: \(N_L(W)\) is a bound. This item is the statement (`Conjecture_1_1 : Prop`) and the definition of \(N_L(W)\); for the proof of the conjecture see [the sharp bound](#/item/sharp-bound).
     notes: |-
-      “Longest element” is expressed by the predicate `IsLongest`: lying in \(W_I\) and having maximal length. Defined this way, \(N_L(W)\) does not require first proving that the longest element is unique.
+      “Longest element” is the predicate `IsLongest`: it lies in \(W_I\) and has maximal length there. This way \(N_L(W)\) is defined without first proving that the longest element is unique.
 
-      The certified statement `nL_isGreatest`: in finite rank, \(N_L(W)\) is indeed the maximum of these \(L(w_I)\) (the set is nonempty: \(I=\varnothing\) gives 0; the set is finite: \(S\) has finitely many subsets, and each finite \(W_I\) has only finitely many elements).
+      The certified statement `nL_isGreatest`: in finite rank \(N_L(W)\) is indeed the maximum of these \(L(w_I)\) (the set is nonempty, since \(I=\varnothing\) gives 0; and finite, since \(S\) has finitely many subsets and each finite \(W_I\) has finitely many elements).
 
-      Also proved: every bound is \(\ge N_L(W)\) ([lower bound](#/item/lower-bound)), so the conjecture is equivalent to “the least bound equals \(N_L(W)\)”; when \(W\) is finite, the conjecture holds ([finite groups](#/item/finite-case)). For the general case see [Tang's proof](#/item/sharp-reduction), whose formalization is not finished. The known cases such as affine type and rank 3 have not been done.
+      Every bound is \(\ge N_L(W)\) ([lower bound](#/item/lower-bound)), so the conjecture is equivalent to “the least bound equals \(N_L(W)\)”. For finite \(W\) this is Lusztig's Lemma 13.3 ([finite groups](#/item/finite-case)); the general case is proved, see [the sharp bound](#/item/sharp-bound).
 
   section-5-1:
     title: "§5.1: N′(W) ≤ N(W) in finite type"
@@ -687,6 +689,53 @@ items:
 
       Cutting a path at any position, the degrees of the two parts add up to \(D\), so [Lemma 4.2](#/item/sharp-maximal) gives the cone of the intermediate state. `IsLPath.mul_right`: if every fold \((w,s)\) satisfies \(swc<wc\), multiplying all states on the right by \(c\) is again a path; this is the transformation that Lemma 4.4 uses.
 
+  sharp-fold-roots:
+    paper: "Tang, Lemma 4.3, Lemma 4.4"
+    title: "Fold roots: Lemmas 4.3 and 4.4"
+    summary: |-
+      The fold root of a fold at state \(w\) with letter \(s\) (\(sw<w\)) is \(\eta=-w^{-1}\alpha_s\in N(w)\). Lemma 4.3: for \(\gamma\in\partial C(w)\) and \(\eta\ne\gamma\), \(r_\gamma\eta\) is a positive root. Lemma 4.4: let \(D\) be a bound, \(f_{a,y,y}\) of degree \(D\), and \(y\) shortest among such elements; then every boundary root of \(C(y)\) is the fold root of some path of fold weight \(D\), i.e. of the form \(-w^{-1}\alpha_s\) with \(C(w)=C(y)\).
+    notes: |-
+      Lemma 4.3: suppose \(\delta=-r_\gamma\eta\) is a positive root; then \(\eta+\delta=2(\gamma,\eta)\gamma\) with a positive coefficient. \(N(sw)=N(w)\setminus\{\eta\}\) and \(\mathrm{Inv}(c_\gamma)\) both contain \(\gamma\) and not \(\eta\) (\(c_\gamma\) is the witness of [Lemma 3.1](#/item/sharp-cone)); the complement of an inversion set is closed under positive combinations, so \(\delta\) lies in both sets, hence \(\delta\in N(w)\cap\mathrm{Inv}(c_\gamma)=\{\gamma\}\), which forces \(\eta=\gamma\).
+
+      Lemma 4.4: if \(\gamma\) is not a fold root, multiply every state of the [path](#/item/sharp-paths) on the right by \(r_\gamma\). By Lemma 4.3 every fold is still a fold, so \(f_{a,yr_\gamma,yr_\gamma}\) also has degree \(D\), while \(\ell(yr_\gamma)=\ell(y)-1\), contradicting the minimality of \(y\).
+
+  sharp-parabolic-length:
+    paper: "Classical (Humphreys §1.10; Björner–Brenti §2.4)"
+    title: "Parabolic subgroups: minimal coset representatives, length formulas of the longest element, opposition"
+    summary: |-
+      If every element of \(I\) is a right descent of \(x\), then \(W_I\) is finite and \(xw_I\) has no right descent in \(I\). A \(q\) without right descents in \(I\) maps the positive roots of \(W_I\) to positive roots, and \(\ell(qk)=\ell(q)+\ell(k)\) (\(k\in W_I\)). \(\ell(w_Ik)=\ell(kw_I)=\ell(w_I)-\ell(k)\). \(w_I\alpha_i=-\alpha_j\) with \(j\in I\). If such a \(q\) maps a positive root \(\delta\) of \(W_I\) to a simple root, then \(\delta\) is simple.
+    notes: |-
+      The length formulas are all read off from \(\ell(wc)+2|N(w)\cap\mathrm{Inv}(c)|=\ell(w)+\ell(c)\) ([continuation cones](#/item/sharp-cone)): \(N(w_I)\) contains all positive roots of \(W_I\). Opposition: \(\ell(w_Is_iw_I)=1\), so it is a simple reflection \(s_j\), and it is the reflection in the positive root \(-w_I\alpha_i\).
+
+      The last statement: write \(\delta=\sum_{i\in I}c_i\alpha_i\) with \(c_i\ge0\). Each \(q\alpha_i\) is nonnegative and their nonnegative combination is the simple root \(\alpha_t\), so every \(q\alpha_i\) with \(c_i>0\) has only the \(t\)-th coordinate; being a root, it equals \(\alpha_t=q\delta\).
+
+  sharp-simple:
+    paper: "Replaces Tang, Lemma 4.5, Proposition 4.6, Proposition 5.1, Lemma 5.2, Lemma 5.3, Theorem 5.4"
+    title: "The boundary roots are simple (replacing Tang's Proposition 4.6 to Theorem 5.4)"
+    summary: |-
+      Let \(C=C(y)\), and suppose that every boundary root \(\eta\in\partial C\) has the form \(-w^{-1}\alpha_s\) with \(C(w)=C\) ([Lemma 4.4](#/item/sharp-fold-roots) gives this for the \(y\) of the paper). Then every element of \(\partial C\) is a simple root.
+    notes: |-
+      The paper's route: \(\partial C\) is the simple system of a finite reflection subgroup (Proposition 4.6, with Dyer's theory of reflection subgroups); \(\partial C=d\Pi_J\) (Proposition 5.1, with the fact that finite subgroups lie in conjugates of finite parabolic subgroups); then Lemmas 5.2, 5.3 (the Bruhat subword property, joins in the weak order) and Theorem 5.4 give \(\partial C=\Pi_K\). Here a direct induction is used, which needs only [Lemma 3.1](#/item/sharp-cone), Lemma 4.4 and [standard facts on finite parabolic subgroups](#/item/sharp-parabolic-length).
+
+      A boundary root can be written \(\gamma=d\alpha_j\) with \(d\in C\) (the pair in the definition of the boundary). Induction on \(\ell(d)\). If \(d\ne e\), take a right descent \(t\) of \(d\), and let \(J=\{i\mid d\alpha_i\in\partial C\}\), \(I=J\cup\{t\}\).
+
+      - For every \(w\) with \(C(w)=C\), the element \(wd\) has all elements of \(I\) as right descents (\(d\in C(w)\), and \(\partial C\subseteq N(w)\)). So \(W_I\) is finite and \(wd=qw_I\) with \(q\) the minimal representative of \(qW_I\). Let \(u=w_Iw_J\).
+      - For every \(\eta\in\partial C\), the root \(u\,d^{-1}\eta\) is positive. Otherwise \(\beta=d^{-1}\eta\) is a positive root of \(W_I\); take \(w\) with \(C(w)=C\) and \(w\eta=-\alpha_{t'}\), write \(wd=qw_I\); then \(q\) maps the positive root \(-w_I\beta\) of \(W_I\) to the simple root \(\alpha_{t'}\), so \(-w_I\beta\) is simple, by opposition \(\beta\) is a simple root \(\alpha_{i}\), hence \(i\in J\), and \(u\alpha_i\) is positive.
+      - Hence, by (3.4), \(c=du^{-1}\in C\) and \(\ell(yc)=\ell(y)+\ell(c)\). Moreover \(yc=(ydw_I)(w_Iw_Jw_I)\), which gives \(\ell(c)=\ell(d)-(\ell(w_I)-\ell(w_J))<\ell(d)\).
+      - \(\gamma=c\,(u\alpha_j)\), and \(u\alpha_j\) is a simple root (opposition twice). Apply the induction hypothesis to \(c\).
+
+  sharp-bound:
+    paper: "Conjecture 1.1; Tang, Theorem 1.1"
+    title: "Conjecture 1.1 holds: N_L(W) is a bound, and the least one"
+    summary: |-
+      For every positively weighted Coxeter group \((W,S,L)\) of finite rank: if \(v^n\) occurs in some structure constant \(f_{x,y,z}\), then \(n\le N_L(W)\); \(v^{N_L(W)}\) occurs with coefficient 1 in some \(f_{x,x,x}\); so \(N_L(W)\) is the least bound, \(\max\deg f_{x,y,z}=N_L(W)\). This is Conjecture 1.1 (Lusztig's Conjecture 13.4).
+    notes: |-
+      Four certified statements: `conjecture_1_1` (the proposition `Conjecture_1_1` holds), `sharp_bound` (the same, written out), `sharp_bound_attained`, `sharp_bound_isLeast`. They depend only on the definitions in `Defs.lean` and `ConjectureDefs.lean`.
+
+      The skeleton of the proof (Tang): let \(D\) be the least bound (it exists by Chen–Hu's [Theorem 1.3](#/item/thm-1-3)). Some \(f_{a,y,y}\) has degree \(D\); take the shortest such \(y\) ([reduction](#/item/sharp-reduction)). [Proposition 5.5](#/item/sharp-prop-5-5) gives \(y=uw_J\), and [parabolic compression](#/item/sharp-compression) gives \(D\le L(w_J)\le N_L(W)\). The reverse inequality is the [lower bound](#/item/lower-bound).
+
+      The part that differs from the paper is the proof of Proposition 5.5; see [the boundary roots are simple](#/item/sharp-simple).
+
   sharp-compression:
     title: "Parabolic compression: D ≤ L(w_J) (Tang, §6)"
     summary: |-
@@ -705,16 +754,17 @@ items:
     paper: "Tang, (2.4), Lemma 2.2, proof of Theorem 1.1"
     title: "The structural statement of Proposition 5.5 ⟹ N_L(W) is the least bound"
     summary: |-
-      If the least bound \(D\) satisfies the structural statement of Proposition 5.5 (`MinimalStructure`), then \(N_L(W)\) is a bound, and it is the least bound. The structural statement itself (§3–§5) has not been proved yet, so this is not a proof of Conjecture 1.1.
+      If the least bound \(D\) satisfies the structural statement of Proposition 5.5 (`MinimalStructure`), then \(N_L(W)\) is a bound, and it is the least bound. The structural statement itself is [Proposition 5.5](#/item/sharp-prop-5-5).
     notes: |-
       The existence of \(D\) is Theorem 1.3 of Chen–Hu. \(D\) is attained by some \(f_{x,y,z}\) (otherwise \(D-1\) would also be a bound); taking the coefficient of \(T_y\) in \(T_{x^{-1}}(T_xT_y)=(T_{x^{-1}}T_x)T_y\) gives \(\sum_zf_{x,y,z}^2=\sum_af_{x^{-1},x,a}f_{a,y,y}\); the left-hand side has degree \(2D\), so some \(f_{a,y,y}\) has degree \(D\) (Tang Lemma 2.2). Take the shortest such \(y\); the structural statement and [parabolic compression](#/item/sharp-compression) give \(D\le L(w_J)\le N_L(W)\).
 
   sharp-prop-5-5:
-    title: "Proposition 5.5: the shortest y has the form u·w_J (not formalized)"
+    paper: "Tang, Proposition 5.5"
+    title: "Proposition 5.5: the shortest y has the form u·w_J"
     summary: |-
-      The part of the geometric half of the argument that is not yet written in Lean: every boundary root of the cone occurs at a fold; the boundary roots generate a finite reflection subgroup, which lies in a conjugate of a finite parabolic subgroup; two common-suffix lemmas give \(y=uw_J\).
+      Let \(D\) be a bound, \(f_{a,y,y}\) of degree \(D\), and \(y\) shortest among such elements. Then \(y=uw_J\): \(J\) is the right descent set of \(y\), \(W_J\) is finite, \(u\) is the minimal representative of \(yW_J\), and \(\ell(uw_Ju^{-1})=2\ell(u)+\ell(w_J)\).
     notes: |-
-      For what is proved, see [continuation cones and their boundaries](#/item/sharp-cone), [Lemmas 4.1, 4.2](#/item/sharp-maximal) and [paths](#/item/sharp-paths). What remains: Lemmas 4.3–4.5; Proposition 4.6 (the paper cites Dyer's criterion for reflection subgroups); Proposition 5.1 (a finite subgroup lies in a conjugate of a finite parabolic subgroup); Lemmas 5.2, 5.3 (the Bruhat subword property, unions in the weak order); Theorem 5.4; Proposition 5.5.
+      By [the boundary roots are simple](#/item/sharp-simple), \(\partial C(y)=\{\alpha_i\mid i\in J\}\). \(u=yw_J\) has no right descent in \(J\), so \(u\) inverts no boundary root, and (3.4) gives \(u^{-1}\in C(y)\), i.e. \(\ell(yu^{-1})=\ell(y)+\ell(u)\); and \(yu^{-1}=uw_Ju^{-1}\), \(\ell(y)=\ell(u)+\ell(w_J)\).
 
   a-function:
     paper: "Abstract; Lusztig's book §13"
@@ -746,7 +796,7 @@ paperItems:
   "Conjecture 1.1":
     title: '\(N_L(W)\) is a bound'
     note: |-
-      The conjecture is an open problem; its statement is written in Lean (`Conjecture_1_1`), and it is certified that \(N_L(W)\) is a well-defined maximum.
+      In the paper a conjecture (Lusztig's Conjecture 13.4). Here proved and certified: \(N_L(W)\) is a bound, and it is the least bound; the proof follows Tang (hexagon:2611.00210), with one part replaced by a direct induction.
   "Remark 1.2":
     title: "Comments on the conjecture"
   "§1.1 有限群的情形":

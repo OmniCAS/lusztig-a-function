@@ -21,7 +21,7 @@ For equal parameters \(L=\ell\), this is the question raised by Xi (Xi 1994 Ques
 **The relation between the two forms.** For any integer \(c\ge0\), “\(\deg_vf_{x,y,z}\le c\) for all \(x,y,z\)” and “\(\deg_vh_{x,y,z}\le c\) for all \(x,y,z\)” are equivalent. That the former implies the latter is Lusztig 2003 Lemma 13.5; the converse follows from the same triangular change of basis, and Xi 2012 §1.4(a) and Zhou 2013 §1.2 state it as a known fact for equal parameters. So the two forms are the same conjecture, even with the same constant ([[a-function-vs-degree]]). In terms of the [[bound-hierarchy|hierarchy of boundedness]]:
 
 - **Level A** (\(a\) has some upper bound) and **Level B** (\(f_{x,y,z}\) has some uniform degree bound) are equivalent, with the same constant. Chen–Hu proved them ([[chen-hu-main-theorem]]).
-- **Level C** (the bound can be taken to be \(N_L(W)\)) is the conjecture above. It is stronger than A and B, and remains open in general.
+- **Level C** (the bound can be taken to be \(N_L(W)\)) is the conjecture above. It is stronger than A and B; Tang's preprint gives a proof, which the Lean formalization of this site verifies (see “State of research” below).
 
 Two points deserve attention. First, this equivalence holds only globally and cannot be checked one \(z\) at a time: in \(A_2\), \(\max_{x,y}\deg_vf_{x,y,st}=2\), whereas \(a(st)=1\). Second, Lusztig 2003 defines \(a\) only under the assumption of boundedness (Lusztig 2003 §13.6); without presupposing boundedness, one can read \(a(z)\) as \(\sup_{x,y}\deg_vh_{x,y,z}\in\mathbb N\cup\{\infty\}\), which is exactly the original definition of Lusztig 1985 §2.1. Now that Chen–Hu have proved boundedness, the two readings no longer differ.
 
@@ -173,7 +173,7 @@ According to the survey in Chen–Hu v10 §1.1, the conjecture (meaning the spec
 
 The proof in the affine case uses alcove geometry (Lusztig 1985 §7); the proofs of Xi, Zhou, Shi–Yang and Li–Shi instead analyze reduced expressions for their respective classes of graphs, relying on local forbidden-prefix lemmas that involve only three or four generators ([[forbidden-prefix-lemmas]]). Each of these methods covers only specific classes of graphs, and the general case remains unproved to this day.
 
-### Chen–Hu: existence is settled, the optimal bound remains open
+### Chen–Hu: existence is settled
 
 Chen–Hu prove that every positively weighted Coxeter group of finite rank has the bound \(N'_L(W)=N'(W)\cdot\max_sL(s)\), where \(N'(W)\) is the maximal size of a family of root hyperplanes that intersect pairwise in the interior of the Tits cone (Chen–Hu v10 Theorem 1.3; [[chen-hu-main-theorem]], [[intersecting-invariant|\(N'(W)\) and \(N'_L(W)\)]]). Writing \(b(W)=\max_{x,y,z}\deg_vf_{x,y,z}\) for the smallest bound, it is now known that
 
@@ -182,6 +182,10 @@ N_L(W)\ \le\ b(W)\ \le\ N'_L(W),
 \]
 
 and the conjecture is equality on the left. Equality on the right fails in general: in Example 5.3 with equal parameters, \(N'(W)\ge7>6=N(W)\) ([[example-5-3]]); even in the finite type \(B_2\), taking \(L(s)=1\), \(L(t)=2\), one has \(N'_L(W)=8>6=N_L(W)\). So the theorem of Chen–Hu neither proves nor disproves the optimal-bound conjecture. In particular, Example 5.3 is **not** a counterexample: to disprove the conjecture, one must find specific \(x,y,z\) with \(\deg_vf_{x,y,z}>N_L(W)\). For the ideas of the proof in the paper itself, see the [paper guide](#/paper-guide).
+
+### The optimal bound: Tang's proof and its Lean verification (November 2026)
+
+The optimal bound conjecture was later proved. Qiyue Tang's preprint *Lusztig's sharp bound for Hecke algebras* (hexagon:2611.00210, not refereed) gives a proof; the Lean formalization of this site follows that proof (with the part leading to Tang 2026 Proposition 5.5 replaced by a direct induction), verifies it completely and is certified by comparator: \(N_L(W)\) is a bound, and it is the least bound (see the [formalization item](#/lean/item/sharp-bound)). It uses Chen–Hu's Theorem 1.3. The statement is verified by the formalization, not settled by published literature; the discussion of the sandwich below was written before the proof appeared; by [[sandwich-necessary]], the conjecture implies that the sandwich proposition holds for all Coxeter groups of finite rank.
 
 ### A necessary condition: the maximal spherical sandwich
 

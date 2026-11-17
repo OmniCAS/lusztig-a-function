@@ -63,6 +63,7 @@ const EXTERNAL = {
   "Li–Shi 2019": { labels: ["lemma 2.1"], sections: [] },
   "Hu arXiv:2309.00593": { labels: ["corollary 2.14", "proposition 2.13"], sections: ["1"] },
   "Björner–Brenti 2005": { labels: ["proposition 4.5.5"], sections: [] },
+  "Tang 2026": { labels: ["proposition 5.5", "theorem 1.1"], sections: [] },
 };
 const CITE_PREFIXES = ["Chen–Hu v10", "Chen–Hu", ...Object.keys(EXTERNAL), "Shi–Yang 2016", "Shi–Yang 2015",
   "Belolipetsky 2004", "Gao 2022", "Parkinson–Yau 2022"];

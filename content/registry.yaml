@@ -664,8 +664,8 @@ concepts:
     en: "Lusztig's Conjecture 13.4 (strong boundedness)"
     layer: L4
     kind: conjecture
-    status: conjecture
-    summary: "对任意有限秩正权 Coxeter 群，N_L(W) 是一个 bound；一般情形仍开放。"
+    status: project-proved
+    summary: "对任意有限秩正权 Coxeter 群，N_L(W) 是一个 bound。Tang 的预印本（hexagon:2611.00210）给出证明，本站的 Lean 形式化验证了它（comparator 认证）。"
     deps: [nlw-lower-bound, boundedness-property]
     sources: [Lusztig 2003 Conjecture 13.4, Chen–Hu v10 Conjecture 1.1]
 
@@ -684,7 +684,7 @@ concepts:
     en: "Hierarchy of boundedness statements"
     layer: L4
     kind: definition
-    summary: "层级 A（a-函数有界）与层级 B（f_{x,y,z} 有某个统一界）等价且常数相同；层级 C（N_L(W) 本身是界）更强，一般开放。Chen–Hu 达到 A/B。"
+    summary: "层级 A（a-函数有界）与层级 B（f_{x,y,z} 有某个统一界）等价且常数相同；层级 C（N_L(W) 本身是界）更强，由 Tang 的预印本证明、本站 Lean 形式化验证。Chen–Hu 达到 A/B。"
     deps: [a-function-vs-degree, lusztig-conjecture-13-4, lusztig-problem-existence]
     sources: ["Lusztig 2003 §13.1、Lemma 13.5", "项目报告 lusztig-strong-conjecture.md"]
 
@@ -980,8 +980,8 @@ concepts:
     en: "Is the maximal-spherical sandwich always length-additive?"
     layer: L7
     kind: conjecture
-    status: conjecture
-    summary: "问：对 ℓ(w_I) = N(W)、x ∈ W^I、y ∈ ^IW，是否总有 ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)？它是最佳界猜想的必要条件，反例即否定 Conjecture 13.4；已证图类、Example 5.3 与秩 4 有限标号 ≤ 23 内均无反例，一般情形未知。"
+    status: project-proved
+    summary: "问：对 ℓ(w_I) = N(W)、x ∈ W^I、y ∈ ^IW，是否总有 ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)？它是最佳界猜想的必要条件，反例即否定 Conjecture 13.4；已证图类、Example 5.3 与秩 4 有限标号 ≤ 23 内均无反例。答案是肯定的：Conjecture 13.4 已被证明（Lean 形式化验证），由必要性定理即得。"
     deps: [sandwich-necessary, sandwich-cone-type, parabolic-heredity, rank4-frontier, sandwich-language-certificate, literature-coverage]
     sources: [项目报告 maximal-spherical-sandwich.md, 项目报告 rank-four-finite-label-frontier-through-22.md, 主项目 progress.md 2026-10-15, "Lusztig 1985 §7", "Zhou 2013", "Xi 2012", "Li–Shi 2019"]
 

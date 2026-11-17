@@ -24,12 +24,26 @@ function localized(target, key, english) {
   });
 }
 
+/**
+ * A paper reference such as "§1.2，(1.2)" or "Lemma 2.2(3)；Humphreys Theorem 5.4" with its Chinese
+ * punctuation in English form; null when there is nothing to change. Used when the overlay gives
+ * no English `paper` for an item: these fields are lists of labels, so punctuation is all that differs.
+ */
+export function englishPaperRef(text) {
+  if (!text) return null;
+  const out = text.replace(/\s*[，、]\s*/g, ", ").replace(/\s*；\s*/g, "; ");
+  return out === text ? null : out;
+}
+
 /** A copy of the registry whose texts follow the language (see above). */
 export function localizeRegistry(data, english = {}) {
   const copy = structuredClone(data);
   for (const group of copy.groups ?? []) for (const key of ["title", "summary"]) localized(group, key, english.groups?.[group.id]?.[key]);
   for (const section of copy.paperSections ?? []) localized(section, "title", english.sections?.[section.id]?.title);
-  for (const item of copy.items ?? []) for (const key of ["title", "summary", "notes", "paper"]) localized(item, key, english.items?.[item.id]?.[key]);
+  for (const item of copy.items ?? []) {
+    for (const key of ["title", "summary", "notes"]) localized(item, key, english.items?.[item.id]?.[key]);
+    localized(item, "paper", english.items?.[item.id]?.paper ?? englishPaperRef(item.paper));
+  }
   for (const entry of copy.paperItems ?? []) {
     const texts = english.paperItems?.[entry.label];
     for (const key of ["title", "note"]) localized(entry, key, texts?.[key]);

@@ -72,10 +72,6 @@ function paperHref(label, index = null) {
 }
 
 function statusBadge(item) {
-  // The item "Conjecture 1.1" holds the conjecture's statement (and the certified fact that
-  // N_L(W) is well defined); its "proved" must not read as "the conjecture is proved".
-  if (item.id === "conjecture-1-1")
-    return `<span class="badge status status-f-not-planned" title="${escapeHTML(tr("已证明的是 N_L(W) 良定义；猜想本身没有被证明", "What is proved is that N_L(W) is well defined; the conjecture itself is not proved"))}">${tr("只是陈述", "Statement only")}</span>`;
   return `<span class="badge status status-f-${item.status}">${STATUS_LABEL[item.status]}</span>`;
 }
 
@@ -113,9 +109,11 @@ function sourceLink(entry) {
   return `${local} <a class="f-source f-external" href="${sourceURL(data, entry)}" target="_blank" rel="noopener" title="${tr("在 GitHub 上打开（私有仓库，需要权限）", "Open on GitHub (private repository, access required)")}">GitHub ↗</a>`;
 }
 
-/** Summaries: formulas plus `code` spans. */
+/** Summaries: formulas, `code` spans and site-internal links [text](#/…). */
 function summaryHTML(text) {
-  return leanLinks(renderMathText(text ?? "").replace(/`([^`\n]+)`/g, "<code>$1</code>"));
+  return leanLinks(renderMathText(text ?? "")
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]\n]+)\]\((#\/[A-Za-z0-9/_?=&;.-]+)\)/g, '<a href="$2">$1</a>'));
 }
 
 /** Lean docstrings: plain text with `code` spans and **bold** labels. */
@@ -154,13 +152,13 @@ const THEOREM_TEXT = () => tr(String.raw`
 
 **Theorem 1.3.** 若 \(S\) 有限，则存在 \(N\)，使所有[[structure-constants-f|结构常数]] \(f_{x,y,z}\) 中 \(v\) 的次数都不超过 \(N\)。这样的 \(N\) 叫做 \((W,S,L)\) 的[[boundedness-property|界]]；有界是定义 Lusztig [[a-function|a-函数]]、胞腔和渐近代数的前提。
 
-Lusztig 猜想最优的界是 \(N_L(W)=\max_IL(w_I)\)（[[lusztig-conjecture-13-4|Conjecture 1.1]]）。论文证明的是界存在，并指出它给出的界一般比 \(N_L(W)\) 大（[[example-5-3|Example 5.3]]）。Lean 里已认证：任何界都不小于 \(N_L(W)\)，有限群时 \(N_L(W)\) 就是界。Qiyue Tang 的预印本（hexagon:2611.00210）声称证明了这个猜想；它的形式化正在进行（见“Conjecture 1.1 的证明（Tang，进行中）”一组），目前只有部分步骤与一个条件性的归约，**猜想本身在 Lean 里还没有被证明**。
+Lusztig 猜想最优的界是 \(N_L(W)=\max_IL(w_I)\)（[[lusztig-conjecture-13-4|Conjecture 1.1]]）。论文证明的是界存在，并指出它给出的界一般比 \(N_L(W)\) 大（[[example-5-3|Example 5.3]]）。本站的 Lean 形式化进一步**证明了这个猜想**，并由 comparator 认证：\(N_L(W)\) 是界，而且是最小的界（[条目](#/item/sharp-bound)）。证明沿用 Qiyue Tang 的预印本（hexagon:2611.00210，未经同行评审），其中 通向 Proposition 5.5 的一段论证换成了直接的归纳；它用到 Chen–Hu 的 Theorem 1.3。结论由形式化验证，而不是由已发表的文献确立。
 `, String.raw`
 Let \((W,S)\) be a [[coxeter-system|Coxeter group]] and \(L\colon W\to\mathbb N\) a [[weight-function|positive weight function]]. The [[hecke-algebra|Hecke algebra]] \(\mathcal H\) is the algebra over \(\mathbb Z[v,v^{-1}]\) with basis \(\{T_w\}_{w\in W}\) whose multiplication is determined by \(T_wT_{w'}=T_{ww'}\) (when the lengths add) and \(T_s^2=(v^{L(s)}-v^{-L(s)})T_s+T_e\). Write the products as \(T_xT_y=\sum_zf_{x,y,z}T_z\).
 
 **Theorem 1.3.** If \(S\) is finite, there is an \(N\) such that the degree in \(v\) of every [[structure-constants-f|structure constant]] \(f_{x,y,z}\) is at most \(N\). Such an \(N\) is called a [[boundedness-property|bound]] of \((W,S,L)\); boundedness is the prerequisite for defining Lusztig's [[a-function|a-function]], the cells and the asymptotic algebra.
 
-Lusztig conjectured that the optimal bound is \(N_L(W)=\max_IL(w_I)\) ([[lusztig-conjecture-13-4|Conjecture 1.1]]). The paper proves that a bound exists, and points out that the bound it gives is in general larger than \(N_L(W)\) ([[example-5-3|Example 5.3]]). Certified in Lean: every bound is at least \(N_L(W)\), and for finite groups \(N_L(W)\) is a bound. A preprint by Qiyue Tang (hexagon:2611.00210) claims a proof of the conjecture; its formalization is in progress (see the group “Proof of Conjecture 1.1 (Tang, in progress)”), with some steps and a conditional reduction so far: **the conjecture itself is not proved in Lean**.
+Lusztig conjectured that the optimal bound is \(N_L(W)=\max_IL(w_I)\) ([[lusztig-conjecture-13-4|Conjecture 1.1]]). The paper proves that a bound exists, and points out that the bound it gives is in general larger than \(N_L(W)\) ([[example-5-3|Example 5.3]]). The Lean formalization of this site goes further and **proves the conjecture**, certified by comparator: \(N_L(W)\) is a bound, and it is the least bound ([item](#/item/sharp-bound)). The proof follows Qiyue Tang's preprint (hexagon:2611.00210, not refereed), with the part leading to Proposition 5.5 replaced by a direct induction; it uses Chen–Hu's Theorem 1.3. The statement is verified by the formalization, not settled by published literature.
 `);
 
 /** The proof of Theorem 1.3 as a tree of items; ids that are not in the registry are skipped. */
@@ -183,6 +181,16 @@ const ROUTE = () => [
       { id: "thm-1-5-roots", text: tr("Ramsey 定理给出同色的大子集，Gram 矩阵的秩又不能超过 \\(|S|\\)，矛盾。", "Ramsey's theorem gives a large subset of one color, while the rank of the Gram matrix cannot exceed \\(|S|\\): a contradiction.") },
     ] },
   ] },
+  { id: "sharp-bound", text: tr("Conjecture 1.1（Lusztig 的最优界）：\\(N_L(W)\\) 是界，而且是最小的界。证明沿用 Tang 的预印本，其中一段换成了直接的归纳。", "Conjecture 1.1 (Lusztig's sharp bound): \\(N_L(W)\\) is a bound, and the least one. The proof follows Tang's preprint, with one part replaced by a direct induction."), children: [
+    { id: "lower-bound", text: tr("任何界都不小于 \\(N_L(W)\\)：\\(f_{w_I,w_I,w_I}\\) 的次数恰是 \\(L(w_I)\\)。", "Every bound is at least \\(N_L(W)\\): \\(f_{w_I,w_I,w_I}\\) has degree exactly \\(L(w_I)\\).") },
+    { id: "sharp-reduction", text: tr("取最小的界 \\(D\\)（由 Chen–Hu 的 Theorem 1.3 存在）和使某个 \\(f_{a,y,y}\\) 的次数为 \\(D\\) 的最短 \\(y\\)；只需证明 \\(y\\) 有 Proposition 5.5 的结构。", "Take the least bound \\(D\\) (which exists by Chen–Hu's Theorem 1.3) and a shortest \\(y\\) such that some \\(f_{a,y,y}\\) has degree \\(D\\); it suffices to show that \\(y\\) has the structure of Proposition 5.5."), children: [
+      { id: "sharp-prop-5-5", text: tr("Proposition 5.5：\\(y=u\\,w_J\\)。", "Proposition 5.5: \\(y=u\\,w_J\\).") , children: [
+        { id: "sharp-fold-roots", text: tr("最大次数的路径与延拓锥：锥的每个边界根都出现在折叠处（Lemma 4.3、4.4）。", "Maximal paths and continuation cones: every boundary root of the cone occurs at a fold (Lemmas 4.3, 4.4).") },
+        { id: "sharp-simple", text: tr("边界根都是单根：直接的归纳，代替 Tang 的 Proposition 4.6–Theorem 5.4。", "The boundary roots are simple: a direct induction, replacing Tang's Proposition 4.6 to Theorem 5.4.") },
+      ] },
+      { id: "sharp-compression", text: tr("抛物压缩：\\(D\\le L(w_J)\\le N_L(W)\\)（Tang §6）。", "Parabolic compression: \\(D\\le L(w_J)\\le N_L(W)\\) (Tang, §6).") },
+    ] },
+  ] }
 ];
 
 function routeTree(nodes) {
@@ -247,7 +255,7 @@ function viewHome() {
 
       <h2 class="section-title">${tr("定理说什么", "What the theorem says")}</h2>
       <div class="prose f-prose">
-        ${renderMarkdown(THEOREM_TEXT(), resolveConcept).html}
+        ${leanLinks(renderMarkdown(THEOREM_TEXT(), resolveConcept).html)}
         ${main ? `<p>${tr(`Lean 里的陈述（<a href="#/lean/item/thm-1-3">条目</a>）：`, `The statement in Lean (<a href="#/lean/item/thm-1-3">item</a>):`)}</p><pre class="lean"><code>${escapeHTML(main.code)}</code></pre>` : ""}
       </div>
 

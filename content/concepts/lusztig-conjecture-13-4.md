@@ -2,6 +2,8 @@
 
 **Lusztig 2003 Conjecture 13.4.** 一般情形下 \((W,L)\) 有 bound \(N=\max_I L(w_0^I)\)，其中 \(I\) 取遍使 \(W_I\) 有限的子集，\(w_0^I\) 为 \(W_I\) 的最长元。
 
+**现状（2026-11）。** 这个猜想已被证明。Qiyue Tang 的预印本 *Lusztig's sharp bound for Hecke algebras*（hexagon:2611.00210，未经同行评审）给出证明；本站的 Lean 形式化沿用这个证明（其中 通向 Proposition 5.5 的一段论证换成了直接的归纳），完整地验证了它，并通过 comparator 认证：\(N_L(W)\) 是界，而且是最小的界（见[形式化条目](#/lean/item/sharp-bound)）。它用到 Chen–Hu 的 Theorem 1.3。结论由形式化验证，而不是由已发表的文献确立；本页其余部分写于证明出现之前。
+
 **Chen–Hu v10 Conjecture 1.1**（同一猜想，限定有限秩）：对任意有限秩正权 Coxeter 群 \((W,S,L)\)，[[nlw-candidate|\(N_L(W)\)]] 是一个 bound，即
 
 \[
