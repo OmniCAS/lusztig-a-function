@@ -32,6 +32,13 @@ N(st)=\{\alpha_t,\ \alpha_s+\alpha_t\}.
 
 Check: \(st(\alpha_t)=-(\alpha_s+\alpha_t)\in\Phi^-\), \(st(\alpha_s+\alpha_t)=-\alpha_s\in\Phi^-\), whereas \(st(\alpha_s)=\alpha_t\in\Phi^+\). Also \(N(sts)=\Phi^+\).
 
+```widget chambers
+group: A2
+w: st
+view: winv
+caption: Figure: \(w=st\) drawn as the chamber \(w^{-1}C=tsC\); the walls separating it from \(C\) are exactly \(N(st)=\{\alpha_t,\alpha_s+\alpha_t\}\), and the numbers in the picture are the indices \(j\) of \(\beta_j\). Switch to “draw \(wC\)” to see \(N(w^{-1})\) instead; other \(w\), and \(B_2\), \(G_2\), \(\widetilde A_2\), work the same way.
+```
+
 **Ã₁** (\(\delta=\alpha_s+\alpha_t\)): \(N(st)=\{\alpha_t,\ \alpha_t+\delta\}\), and in general
 
 \[

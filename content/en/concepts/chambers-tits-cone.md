@@ -35,6 +35,13 @@ We keep the coordinates \(f=a\,\omega_s+b\,\omega_t\).
 
 **A₂**: \(C=\{a>0,b>0\}\); the three wall lines divide the plane into 6 chambers, corresponding to the 6 elements of \(W\); \(U=U^\circ=V^*\).
 
+```widget chambers
+group: A2
+w: st
+view: w
+caption: Figure: the 6 chambers of \(A_2\) correspond to the 6 elements of \(W\) (each chamber shows its element). Click a chamber to see its reduced word and the gallery from \(C\) to it. \(\widetilde A_2\) shows the section of the Tits cone by the affine plane \(\langle f,\delta\rangle=1\) (\(\delta=\alpha_1+\alpha_2+\alpha_3\)): the chambers are triangles, and those of length \(\le 8\) are drawn.
+```
+
 **Ã₁**: all chambers are contained in the half-plane \(a+b>0\). On the affine line \(a+b=1\), the walls are the integer points and the chambers are the open unit intervals: \(C\leftrightarrow(0,1)\), \(sC\leftrightarrow(-1,0)\), \(tC\leftrightarrow(1,2)\), \(stC\leftrightarrow(-2,-1)\), and so on. Hence
 
 \[

@@ -34,6 +34,7 @@ import {
   timelineSource,
 } from "./experiments.js";
 import { escapeHTML, renderMarkdown, renderMathText } from "./markdown.js";
+import { loadWidgets } from "./widgets/load.js";
 import { parseHash } from "./route.js";
 import { citations, paperById, paperFileUrl, paperDownloadUrl, papers, sourceRefs, sourceDisplayRefs, isPdf, paperFormat } from "./papers.js";
 import { matchesQuery } from "../formalization/model.js";
@@ -1431,6 +1432,7 @@ function openReaderConcept(id, push = true) {
   if (push && readerTrail.at(-1) !== id) readerTrail.push(id);
   box.innerHTML = readerConceptHTML(concept, paper, readerTrail.length > 1 ? byId.get(readerTrail.at(-2)) : null);
   fillConceptLean(id, box);
+  loadWidgets(box);
   box.hidden = false;
   side.classList.add("showing-concept");
   side.closest(".reader")?.classList.add("wide-side");
@@ -1712,6 +1714,7 @@ function render() {
   routes[name]();
   loadPaperReaders();
   loadPdfFrames();
+  loadWidgets(app);
   const title =
     name === "lean"
       ? tr("Lean 形式化", "Lean formalization")

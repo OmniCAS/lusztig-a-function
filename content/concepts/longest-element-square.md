@@ -40,6 +40,16 @@ T_{sts}^2=T_e+\xi(T_s+T_t)+\xi^2(T_{st}+T_{ts})+(\xi^3+\xi)\,T_{sts}.
 
 \(T_{sts}\) 的系数 \(\xi^3+\xi\) 中，\(\xi^3\) 来自三步全删，\(\xi\) 来自“保留、删除、保留”。首项 \(v^3\)，次数 \(3=\ell(w_0)\)；其他系数次数 \(\le2\)。用一维表示 \(T_s\mapsto v\)（或 \(T_s\mapsto-v^{-1}\)）代入可验证两边相等。
 
+```widget folds
+group: A2
+mode: chenhu
+x: sts
+y: sts
+path: FFF
+all: true
+caption: 图：沿 \(y=s\cdot t\cdot s\) 逐步右乘 \(T_{w_0}\)。初始是三步全删的路径，它停在 \(w_0\)，贡献 \(\xi^3T_{w_0}\)；“全部路径”合并出上面的 \(T_{sts}^2\)。换成 \(B_2\) 可以设不等参数。
+```
+
 **不等参数**：I₂(4) 中 \(L(s)=a,\ L(t)=b\)，\(w_0=stst\)，全删路径贡献 \(\xi_s^2\xi_t^2\)，次数 \(2a+2b=L(w_0)\)。
 
 ## 在本问题中的作用

@@ -33,9 +33,13 @@ Think of the elements of \(W\) as [[chambers-tits-cone|chambers]], and of \(C\) 
 
 Take \(C(st)=\{e,s\}\) as an example: the chamber \(e\) lies against the wall \(\alpha_t\) (because \(t\notin C\)), and the chamber \(s\) lies against the wall \(s\alpha_t=\alpha_s+\alpha_t\) (because \(st\notin C\)). As witnesses one can take \(c_{\alpha_t}=t\) and \(c_{\alpha_s+\alpha_t}=st\): \(\mathrm{Inv}(t)=\{\alpha_t\}\) and \(\mathrm{Inv}(st)=N(ts)=\{\alpha_s,\ \alpha_s+\alpha_t\}\), and each meets \(N(st)\) in a single root. Item 3: \(c=s\) satisfies \(s\alpha_t=\alpha_s+\alpha_t>0\) and \(s(\alpha_s+\alpha_t)=\alpha_t>0\), so \(s\in C\); \(c=t\) has \(t^{-1}\alpha_t=-\alpha_t<0\), so \(t\notin C\).
 
-![The cones C(s) and C(st) of A₂ and their boundaries](figures/a2-cone-boundaries.svg)
-
-*Figure: the six chambers and three walls of \(A_2\). Left: the cone \(C(s)=\{e,t,ts\}\), whose boundary is the single simple wall \(\alpha_s\) (blue). Right: the cone \(C(st)=\{e,s\}\), whose boundary consists of the wall \(\alpha_t\) (simple, blue) and the wall \(\alpha_s+\alpha_t\) (not simple, orange). The wall \(\alpha_s+\alpha_t\) lies against the chamber \(s\) only, not against \(e\).*
+```widget cone
+group: A2
+w: st
+fallback: figures/a2-cone-boundaries.svg
+alt: The cones C(s) and C(st) of A₂ and their boundaries
+caption: Figure: the six chambers and three walls of \(A_2\); \(w=st\) is drawn as the chamber \(w^{-1}C=tsC\). The shaded region is the cone \(C(st)=\{e,s\}\); its boundary consists of the wall \(\alpha_t\) (simple, blue) and the wall \(\alpha_s+\alpha_t\) (not simple, orange), and the thick edges are the panels lying against them: the wall \(\alpha_s+\alpha_t\) lies against the chamber \(s\) only, not against \(e\). Click a chamber to change \(w\) and see the four cones of the table; the cones of \(\widetilde A_2\) are infinite.
+```
 
 Note that the boundary of \(C(st)\) contains the non-simple root \(\alpha_s+\alpha_t\): for a general cone, the boundary roots need not be simple. The heart of the proof of the sharp bound is precisely that, for the shortest \(y\), the boundary roots are all simple ([[boundary-simple-roots]]).
 

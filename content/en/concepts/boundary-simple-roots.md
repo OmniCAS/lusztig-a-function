@@ -59,9 +59,16 @@ since \(J\subsetneq I\). This equality also shows that \(d=c\cdot u\) is a reduc
 - \(w_I=sts\), \(w_J=t\), \(u=w_Iw_J=ts\), \(c=d\,u^{-1}=e\); the length drops from 2 to 0.
 - \(u\alpha_t=ts\,\alpha_t=\alpha_s\), so \(\gamma=c\,\alpha_s=\alpha_s\): we read off that \(\gamma\) is a simple root.
 
-![One step of the short argument in A₂](figures/a2-short-argument.svg)
-
-*Figure: the shaded region is the cone \(C(s)\), whose boundary is the single wall \(\alpha_s\) (blue line). \(d=ts\) lies against this wall (lower dot); the room \(dW_I\) is all of \(W\), its chamber closest to \(e\) is \(c=e\), and \(c\) lies against the same wall (upper dot).*
+```widget cone
+group: A2
+w: s
+d: ts
+j: t
+steps: all
+fallback: figures/a2-short-argument.svg
+alt: One step of the short argument in A₂
+caption: Figure: the shaded region is the cone \(C(s)\), whose boundary is the single wall \(\alpha_s\) (blue). \(d=ts\) lies against this wall; the room \(dW_I\) (dashed purple) is all of \(W\), its chamber closest to \(e\) is \(c=e\), and \(c\) lies against the same wall. “Restart” replays the walk step by step; “A₂: C(st)” is the counterexample below, and Ã₂ has a walk that starts from a chamber of length 10 and reaches \(e\) along the wall in five steps.
+```
 
 **The hypothesis cannot be dropped.** Again take \(A_2\), now with the cone \(C=C(st)=\{e,s\}\), whose boundary is \(\partial C=\{\alpha_t,\ \alpha_s+\alpha_t\}\). This cone has only one representative, \(w=st\); its only left descent \(s\) gives \(-w^{-1}\alpha_s=\alpha_s+\alpha_t\); there is no \(w\) for which \(w\alpha_t\) is the negative of a simple root (\(st\,\alpha_t=-(\alpha_s+\alpha_t)\)). The hypothesis fails, and the boundary does contain the non-simple root \(\alpha_s+\alpha_t\). Let us see where the proof breaks down: take \(d=s\), \(j=t\), \(\gamma=s\alpha_t=\alpha_s+\alpha_t\). Then \(d\alpha_s=-\alpha_s\) and \(d\alpha_t=\gamma\in\partial C\), so \(J=\{t\}\), \(I=\{s,t\}\), \(u=w_Iw_J=ts\). For the boundary root \(\eta=\alpha_t\), \(\beta=d^{-1}\eta=\alpha_s+\alpha_t\), and \(u\beta=ts(\alpha_s+\alpha_t)=-\alpha_t<0\): the conclusion of Step 2 fails, and \(c=du^{-1}=s\cdot st=t\) leaves \(C\).
 

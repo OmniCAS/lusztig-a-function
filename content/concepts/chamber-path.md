@@ -56,6 +56,16 @@ chamber \(wC\) 位于 \(H_\alpha\) 的哪一侧，由 \(w^{-1}\alpha\) 的正负
 - \(n=2\)：\(H_{\alpha_s+\alpha_t}\) 分隔 \(w_0C\) 与 \(tC\)，因为 \(w_0^{-1}(\alpha_s+\alpha_t)=-(\alpha_s+\alpha_t)\) 为负，而 \(t(\alpha_s+\alpha_t)=\alpha_s\) 为正。
 - \(n=3\)：\(H_{\alpha_s}\) 分隔 \(w_0C\) 与 \(tsC\)，因为 \(w_0^{-1}\alpha_s=-\alpha_t\) 为负，而 \((ts)^{-1}\alpha_s=st\alpha_s=\alpha_t\) 为正。
 
+```widget folds
+group: A2
+mode: chenhu
+x: sts
+y: sts
+path: FFF
+unfold: true
+caption: 图：展开视角。行走者沿不删字母的 gallery \(w_0C\to stC\to sC\to C\) 直走；每删除一次，“家”就关于这次的墙 \(H_n\) 反射一次，依次到 \(e_1C=tC\)、\(e_2C=tsC\)、\(e_3C=stsC\)（绿点）。右边逐条检查 Lemma 2.15；取消“展开视角”看删除后真实的路径。
+```
+
 ## 在本问题中的作用
 
 这一节把降长条件 (1.3) 变成墙与 chamber 的位置关系，提供了 [[induction-invariants]] 与 [[repair-construction]] 的全部几何输入：

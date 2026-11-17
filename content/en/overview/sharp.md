@@ -158,9 +158,16 @@ The whole argument uses only: Lemma 3.1 (the witnesses and the description by ha
 
 **Back to \(e\) in one step.** Take \(A_2\), \(S=\{s,t\}\), and the cone \(C=C(s)=\{e,t,ts\}\), with boundary \(\partial C=\{\alpha_s\}\). Its representative \(w=s\) satisfies \(w\alpha_s=-\alpha_s\), so the hypothesis holds. Take \(d=ts\in C\) and \(j=t\): \(d\alpha_t=\alpha_s\in\partial C\). Here \(J=\{t\}\), the right descent of \(d\) is \(s\), \(I=\{s,t\}\), \(w_I=sts\), \(u=w_Iw_J=ts\), \(c=du^{-1}=e\), and \(u\alpha_t=\alpha_s\). In one step we go from \(d=ts\) back to \(e\), and read off that \(\gamma=\alpha_s\) is a simple root.
 
-![One step of the short argument in A₂](figures/a2-short-argument.svg)
-
-*Figure: the shaded region is the cone \(C(s)\), whose boundary is the single wall \(\alpha_s\) (blue line). \(d=ts\) lies against this wall (lower dot); the room \(dW_I\) is all of \(W\), its chamber closest to \(e\) is \(c=e\), and \(c\) lies against the same wall (upper dot).*
+```widget cone
+group: A2
+w: s
+d: ts
+j: t
+steps: all
+fallback: figures/a2-short-argument.svg
+alt: One step of the short argument in A₂
+caption: Figure: the shaded region is the cone \(C(s)\), whose boundary is the single wall \(\alpha_s\) (blue). \(d=ts\) lies against this wall; the room \(dW_I\) (dashed purple) is all of \(W\), its chamber closest to \(e\) is \(c=e\), and \(c\) lies against the same wall. “Restart” replays the walk step by step; “A₂: C(st)” is the counterexample below, and Ã₂ has a walk that starts from a chamber of length 10 and reaches \(e\) along the wall in five steps.
+```
 
 **The hypothesis cannot be dropped.** Again take \(A_2\), now with the cone \(C=C(st)=\{e,s\}\), whose boundary is \(\partial C=\{\alpha_t,\ \alpha_s+\alpha_t\}\): the chamber \(e\) lies against the wall \(\alpha_t\) (because \(t\notin C\)), and the chamber \(s\) lies against the wall \(s\alpha_t=\alpha_s+\alpha_t\) (because \(st\notin C\)). This cone has only one representative, \(w=st\); its only left descent is \(s\), and the corresponding fold root is \(-(st)^{-1}\alpha_s=\alpha_s+\alpha_t\). So \(\alpha_t\) is not a fold root, the hypothesis of the proposition fails, and the boundary does contain a non-simple root. Hence Step 3 of the route (which uses the minimality of \(y\)) cannot be omitted: for a general cone, the boundary roots need not be simple.
 

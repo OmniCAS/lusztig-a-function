@@ -33,6 +33,15 @@ The name “fold” comes from the picture of galleries: a crossing walks throug
 
 There are two paths back to \(sts\): “fold, fold, fold” (fold weight 3) and “cross, fold, cross” (through \(ts\), fold weight 1). So \(f_{w_0,w_0,w_0}=\xi^3+\xi\), of degree 3.
 
+```widget folds
+group: A2
+mode: tang
+a: sts
+y: sts
+path: FFF
+caption: Figure: Tang's picture, in which the state \(w\) is drawn as the chamber \(w^{-1}C\), so that multiplying on the left by a letter crosses a wall of the current chamber. It starts with the closed path “fold, fold, fold” (red dots mark the folds); after “Restart” you choose to cross or fold yourself, and “All paths” groups the paths by their end into the coefficients \(f_{w_0,w_0,z}\).
+```
+
 **\(\widetilde A_1\), \(L=\ell\), \(a=sts\), \(y=s\).** Step 1 (\(s\)): \(s\cdot s=e<s\), so cross to \(e\) or fold and stay at \(s\); step 2 (\(t\)): from both states one can only cross, to \(t\) or to \(ts\); step 3 (\(s\)): only crossing, to \(st\) or to \(sts\). So \(T_{sts}T_s=T_{st}+\xi T_{sts}\), and \(f_{sts,s,sts}=\xi\), of degree 1.
 
 ## Role in the problem

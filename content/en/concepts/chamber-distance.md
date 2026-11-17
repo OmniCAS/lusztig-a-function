@@ -28,6 +28,13 @@ H_{\alpha_s},\qquad sH_{\alpha_t}=H_{\alpha_s+\alpha_t},\qquad stH_{\alpha_s}=H_
 
 (using \(st\alpha_s=\alpha_t\)), 3 walls in all \(=\ell(sts)\), which are exactly all the root hyperplanes.
 
+```widget chambers
+group: A2
+w: sts
+view: w
+caption: Figure: the three walls crossed in turn by the gallery \(C\to sC\to stC\to stsC\), numbered 1, 2, 3. Click another chamber to see its gallery and the walls it crosses; the thick edges are the walls of \(wC\) facing \(C\), and their types are the right descents (part 3). Multiplying on the right is a step, on the left a mirror.
+```
+
 **Ã₁**: on the affine line \(a+b=1\) the chambers are unit intervals and the walls are integer points (see [[chambers-tits-cone]]). For example \(C\leftrightarrow(0,1)\) and \(stC\leftrightarrow(-2,-1)\); between them lie two walls, at the integer points \(-1,0\), and \(\ell(st)=2\).
 
 ## Role in the problem

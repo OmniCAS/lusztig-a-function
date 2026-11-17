@@ -40,6 +40,16 @@ T_{sts}^2=T_e+\xi(T_s+T_t)+\xi^2(T_{st}+T_{ts})+(\xi^3+\xi)\,T_{sts}.
 
 In the coefficient \(\xi^3+\xi\) of \(T_{sts}\), \(\xi^3\) comes from deleting at all three steps, and \(\xi\) from “keep, delete, keep”. The leading term is \(v^3\), of degree \(3=\ell(w_0)\); the other coefficients have degree \(\le2\). Substituting the one-dimensional representation \(T_s\mapsto v\) (or \(T_s\mapsto-v^{-1}\)) verifies that both sides agree.
 
+```widget folds
+group: A2
+mode: chenhu
+x: sts
+y: sts
+path: FFF
+all: true
+caption: Figure: multiplying \(T_{w_0}\) on the right letter by letter along \(y=s\cdot t\cdot s\). It starts with the path that deletes all three letters: it stays at \(w_0\) and contributes \(\xi^3T_{w_0}\). “All paths” groups the paths into \(T_{sts}^2\) above. In \(B_2\) the parameters can be unequal.
+```
+
 **Unequal parameters**: in I₂(4) with \(L(s)=a,\ L(t)=b\), \(w_0=stst\), the path that deletes everything contributes \(\xi_s^2\xi_t^2\), of degree \(2a+2b=L(w_0)\).
 
 ## Role in the problem

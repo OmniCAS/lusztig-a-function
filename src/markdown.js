@@ -9,6 +9,38 @@ const markdown = new MarkdownIt({
 // Local report filenames ending in .md are not public domain names.
 markdown.linkify.set({ fuzzyLink: false });
 
+// Interactive figures: a fenced block
+//   ```widget cone
+//   group: A2
+//   w: s
+//   fallback: figures/a2-short-argument.svg   (optional static figure, shown until the widget loads)
+//   alt: …                                    (its alternative text)
+//   caption: …                                (one line below the figure; formulas in \( \))
+//   ```
+// renders as a <figure> that src/widgets/load.js fills in; the other lines are the widget's
+// parameters (see the module of each type in src/widgets/).
+const defaultFence = markdown.renderer.rules.fence;
+markdown.renderer.rules.fence = (tokens, index, options, env, self) => {
+  const [kind, type] = tokens[index].info.trim().split(/\s+/);
+  if (kind !== "widget" || !type) return defaultFence(tokens, index, options, env, self);
+  const { fallback, alt, caption, ...config } = parseWidgetBlock(tokens[index].content);
+  const image = fallback ? `<img src="${escapeHTML(fallback)}" alt="${escapeHTML(alt ?? "")}">` : "";
+  return `<figure class="widget-block" data-widget="${escapeHTML(type)}" data-config="${escapeHTML(JSON.stringify(config))}">`
+    + `<div class="widget-slot${fallback ? "" : " empty"}">${image}</div>`
+    + (caption ? `<figcaption>${renderMathText(caption)}</figcaption>` : "")
+    + "</figure>\n";
+};
+
+/** The `key: value` lines of a ```widget block. */
+export function parseWidgetBlock(content) {
+  const config = {};
+  for (const line of String(content).split("\n")) {
+    const match = /^\s*([a-z]+)\s*:\s*(.*?)\s*$/.exec(line);
+    if (match) config[match[1]] = match[2];
+  }
+  return config;
+}
+
 export function escapeHTML(value) {
   return String(value)
     .replaceAll("&", "&amp;")

@@ -28,6 +28,13 @@ H_{\alpha_s},\qquad sH_{\alpha_t}=H_{\alpha_s+\alpha_t},\qquad stH_{\alpha_s}=H_
 
 （用到 \(st\alpha_s=\alpha_t\)），共 3 面墙 \(=\ell(sts)\)，正是全部根超平面。
 
+```widget chambers
+group: A2
+w: sts
+view: w
+caption: 图：gallery \(C\to sC\to stC\to stsC\) 依次穿过的三面墙，编号 1、2、3。点别的房间看它的 gallery 与穿过的墙；加粗的是 \(wC\) 朝向 \(C\) 的墙，它们的类型正是右下降（第 3 条）。“右乘”是走一步，“左乘”是照镜子。
+```
+
 **Ã₁**：在仿射直线 \(a+b=1\) 上 chamber 是单位区间，墙是整点（见 [[chambers-tits-cone]]）。例如 \(C\leftrightarrow(0,1)\)，\(stC\leftrightarrow(-2,-1)\)，二者之间有整点 \(-1,0\) 两面墙，\(\ell(st)=2\)。
 
 ## 在本问题中的作用

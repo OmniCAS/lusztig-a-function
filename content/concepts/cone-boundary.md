@@ -33,9 +33,13 @@ Tang 的**延拓锥** \(C(w)=\{c\in W\mid\ell(wc)=\ell(w)+\ell(c)\}\) 就是 [[c
 
 以 \(C(st)=\{e,s\}\) 为例：chamber \(e\) 贴着墙 \(\alpha_t\)（因为 \(t\notin C\)），chamber \(s\) 贴着墙 \(s\alpha_t=\alpha_s+\alpha_t\)（因为 \(st\notin C\)）。见证可取 \(c_{\alpha_t}=t\) 与 \(c_{\alpha_s+\alpha_t}=st\)：\(\mathrm{Inv}(t)=\{\alpha_t\}\)，\(\mathrm{Inv}(st)=N(ts)=\{\alpha_s,\ \alpha_s+\alpha_t\}\)，与 \(N(st)\) 的交各只有一个根。第 3 条：\(c=s\) 满足 \(s\alpha_t=\alpha_s+\alpha_t>0\)、\(s(\alpha_s+\alpha_t)=\alpha_t>0\)，所以 \(s\in C\)；\(c=t\) 有 \(t^{-1}\alpha_t=-\alpha_t<0\)，所以 \(t\notin C\)。
 
-![A₂ 的锥 C(s) 与 C(st) 及其边界](figures/a2-cone-boundaries.svg)
-
-*图：\(A_2\) 的六个 chamber 与三面墙。左边是锥 \(C(s)=\{e,t,ts\}\)，边界只有单根的墙 \(\alpha_s\)（蓝）；右边是锥 \(C(st)=\{e,s\}\)，边界是墙 \(\alpha_t\)（单根，蓝）与墙 \(\alpha_s+\alpha_t\)（非单根，橙）。墙 \(\alpha_s+\alpha_t\) 只贴着 chamber \(s\)，不贴着 \(e\)。*
+```widget cone
+group: A2
+w: st
+fallback: figures/a2-cone-boundaries.svg
+alt: A₂ 的锥 C(s) 与 C(st) 及其边界
+caption: 图：\(A_2\) 的六个 chamber 与三面墙，\(w=st\) 画成房间 \(w^{-1}C=tsC\)。阴影是锥 \(C(st)=\{e,s\}\)；边界是墙 \(\alpha_t\)（单根，蓝）与墙 \(\alpha_s+\alpha_t\)（非单根，橙），粗线是贴着它们的面板：墙 \(\alpha_s+\alpha_t\) 只贴着 chamber \(s\)，不贴着 \(e\)。点一个房间换 \(w\)，上表的四个锥都能这样看到；\(\widetilde A_2\) 的锥是无限的。
+```
 
 注意 \(C(st)\) 的边界里有非单根 \(\alpha_s+\alpha_t\)：一般的锥，边界根不必是单根。最优界证明的核心恰恰是说，对那个最短的 \(y\)，边界根全是单根（[[boundary-simple-roots]]）。
 

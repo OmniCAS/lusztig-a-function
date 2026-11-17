@@ -158,9 +158,16 @@ q\,(-w_I\beta)=-wd\,\beta=-w\eta=\alpha_{t'}.
 
 **一步走回 \(e\)。** 取 \(A_2\)，\(S=\{s,t\}\)，锥 \(C=C(s)=\{e,t,ts\}\)，边界 \(\partial C=\{\alpha_s\}\)。它的代表 \(w=s\) 满足 \(w\alpha_s=-\alpha_s\)，假设成立。取 \(d=ts\in C\)、\(j=t\)：\(d\alpha_t=\alpha_s\in\partial C\)。这时 \(J=\{t\}\)，\(d\) 的右下降是 \(s\)，\(I=\{s,t\}\)，\(w_I=sts\)，\(u=w_Iw_J=ts\)，\(c=du^{-1}=e\)，\(u\alpha_t=\alpha_s\)。一步就从 \(d=ts\) 走回 \(e\)，读出 \(\gamma=\alpha_s\) 是单根。
 
-![短论证在 A₂ 中的一步](figures/a2-short-argument.svg)
-
-*图：阴影是锥 \(C(s)\)，它的边界只有墙 \(\alpha_s\)（蓝线）。\(d=ts\) 贴着这面墙（下方的点）；房间 \(dW_I\) 就是整个 \(W\)，其中离 \(e\) 最近的 chamber 是 \(c=e\)，它也贴着同一面墙（上方的点）。*
+```widget cone
+group: A2
+w: s
+d: ts
+j: t
+steps: all
+fallback: figures/a2-short-argument.svg
+alt: 短论证在 A₂ 中的一步
+caption: 图：阴影是锥 \(C(s)\)，它的边界只有墙 \(\alpha_s\)（蓝）。\(d=ts\) 贴着这面墙；房间 \(dW_I\)（紫色虚线）就是整个 \(W\)，其中离 \(e\) 最近的 chamber 是 \(c=e\)，它也贴着同一面墙。“重来”后可以逐步重放；“A₂：C(st)”是下面的反面例子，Ã₂ 里有一个从长度 10 的房间出发、五步沿墙走回 \(e\) 的例子。
+```
 
 **假设不能丢。** 仍取 \(A_2\)，锥 \(C=C(st)=\{e,s\}\)，边界 \(\partial C=\{\alpha_t,\ \alpha_s+\alpha_t\}\)：chamber \(e\) 贴着墙 \(\alpha_t\)（因为 \(t\notin C\)），chamber \(s\) 贴着墙 \(s\alpha_t=\alpha_s+\alpha_t\)（因为 \(st\notin C\)）。这个锥只有一个代表 \(w=st\)，它唯一的左下降是 \(s\)，对应的折叠根是 \(-(st)^{-1}\alpha_s=\alpha_s+\alpha_t\)；\(\alpha_t\) 不是折叠根，命题的假设不成立，边界里也确实有非单根。所以第三步（它用到 \(y\) 最短）不能省：一般的锥，边界根不必是单根。
 

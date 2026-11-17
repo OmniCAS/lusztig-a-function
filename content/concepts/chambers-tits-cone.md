@@ -35,6 +35,13 @@ U=\bigcup_{w\in W}w\overline{C},
 
 **A₂**：\(C=\{a>0,b>0\}\)，三条墙线把平面分成 6 个 chamber，对应 \(W\) 的 6 个元素；\(U=U^\circ=V^*\)。
 
+```widget chambers
+group: A2
+w: st
+view: w
+caption: 图：\(A_2\) 的 6 个 chamber 与 \(W\) 的 6 个元素一一对应（房间里写着元素）。点一个房间看它的约化字和从 \(C\) 走过去的 gallery。\(\widetilde A_2\) 画的是 Tits 锥与仿射平面 \(\langle f,\delta\rangle=1\)（\(\delta=\alpha_1+\alpha_2+\alpha_3\)）的截面：房间是三角形，只画了长度 \(\le 8\) 的。
+```
+
 **Ã₁**：所有 chamber 都含在半平面 \(a+b>0\) 中。在仿射直线 \(a+b=1\) 上，墙是整点，chamber 是单位开区间：\(C\leftrightarrow(0,1)\)，\(sC\leftrightarrow(-1,0)\)，\(tC\leftrightarrow(1,2)\)，\(stC\leftrightarrow(-2,-1)\)，等等。于是
 
 \[

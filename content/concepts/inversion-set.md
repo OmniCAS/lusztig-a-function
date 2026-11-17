@@ -32,6 +32,13 @@ N(st)=\{\alpha_t,\ \alpha_s+\alpha_t\}.
 
 验证：\(st(\alpha_t)=-(\alpha_s+\alpha_t)\in\Phi^-\)，\(st(\alpha_s+\alpha_t)=-\alpha_s\in\Phi^-\)，而 \(st(\alpha_s)=\alpha_t\in\Phi^+\)。又 \(N(sts)=\Phi^+\)。
 
+```widget chambers
+group: A2
+w: st
+view: winv
+caption: 图：\(w=st\) 画成房间 \(w^{-1}C=tsC\)；分隔它与 \(C\) 的墙恰是 \(N(st)=\{\alpha_t,\alpha_s+\alpha_t\}\)，图上的编号是 \(\beta_j\) 的下标 \(j\)。切换到“画 \(wC\)”看 \(N(w^{-1})\)；别的 \(w\) 和 \(B_2\)、\(G_2\)、\(\widetilde A_2\) 都可以试。
+```
+
 **Ã₁**（\(\delta=\alpha_s+\alpha_t\)）：\(N(st)=\{\alpha_t,\ \alpha_t+\delta\}\)，一般地
 
 \[

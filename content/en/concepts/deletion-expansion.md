@@ -63,6 +63,16 @@ T_{st}T_{ts}=T_e+\xi\,T_s+\xi\,T_{sts},
 
 where the three terms correspond to \(I=\varnothing\), \(I=\{2\}\) and \(I=\{1\}\). Note that \(I=\{1,2\}\) is **not allowed**: position 2 can be deleted on its own, but after deleting position 1 the current element is \(st\), and \(st\cdot s\) is length-increasing. This is the dynamic nature of the descent condition. The maximal number of deletions is 1, while \(\ell(y)=2\).
 
+```widget folds
+group: A2
+mode: chenhu
+x: st
+y: ts
+path: F
+all: true
+caption: Figure: Chen–Hu's picture, in which the state \(u\) is the chamber \(uC\) and multiplying on the right by a letter crosses one of its walls. It starts just after deleting position 1: at the current element \(st\) the wall of the letter \(s\) faces away from \(C\), so the letter must be kept, which is why \(I=\{1,2\}\) is not allowed. Below are all three paths and the three terms above.
+```
+
 **(4)** The same method shows that the coefficient of \(T_{sts}\) in \(T_{sts}T_{sts}\) is \(\xi^3+\xi\): \(\xi^3\) comes from deleting at all three steps, and \(\xi\) from “keep, delete, keep” (see [[longest-element-square]]).
 
 ## Role in the problem

@@ -56,6 +56,16 @@ The side of \(H_\alpha\) on which the chamber \(wC\) lies is determined by the s
 - \(n=2\): \(H_{\alpha_s+\alpha_t}\) separates \(w_0C\) and \(tC\), because \(w_0^{-1}(\alpha_s+\alpha_t)=-(\alpha_s+\alpha_t)\) is negative, while \(t(\alpha_s+\alpha_t)=\alpha_s\) is positive.
 - \(n=3\): \(H_{\alpha_s}\) separates \(w_0C\) and \(tsC\), because \(w_0^{-1}\alpha_s=-\alpha_t\) is negative, while \((ts)^{-1}\alpha_s=st\alpha_s=\alpha_t\) is positive.
 
+```widget folds
+group: A2
+mode: chenhu
+x: sts
+y: sts
+path: FFF
+unfold: true
+caption: Figure: the unfolded view. The walker goes straight along the gallery \(w_0C\to stC\to sC\to C\) without deletions; at each deletion the “home” is reflected in that step's wall \(H_n\), to \(e_1C=tC\), \(e_2C=tsC\), \(e_3C=stsC\) in turn (green dots). The panel checks Lemma 2.15 for each \(n\); untick “unfolded view” to see the actual path with the deletions.
+```
+
 ## Role in the problem
 
 This section turns the descent condition (1.3) into relative positions of walls and chambers, and supplies all the geometric input of [[induction-invariants]] and the [[repair-construction]]:
