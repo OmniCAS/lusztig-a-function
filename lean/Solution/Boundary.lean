@@ -1,8 +1,8 @@
 /-
 Solution file for `comparator`: the statements of `Challenge/Boundary.lean`, proved in
-`LusztigBound/Sharp/Boundary.lean`.
+`LusztigBound/Sharp/Boundary.lean` and `LusztigBound/Sharp/TangLemmas.lean`.
 -/
-import LusztigBound.Sharp.Boundary
+import LusztigBound.Sharp.TangLemmas
 
 open scoped LaurentPolynomial
 
@@ -98,3 +98,49 @@ theorem LusztigBound.canonical_simple_system_parabolic {B : Type u} {W : Type v}
     LusztigBound.canonicalSimpleSystem cs (LusztigBound.parabolic cs K) =
       {γ | ∃ i ∈ K, γ = LusztigBound.simpleRoot i} :=
   LusztigBound.canonicalSimpleSystem_parabolic cs K
+
+/-- **Lemma 4.5 of Tang's paper.** For a subgroup `R` of `W` and `w ∈ W`, the set
+`N(w) ∩ Ψ⁺_R` is an inversion set of `R`: there is `h ∈ R` such that a positive root `β` of `R`
+(a positive root whose reflection lies in `R`) is inverted by `w` iff it is inverted by `h`. (The
+paper states it for reflection subgroups; it holds for every subgroup.) -/
+theorem LusztigBound.tang_lemma_4_5 {B : Type u} {W : Type v} [Group W]
+    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (R : Subgroup W) (w : W) :
+    ∃ h ∈ R, ∀ β ∈ LusztigBound.reflectionRoots cs R,
+      (LusztigBound.IsInversion cs w β ↔ LusztigBound.IsInversion cs h β) :=
+  LusztigBound.exists_inversion_eq_of_subgroup cs R w
+
+/-- **Lemma 5.2 of Tang's paper.** Let `W_J` be finite with longest element `w_J`, and let `q`
+be minimal in `q W_J`. If `d` is an additive right suffix of `q w_J` and of every `q s w_J`,
+`s ∈ J`, then `d` is an additive right suffix of every element of `q W_J`. -/
+theorem LusztigBound.tang_lemma_5_2 {B : Type u} {W : Type v} [Group W]
+    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (J : Set B)
+    (hJ : (LusztigBound.parabolic cs J : Set W).Finite) (wJ q d : W)
+    (hwJ : LusztigBound.IsLongest cs J wJ) (hq : ∀ i ∈ J, ¬cs.IsRightDescent q i)
+    (h1 : LusztigBound.IsSuffix cs d (q * wJ))
+    (h2 : ∀ i ∈ J, LusztigBound.IsSuffix cs d (q * cs.simple i * wJ)) :
+    ∀ k ∈ LusztigBound.parabolic cs J, LusztigBound.IsSuffix cs d (q * k) := by
+  have _ := hJ
+  exact LusztigBound.isSuffix_of_isSuffix_longest cs hwJ hq h1 h2
+
+/-- **Lemma 5.3 of Tang's paper, existence part.** Let `W_J` be finite and let `q` be minimal
+in `q W_J`. There are `K ⊆ S` with `W_K` finite and `p, z ∈ W` such that `z Π_J = Π_K`, `p` is
+minimal in `p W_K`, `p W_K` has no common simple right descent, and for every `k ∈ W_J`:
+`q k = p (z k z⁻¹) z` with `z k z⁻¹ ∈ W_K`, `ℓ(z k z⁻¹) = ℓ(k)`, `ℓ(q k) = ℓ(p) + ℓ(k) + ℓ(z)`,
+and `z` is an additive right suffix of `q k`. (The paper also asserts that `z` is the *greatest*
+common additive right suffix of `q W_J`; that part is not in this statement.) -/
+theorem LusztigBound.tang_lemma_5_3 {B : Type u} {W : Type v} [Group W]
+    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W) (J : Set B)
+    (hJ : (LusztigBound.parabolic cs J : Set W).Finite) (q : W)
+    (hq : ∀ i ∈ J, ¬cs.IsRightDescent q i) :
+    ∃ (K : Set B) (p z : W), (LusztigBound.parabolic cs K : Set W).Finite ∧
+      (∀ i ∈ J, ∃ j ∈ K,
+        LusztigBound.rho cs z (LusztigBound.simpleRoot i) = LusztigBound.simpleRoot j) ∧
+      (∀ j ∈ K, ∃ i ∈ J,
+        LusztigBound.rho cs z (LusztigBound.simpleRoot i) = LusztigBound.simpleRoot j) ∧
+      (∀ j ∈ K, ¬cs.IsRightDescent p j) ∧
+      (¬∃ s : B, ∀ k ∈ LusztigBound.parabolic cs K, cs.IsRightDescent (p * k) s) ∧
+      ∀ k ∈ LusztigBound.parabolic cs J, z * k * z⁻¹ ∈ LusztigBound.parabolic cs K ∧
+        q * k = p * (z * k * z⁻¹) * z ∧ cs.length (z * k * z⁻¹) = cs.length k ∧
+        cs.length (q * k) = cs.length p + cs.length k + cs.length z ∧
+        LusztigBound.IsSuffix cs z (q * k) :=
+  LusztigBound.exists_suffix_factorization cs hJ hq

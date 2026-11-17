@@ -2,7 +2,8 @@
 Statement-level definitions for the middle part of Q. Tang, *Lusztig's sharp bound for Hecke
 algebras*, hexagon:2611.00210 (§3, Proposition 4.6, Proposition 5.1, Theorem 5.4,
 Proposition 5.5): continuation cones, their boundaries, and the canonical simple system of a
-reflection subgroup.
+reflection subgroup; and (for Lemmas 5.2 and 5.3) the relation "`d` is an additive right suffix of
+`x`".
 
 This file is trusted: it fixes what the statements of `Challenge/Boundary.lean` say. It depends
 only on the definitions of `LusztigBound/Defs/GeomRep.lean` (the geometric representation `rho`, the
@@ -38,5 +39,10 @@ i.e. `N(r_β) ∩ Ψ⁺_R = {β}`. The corresponding reflections are Dyer's cano
 def canonicalSimpleSystem (R : Subgroup W) : Set (B →₀ ℝ) :=
   {β | β ∈ reflectionRoots cs R ∧ ∀ t : W, rho cs t = refl M β →
     ∀ δ ∈ reflectionRoots cs R, IsInversion cs t δ → δ = β}
+
+/-- `d` is an **additive right suffix** of `x` (paper, before Lemma 5.2; written `d ≼ x`):
+`x = h d` with `ℓ(x) = ℓ(h) + ℓ(d)`. Here `h = x d⁻¹`. -/
+def IsSuffix (d x : W) : Prop :=
+  cs.length (x * d⁻¹) + cs.length d = cs.length x
 
 end LusztigBound

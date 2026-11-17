@@ -7,7 +7,10 @@
         "LusztigBound.tang_proposition_5_1",
         "LusztigBound.tang_theorem_5_4",
         "LusztigBound.tang_proposition_5_5",
-        "LusztigBound.canonical_simple_system_parabolic"
+        "LusztigBound.canonical_simple_system_parabolic",
+        "LusztigBound.tang_lemma_4_5",
+        "LusztigBound.tang_lemma_5_2",
+        "LusztigBound.tang_lemma_5_3"
     ],
     "permitted_axioms": [
         "propext",

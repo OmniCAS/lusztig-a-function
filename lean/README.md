@@ -74,6 +74,8 @@ Tang's paper, except that Proposition 5.5 is reached by a direct induction inste
 Lemma 4.5, Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4; see `STATUS.md`. The
 statements of Propositions 4.6, 5.1, 5.5 and Theorem 5.4 are proved from that induction and
 checked by comparator (`Challenge/Boundary.lean`); the paper's proofs of them are not formalized.
+The paper's general Lemmas 4.5, 5.2 and the existence part of 5.3 are proved and checked as well
+(`Sharp/TangLemmas.lean`).
 
 `Challenge/KL.lean` states what the title of the paper is about: the bar involution, the
 Kazhdan–Lusztig basis `c_w` (Lusztig's Theorem 5.2), Lusztig's Lemma 13.5 (a bound for the
@@ -87,7 +89,7 @@ and the set `𝒟` they refer to. **P1–P15 are stated, not proved.** `Challeng
 that the definitions are sound: the Kazhdan–Lusztig datum the statements speak about exists in
 finite rank and is unique.
 
-See `STATUS.md` for the list of the 70 statements checked by comparator, for what is not
+See `STATUS.md` for the list of the 73 statements checked by comparator, for what is not
 formalized, and for how the proofs differ from the papers.
 
 ## Layout

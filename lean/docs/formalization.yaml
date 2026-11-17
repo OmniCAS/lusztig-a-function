@@ -55,7 +55,7 @@ groups:
   summary: 论文 §1.1、§1.2 与 §5 关于界的具体数值的论断：显式的界 \(N'_L(W)=N'(W)L_m\)，任何界都不小于 \(N_L(W)\)，有限群时 \(N_L(W)\) 是界，以及 Example 5.3 的 \(N(W)=6\)。
 - id: sharp
   title: Conjecture 1.1 的证明：Lusztig 的最优界
-  summary: Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\(N_L(W)\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Lemma 4.5、Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。被换掉的那段里，Proposition 4.6、Proposition 5.1、Theorem 5.4 的陈述后来也证明并认证了（由这个归纳推出），论文对它们的证明没有形式化；Lemma 4.5、5.2、5.3 没有形式化。
+  summary: Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\(N_L(W)\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Lemma 4.5、Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。被换掉的那段里，Proposition 4.6、Proposition 5.1、Theorem 5.4 的陈述后来也证明并认证了（由这个归纳推出），论文对它们的证明没有形式化。三条一般性引理也单独证明并认证了：Lemma 4.5 按论文的证明，Lemma 5.2 改用反演集，Lemma 5.3 只做了存在性部分（“最大公共后缀”要用弱序的并，没有形式化）。
 - id: kl
   title: Kazhdan–Lusztig 基与 a-函数
   summary: Lusztig《Hecke algebras with unequal parameters》§4、§5、§13 的内容：bar 对合、Kazhdan–Lusztig 基 \(c_w\) 的存在唯一性（Theorem 5.2）、结构常数 \(h_{x,y,z}\) 与界的关系（Lemma 13.5）、a-函数。结合[最优界](#/item/sharp-bound)得到 \(a(z)\le N_L(W)\)，并且 \(\max_z a(z)=N_L(W)\)。
@@ -2394,7 +2394,7 @@ items:
 
     证明：由[边界根都是单根](#/item/sharp-simple)，\(\partial C(y)=\Pi_K\)，\(K\) 是 \(y\) 的右下降集。于是 \(H=W_K\)，它有限（\(K\) 的元素都是 \(y\) 的右下降）。剩下的是一条一般的事实：标准抛物子群 \(W_K\) 的典范单根系就是 \(\Pi_K\)（`canonical_simple_system_parabolic`，对任意 \(K\) 成立，也已认证）。它的证明：\(\Psi^+_{W_K}\) 是 \(W_K\) 的正根；若 \(\beta\) 在典范单根系里，取 \(r_\beta\) 的一个右下降 \(i\)，则 \(\alpha_i\in N(r_\beta)\cap\Psi^+_{W_K}\)，所以 \(\alpha_i=\beta\)；反过来 \(s_i\) 只把 \(\alpha_i\) 变成负根。
 
-    与论文的区别：论文先证明 \(\partial C\) 是典范单根系（对每一对边界根分析二面体子群，再用 Dyer 的判别法），由此出发得到后面的结论；这里顺序相反，先得到 \(\partial C=\Pi_K\)，这条陈述成了推论。论文的 Lemma 4.5（\(N(w)\cap\Psi^+_R\) 是 \(R\) 的反演集）没有用到，也没有形式化。
+    与论文的区别：论文先证明 \(\partial C\) 是典范单根系（对每一对边界根分析二面体子群，再用 Dyer 的判别法），由此出发得到后面的结论；这里顺序相反，先得到 \(\partial C=\Pi_K\)，这条陈述成了推论。论文的 Lemma 4.5（\(N(w)\cap\Psi^+_R\) 是 \(R\) 的反演集）这里没有用到；它单独证明了，见 [Lemma 4.5](#/item/sharp-lemma-4-5)。
 - id: sharp-prop-5-1
   title: Proposition 5.1 的陈述：∂C(y) = dΠ_J
   paper: Tang, Proposition 5.1（陈述；证明不同）
@@ -2456,7 +2456,100 @@ items:
 
     有了 \(\partial C\subseteq\Pi\)，其余的结论对任何“边界根都是单根”的锥都成立：\(\partial C=\Pi_K\)，\(K\) 是 \(y\) 的右下降集（`boundary_eq_of_simple`）；\(C(y)=C(w_K)\)，因为由 (3.4) 两边都是“\(c^{-1}\) 没有 \(K\) 中右下降”的那些 \(c\)（`cone_eq_cone_longest`）；\(C(g)=C\) 时 \(K\) 的元素都是 \(g\) 的右下降，所以 \(g=(gw_K)w_K\)（`exists_factorization_of_cone_eq`）。
 
-    与论文的区别：论文用 Lemma 5.2、5.3（公共右后缀、弱序里的并）。这两条引理这里没有用到，也没有形式化。陈述里“\(W_J\) 有限”这个假设在这个证明里用不到。
+    与论文的区别：论文用 Lemma 5.2、5.3（公共右后缀、弱序里的并）。这两条引理这里没有用到；它们单独做了，见 [Lemma 5.2](#/item/sharp-lemma-5-2) 和 [Lemma 5.3](#/item/sharp-lemma-5-3)（后者只有存在性部分）。陈述里“\(W_J\) 有限”这个假设在这个证明里用不到。
+- id: sharp-lemma-4-5
+  title: Lemma 4.5：N(w) ∩ Ψ⁺_R 是 R 的反演集
+  paper: Tang, Lemma 4.5（按论文的证明）
+  group: sharp
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.tang_lemma_4_5
+  lean:
+  - name: LusztigBound.tang_lemma_4_5
+    file: Challenge/Boundary.lean
+  - name: LusztigBound.exists_inversion_eq_of_subgroup
+    file: LusztigBound/Sharp/TangLemmas.lean
+  - name: LusztigBound.reflectionRoots
+    file: LusztigBound/Defs/Cone.lean
+  concepts:
+  - boundary-simple-roots
+  - inversion-set
+  uses:
+  - sharp-prop-4-6
+  summary: 设 \(R\) 是 \(W\) 的子群，\(\Psi^+_R\) 是反射落在 \(R\) 里的正根。对每个 \(w\in W\)，有 \(h\in R\) 使 \(N(w)\cap\Psi^+_R=N(h)\cap\Psi^+_R\)，即 \(N(w)\cap\Psi^+_R\) 是 \(R\) 的一个反演集。论文对反射子群陈述，这里对任意子群成立。
+  notes: |
+    证明按论文：取陪集 \(wR\) 里长度最小的 \(q\)，写 \(w=qh\)，\(h\in R\)。对 \(\beta\in\Psi^+_R\)，\(r_\beta\in R\)，所以 \(qr_\beta\in wR\) 不比 \(q\) 短，于是 \(q\beta>0\)（反射的下降判别：\(\ell(qr_\beta)<\ell(q)\iff q\beta<0\)）。\(h\) 把 \(\beta\) 映成一个根，它的反射 \(hr_\beta h^{-1}\) 仍在 \(R\) 里，所以 \(\pm h\beta\in\Psi^+_R\)，再由 \(q\) 保持 \(\Psi^+_R\) 的正性得到：\(w\beta=q(h\beta)<0\iff h\beta<0\)。
+
+    论文在这一步用长度的奇偶性排除 \(\ell(qr_\beta)=\ell(q)\)；这里直接用上面的判别法，不需要奇偶性。
+- id: sharp-lemma-5-2
+  title: Lemma 5.2：公共后缀从 qw_J 和 qsw_J 传到整个陪集 qW_J
+  paper: Tang, Lemma 5.2（陈述相同；证明不同）
+  group: sharp
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.tang_lemma_5_2
+  lean:
+  - name: LusztigBound.tang_lemma_5_2
+    file: Challenge/Boundary.lean
+  - name: LusztigBound.IsSuffix
+    file: LusztigBound/Defs/Cone.lean
+  - name: LusztigBound.isSuffix_of_isSuffix_longest
+    file: LusztigBound/Sharp/TangLemmas.lean
+  - name: LusztigBound.isSuffix_iff
+    file: LusztigBound/Sharp/TangLemmas.lean
+  - name: LusztigBound.isSuffix_mul_iff
+    file: LusztigBound/Sharp/TangLemmas.lean
+  - name: LusztigBound.forall_isInversion_simple_mul
+    file: LusztigBound/Sharp/TangLemmas.lean
+  concepts:
+  - weak-order
+  - coset-representatives
+  - inversion-set
+  uses:
+  - sharp-thm-5-4
+  - sharp-parabolic-length
+  summary: 设 \(W_J\) 有限，\(q\) 是 \(qW_J\) 的最短代表。若 \(d\) 是 \(qw_J\) 和每个 \(qsw_J\)（\(s\in J\)）的加性右后缀，则 \(d\) 是 \(qW_J\) 中每个元素的加性右后缀。
+  notes: |
+    记号：\(d\preccurlyeq x\)（\(d\) 是 \(x\) 的加性右后缀）指 \(x=hd\) 且 \(\ell(x)=\ell(h)+\ell(d)\)（可信定义 `IsSuffix`）。
+
+    论文的证明用一条从 \(d\) 到 \(qw_J\) 的约化 gallery，再用 Bruhat 子字性质删掉其中的一部分。这里改用反演集，不需要子字性质：
+
+    - \(d\preccurlyeq x\iff N(d)\subseteq N(x)\)（`isSuffix_iff`，由 continuation cone 的判别法 (3.3)）。
+    - 由关于 \(qsw_J\) 的假设，\(d\) 没有 \(J\) 中的右下降（论文证明的第一段）。
+    - 于是对 \(p\in W_J\)：\(d\preccurlyeq qp\iff p\,N(d)\subseteq N(q)\)（`isSuffix_mul_iff`）。
+    - 若 \(p\,N(d)\subseteq N(q)\)，\(t\in J\) 是 \(p\) 的左下降，则 \((tp)\,N(d)\subseteq N(q)\)（`forall_isInversion_simple_mul`）。设 \(\beta\in N(d)\)，\(\gamma=p\beta\)。若 \((\gamma,\alpha_t)\ge0\)，则 \(q(t\gamma)=q\gamma-2(\gamma,\alpha_t)q\alpha_t\) 是负根；否则 \(\beta'=p^{-1}tp\beta=\beta-2(\gamma,\alpha_t)p^{-1}\alpha_t\) 仍在 \(N(d)\) 里（\(-p^{-1}\alpha_t\) 是 \(W_J\) 的正根，\(d\) 把它映成正根），而 \(p\beta'=t\gamma\)。
+    - 从 \(p=w_J\) 出发（假设 \(d\preccurlyeq qw_J\)），每个 \(k\in W_J\) 都可以由逐个去掉左边的字母得到，所以 \(d\preccurlyeq qk\)。
+
+    这个证法在原 Lean 会话的讨论里给出（2026-11-17）。
+- id: sharp-lemma-5-3
+  title: Lemma 5.3（存在性部分）：qk = p·(zkz⁻¹)·z
+  paper: Tang, Lemma 5.3（存在性部分；“最大公共后缀”未形式化）
+  group: sharp
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.tang_lemma_5_3
+  lean:
+  - name: LusztigBound.tang_lemma_5_3
+    file: Challenge/Boundary.lean
+  - name: LusztigBound.exists_suffix_factorization
+    file: LusztigBound/Sharp/TangLemmas.lean
+  - name: LusztigBound.exists_suffix_factorization_aux
+    file: LusztigBound/Sharp/TangLemmas.lean
+  concepts:
+  - weak-order
+  - coset-representatives
+  - parabolic-subgroup
+  uses:
+  - sharp-thm-5-4
+  - sharp-parabolic-length
+  summary: 设 \(W_J\) 有限，\(q\) 是 \(qW_J\) 的最短代表。存在 \(K\subseteq S\)（\(W_K\) 有限）和 \(p,z\in W\)，使 \(z\Pi_J=\Pi_K\)，\(p\) 是 \(pW_K\) 的最短代表且 \(pW_K\) 没有公共的单右下降，并且对每个 \(k\in W_J\)：\(qk=p\,(zkz^{-1})\,z\)，\(\ell(qk)=\ell(p)+\ell(k)+\ell(z)\)。特别地 \(z\) 是 \(qW_J\) 的公共加性右后缀。论文还断言 \(z\) 是最大的公共后缀，这一部分没有形式化。
+  notes: |
+    证明按论文的缩短步骤，对 \(\ell(q)\) 归纳。若 \(qW_J\) 有公共的单右下降 \(t\)，则 \(t\notin J\)，\(I=J\cup\{t\}\) 是 \(qw_J\) 的右下降集的子集，所以 \(W_I\) 有限；写 \(qw_J=rw_I\)，\(r\) 是 \(rW_I\) 的最短代表；令 \(u=w_Iw_J\)，\(J'=w_IJw_I\)，则 \(u\Pi_J=\Pi_{J'}\)（两次 opposition），\(q=ru\)，\(qk=r(uku^{-1})u\)，并且 \(\ell(r)<\ell(q)\)。对 \(r\) 和 \(J'\) 用归纳假设，再把 \(u\) 并进 \(z\)；长度的可加性由 \(\ell(q)\le\ell(p)+\ell(z)\le\ell(p)+\ell(z_1)+\ell(u)=\ell(q)\) 得到。若没有公共右下降，取 \(K=J\)、\(p=q\)、\(z=e\)。
+
+    没有形式化的部分：论文说 \(z\) 是 \(qW_J\) 的**最大**公共加性右后缀，并由此得到 (5.3)。论文用弱序中有上界的集合存在并（Björner–Brenti Theorem 3.2.1）来证明。用反演集求交集的办法不行：“\(\bigcap_kN(pk)\ne\emptyset\) 推出 \(pW_K\) 有公共右下降”是错的，原 Lean 会话在 \(A_3\)、\(B_2\)、\(G_2\)、\(B_3\)、\(A_4\)、\(D_4\) 里找到了反例。
 - id: sharp-bound
   title: Conjecture 1.1 成立：N_L(W) 是界，而且是最小的界
   paper: Conjecture 1.1；Tang, Theorem 1.1

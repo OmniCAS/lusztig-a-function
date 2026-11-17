@@ -53,4 +53,5 @@ import LusztigBound.Sharp.Paths
 import LusztigBound.Sharp.Positive
 import LusztigBound.Sharp.Reduction
 import LusztigBound.Sharp.Simple
+import LusztigBound.Sharp.TangLemmas
 import LusztigBound.Sharp.Trace
