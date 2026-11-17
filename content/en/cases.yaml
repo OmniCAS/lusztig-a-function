@@ -1,3 +1,12 @@
 # English titles of the cases (content/cases/index.json). Introductions: content/en/cases/<id>.md.
 # Missing ones fall back to Chinese.
-titles: {}
+titles:
+  a2: "A₂ = S₃, equal parameters"
+  b2: "B₂ = I₂(4), equal parameters"
+  b2-unequal: "B₂ = I₂(4), unequal parameters L(s)=1, L(t)=2"
+  g2: "G₂ = I₂(6), equal parameters"
+  a3: "A₃ = S₄, equal parameters"
+  affine-a1: "Ã₁ (infinite dihedral), equal parameters"
+  affine-a1-unequal: "Ã₁ (infinite dihedral), unequal parameters L(s)=1, L(t)=2"
+  affine-a2: "Ã₂ (affine A₂), equal parameters"
+  affine-c2: "C̃₂ (affine C₂), equal parameters"

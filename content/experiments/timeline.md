@@ -102,9 +102,9 @@
 
 - “包含极大”不能替代“达到 \(N(W)\)”（\(\widetilde C_2\)）；“坏 gate 含更长球形前缀”为假（\(\widetilde C_3\)）；“maximizer 必含指定最大边”为假（并列族）；四条 Hecke 删除捷径不成立；第一版尾部证书因单外点 guard 错误整体作废；保目标模式商已放弃。
 
-**仍开放**
+**截至 2026-10-15 仍开放**
 
-- 一般 Lusztig Conjecture 13.4 与一般最大球形 sandwich 命题。
+- 一般 Lusztig Conjecture 13.4 与一般最大球形 sandwich 命题。2026-11 已解决：Tang 的预印本证明了猜想，本站的 Lean 形式化验证了它，sandwich 命题随之成立（[[sandwich-open-question]]）。
 - 秩 4 大标号尾部（[[tail-obligations]]）：9,924 个开放行。关键语义桥是 P1 的“坏重复代表 ⇒ 长度 \(\ge\ell(w_I)\) 的外部竞争者”与 27 种转移指纹对全部 \(M\) 的稳定性，P0 / P3 的“同 cone 保持右下降集”，以及 P2 的 D1 / D2 挂接引理。其中 7,984 行落在已有文献覆盖的图类中，真正的缺口是 1,940 个混合行。
 - Lean 骨架（[[lean-tail-skeleton]]）只有接口与有限记账，manifest 8 个字段闭合 1 个。
 - 秩 5 中两个外点都具非平凡多边 interface、或以 \(B_3/H_3/I_2(m)\) 为最大 core 的方向，以及秩 \(\ge5\) 的系统扫描，都尚未开始。

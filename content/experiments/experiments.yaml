@@ -7,7 +7,8 @@
 #   env:<path>      环境项目 environment/
 #   archive:<label> 内部归档的描述，不是文件路径或下载链接
 # 数学公式使用 \( \) / \[ \]；concepts 只引用 repo/lusztig/content/registry.yaml 中已有的 id。
-# outcome 相对于本条目自身的 question 判定；一般 Lusztig 猜想与一般 sandwich 命题仍开放。
+# outcome 相对于本条目自身的 question 判定。条目都早于 2026-11；此后一般 Lusztig 猜想已证明（Tang 预印本，
+# Lean 形式化验证），一般 sandwich 命题随之成立。
 
 schemaVersion: 1
 

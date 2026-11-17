@@ -1,4 +1,4 @@
-本节收录 2026-08-30 至 2026-10-15 期间，围绕 [[lusztig-conjecture-13-4|Lusztig 猜想]]与 [[sandwich-necessary|sandwich 必要条件]]所做的计算实验和证明尝试，共 47 项，分 10 类。计算主体用 SageMath 10.9（研究仓库 `sagecode/` 与主项目 `scripts/`）；Example 5.3 的证书与 checker 只用 Python 标准库。每一项都有单独页面，写明问题、方法、规模、结果、局限与复现命令。结论标记是相对该项自己的问题而言的：一般的 Lusztig 猜想与一般的 sandwich 命题都仍然开放。
+本节收录 2026-08-30 至 2026-10-15 期间，围绕 [[lusztig-conjecture-13-4|Lusztig 猜想]]与 [[sandwich-necessary|sandwich 必要条件]]所做的计算实验和证明尝试，共 47 项，分 10 类。计算主体用 SageMath 10.9（研究仓库 `sagecode/` 与主项目 `scripts/`）；Example 5.3 的证书与 checker 只用 Python 标准库。每一项都有单独页面，写明问题、方法、规模、结果、局限与复现命令。结论标记是相对该项自己的问题而言的。这些实验都早于 2026-11：此后 Lusztig 猜想（Conjecture 13.4）由 Tang 的预印本证明，并由本站的 Lean 形式化验证（[[lusztig-conjecture-13-4]]），一般的 sandwich 命题随之成立（[[sandwich-open-question]]）。下文的“仍开放”记录的是 2026-10-15 时的状态。
 
 ## 验证了多少
 
@@ -33,7 +33,7 @@
 - “maximizer 必含指定最大边”的归纳语句（[[tail-max-edge-containment-refuted]]）；若干删除捷径（[[hecke-deletion-shortcuts-refuted]]）。
 - 第一版尾部证书：审计发现 16,428 个 incidence 中 8,388 个归类不一致，已整体重建（[[tail-guard-index-all-outside-audit]]）。
 
-**仍开放**
+**当时仍开放**（截至 2026-10-15。猜想证明之后，这些义务不再决定 sandwich 命题的真假，只关系到能否给出一个独立的组合证明。）
 
 - 尾部还有 9,924 个义务：P0 504、P1 6,167、P2 3,190、P3 63。它们卡在几条需要对所有 \(M\) 一致成立的语义引理上（[[tail-proof-drafts]]）。
 - 其中 80.5% 落在已发表定理覆盖的图类；真正的缺口是 1,940 个混合行（[[tail-literature-coverage]]）。
