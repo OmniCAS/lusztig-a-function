@@ -2522,7 +2522,7 @@ items:
     - 若 \(p\,N(d)\subseteq N(q)\)，\(t\in J\) 是 \(p\) 的左下降，则 \((tp)\,N(d)\subseteq N(q)\)（`forall_isInversion_simple_mul`）。设 \(\beta\in N(d)\)，\(\gamma=p\beta\)。若 \((\gamma,\alpha_t)\ge0\)，则 \(q(t\gamma)=q\gamma-2(\gamma,\alpha_t)q\alpha_t\) 是负根；否则 \(\beta'=p^{-1}tp\beta=\beta-2(\gamma,\alpha_t)p^{-1}\alpha_t\) 仍在 \(N(d)\) 里（\(-p^{-1}\alpha_t\) 是 \(W_J\) 的正根，\(d\) 把它映成正根），而 \(p\beta'=t\gamma\)。
     - 从 \(p=w_J\) 出发（假设 \(d\preccurlyeq qw_J\)），每个 \(k\in W_J\) 都可以由逐个去掉左边的字母得到，所以 \(d\preccurlyeq qk\)。
 
-    这个证法在原 Lean 会话的讨论里给出（2026-11-17）。
+    这个证法由 LeanProver 给出（2026-11-17）。
 - id: sharp-lemma-5-3
   title: Lemma 5.3（存在性部分）：qk = p·(zkz⁻¹)·z
   paper: Tang, Lemma 5.3（存在性部分；“最大公共后缀”未形式化）
@@ -2549,7 +2549,7 @@ items:
   notes: |
     证明按论文的缩短步骤，对 \(\ell(q)\) 归纳。若 \(qW_J\) 有公共的单右下降 \(t\)，则 \(t\notin J\)，\(I=J\cup\{t\}\) 是 \(qw_J\) 的右下降集的子集，所以 \(W_I\) 有限；写 \(qw_J=rw_I\)，\(r\) 是 \(rW_I\) 的最短代表；令 \(u=w_Iw_J\)，\(J'=w_IJw_I\)，则 \(u\Pi_J=\Pi_{J'}\)（两次 opposition），\(q=ru\)，\(qk=r(uku^{-1})u\)，并且 \(\ell(r)<\ell(q)\)。对 \(r\) 和 \(J'\) 用归纳假设，再把 \(u\) 并进 \(z\)；长度的可加性由 \(\ell(q)\le\ell(p)+\ell(z)\le\ell(p)+\ell(z_1)+\ell(u)=\ell(q)\) 得到。若没有公共右下降，取 \(K=J\)、\(p=q\)、\(z=e\)。
 
-    没有形式化的部分：论文说 \(z\) 是 \(qW_J\) 的**最大**公共加性右后缀，并由此得到 (5.3)。论文用弱序中有上界的集合存在并（Björner–Brenti Theorem 3.2.1）来证明。用反演集求交集的办法不行：“\(\bigcap_kN(pk)\ne\emptyset\) 推出 \(pW_K\) 有公共右下降”是错的，原 Lean 会话在 \(A_3\)、\(B_2\)、\(G_2\)、\(B_3\)、\(A_4\)、\(D_4\) 里找到了反例。
+    没有形式化的部分：论文说 \(z\) 是 \(qW_J\) 的**最大**公共加性右后缀，并由此得到 (5.3)。论文用弱序中有上界的集合存在并（Björner–Brenti Theorem 3.2.1）来证明。用反演集求交集的办法不行：“\(\bigcap_kN(pk)\ne\emptyset\) 推出 \(pW_K\) 有公共右下降”是错的，LeanProver在 \(A_3\)、\(B_2\)、\(G_2\)、\(B_3\)、\(A_4\)、\(D_4\) 里找到了反例。
 - id: sharp-bound
   title: Conjecture 1.1 成立：N_L(W) 是界，而且是最小的界
   paper: Conjecture 1.1；Tang, Theorem 1.1
