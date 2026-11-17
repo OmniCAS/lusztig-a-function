@@ -75,8 +75,39 @@ if (existsSync(registryJson) && existsSync(leanEnglishFile)) {
   }
 }
 
+// Experiments and cases (content/en/experiments.yaml, experiments/*.md, cases.yaml, cases/*.md).
+const experimentsRegistry = yaml.load(readFileSync(path.join(root, "content/experiments/experiments.yaml"), "utf8"));
+const experimentIds = new Set(experimentsRegistry.experiments.map(entry => entry.id));
+const englishExperiments = yaml.load(readFileSync(path.join(root, "content/en/experiments.yaml"), "utf8")) ?? {};
+for (const id of Object.keys(englishExperiments.categories ?? {}))
+  if (!experimentsRegistry.categories.some(category => category.id === id)) fail(`experiments categories.${id}: no such category`);
+for (const id of Object.keys(englishExperiments.outcomes ?? {}))
+  if (!(id in experimentsRegistry.outcomes)) fail(`experiments outcomes.${id}: no such outcome`);
+for (const [id, entry] of Object.entries(englishExperiments.experiments ?? {})) {
+  if (!experimentIds.has(id)) fail(`experiments.${id}: no such experiment`);
+  for (const key of ["title", "question", "method", "scale", "result"]) checkText(`experiments.${id}.${key}`, entry?.[key]);
+}
+const experimentDir = path.join(root, "content/en/experiments");
+const experimentPages = existsSync(experimentDir) ? readdirSync(experimentDir).filter(name => name.endsWith(".md")) : [];
+for (const name of experimentPages) {
+  const id = name.replace(/\.md$/, "");
+  if (!experimentIds.has(id) && !["overview", "timeline"].includes(id)) fail(`content/en/experiments/${name}: no such experiment`);
+  checkText(`content/en/experiments/${name}`, readFileSync(path.join(experimentDir, name), "utf8"));
+}
+const caseIds = new Set(JSON.parse(readFileSync(path.join(root, "content/cases/index.json"), "utf8")).map(item => item.id));
+const englishCases = yaml.load(readFileSync(path.join(root, "content/en/cases.yaml"), "utf8")) ?? {};
+for (const id of Object.keys(englishCases.titles ?? {})) if (!caseIds.has(id)) fail(`cases titles.${id}: no such case`);
+const caseDir = path.join(root, "content/en/cases");
+const casePages = existsSync(caseDir) ? readdirSync(caseDir).filter(name => name.endsWith(".md")) : [];
+for (const name of casePages) {
+  if (!caseIds.has(name.replace(/\.md$/, ""))) fail(`content/en/cases/${name}: no such case`);
+  checkText(`content/en/cases/${name}`, readFileSync(path.join(caseDir, name), "utf8"));
+}
+
 for (const error of errors) console.error(`error: ${error}`);
 const summaries = Object.values(english.concepts ?? {}).filter(entry => entry?.summary).length;
 console.log(`English: ${summaries}/${conceptIds.size} concept summaries, ${bodies.length}/${conceptIds.size} concept bodies, ` +
-  `${leanItems}/${leanTotal} formalization items, ${leanPaper}/${leanPaperTotal} paper items, ${errors.length} errors.`);
+  `${leanItems}/${leanTotal} formalization items, ${leanPaper}/${leanPaperTotal} paper items, ` +
+  `${Object.keys(englishExperiments.experiments ?? {}).length}/${experimentIds.size} experiments (${experimentPages.length} pages), ` +
+  `${Object.keys(englishCases.titles ?? {}).length}/${caseIds.size} cases (${casePages.length} pages), ${errors.length} errors.`);
 process.exit(errors.length ? 1 : 0);

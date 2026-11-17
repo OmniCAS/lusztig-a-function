@@ -2,6 +2,8 @@ import yaml from "js-yaml";
 import { tr } from "./i18n.js";
 
 import registrySource from "../content/experiments/experiments.yaml?raw";
+import englishSource from "../content/en/experiments.yaml?raw";
+import { lang } from "./i18n.js";
 
 const pageModules = import.meta.glob("../content/experiments/*.md", {
   eager: true,
@@ -15,9 +17,28 @@ const pages = new Map(
 
 const registry = yaml.load(registrySource);
 
+// English versions (src/i18n.js): content/en/experiments.yaml and content/en/experiments/<id>.md.
+const english = yaml.load(englishSource) ?? {};
+const englishPages = new Map(
+  Object.entries(import.meta.glob("../content/en/experiments/*.md", { eager: true, query: "?raw", import: "default" }))
+    .map(([path, source]) => [path.split("/").at(-1).replace(/\.md$/, ""), source]),
+);
+/** A getter `key` on `target` that gives the English text in English when there is one. */
+function localized(target, key, en) {
+  if (en == null || en === "") return;
+  const zh = target[key];
+  Object.defineProperty(target, key, { get: () => (lang === "en" ? en : zh), enumerable: true, configurable: true });
+}
+const page = id => (lang === "en" && englishPages.get(id)) || pages.get(id) || "";
+
 export const roots = registry.roots;
-export const categories = registry.categories;
-export const outcomes = registry.outcomes;
+export const categories = registry.categories.map(category => {
+  const result = { ...category };
+  localized(result, "title", english.categories?.[category.id]);
+  return result;
+});
+export const outcomes = { ...registry.outcomes };
+for (const key of Object.keys(outcomes)) localized(outcomes, key, english.outcomes?.[key]);
 export const OUTCOME_ORDER = ["confirmed", "refuted", "evidence", "partial", "ongoing", "superseded", "abandoned"];
 /** `{ key: [zh, en] }` as an object whose values are getters following the language. */
 function labelMap(pairs) {
@@ -40,17 +61,23 @@ export const OUTCOME_SHORT = labelMap({
 
 const isoDate = (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value ?? null);
 
-export const experiments = registry.experiments.map((entry, order) => ({
-  ...entry,
-  order,
-  start: isoDate(entry.period?.start),
-  end: isoDate(entry.period?.end),
-  body: entry.body ?? pages.get(entry.id) ?? "",
-}));
+export const experiments = registry.experiments.map((entry, order) => {
+  const result = {
+    ...entry,
+    order,
+    start: isoDate(entry.period?.start),
+    end: isoDate(entry.period?.end),
+  };
+  for (const key of ["title", "question", "method", "scale", "result"]) localized(result, key, english.experiments?.[entry.id]?.[key]);
+  Object.defineProperty(result, "body", { get: () => entry.body ?? page(entry.id), enumerable: true });
+  Object.defineProperty(result, "translated", { get: () => lang !== "en" || englishPages.has(entry.id), enumerable: true });
+  return result;
+});
 
 export const experimentById = new Map(experiments.map((entry) => [entry.id, entry]));
-export const overviewSource = pages.get("overview") ?? "";
-export const timelineSource = pages.get("timeline") ?? "";
+/** The overview and timeline pages in the current language. */
+export const overviewSource = () => page("overview");
+export const timelineSource = () => page("timeline");
 
 export const experimentsByConcept = new Map();
 for (const entry of experiments) {

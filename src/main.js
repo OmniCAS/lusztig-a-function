@@ -1077,7 +1077,7 @@ function viewExperiments(params) {
     return;
   }
 
-  const source = view === "timeline" ? timelineSource : overviewSource;
+  const source = view === "timeline" ? timelineSource() : overviewSource();
   const { html, headings } = renderMarkdown(source, resolve);
   app.innerHTML = `
     <div class="page concept-layout">
@@ -1142,6 +1142,7 @@ function viewExperiment(id) {
         <div class="crumbs"><a href="#/">${tr("总览", "Home")}</a> › <a href="#/experiments">${tr("实验", "Experiments")}</a> › <a href="#/experiments?view=list">${escapeHTML(category?.title ?? entry.category)}</a></div>
         <header class="concept-head exp-head">
           <h1>${inlineMath(entry.title)}</h1>
+          ${entry.translated ? "" : '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>'}
           <div class="badges">${outcomeBadge(entry.outcome)}<span class="badge kind">${escapeHTML(category?.title ?? entry.category)}</span><span class="badge muted">${escapeHTML(periodText(entry))}</span></div>
           <div class="exp-summary">
             <div><span>${tr("问题", "Question")}</span><div>${inlineMath(entry.question)}</div></div>

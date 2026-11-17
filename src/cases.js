@@ -1,8 +1,11 @@
 import katex from "katex";
 
+import yaml from "js-yaml";
+
 import caseIndex from "../content/cases/index.json";
+import englishCasesSource from "../content/en/cases.yaml?raw";
 import { escapeHTML, renderMarkdown } from "./markdown.js";
-import { tr } from "./i18n.js";
+import { lang, tr } from "./i18n.js";
 
 const dataModules = import.meta.glob(["../content/cases/*.json", "!../content/cases/index.json"]);
 const introModules = import.meta.glob("../content/cases/*.md", { eager: true, query: "?raw", import: "default" });
@@ -10,7 +13,22 @@ const intros = new Map(
   Object.entries(introModules).map(([path, source]) => [path.split("/").at(-1).replace(/\.md$/, ""), source]),
 );
 
-export const cases = caseIndex;
+// English titles and introductions (content/en/cases.yaml, content/en/cases/<id>.md).
+const englishCases = yaml.load(englishCasesSource) ?? {};
+const englishIntros = new Map(
+  Object.entries(import.meta.glob("../content/en/cases/*.md", { eager: true, query: "?raw", import: "default" }))
+    .map(([path, source]) => [path.split("/").at(-1).replace(/\.md$/, ""), source]),
+);
+const intro = id => (lang === "en" && englishIntros.get(id)) || intros.get(id) || "";
+/** The title of a case in the current language (index entries and loaded case data alike). */
+const caseTitle = item => (lang === "en" && englishCases.titles?.[item.id]) || item.title;
+
+export const cases = caseIndex.map(item => {
+  const result = { ...item };
+  const zh = item.title, en = englishCases.titles?.[item.id];
+  if (en) Object.defineProperty(result, "title", { get: () => (lang === "en" ? en : zh), enumerable: true, configurable: true });
+  return result;
+});
 export const caseById = new Map(cases.map((item) => [item.id, item]));
 
 export const casesByConcept = new Map();
@@ -374,8 +392,8 @@ function sandwichBlock(data, names) {
 
 export function viewCases(app, resolve) {
   const card = (item) => {
-    const intro = intros.get(item.id) ?? "";
-    const firstParagraph = (intro.split(/\n\s*\n/)[0] ?? "")
+    const introText = intro(item.id);
+    const firstParagraph = (introText.split(/\n\s*\n/)[0] ?? "")
       .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
       .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
     return `
@@ -416,7 +434,7 @@ export async function viewCase(app, id, isCurrent, resolve) {
   if (!isCurrent()) return;
   const names = namer(data);
   const vars = xiVars(data, names);
-  const intro = renderMarkdown(intros.get(id) ?? "", resolve).html;
+  const introHTML = renderMarkdown(intro(id), resolve).html;
   const fDefault = Math.min(data.nf - 1, data.maxDegF.witness[0]);
   const fDefaultY = Math.min(data.nf - 1, data.maxDegF.witness[1]);
   const hDefault = Math.min(data.nh - 1, data.maxA.witness[0]);
@@ -443,11 +461,11 @@ export async function viewCase(app, id, isCurrent, resolve) {
       <article class="article">
         <div class="crumbs"><a href="#/">${tr("总览", "Overview")}</a> › <a href="#/cases">${tr("案例", "Cases")}</a></div>
         <header class="concept-head">
-          <h1>${escapeHTML(data.title)}</h1>
+          <h1>${escapeHTML(caseTitle(data))}</h1>
           <div class="badges"><span class="badge kind">${data.finite ? tr("有限 Coxeter 群", "Finite Coxeter group") : tr("无限 Coxeter 群（截断计算）", "Infinite Coxeter group (truncated computation)")}</span>${data.crosscheck ? `<span class="badge muted">${tr(`Sage 独立复核 ${data.crosscheck} 对乘积`, `${data.crosscheck} products checked independently by Sage`)}</span>` : ""}</div>
         </header>
         <div class="prose case-body">
-        ${intro}
+        ${introHTML}
         ${statCards(data, names)}
         ${rangeNote(data)}
 

@@ -1,0 +1,6 @@
+# English versions of content/experiments/experiments.yaml (fields of the experiments, category
+# titles, outcome descriptions). Every field is optional and falls back to Chinese. Articles:
+# content/en/experiments/<id>.md (also overview.md and timeline.md).
+categories: {}
+outcomes: {}
+experiments: {}

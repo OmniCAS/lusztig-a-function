@@ -1,0 +1,3 @@
+# English titles of the cases (content/cases/index.json). Introductions: content/en/cases/<id>.md.
+# Missing ones fall back to Chinese.
+titles: {}
