@@ -52,8 +52,8 @@ groups:
   title: 界的取值：N′(W)·L_m、N_L(W)、有限群、Example 5.3
   summary: 论文 §1.1、§1.2 与 §5 关于界的具体数值的论断：显式的界 \(N'_L(W)=N'(W)L_m\)，任何界都不小于 \(N_L(W)\)，有限群时 \(N_L(W)\) 是界，以及 Example 5.3 的 \(N(W)=6\)。
 - id: sharp
-  title: Conjecture 1.1 的证明（Tang，进行中）
-  summary: Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）声称证明了 Conjecture 1.1。这里是它的形式化：§2 与 §6 已证，§3–§5（Proposition 5.5）还没有做，所以猜想在 Lean 里还没有被证明。
+  title: Conjecture 1.1 的证明：Lusztig 的最优界
+  summary: Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\(N_L(W)\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。
 - id: open
   title: 未形式化
   summary: 论文里还没有写成 Lean 的部分，以及原因。
@@ -1542,13 +1542,13 @@ items:
   - parabolic-subgroup
   uses:
   - def-hecke-basis
-  summary: '\(N_L(W)=\max_I L(w_I)\)，\(I\) 取遍使 \(W_I\) 有限的子集。猜想：\(N_L(W)\) 是界。这里只有陈述（`Conjecture_1_1 : Prop`），猜想本身是开放问题。'
+  summary: '\(N_L(W)=\max_I L(w_I)\)，\(I\) 取遍使 \(W_I\) 有限的子集。猜想：\(N_L(W)\) 是界。这一条是陈述（`Conjecture_1_1 : Prop`）和 \(N_L(W)\) 的定义；猜想的证明见[最优界](#/item/sharp-bound)。'
   notes: |
     “最长元”写成谓词 `IsLongest`：在 \(W_I\) 中且长度最大。这样定义 \(N_L(W)\) 不需要先证最长元唯一。
 
     认证的命题 `nL_isGreatest`：有限秩时 \(N_L(W)\) 确实是这些 \(L(w_I)\) 中的最大值（集合非空：\(I=\varnothing\) 给出 0；集合有限：\(S\) 的子集有限，每个有限的 \(W_I\) 只有有限多个元素）。
 
-    另外已证：任何界都 \(\ge N_L(W)\)（[下界](#/item/lower-bound)），所以猜想等价于“最小的界等于 \(N_L(W)\)”；\(W\) 有限时猜想成立（[有限群](#/item/finite-case)）。一般情形见 [Tang 的证明](#/item/sharp-reduction)，还没有完成。仿射、秩 3 等已知情形没有做。
+    任何界都 \(\ge N_L(W)\)（[下界](#/item/lower-bound)），所以猜想等价于“最小的界等于 \(N_L(W)\)”。\(W\) 有限时是 Lusztig 的 Lemma 13.3（[有限群](#/item/finite-case)）；一般情形已证，见[最优界](#/item/sharp-bound)。
 - id: section-5-1
   title: §5.1：有限型时 N′(W) ≤ N(W)
   paper: §5.1
@@ -2097,7 +2097,7 @@ items:
   - sharp-compression
   - thm-1-3
   - lower-bound
-  summary: 若最小的界 \(D\) 满足 Proposition 5.5 的结构结论（`MinimalStructure`），则 \(N_L(W)\) 是界，并且是最小的界。结构结论本身（§3–§5）还没有证明，所以这不是 Conjecture 1.1 的证明。
+  summary: 若最小的界 \(D\) 满足 Proposition 5.5 的结构结论（`MinimalStructure`），则 \(N_L(W)\) 是界，并且是最小的界。结构结论本身是 [Proposition 5.5](#/item/sharp-prop-5-5)。
   notes: |
     \(D\) 存在是 Chen–Hu 的 Theorem 1.3。\(D\) 被某个 \(f_{x,y,z}\) 取到（否则 \(D-1\) 也是界）；取 \(T_{x^{-1}}(T_xT_y)=(T_{x^{-1}}T_x)T_y\) 中 \(T_y\) 的系数，得 \(\sum_zf_{x,y,z}^2=\sum_af_{x^{-1},x,a}f_{a,y,y}\)，左边次数 \(2D\)，所以某个 \(f_{a,y,y}\) 的次数是 \(D\)（Tang Lemma 2.2）。取最短的这样的 \(y\)，由结构结论和[抛物压缩](#/item/sharp-compression)得 \(D\le L(w_J)\le N_L(W)\)。
 - id: sharp-cone
@@ -2198,24 +2198,166 @@ items:
     路径是步骤 \((s,\text{是否折叠})\) 的表。两个方向分开证：一条折叠权为 \(n\) 的路径给出次数 \(\ge n\) 的项（首项不相消）；系数的次数为 \(n\) 时有一条折叠权恰为 \(n\) 的路径（对字归纳，每步看首项来自哪一支）。
 
     把路径在任一位置切开，前后两段的次数之和是 \(D\)，于是[Lemma 4.2](#/item/sharp-maximal)给出中间状态的锥。`IsLPath.mul_right`：若每次折叠 \((w,s)\) 都有 \(swc<wc\)，把所有状态右乘 \(c\) 仍是路径；这是 Lemma 4.4 要用的变换。
-- id: sharp-prop-5-5
-  title: Proposition 5.5：最短的 y 形如 u·w_J（未形式化）
-  paper: Tang, §3–§5
+- id: sharp-fold-roots
+  title: 折叠根：Lemma 4.3、Lemma 4.4
+  paper: Tang, Lemma 4.3、Lemma 4.4
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.exists_fold_of_mem_boundary
+    file: LusztigBound/Sharp/FoldRoots.lean
+  - name: LusztigBound.nonneg_refl_foldRoot
+    file: LusztigBound/Sharp/FoldRoots.lean
+  - name: LusztigBound.nonneg_rho_of_add_eq_smul
+    file: LusztigBound/Sharp/FoldRoots.lean
+  - name: LusztigBound.nonneg_rho_of_not_isInversion
+    file: LusztigBound/Sharp/FoldRoots.lean
+  concepts:
+  - cone-types
+  - inversion-set
+  - reflections
+  uses:
+  - sharp-paths
+  - sharp-cone
+  summary: 在状态 \(w\)、字母 \(s\) 处折叠（\(sw<w\)）的折叠根是 \(\eta=-w^{-1}\alpha_s\in N(w)\)。Lemma 4.3：\(\gamma\in\partial C(w)\)、\(\eta\ne\gamma\) 时 \(r_\gamma\eta\) 是正根。Lemma 4.4：设 \(D\) 是界，\(f_{a,y,y}\) 的次数为 \(D\)，\(y\) 是这样的元素里最短的；则 \(C(y)\) 的每个边界根都是某条折叠权为 \(D\) 的路径的折叠根，即形如 \(-w^{-1}\alpha_s\)，\(C(w)=C(y)\)。
+  notes: |
+    Lemma 4.3：设 \(\delta=-r_\gamma\eta\) 是正根，则 \(\eta+\delta=2(\gamma,\eta)\gamma\)，系数为正。\(N(sw)=N(w)\setminus\{\eta\}\) 与 \(\mathrm{Inv}(c_\gamma)\) 都含 \(\gamma\) 而不含 \(\eta\)（\(c_\gamma\) 是 [Lemma 3.1](#/item/sharp-cone) 的见证）；反演集的补对正组合封闭，所以 \(\delta\) 在这两个集合里，于是 \(\delta\in N(w)\cap\mathrm{Inv}(c_\gamma)=\{\gamma\}\)，推出 \(\eta=\gamma\)。
+
+    Lemma 4.4：若 \(\gamma\) 不是折叠根，把[路径](#/item/sharp-paths)的每个状态右乘 \(r_\gamma\)。由 Lemma 4.3 每次折叠仍是折叠，所以 \(f_{a,yr_\gamma,yr_\gamma}\) 的次数也是 \(D\)，而 \(\ell(yr_\gamma)=\ell(y)-1\)，与 \(y\) 最短矛盾。
+- id: sharp-parabolic-length
+  title: 抛物子群：最短陪集代表、最长元的长度公式、opposition
+  paper: 经典（Humphreys §1.10；Björner–Brenti §2.4）
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.IsLongest.exists_rho_simpleRoot
+    file: LusztigBound/Sharp/ParabolicLength.lean
+  - name: LusztigBound.IsLongest.length_mul
+    file: LusztigBound/Sharp/ParabolicLength.lean
+  - name: LusztigBound.IsLongest.length_mul'
+    file: LusztigBound/Sharp/ParabolicLength.lean
+  - name: LusztigBound.length_mul_of_forall_not_isRightDescent
+    file: LusztigBound/Sharp/ParabolicLength.lean
+  - name: LusztigBound.not_isRightDescent_mul_longest
+    file: LusztigBound/Sharp/ParabolicLength.lean
+  - name: LusztigBound.finite_parabolic_of_forall_isRightDescent
+    file: LusztigBound/Sharp/ParabolicLength.lean
+  - name: LusztigBound.eq_simpleRoot_of_rho_eq_simpleRoot
+    file: LusztigBound/Sharp/ParabolicLength.lean
+  concepts:
+  - parabolic-subgroup
+  - coset-representatives
+  - spherical-subset
+  - descent-set
+  uses:
+  - parabolic-basics
+  - sharp-longest
+  - sharp-cone
+  summary: 若 \(I\) 的元素都是 \(x\) 的右下降，则 \(W_I\) 有限，且 \(xw_I\) 没有 \(I\) 中的右下降。没有 \(I\) 中右下降的 \(q\) 把 \(W_I\) 的正根映到正根，并且 \(\ell(qk)=\ell(q)+\ell(k)\)（\(k\in W_I\)）。\(\ell(w_Ik)=\ell(kw_I)=\ell(w_I)-\ell(k)\)。\(w_I\alpha_i=-\alpha_j\)，\(j\in I\)。若这样的 \(q\) 把 \(W_I\) 的正根 \(\delta\) 映到单根，则 \(\delta\) 是单根。
+  notes: |
+    长度公式都从 \(\ell(wc)+2|N(w)\cap\mathrm{Inv}(c)|=\ell(w)+\ell(c)\)（[延拓锥](#/item/sharp-cone)）读出：\(N(w_I)\) 包含 \(W_I\) 的全部正根。opposition：\(\ell(w_Is_iw_I)=1\)，所以它是单反射 \(s_j\)，而它是正根 \(-w_I\alpha_i\) 的反射。
+
+    最后一条：写 \(\delta=\sum_{i\in I}c_i\alpha_i\)，\(c_i\ge0\)。各 \(q\alpha_i\) 非负，它们的非负组合是单根 \(\alpha_t\)，所以 \(c_i>0\) 的 \(q\alpha_i\) 只有第 \(t\) 个坐标，是根，故等于 \(\alpha_t=q\delta\)。
+- id: sharp-simple
+  title: 边界根都是单根（代替 Tang 的 Proposition 4.6–Theorem 5.4）
+  paper: 代替 Tang, Lemma 4.5、Proposition 4.6、Proposition 5.1、Lemma 5.2、Lemma 5.3、Theorem 5.4
   group: sharp
   kind: theorem
-  status: planned
-  lean: []
+  status: proved
+  lean:
+  - name: LusztigBound.simple_of_mem_boundary
+    file: LusztigBound/Sharp/Simple.lean
+  - name: LusztigBound.simple_of_rho_mem_boundary_aux
+    file: LusztigBound/Sharp/Simple.lean
+  concepts:
+  - cone-types
+  - parabolic-subgroup
+  - coset-representatives
+  uses:
+  - sharp-fold-roots
+  - sharp-parabolic-length
+  - sharp-cone
+  summary: 设 \(C=C(y)\)，并且每个边界根 \(\eta\in\partial C\) 都形如 \(-w^{-1}\alpha_s\)，\(C(w)=C\)（[Lemma 4.4](#/item/sharp-fold-roots) 对论文里的 \(y\) 给出这一点）。则 \(\partial C\) 的每个元素都是单根。
+  notes: |
+    论文的路线：\(\partial C\) 是一个有限反射子群的单根系（Proposition 4.6，用 Dyer 的反射子群理论）；\(\partial C=d\Pi_J\)（Proposition 5.1，用“有限子群含于有限抛物子群的共轭”）；再由 Lemma 5.2、5.3（Bruhat 子字性质、弱序中的并）和 Theorem 5.4 得 \(\partial C=\Pi_K\)。这里用一个直接的归纳，只用 [Lemma 3.1](#/item/sharp-cone)、Lemma 4.4 和[有限抛物子群的标准事实](#/item/sharp-parabolic-length)。
+
+    边界根可写成 \(\gamma=d\alpha_j\)，\(d\in C\)（边界定义里的那一对）。对 \(\ell(d)\) 归纳。若 \(d\ne e\)，取 \(d\) 的右下降 \(t\)，令 \(J=\{i\mid d\alpha_i\in\partial C\}\)，\(I=J\cup\{t\}\)。
+
+    - 对每个 \(C(w)=C\) 的 \(w\)，\(wd\) 以 \(I\) 的元素为右下降（\(d\in C(w)\)，且 \(\partial C\subseteq N(w)\)）。所以 \(W_I\) 有限，\(wd=qw_I\)，\(q\) 是 \(qW_I\) 的最短代表。令 \(u=w_Iw_J\)。
+    - 对每个 \(\eta\in\partial C\)，\(u\,d^{-1}\eta\) 是正根。否则 \(\beta=d^{-1}\eta\) 是 \(W_I\) 的正根；取 \(w\) 使 \(C(w)=C\)、\(w\eta=-\alpha_{t'}\)，写 \(wd=qw_I\)，则 \(q\) 把 \(W_I\) 的正根 \(-w_I\beta\) 映到单根 \(\alpha_{t'}\)，所以 \(-w_I\beta\) 是单根，由 opposition \(\beta\) 是单根 \(\alpha_{i}\)，于是 \(i\in J\)，而 \(u\alpha_i\) 是正的。
+    - 因此由 (3.4)，\(c=du^{-1}\in C\)，\(\ell(yc)=\ell(y)+\ell(c)\)。又 \(yc=(ydw_I)(w_Iw_Jw_I)\)，算出 \(\ell(c)=\ell(d)-(\ell(w_I)-\ell(w_J))<\ell(d)\)。
+    - \(\gamma=c\,(u\alpha_j)\)，\(u\alpha_j\) 是单根（两次 opposition）。对 \(c\) 用归纳假设。
+- id: sharp-prop-5-5
+  title: Proposition 5.5：最短的 y 形如 u·w_J
+  paper: Tang, Proposition 5.5
+  group: sharp
+  kind: theorem
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.minimalStructure
+    file: LusztigBound/Sharp/Main.lean
+  - name: LusztigBound.exists_parabolic_factorization
+    file: LusztigBound/Sharp/Simple.lean
   concepts:
   - cone-types
   - coset-representatives
   - weak-order
   - lusztig-conjecture-13-4
   uses:
-  - sharp-paths
-  - sharp-cone
-  summary: 论证的几何一半里还没有写成 Lean 的部分：锥的每个边界根都出现在折叠处；边界根生成有限反射子群，落在一个有限抛物子群的共轭里；两条公共后缀引理给出 \(y=uw_J\)。
+  - sharp-simple
+  - sharp-fold-roots
+  - sharp-parabolic-length
+  summary: 设 \(D\) 是界，\(f_{a,y,y}\) 的次数为 \(D\)，\(y\) 是这样的元素里最短的。则 \(y=uw_J\)：\(J\) 是 \(y\) 的右下降集，\(W_J\) 有限，\(u\) 是 \(yW_J\) 的最短代表，并且 \(\ell(uw_Ju^{-1})=2\ell(u)+\ell(w_J)\)。
   notes: |
-    已证的部分见[延拓锥与边界](#/item/sharp-cone)、[Lemma 4.1、4.2](#/item/sharp-maximal)、[路径](#/item/sharp-paths)。剩下：Lemma 4.3–4.5；Proposition 4.6（论文引 Dyer 的反射子群判据）；Proposition 5.1（有限子群含于有限抛物子群的共轭）；Lemma 5.2、5.3（Bruhat 子字性质、弱序中的并）；Theorem 5.4；Proposition 5.5。
+    由[边界根都是单根](#/item/sharp-simple)，\(\partial C(y)=\{\alpha_i\mid i\in J\}\)。\(u=yw_J\) 没有 \(J\) 中的右下降，所以 \(u\) 不反转任何边界根，由 (3.4) 得 \(u^{-1}\in C(y)\)，即 \(\ell(yu^{-1})=\ell(y)+\ell(u)\)；而 \(yu^{-1}=uw_Ju^{-1}\)，\(\ell(y)=\ell(u)+\ell(w_J)\)。
+- id: sharp-bound
+  title: Conjecture 1.1 成立：N_L(W) 是界，而且是最小的界
+  paper: Conjecture 1.1；Tang, Theorem 1.1
+  group: sharp
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.conjecture_1_1
+  - LusztigBound.sharp_bound
+  - LusztigBound.sharp_bound_attained
+  - LusztigBound.sharp_bound_isLeast
+  lean:
+  - name: LusztigBound.conjecture_1_1
+    file: ChallengeSharp.lean
+  - name: LusztigBound.sharp_bound
+    file: ChallengeSharp.lean
+  - name: LusztigBound.sharp_bound_attained
+    file: ChallengeSharp.lean
+  - name: LusztigBound.sharp_bound_isLeast
+    file: ChallengeSharp.lean
+  - name: LusztigBound.HeckeBasis.isLeast_nL
+    file: LusztigBound/Sharp/Main.lean
+  - name: LusztigBound.HeckeBasis.isBound_nL
+    file: LusztigBound/Sharp/Main.lean
+  - name: LusztigBound.HeckeBasis.exists_coeff_nL_eq_one
+    file: LusztigBound/Sharp/Main.lean
+  - name: LusztigBound.conjecture_1_1_holds
+    file: LusztigBound/Sharp/Main.lean
+  concepts:
+  - lusztig-conjecture-13-4
+  - nlw-candidate
+  - bound-hierarchy
+  - structure-constants-f
+  uses:
+  - sharp-reduction
+  - sharp-prop-5-5
+  - conjecture-1-1
+  - thm-1-3
+  - lower-bound
+  summary: 对任意有限秩的正权 Coxeter 群 \((W,S,L)\)：若 \(v^n\) 出现在某个结构常数 \(f_{x,y,z}\) 里，则 \(n\le N_L(W)\)；\(v^{N_L(W)}\) 以系数 1 出现在某个 \(f_{x,x,x}\) 里；所以 \(N_L(W)\) 是最小的界，\(\max\deg f_{x,y,z}=N_L(W)\)。这是 Conjecture 1.1（Lusztig 的 Conjecture 13.4）。
+  notes: |
+    四条认证的命题：`conjecture_1_1`（命题 `Conjecture_1_1` 成立）、`sharp_bound`（同一件事，展开写）、`sharp_bound_attained`、`sharp_bound_isLeast`。它们只依赖 `Defs.lean` 和 `ConjectureDefs.lean` 里的定义。
+
+    证明的骨架（Tang）：设 \(D\) 是最小的界（存在性是 Chen–Hu 的 [Theorem 1.3](#/item/thm-1-3)）。某个 \(f_{a,y,y}\) 的次数是 \(D\)，取最短的这样的 \(y\)（[约化](#/item/sharp-reduction)）。[Proposition 5.5](#/item/sharp-prop-5-5) 给出 \(y=uw_J\)，[抛物压缩](#/item/sharp-compression)给出 \(D\le L(w_J)\le N_L(W)\)。反向不等式是[下界](#/item/lower-bound)。
+
+    与论文不同的一段是 Proposition 5.5 的证明，见[边界根都是单根](#/item/sharp-simple)。
 - id: a-function
   title: a-函数有界（推论）
   paper: 摘要；Lusztig 书 §13
@@ -2316,10 +2458,11 @@ paperItems:
 - label: Conjecture 1.1
   section: s1
   title: \(N_L(W)\) 是界
-  status: definition
+  status: certified
   items:
+  - sharp-bound
   - conjecture-1-1
-  note: 猜想是开放问题；陈述已写成 Lean（`Conjecture_1_1`），并认证了 \(N_L(W)\) 是良定义的最大值。
+  note: 论文里是猜想（Lusztig 的 Conjecture 13.4）。这里已证并认证：\(N_L(W)\) 是界，而且是最小的界；证明按 Tang（hexagon:2611.00210），其中一段换成了直接的归纳。
 - label: Remark 1.2
   section: s1
   title: 关于猜想的说明

@@ -1,10 +1,10 @@
 # Status
 
-Last updated: 2026-11-16.
+Last updated: 2026-11-16 (Conjecture 1.1 proved).
 
 ## Proved and accepted by comparator
 
-`scripts/comparator/run-all.sh` ends, for each of the three configurations, with
+`scripts/comparator/run-all.sh` ends, for each of the four configurations, with
 
 ```
 Running Lean default kernel on solution.
@@ -17,12 +17,13 @@ Your solution is okay!
 | `comparator.json` (`Challenge.lean`), 4 targets | `theorem_1_3` (Theorem 1.3), `exists_hecke_algebra` (an algebra with a `HeckeBasis` exists, so Theorem 1.3 is not vacuous), `equation_1_2` (the expansion (1.2)), `nL_isGreatest` (the number `N_L(W)` of Conjecture 1.1 is a well-defined maximum) |
 | `comparator.geometry.json` (`ChallengeGeometry.lean`), 29 targets | `lemma_2_2_1`, `lemma_2_2_2`, `lemma_2_2_3`, `lemma_2_3`, `corollary_2_4`, `lemma_2_5`, `lemma_2_6`, `remark_2_9_1`, `remark_2_9_2`, `lemma_2_10`, `lemma_2_11`, `lemma_2_12`, `lemma_2_13`, `lemma_2_14`, `lemma_2_15`, `corollary_2_16`, `theorem_1_4`, `theorem_1_5`, `theorem_3_1`, `section_5_1`, `example_5_3`, `lemma_A_1`, `equation_A_1`, `theorem_B_1`, `lemma_B_2_1`, `lemma_B_2_2`, `lemma_B_2_3`, `lemma_B_3`, `theorem_4_1` |
 
+| `comparator.sharp.json` (`ChallengeSharp.lean`), 4 targets | `conjecture_1_1` (Conjecture 1.1 = Lusztig's Conjecture 13.4: `N_L(W)` is a bound), `sharp_bound` (the same, written out: if `v^n` occurs in `f_{x,y,z}` then `n ≤ N_L(W)`), `sharp_bound_attained` (some `f_{x,x,x}` has the term `v^{N_L(W)}` with coefficient `1`), `sharp_bound_isLeast` (`N_L(W)` is the least bound, i.e. `max deg f_{x,y,z} = N_L(W)`) |
 | `comparator.bounds.json` (`ChallengeBounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
 `Classical.choice`, and they replay in the Lean kernel. `lake build` has no `sorry` outside the
-three challenge files.
+four challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
@@ -36,32 +37,60 @@ What one has to read to know what is claimed (the trusted files):
   and `LusztigBound/Example53Defs.lean`;
 - for `ChallengeBounds.lean`: `LusztigBound/Defs.lean`, `LusztigBound/ConjectureDefs.lean`,
   `LusztigBound/BoundDefs.lean` (the number `N'(W)`), `LusztigBound/TitsConeDefs.lean` with the
-  definitions in `LusztigBound/GeomRep.lean`, and `LusztigBound/Example53Defs.lean`.
+  definitions in `LusztigBound/GeomRep.lean`, and `LusztigBound/Example53Defs.lean`;
+- for `ChallengeSharp.lean`: `LusztigBound/Defs.lean` and `LusztigBound/ConjectureDefs.lean`
+  only.
 
 ## Lusztig's sharp bound (Conjecture 1.1)
 
-Q. Tang, *Lusztig's sharp bound for Hecke algebras*, hexagon:2611.00210 (v1 and v2 have the
-same text), claims a proof of Conjecture 1.1: `max deg f_{x,y,z} = N_L(W)`. The paper says it was
-developed with an AI system and has not been checked by a referee. Its formalization is in
-`LusztigBound/Sharp/` and is **not complete**; none of it is a comparator target yet:
+Conjecture 1.1 of the paper (Lusztig's Conjecture 13.4) is **proved**: for every positively
+weighted Coxeter group of finite rank, `N_L(W)` is a bound, and it is the least bound
+(`max deg f_{x,y,z} = N_L(W)`). The four statements of `ChallengeSharp.lean` are accepted by
+comparator. In the library: `HeckeBasis.isLeast_nL`, `HeckeBasis.isBound_nL`,
+`conjecture_1_1_holds` (`LusztigBound/Sharp/Main.lean`).
 
-| Part of Tang's paper | State |
+The proof is the one of Q. Tang, *Lusztig's sharp bound for Hecke algebras*, hexagon:2611.00210
+(v1 and v2 have the same text; the paper says it was developed with an AI system and had not
+been checked by a referee), with one part replaced. It uses Theorem 1.3 of Chen–Hu (a bound
+exists).
+
+| Part of Tang's paper | Here |
 | --- | --- |
-| §2: Lemma 2.1 (no cancellation), the trace, (2.2), (2.3), the maximum `D` (2.4), Lemma 2.2 | proved (`Sharp/Positive.lean`, `Sharp/Trace.lean`, `Sharp/Reduction.lean`) |
-| §6: Lemma 6.1, Lemma 6.2, Proposition 6.3, Lemma 6.4, Lemma 6.5, Proposition 6.6, Lemma 6.7, the final inequality | proved (`Sharp/Longest.lean`, `Sharp/Demazure.lean`, `Sharp/Compression.lean`) |
-| Lower bound `D ≥ N_L(W)` | proved (`HeckeBasis.nL_le_of_isBound`) |
-| §3: the length formula, continuation cones (3.3), boundaries, Lemma 3.1, (3.4) | proved (`Sharp/Cone.lean`) |
-| §4: Lemma 4.1, Lemma 4.2; paths with folds and crossings, the degree is the largest fold weight, the states of a maximal path have the cone of the starting point | proved (`Sharp/Maximal.lean`, `Sharp/Paths.lean`) |
-| §4–§5: Lemmas 4.3–4.5, Propositions 4.6, 5.1, Lemmas 5.2, 5.3, Theorem 5.4, Proposition 5.5 | **not formalized** |
+| §2: Lemma 2.1 (no cancellation), the trace, (2.2), (2.3), the maximum `D` (2.4), Lemma 2.2 | `Sharp/Positive.lean`, `Sharp/Trace.lean`, `Sharp/Reduction.lean` |
+| §3: the length formula, continuation cones (3.3), boundaries, Lemma 3.1, (3.4) | `Sharp/Cone.lean` |
+| §4: Lemma 4.1, Lemma 4.2; paths with folds and crossings, the degree is the largest fold weight, the states of a maximal path have the cone of the starting point | `Sharp/Maximal.lean`, `Sharp/Paths.lean` |
+| §4: Lemma 4.3, Lemma 4.4 (every boundary root is a fold root) | `Sharp/FoldRoots.lean` |
+| §4–§5: Lemma 4.5, Proposition 4.6, Proposition 5.1, Lemmas 5.2, 5.3, Theorem 5.4 | **not used**; replaced by `simple_of_mem_boundary` (`Sharp/Simple.lean`), see below |
+| Proposition 5.5 | `exists_parabolic_factorization` (`Sharp/Simple.lean`), `HeckeBasis.minimalStructure` (`Sharp/Main.lean`) |
+| §6: Lemma 6.1, Lemma 6.2, Proposition 6.3, Lemma 6.4, Lemma 6.5, Proposition 6.6, Lemma 6.7, the final inequality | `Sharp/Longest.lean`, `Sharp/Demazure.lean`, `Sharp/Compression.lean` |
+| Lower bound `D ≥ N_L(W)` | `HeckeBasis.nL_le_of_isBound` (`Bounds.lean`) |
 
-What is proved: **if** the least bound `D` satisfies the structural statement of Proposition 5.5
-(`HeckeBasis.MinimalStructure D`: a shortest `y` with `deg f_{a,y,y} = D` has the form
-`y = u w_J`, with `W_J` finite, `u` length-additive on `W_J` and `u w_J u⁻¹` reduced), **then**
-`N_L(W)` is a bound and is the least bound (`HeckeBasis.isLeast_nL_of_minimalStructure`).
-Conjecture 1.1 itself is therefore **not** proved here; it will be once `MinimalStructure` is.
-The missing part uses results quoted in the paper: Dyer (reflection subgroups), finite subgroups
-lie in conjugates of finite standard parabolic subgroups, the subword property and joins in the
-weak order.
+**The replaced part.** Let `y` be the element of the paper (a shortest `y` such that some
+`f_{a,y,y}` has the maximal degree `D`), `C = C(y)` its continuation cone and `∂C` the boundary.
+The paper shows that `∂C` is the simple system of a finite reflection subgroup (Proposition 4.6,
+with Dyer's theory of reflection subgroups), that `∂C = d Π_J` (Proposition 5.1, with the fact
+that finite subgroups lie in conjugates of finite parabolic subgroups), and then that
+`∂C = Π_K` (Theorem 5.4, with Lemmas 5.2, 5.3: the subword property and joins in the weak
+order). Here `∂C ⊆ Π` is proved by a direct induction which uses only Lemma 3.1, Lemma 4.4 and
+standard facts on finite parabolic subgroups (longest elements, minimal coset representatives,
+opposition):
+
+> A boundary root is `γ = d α_j` with `d ∈ C`. If `d ≠ e`, let `t` be a right descent of `d`,
+> `J = {i | d α_i ∈ ∂C}` and `I = J ∪ {t}`. For every `w` with `C(w) = C`, the element `w d` has
+> all of `I` as right descents; so `W_I` is finite and `w d = q w_I` with `q` minimal in `q W_I`.
+> Put `u = w_I w_J`. For every `η ∈ ∂C` the root `u d⁻¹ η` is positive: otherwise `β = d⁻¹ η` is
+> a positive root of `W_I`; by Lemma 4.4 there is `w` with `C(w) = C` and `w η = -α_{t'}`; then
+> `q` maps the positive root `-w_I β` of `W_I` to `α_{t'}`, so `-w_I β` is simple, `β` is a
+> simple root `α_i` with `i ∈ J`, and `u α_i` is positive. Hence `c = d u⁻¹ ∈ C` by (3.4), and
+> `ℓ(y c) = ℓ(y) + ℓ(c)` gives `ℓ(c) = ℓ(d) - ℓ(u) < ℓ(d)`. Finally `γ = c (u α_j)` and `u α_j`
+> is a simple root; induct on `ℓ(d)`.
+
+With `∂C ⊆ Π`, Proposition 5.5 follows as in the paper: `J` is the right descent set of `y`,
+`u = y w_J`, and `u⁻¹ ∈ C` by (3.4).
+
+Other differences from Tang's paper: "positive fold polynomials" are replaced by the weaker
+property "zero or with positive leading coefficient" (`PosLead`); the compression of §6 is done
+on coefficients, without the matrices `λ_W`, `V`, `V*` indexed by `W`.
 
 ## Coverage of the paper
 
@@ -73,7 +102,7 @@ weak order.
 | §1: definitions, Theorem 1.3, (1.2), Theorems 1.4, 1.5 | certified |
 | §1.2, §5: the constant `N'_L(W) = N'(W) L_m`; `N'(W)` is a bound for `L = ℓ`; every bound is `≥ N_L(W)`; `N(W) ≤ N'(W)` | certified |
 | §1.1: for finite `W`, `N_L(W)` is a bound (quoted from Lusztig, Lemma 13.3) | certified |
-| Conjecture 1.1 | stated (`Conjecture_1_1 : Prop`). Certified: `N_L(W)` is a well-defined maximum, every bound is `≥ N_L(W)`, and the conjecture holds for finite `W`. For the general case see “Lusztig's sharp bound” above |
+| Conjecture 1.1 | certified (`conjecture_1_1`, with `sharp_bound`, `sharp_bound_attained`, `sharp_bound_isLeast`): `N_L(W)` is a bound and is the least bound. The proof follows Tang's paper, see “Lusztig's sharp bound” above. Also certified: `N_L(W)` is a well-defined maximum, every bound is `≥ N_L(W)`, the case of finite `W` |
 | §2.1–2.2: Lemma 2.2, Lemma 2.3, Corollary 2.4, Lemma 2.5, Lemma 2.6, Definitions 2.7, 2.8, Remark 2.9, Lemmas 2.10–2.13 | certified |
 | §2.3: Lemma 2.14, Lemma 2.15, Corollary 2.16 | certified |
 | §3: Theorem 3.1 | certified |
@@ -110,7 +139,8 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
 | Example 5.3 | `Example53Defs.lean`, `Example53.lean`, `Example53Longest.lean` |
 | `N'(W)`, the constant of Theorem 1.3, the lower bound `N_L(W)`, finite `W` | `BoundDefs.lean`, `Bounds.lean` |
 | standard parabolic subgroups | `Parabolic.lean` |
-| Tang's paper, §2, §3, Lemmas 4.1 and 4.2, §6 | `Sharp/` |
+| Tang's paper (Conjecture 1.1): §2, §3, Lemmas 4.1–4.4, Proposition 5.5, §6 | `Sharp/` |
+| minimal coset representatives, lengths with `w_I`, opposition | `Sharp/ParabolicLength.lean` |
 | Appendix A | `Bruhat.lean` |
 | Appendix B: Lemmas B.2, B.3, Theorem B.1 | `Dominance.lean`, `TwoSpherical.lean` |
 | Theorem 1.4 (via Appendix B), Theorem 1.3 | `Intersecting.lean`, `Main.lean` |
@@ -150,6 +180,5 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
   the arguments need affine Weyl groups and plane hyperbolic geometry.
 - The corollary that Lusztig's **a**-function is bounded: it needs the Kazhdan–Lusztig basis
   (existence and uniqueness, Lusztig's Theorem 5.2) and Lusztig's Lemma 13.5.
-- Conjecture 1.1 in general: stated; the proof claimed by Tang is half formalized (see above).
 - Statements of related conjectures (Xi's question on the **a**-function, Lusztig's P1–P15):
   not stated; they need the Kazhdan–Lusztig basis as well.

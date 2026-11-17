@@ -41,3 +41,7 @@ import LusztigBound.Sharp.Reduction
 import LusztigBound.Sharp.Cone
 import LusztigBound.Sharp.Maximal
 import LusztigBound.Sharp.Paths
+import LusztigBound.Sharp.FoldRoots
+import LusztigBound.Sharp.ParabolicLength
+import LusztigBound.Sharp.Simple
+import LusztigBound.Sharp.Main

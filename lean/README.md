@@ -11,6 +11,11 @@ It formalizes
 > finite rank*, [arXiv:2503.06432v10](https://arxiv.org/abs/2503.06432v10)
 > (Invent. Math., 2026, doi:10.1007/s00222-026-01453-1).
 
+and proves Conjecture 1.1 of that paper (Lusztig's Conjecture 13.4: the bound `N_L(W)`),
+following
+
+> Qiyue Tang, *Lusztig's sharp bound for Hecke algebras*, hexagon:2611.00210.
+
 Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
 ## Main statement
@@ -47,19 +52,36 @@ is a well-defined maximum. The definitions these statements depend on are in
 (Lemma 2.2 to Corollary 2.16), Theorems 1.4 and 1.5, Theorem 3.1, Theorem 4.1, §5.1,
 Example 5.3, Appendix A and Appendix B. `ChallengeBounds.lean` states the facts about the value
 of the bound: the constant `N'(W) L_m` of §1.2, the lower bound `N_L(W)`, the finite case, and
-`N(W) = 6` in Example 5.3. See `STATUS.md` for the list of the 44 statements checked by
-comparator, for what is not formalized, and for how the proofs differ from the paper.
+`N(W) = 6` in Example 5.3.
 
-`LusztigBound/Sharp/` contains an unfinished formalization of Q. Tang's claimed proof of
-Conjecture 1.1 (hexagon:2611.00210): §2, §3, Lemmas 4.1 and 4.2 and §6 are proved, the rest of
-§4 and §5 are not; see `STATUS.md`.
+`ChallengeSharp.lean` states Conjecture 1.1 (Lusztig's Conjecture 13.4) and its sharp form:
+
+```lean
+theorem LusztigBound.conjecture_1_1 {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}
+    [Finite B] (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) :
+    LusztigBound.Conjecture_1_1.{u, v, w} cs L
+
+theorem LusztigBound.sharp_bound_isLeast {B : Type u} {W : Type v} [Group W]
+    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)
+    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]
+    (hb : LusztigBound.HeckeBasis cs L H) :
+    IsLeast {N : ℕ | hb.IsBound N} (LusztigBound.nL cs L)
+```
+
+i.e. `N_L(W) = max_I L(w_I)` (over the `I ⊆ S` with `W_I` finite) is a bound for the degrees of
+the `f_{x,y,z}`, and it is the least one. The proof is in `LusztigBound/Sharp/`. It follows
+Tang's paper, except that Proposition 5.5 is reached by a direct induction instead of
+Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4; see `STATUS.md`.
+
+See `STATUS.md` for the list of the 48 statements checked by comparator, for what is not
+formalized, and for how the proofs differ from the papers.
 
 ## Layout
 
 | Path | Content |
 | --- | --- |
-| `Challenge.lean`, `ChallengeGeometry.lean`, `ChallengeBounds.lean` | the statements, with `sorry` (trusted) |
-| `Solution.lean`, `SolutionGeometry.lean`, `SolutionBounds.lean` | the same statements, proved from the development |
+| `Challenge.lean`, `ChallengeGeometry.lean`, `ChallengeBounds.lean`, `ChallengeSharp.lean` | the statements, with `sorry` (trusted) |
+| `Solution.lean`, `SolutionGeometry.lean`, `SolutionBounds.lean`, `SolutionSharp.lean` | the same statements, proved from the development |
 | `LusztigBound/Defs.lean` | weight functions, Hecke algebra, bound (trusted) |
 | `LusztigBound/DeletionDefs.lean` | deletion sequences, condition (1.3), `ξ_I` (trusted) |
 | `LusztigBound/ConjectureDefs.lean` | parabolic subgroups, `N_L(W)`, Conjecture 1.1 (trusted) |
@@ -78,11 +100,11 @@ Conjecture 1.1 (hexagon:2611.00210): §2, §3, Lemmas 4.1 and 4.2 and §6 are pr
 | `LusztigBound/InductionStep.lean`, `Theorem31.lean` | §3: the construction (3.2), Lemmas 3.3–3.14, Proposition 3.11, Theorem 3.1 |
 | `LusztigBound/Conjecture.lean`, `Example53.lean` | §5.1, Example 5.3 |
 | `LusztigBound/Parabolic.lean`, `Bounds.lean`, `Example53Longest.lean` | standard parabolic subgroups; the constant `N'(W) L_m`, the lower bound `N_L(W)`, the finite case; `N(W) = 6` in Example 5.3 |
-| `LusztigBound/Sharp/` | Tang's proof of Conjecture 1.1: §2, §3, Lemmas 4.1 and 4.2, §6 (unfinished) |
+| `LusztigBound/Sharp/` | Conjecture 1.1 (Lusztig's sharp bound), after Tang: degree calculus, trace, cones and boundaries, paths, fold roots, the boundary roots are simple, parabolic compression; `Sharp/Main.lean` has the theorem |
 | `LusztigBound/Bruhat.lean` | Appendix A |
 | `LusztigBound/Main.lean` | Theorem 1.3 |
 | `LusztigBound/HeckeExistence.lean` | existence of the Hecke algebra |
-| `comparator.json`, `comparator.geometry.json`, `comparator.bounds.json`, `scripts/comparator/` | acceptance check with `comparator` |
+| `comparator.json`, `comparator.geometry.json`, `comparator.bounds.json`, `comparator.sharp.json`, `scripts/comparator/` | acceptance check with `comparator` |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the formalized items (see below) |
 
 `docs/formalization.yaml` is a registry: for each formalized item the paper reference, the Lean
@@ -97,7 +119,7 @@ python3 scripts/export_formalization.py --check  # fails if the registry and the
 ```
 
 The check also verifies that the certified targets of the registry are exactly the targets of
-the three comparator configurations. The JSON file (statements and line numbers taken from the
+the four comparator configurations. The JSON file (statements and line numbers taken from the
 sources) is what the site's formalization pages display; the site reads it from here, and its
 `npm run check:formalization` checks the line numbers against the sources.
 
@@ -117,7 +139,7 @@ and the proofs replay in the Lean kernel.
 
 ```bash
 scripts/comparator/setup.sh     # once: builds comparator + lean4export at the toolchain tag into .tools/
-scripts/comparator/run-all.sh   # all three configurations; each prints "Your solution is okay!" on success
+scripts/comparator/run-all.sh   # all four configurations; each prints "Your solution is okay!" on success
 scripts/comparator/run.sh comparator.geometry.json   # a single configuration
 ```
 

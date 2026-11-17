@@ -1,0 +1,16 @@
+{
+    "challenge_module": "ChallengeSharp",
+    "solution_module": "SolutionSharp",
+    "theorem_names": [
+        "LusztigBound.conjecture_1_1",
+        "LusztigBound.sharp_bound",
+        "LusztigBound.sharp_bound_attained",
+        "LusztigBound.sharp_bound_isLeast"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}
