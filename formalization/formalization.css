@@ -359,3 +359,34 @@ tr.f-hit > td {
   font: inherit;
   font-size: 13.5px;
 }
+
+/* ---------- the section "Lean 里怎么表达" of concept pages (src/main.js) ---------- */
+
+.concept-lean {
+  margin-top: 28px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.concept-lean .decl-head .chip {
+  margin: 0;
+}
+
+pre.lean .tok-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+pre.lean .tok-key {
+  color: #9333ea;
+}
+
+:root[data-theme="dark"] pre.lean .tok-key {
+  color: #c084fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.lean .tok-key {
+    color: #c084fc;
+  }
+}

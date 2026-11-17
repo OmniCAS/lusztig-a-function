@@ -893,6 +893,7 @@ function viewConcept(id, params = new URLSearchParams()) {
           ${concept.translated ? "" : '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>'}
         </header>
         <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>
+        ${conceptLeanSlot(id)}
         <nav class="pager">
           ${prev ? `<a href="#/c/${prev.id}">← ${escapeHTML(prev.title)}</a>` : "<span></span>"}
           ${next ? `<a href="#/c/${next.id}">${escapeHTML(next.title)} →</a>` : "<span></span>"}
@@ -930,6 +931,7 @@ function viewConcept(id, params = new URLSearchParams()) {
         </section>
       </aside>`}
     </div>`;
+  fillConceptLean(id, app, app.querySelector(".aside .toc"));
 }
 
 function outcomeBadge(outcome) {
@@ -966,6 +968,28 @@ localizeEmbedded(formalization);
 const formalizationConcepts = formalization.concepts ?? {};
 const formalizationPaper = formalization.paper ?? null;
 const formalizationItems = formalization.items ?? [];
+// Concepts whose page has the section "Lean 里怎么表达" (content/lean-concepts.yaml).
+const formalizationConceptLean = new Set(formalization.conceptLean ?? []);
+
+/** Placeholder for the section "Lean 里怎么表达" of a concept, filled by fillConceptLean. */
+function conceptLeanSlot(id) {
+  return loadFormalization && formalizationConceptLean.has(id) ? '<div data-concept-lean></div>' : "";
+}
+
+/** Fills the placeholder in `root` with the section, from the formalization module (loaded on demand). */
+function fillConceptLean(id, root, toc = null) {
+  const slot = root?.querySelector("[data-concept-lean]");
+  if (!slot) return;
+  loadFormalization()
+    .then(module => module.conceptLeanHTML(id, { resolve }))
+    .then(html => {
+      if (!slot.isConnected) return;
+      if (!html) { slot.remove(); return; }
+      slot.outerHTML = html;
+      toc?.insertAdjacentHTML("beforeend", `<li><button data-scroll="lean-section">${tr("Lean 里怎么表达", "In Lean")}</button></li>`);
+    })
+    .catch(() => slot.remove());
+}
 
 /** Home page entry of the formalization module (empty when the module is not part of the site). */
 function formalizationEntry(entry) {
@@ -1375,7 +1399,8 @@ function readerConceptHTML(concept, paper, previous) {
       ${concept.translated ? "" : '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>'}
     </header>
     ${refs.length ? `<section class="reader-concept-refs"><h4>${tr("在本文中", "In this paper")} <small>${tr("点击翻到原文页", "click to turn the PDF to the page")}</small></h4><div class="cite-refs">${refs.map(ref => refChip(paper, ref)).join("")}</div></section>` : ""}
-    <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>`;
+    <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>
+    ${conceptLeanSlot(concept.id)}`;
 }
 
 function setReaderConceptParam(id) {
@@ -1395,6 +1420,7 @@ function openReaderConcept(id, push = true) {
   if (!box || !concept || !paper) return false;
   if (push && readerTrail.at(-1) !== id) readerTrail.push(id);
   box.innerHTML = readerConceptHTML(concept, paper, readerTrail.length > 1 ? byId.get(readerTrail.at(-2)) : null);
+  fillConceptLean(id, box);
   box.hidden = false;
   side.classList.add("showing-concept");
   side.closest(".reader")?.classList.add("wide-side");

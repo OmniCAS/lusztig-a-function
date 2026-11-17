@@ -13,6 +13,8 @@ import { STATUS_LABEL, KIND_LABEL, PAPER_STATUS, certifiedTargets } from "../for
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const leanCheckout = path.join(root, "lean");
+// Mathlib as the Lean project builds it (absent unless lean/ has been built).
+const mathlibCheckout = path.join(leanCheckout, ".lake/packages/mathlib");
 const file = process.argv[2] ?? path.join(leanCheckout, "docs/formalization.json");
 
 export function checkFormalization(data, conceptIds) {
@@ -108,16 +110,85 @@ export function checkAgainstCheckout(data, checkout) {
   return errors;
 }
 
+const DECLARATION_HEAD = /^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:noncomputable\s+)?(?:theorem|lemma|def|structure|inductive|abbrev|instance)\s+([^\s({[:]+)/;
+
+/**
+ * Checks content/lean-concepts.yaml (`spec`, the section "Lean 里怎么表达" of concept pages) and its
+ * English notes `english`: every key is a concept of the site; every declaration is in the
+ * registry `data` or, with `file`, declared in that file of `checkout`; every Mathlib entry has a
+ * name, a module and code, and, when `mathlib` (the Mathlib checkout) is given, the module exists
+ * and every code line occurs in it; every entry has a note and an English note.
+ */
+export function checkLeanConcepts(data, conceptIds, spec, english, checkout = leanCheckout, mathlib = null) {
+  const errors = [];
+  const registered = new Set();
+  for (const item of data.items ?? []) for (const entry of item.lean ?? []) {
+    registered.add(entry.name);
+    registered.add(entry.name.replace(/^LusztigBound\./, ""));
+  }
+  const declaredIn = new Map();
+  const declared = file => {
+    if (!declaredIn.has(file)) {
+      const source = path.join(checkout, file);
+      declaredIn.set(file, existsSync(source)
+        ? new Set(readFileSync(source, "utf8").split("\n").map(line => DECLARATION_HEAD.exec(line)?.[1]).filter(Boolean))
+        : null);
+    }
+    return declaredIn.get(file);
+  };
+  const concepts = spec?.concepts ?? {};
+  for (const [id, entry] of Object.entries(concepts)) {
+    const where = `lean-concepts ${id}`;
+    if (!conceptIds.has(id)) errors.push(`${where}: no such concept`);
+    if (!entry?.note?.trim()) errors.push(`${where}: no note`);
+    if (!english?.concepts?.[id]?.note?.trim()) errors.push(`${where}: no English note`);
+    if (!entry?.decls?.length && !entry?.mathlib?.length) errors.push(`${where}: neither decls nor mathlib`);
+    for (const raw of entry?.decls ?? []) {
+      const decl = typeof raw === "string" ? { name: raw } : raw ?? {};
+      if (!decl.name) { errors.push(`${where}: a declaration without a name`); continue; }
+      if (decl.file) {
+        const names = declared(decl.file);
+        const parts = decl.name.split(".");
+        if (!names) errors.push(`${where}: ${decl.file} is not in lean/`);
+        else if (!parts.some((_, start) => names.has(parts.slice(start).join("."))))
+          errors.push(`${where}: ${decl.name} is not declared in lean/${decl.file}`);
+      } else if (!registered.has(decl.name)) errors.push(`${where}: ${decl.name} is not in the registry (give its file)`);
+    }
+    for (const decl of entry?.mathlib ?? []) {
+      if (!decl?.name || !decl?.module || !decl?.code) { errors.push(`${where}: a Mathlib entry needs name, module and code`); continue; }
+      if (!mathlib) continue;
+      const source = path.join(mathlib, `${decl.module.replaceAll(".", "/")}.lean`);
+      if (!existsSync(source)) { errors.push(`${where}: Mathlib module ${decl.module} not found`); continue; }
+      // A line may leave out a leading attribute such as `@[no_expose]`.
+      const lines = new Set(readFileSync(source, "utf8").split("\n")
+        .flatMap(line => [line.trim(), line.trim().replace(/^@\[[^\]]*\]\s*/, "")]));
+      for (const line of decl.code.split("\n").map(text => text.trim()).filter(Boolean))
+        if (!lines.has(line)) errors.push(`${where}: ${decl.name}: line not in ${decl.module}: ${line}`);
+    }
+  }
+  for (const id of Object.keys(english?.concepts ?? {}))
+    if (!Object.hasOwn(concepts, id)) errors.push(`lean-concepts (English) ${id}: no such entry`);
+  return errors;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const data = JSON.parse(readFileSync(file, "utf8"));
   const registry = yaml.load(readFileSync(path.join(root, "content/registry.yaml"), "utf8"));
   const errors = [
     ...checkFormalization(data, new Set(registry.concepts.map(concept => concept.id))),
     ...checkAgainstCheckout(data, leanCheckout),
+    ...checkLeanConcepts(
+      data,
+      new Set(registry.concepts.map(concept => concept.id)),
+      yaml.load(readFileSync(path.join(root, "content/lean-concepts.yaml"), "utf8")),
+      yaml.load(readFileSync(path.join(root, "content/en/lean-concepts.yaml"), "utf8")),
+      leanCheckout,
+      existsSync(mathlibCheckout) ? mathlibCheckout : null,
+    ),
   ];
   for (const error of errors) console.error(`error: ${error}`);
   const proved = data.items.filter(item => item.status === "proved").length;
   console.log(`Formalization: ${data.items.length} items (${proved} proved), ${data.paperItems?.length ?? 0} paper items, ` +
-    `line numbers checked against lean/, ${errors.length} errors.`);
+    `line numbers checked against lean/, concept sections checked${existsSync(mathlibCheckout) ? " (Mathlib code against lean/.lake)" : ""}, ${errors.length} errors.`);
   process.exit(errors.length ? 1 : 0);
 }

@@ -9,6 +9,8 @@ import yaml from "js-yaml";
 
 import registry from "../lean/docs/formalization.json";
 import englishSource from "../content/en/formalization.yaml?raw";
+import leanConceptsSource from "../content/lean-concepts.yaml?raw";
+import leanConceptsEnglishSource from "../content/en/lean-concepts.yaml?raw";
 import paperIndex from "../content/paper-index.json";
 import { localizeRegistry } from "./english.js";
 import { escapeHTML, renderMarkdown, renderMathText } from "../src/markdown.js";
@@ -39,6 +41,7 @@ const paperLabels = paperIndex[PAPER_ID]?.labels ?? {};
 const sourceLoaders = {
   ...import.meta.glob("../lean/*.lean", { query: "?raw", import: "default" }),
   ...import.meta.glob("../lean/LusztigBound/*.lean", { query: "?raw", import: "default" }),
+  ...import.meta.glob("../lean/LusztigBound/*/*.lean", { query: "?raw", import: "default" }),
 };
 const sourceLoader = file => sourceLoaders[`../lean/${file}`];
 
@@ -607,6 +610,125 @@ async function viewSource(file, params) {
   const hit = target ? app.querySelector(`#L${target}`) : null;
   if (hit) hit.scrollIntoView({ block: "center" });
   return Boolean(hit);
+}
+
+/* ---------- concept pages: "Lean 里怎么表达" ---------- */
+
+// Which declarations express a concept of the site (content/lean-concepts.yaml, English notes in
+// content/en/lean-concepts.yaml). The section is rendered on the concept page by src/main.js.
+const leanConcepts = yaml.load(leanConceptsSource)?.concepts ?? {};
+const leanConceptsEnglish = yaml.load(leanConceptsEnglishSource)?.concepts ?? {};
+
+// Registry declarations by full and by short name (without `LusztigBound.`).
+const declByName = new Map();
+for (const item of items) for (const entry of item.lean ?? []) {
+  for (const name of [entry.name, shortName(entry.name)]) if (!declByName.has(name)) declByName.set(name, { entry, item });
+}
+
+const DECL_HEAD = /^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:noncomputable\s+)?(theorem|lemma|def|structure|inductive|abbrev|instance)\s+([^\s({[:]+)/;
+const PROOF_KEYWORDS = new Set(["theorem", "lemma"]);
+const MAX_BLOCK_LINES = 40;
+
+/** The line index and keyword of the declaration `name` (trying its suffixes, as the exporter). */
+function findDeclaration(lines, name) {
+  const parts = name.split(".");
+  for (let start = 0; start < parts.length; start++) {
+    const candidate = parts.slice(start).join(".");
+    for (let index = 0; index < lines.length; index++) {
+      const match = DECL_HEAD.exec(lines[index]);
+      if (match?.[2] === candidate) return { index, keyword: match[1] };
+    }
+  }
+  return null;
+}
+
+/** A definition in full (its block, up to the next blank line); a theorem with its statement only. */
+function declarationBlock(lines, index, keyword) {
+  const block = [];
+  for (let at = index; at < lines.length && lines[at].trim(); at++) {
+    const line = lines[at];
+    if (PROOF_KEYWORDS.has(keyword)) {
+      if (at > index && line.trim().startsWith("|")) break;
+      if (line.includes(":=")) {
+        const head = line.split(":=")[0].trimEnd();
+        if (head.trim()) block.push(head);
+        break;
+      }
+    }
+    if (block.length === MAX_BLOCK_LINES) { block.push("  …"); break; }
+    block.push(line.trimEnd());
+  }
+  return block.join("\n");
+}
+
+function highlightLean(code) {
+  const state = { comment: false };
+  return code.split("\n").map(line => leanLineHTML(line, state)).join("\n");
+}
+
+async function conceptDeclaration(raw) {
+  const spec = typeof raw === "string" ? { name: raw } : raw;
+  const known = declByName.get(spec.name) ?? null;
+  const file = known?.entry.file ?? spec.file;
+  let found = null;
+  let code = null;
+  if (known && PROOF_KEYWORDS.has(known.entry.keyword)) {
+    // The exported statement; a proof by pattern matching (`| …`) is left out.
+    code = declarationBlock(known.entry.code.split("\n"), 0, known.entry.keyword);
+    found = { index: known.entry.line - 1, keyword: known.entry.keyword };
+  } else {
+    const loader = sourceLoader(file ?? "");
+    const lines = loader ? (await loader()).split("\n") : [];
+    const atLine = known ? DECL_HEAD.exec(lines[known.entry.line - 1] ?? "") : null;
+    found = atLine && spec.name.endsWith(atLine[2]) ? { index: known.entry.line - 1, keyword: atLine[1] } : findDeclaration(lines, spec.name);
+    code = found ? declarationBlock(lines, found.index, found.keyword) : known?.entry.code ?? "";
+  }
+  return { name: spec.name, known, file, line: found ? found.index + 1 : known?.entry.line, code };
+}
+
+function conceptDeclarationHTML({ name, known, file, line, code }) {
+  const item = known?.item;
+  const target = item && certifiedTargets(item).includes(known.entry.name);
+  const location = file ? sourceLink({ file, line }) : "";
+  const itemLink = item ? `<a class="chip" href="#/lean/item/${item.id}" title="${tr("形式化条目", "Formalization item")}">${escapeHTML(item.title)}</a>` : "";
+  return `<div class="decl">
+    <div class="decl-head"><code>${escapeHTML(name)}</code>${target ? `<span class="badge status status-f-certified">${tr("comparator 认证", "comparator-certified")}</span>` : ""}${item && item.status !== "proved" ? statusBadge(item) : ""}${itemLink}${location}</div>
+    <pre class="lean"><code>${highlightLean(code)}</code></pre>
+  </div>`;
+}
+
+function mathlibDocsURL({ name, module }) {
+  return `https://leanprover-community.github.io/mathlib4_docs/${module.replaceAll(".", "/")}.html#${encodeURIComponent(name)}`;
+}
+
+function mathlibDeclarationHTML(entry) {
+  return `<div class="decl">
+    <div class="decl-head"><code>${escapeHTML(entry.name)}</code><span class="badge kind">Mathlib</span><span class="f-source">${escapeHTML(entry.module)}</span> <a class="f-source f-external" href="${escapeHTML(mathlibDocsURL(entry))}" target="_blank" rel="noopener">${tr("Mathlib 文档 ↗", "Mathlib docs ↗")}</a></div>
+    <pre class="lean"><code>${highlightLean(entry.code ?? "")}</code></pre>
+  </div>`;
+}
+
+/** Whether the concept page `id` gets the section "Lean 里怎么表达". */
+export function hasConceptLean(id) {
+  return Object.hasOwn(leanConcepts, id);
+}
+
+/**
+ * The section "Lean 里怎么表达" of the concept page `id`: the note, the Mathlib declarations used
+ * as they are, and the declarations of lean/ (definitions in full, theorems with their
+ * statement). "" when the concept has no entry. `resolve`: concept id → concept, for `[[id]]`.
+ */
+export async function conceptLeanHTML(id, { resolve = () => null } = {}) {
+  const spec = leanConcepts[id];
+  if (!spec) return "";
+  const note = tr(spec.note ?? "", leanConceptsEnglish[id]?.note);
+  const declarations = await Promise.all((spec.decls ?? []).map(conceptDeclaration));
+  return `<section class="prose concept-lean" id="lean-section">
+    <h2>${tr("Lean 里怎么表达", "In Lean")} <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></h2>
+    ${note ? leanLinks(renderMarkdown(note, resolve).html) : ""}
+    ${(spec.mathlib ?? []).map(mathlibDeclarationHTML).join("")}
+    ${declarations.map(conceptDeclarationHTML).join("")}
+  </section>`;
 }
 
 /* ---------- navigation and routing ---------- */

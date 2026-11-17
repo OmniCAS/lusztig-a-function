@@ -1,0 +1,628 @@
+# How the Lean formalization in lean/ expresses the concepts of the site: the section
+# "Lean 里怎么表达" of a concept page (#/c/<id>), rendered by formalization/views.js
+# (conceptLeanHTML). A concept without an entry has no such section.
+#
+#   decls:    declarations of lean/, by name without the namespace `LusztigBound.`, in the order
+#             shown. A declaration listed in the registry (lean/docs/formalization.yaml) is shown
+#             with its item; another one is written {name, file} with `file` relative to lean/.
+#             Definitions are shown in full, theorems with their statement only.
+#   mathlib:  Mathlib declarations used as they are: name, module, and the code as it reads in
+#             Mathlib (docstrings left out). scripts/check_formalization.mjs checks every line
+#             against the Mathlib checkout when lean/.lake is present.
+#   note:     markdown: formulas \( \), concept links [[id]], site links [text](#/…).
+#
+# The English notes are in content/en/lean-concepts.yaml (one for every entry).
+concepts:
+  # ---------- L0 ----------
+  group-presentation:
+    mathlib:
+      - name: PresentedGroup
+        module: Mathlib.GroupTheory.PresentedGroup
+        code: |-
+          def PresentedGroup (rels : Set (FreeGroup α)) :=
+            FreeGroup α ⧸ Subgroup.normalClosure rels
+      - name: CoxeterMatrix.Group
+        module: Mathlib.GroupTheory.Coxeter.Basic
+        code: |-
+          def relation (i i' : B) : FreeGroup B := (FreeGroup.of i * FreeGroup.of i') ^ M i i'
+          def relationsSet : Set (FreeGroup B) := range <| uncurry M.relation
+          protected def Group : Type _ := PresentedGroup M.relationsSet
+    note: |-
+      Mathlib 用 `PresentedGroup rels` 表示群 \(\langle B\mid R\rangle\)：自由群 `FreeGroup B` 除以关系集 `rels` 生成的正规子群。Coxeter 矩阵 `M` 的 Coxeter 群 `M.Group` 就是取关系 \((s_is_{i'})^{m_{ii'}}\) 的这样一个群。本项目的陈述不直接用 `M.Group`，而是用 [[coxeter-system]]：任意一个与它同构的群。
+
+  bilinear-form:
+    decls:
+      - bil
+      - { name: simpleRoot, file: LusztigBound/GeomRep.lean }
+      - bil_rho
+    note: |-
+      空间 \(V\) 是 `B →₀ ℝ`：`B` 上有限支撑的实值函数，`simpleRoot i` 是第 `i` 个坐标向量 \(\alpha_{s_i}\)。`bil M` 是 \(V\) 上的双线性型，用 `Finsupp.lift` 在基上取值 \(B(\alpha_{s_i},\alpha_{s_j})=-\cos(\pi/m_{ij})\)。Lean 里 \(\pi/0=0\)，所以 \(m_{ij}=\infty\)（记作 `0`）时这个公式恰好给出 \(-1\)，与论文的约定一致。\(W\)-不变性是 `bil_rho`。
+
+  linear-reflection:
+    decls: [refl]
+    note: |-
+      `refl M γ` 是线性映射 \(v\mapsto v-2B(\gamma,v)\gamma\)，写成 `LinearMap.id - 2 • (bil M γ).smulRight γ`；`(bil M γ).smulRight γ` 是 \(v\mapsto B(\gamma,v)\gamma\)。这里 \(\gamma\) 可以是任意向量；单反射在几何表示里就是 `refl M (simpleRoot i)`。
+
+  laurent-polynomial:
+    mathlib:
+      - name: LaurentPolynomial
+        module: Mathlib.Algebra.Polynomial.Laurent
+        code: |-
+          abbrev LaurentPolynomial (R : Type*) [Semiring R] :=
+            AddMonoidAlgebra R ℤ
+          scoped[LaurentPolynomial] notation:9000 R "[T;T⁻¹]" => LaurentPolynomial R
+      - name: LaurentPolynomial.T
+        module: Mathlib.Algebra.Polynomial.Laurent
+        code: |-
+          def T (n : ℤ) : R[T;T⁻¹] := .single n 1
+    decls: [DegLE]
+    note: |-
+      \(\mathcal A=\mathbb Z[v,v^{-1}]\) 是 Mathlib 的 `ℤ[T;T⁻¹]`，定义为 `AddMonoidAlgebra ℤ ℤ`：从指数 \(n\in\mathbb Z\) 到系数的有限支撑函数。**这里的 `T` 就是论文里的 \(v\)**，和 \(T_w\) 无关：`T n` 是 \(v^n\)，`p.coeff n` 是 \(v^n\) 的系数。本项目不用次数函数 `deg`，“次数 \(\le N\)”一律用系数来写：“`p.coeff n ≠ 0 → n ≤ N`”，或者谓词 `DegLE p N`。这样零多项式不需要单独处理。
+
+  algebra-structure-constants:
+    mathlib:
+      - name: Module.Basis
+        module: Mathlib.LinearAlgebra.Basis.Defs
+        code: |-
+          structure Basis where
+            ofRepr ::
+              repr : M ≃ₗ[R] ι →₀ R
+    decls:
+      - HeckeBasis.structConst
+      - HeckeBasis.klStructConst
+    note: |-
+      带基的模在 Mathlib 里是 `Module.Basis ι R A`。对基 `b`，`b i` 是第 `i` 个基元，`b.repr a` 是 `a` 的坐标，一个有限支撑函数 `ι →₀ R`。所以结构常数 \(c_{ij}^k\) 就是 `b.repr (b i * b j) k`。本项目有两组结构常数：标准基的 `HeckeBasis.structConst`（\(f_{x,y,z}\)）和 KL 基的 `HeckeBasis.klStructConst`（\(h_{x,y,z}\)）。
+
+  ramsey-theorem:
+    decls: [theorem_4_1]
+    note: |-
+      `theorem_4_1` 是有限集上的 Ramsey 定理。染色是一个对称函数 `c : α → α → κ`，不同两点的颜色都取自至多 `m` 种颜色的集合 `C`。只要 `s` 至少有 `R` 个元素，就有大小为 `l` 的子集 `t`，其中任意两点的颜色相同。`R` 只依赖 `l` 和 `m`。
+
+  # ---------- L1 ----------
+  coxeter-matrix:
+    mathlib:
+      - name: CoxeterMatrix
+        module: Mathlib.GroupTheory.Coxeter.Matrix
+        code: |-
+          structure CoxeterMatrix (B : Type*) where
+            M : Matrix B B ℕ
+            isSymm : M.IsSymm := by decide
+            diagonal i : M i i = 1 := by decide
+            off_diagonal i i' : i ≠ i' → M i i' ≠ 1 := by decide
+    decls: [M53]
+    note: |-
+      Mathlib 的 `CoxeterMatrix B` 是以 `B` 为指标的自然数矩阵，带三条性质：对称、对角元为 1、非对角元不为 1（对具体的矩阵由 `by decide` 自动检查）。\(m_{st}=\infty\) 记作 `0`：关系 \((st)^0=e\) 不施加任何限制。具体的矩阵用 `!![…]` 逐行写出，例如 Example 5.3 的 `M53`，指标集是 `Fin 4`，即 4 个生成元。
+
+  coxeter-system:
+    mathlib:
+      - name: CoxeterSystem
+        module: Mathlib.GroupTheory.Coxeter.Basic
+        code: |-
+          structure CoxeterSystem (W : Type*) [Group W] where
+            mulEquiv : W ≃* M.Group
+      - name: CoxeterSystem.simple
+        module: Mathlib.GroupTheory.Coxeter.Basic
+        code: |-
+          def simple (i : B) : W := cs.mulEquiv.symm (PresentedGroup.of i)
+      - name: CoxeterSystem.wordProd
+        module: Mathlib.GroupTheory.Coxeter.Basic
+        code: |-
+          def wordProd (ω : List B) : W := prod (map cs.simple ω)
+    note: |-
+      Coxeter 系统写成 `cs : CoxeterSystem M W`：群 `W` 带一个群同构 `W ≃* M.Group`（`M` 是 Coxeter 矩阵，在 Mathlib 源文件里是一个 `variable`）。单反射 \(s_i\) 是 `cs.simple i`。字 \(\omega=(i_1,\dots,i_k)\) 是列表 `ω : List B`，它的乘积 \(s_{i_1}\cdots s_{i_k}\) 是 `cs.wordProd ω`。本站每条陈述都以 `cs` 为参数；有限秩另写成假设 `[Finite B]`，群 `W` 本身可以无限。
+
+  length-reduced-word:
+    mathlib:
+      - name: CoxeterSystem.length
+        module: Mathlib.GroupTheory.Coxeter.Length
+        code: |-
+          noncomputable def length (w : W) : ℕ := Nat.find (cs.exists_word_with_prod w)
+      - name: CoxeterSystem.IsReduced
+        module: Mathlib.GroupTheory.Coxeter.Length
+        code: |-
+          def IsReduced (ω : List B) : Prop := ℓ (π ω) = ω.length
+    note: |-
+      `cs.length w` 是 \(\ell(w)\)：用 `Nat.find` 取乘积等于 `w` 的最短字的长度。`cs.IsReduced ω` 说字 `ω` 的乘积的长度等于 `ω` 本身的长度，即 `ω` 是约化字。Mathlib 源码里 `ℓ` 和 `π` 是 `cs.length` 和 `cs.wordProd` 的局部记号。
+
+  descent-set:
+    mathlib:
+      - name: CoxeterSystem.IsLeftDescent
+        module: Mathlib.GroupTheory.Coxeter.Length
+        code: |-
+          def IsLeftDescent (w : W) (i : B) : Prop := ℓ (s i * w) < ℓ w
+      - name: CoxeterSystem.IsRightDescent
+        module: Mathlib.GroupTheory.Coxeter.Length
+        code: |-
+          def IsRightDescent (w : W) (i : B) : Prop := ℓ (w * s i) < ℓ w
+    note: |-
+      Lean 里下降集不是一个集合，而是一个命题：`cs.IsRightDescent w i` 即 \(\ell(ws_i)<\ell(w)\)，`cs.IsLeftDescent w i` 即 \(\ell(s_iw)<\ell(w)\)。所以 \(s_i\in D_R(w)\) 写成 `cs.IsRightDescent w i`。Hecke 代数的乘法规则就按这个命题分两种情形，见 [[hecke-multiplication-rule]]。
+
+  reflections:
+    mathlib:
+      - name: CoxeterSystem.IsReflection
+        module: Mathlib.GroupTheory.Coxeter.Inversion
+        code: |-
+          def IsReflection (t : W) : Prop := ∃ w i, t = w * s i * w⁻¹
+    decls: [exists_isPosRoot_of_isReflection]
+    note: |-
+      Mathlib 的 `cs.IsReflection t` 说 \(t\) 是某个单反射的共轭 \(ws_iw^{-1}\)。在几何表示里它是关于一个正根的线性反射：`exists_isPosRoot_of_isReflection` 给出正根 \(\alpha\)，使 `rho cs t = refl M α`。
+
+  parabolic-subgroup:
+    decls: [parabolic]
+    note: |-
+      Mathlib 还没有标准抛物子群，本项目在 `ConjectureDefs.lean` 里定义：`parabolic cs I` 是 `cs.simple '' I`（即 \(\{s_i\mid i\in I\}\)）生成的子群 `Subgroup.closure`，也就是 \(W_I\)。它是 \(N_L(W)\) 的定义的一部分，所以属于需要人来读的定义。
+
+  spherical-subset:
+    decls:
+      - IsLongest
+      - exists_isLongest_of_finite
+      - IsLongest.eq
+    note: |-
+      “\(I\) 是球形的”写成 `(parabolic cs I : Set W).Finite`：\(W_I\) 作为集合是有限的。最长元不是一个函数 \(I\mapsto w_I\)，而是一个关系 `IsLongest cs I w`：\(w\in W_I\)，并且 \(W_I\) 中没有比 \(w\) 更长的元素。\(W_I\) 有限时最长元存在（`exists_isLongest_of_finite`）而且唯一（`IsLongest.eq`）。
+
+  coset-representatives:
+    decls: [HeckeBasis.MinimalStructure]
+    note: |-
+      Lean 里没有单独定义 \(W^J\)。“\(u\) 是陪集 \(uW_J\) 的最短代表”写成长度可加：`∀ k ∈ parabolic cs J, cs.length (u * k) = cs.length u + cs.length k`。例如 Proposition 5.5 的结论 `MinimalStructure` 里，\(y=u\cdot w\) 的 \(u\) 就带着这个条件。
+
+  bruhat-order:
+    decls: [lemma_A_1]
+    note: |-
+      Lean 里没有定义一般的 Bruhat 序，证明也不需要它。用到的地方（附录 A）只比较 \(w\) 和 \(wt\)，\(t\) 是反射；这时 \(wt<w\) 当且仅当 \(\ell(wt)<\ell(w)\)，所以陈述直接用长度来写。见 [[appendix-a-bruhat-paths]]。
+
+  # ---------- L2 ----------
+  geometric-representation:
+    decls:
+      - rho
+      - { name: simpleRoot, file: LusztigBound/GeomRep.lean }
+      - refl
+    note: |-
+      几何表示是群同态 `rho cs : W →* Module.End ℝ (B →₀ ℝ)`，用 `cs.lift` 定义：指定每个单反射的像（这里是关于 \(\alpha_{s_i}\) 的反射 `refl M (simpleRoot i)`），并验证它们满足 Coxeter 关系（`isLiftable_refl`），就得到整个群上的同态。`rho cs w v` 就是 \(w\cdot v\)。双线性型见 [[bilinear-form]]。
+
+  root-system:
+    decls:
+      - IsRoot
+      - IsPosRoot
+      - IsRoot.nonneg_or_nonpos
+    note: |-
+      根不放在一个集合常量里，而是用谓词刻画：`IsRoot cs v` 说 \(v=w\alpha_{s_i}\)，`IsPosRoot cs v` 说 \(v\) 是坐标都 \(\ge0\) 的根。\(\Phi=\Phi^+\sqcup\Phi^-\) 是定理 `IsRoot.nonneg_or_nonpos`：每个根的坐标要么全 \(\ge0\)，要么全 \(\le0\)。
+
+  inversion-set:
+    decls:
+      - IsInversion
+      - ncard_setOf_isInversion
+    note: |-
+      `IsInversion cs w γ`：\(\gamma\) 是正根，并且 \(w\gamma\) 的坐标都 \(\le0\)，即 \(\gamma\in N(w)\)（Chen–Hu 附录 B 的约定）。反演集本身是集合推导式 `{γ | IsInversion cs w γ}`；`ncard_setOf_isInversion` 证明它的元素个数是 \(\ell(w)\)。
+
+  descent-root-criterion:
+    decls:
+      - isRightDescent_iff_nonpos
+      - { name: Nonpos, file: LusztigBound/GeomRep.lean }
+    note: |-
+      判据写成 `cs.IsRightDescent w i ↔ Nonpos (rho cs w (simpleRoot i))`。`rho cs w` 是 \(w\) 在几何表示里的作用，`simpleRoot i` 是单根 \(\alpha_{s_i}\)，`Nonpos v` 说 `v` 的每个坐标都 \(\le0\)。根不是正根就是负根，所以这就是 \(w\alpha_{s_i}\in\Phi^-\)。
+
+  root-hyperplanes:
+    decls:
+      - hyperplane
+      - { name: rootHyperplanes, file: LusztigBound/TitsConeDefs.lean }
+      - Separates
+    note: |-
+      超平面在对偶空间 \(V^*\)（`Module.Dual ℝ (B →₀ ℝ)`）里：`hyperplane α = {f | f α = 0}`，全体正根超平面 \(\mathfrak P\) 是 `rootHyperplanes cs`。`Separates α A A'` 说任取 \(f\in A\)、\(g\in A'\) 都有 \(f(\alpha)g(\alpha)<0\)，即 \(H_\alpha\) 把 \(A\) 和 \(A'\) 分在两侧。超平面的集合 \(\mathfrak Q\) 的类型是 `Set (Set (Module.Dual ℝ (B →₀ ℝ)))`。
+
+  chambers-tits-cone:
+    decls:
+      - { name: dualAct, file: LusztigBound/TitsConeDefs.lean }
+      - { name: fundChamber, file: LusztigBound/TitsConeDefs.lean }
+      - chamber
+      - titsCone
+      - titsConeInterior
+    note: |-
+      \(W\) 在 \(V^*\) 上的作用是 `dualAct cs w f`，即 \(f\circ\rho(w^{-1})\)。基本 chamber 是 `fundChamber B = {f | ∀ i, 0 < f (simpleRoot i)}`，`chamber cs w` 是它在 \(w\) 下的像 \(wC\)，Tits 锥 `titsCone cs` 是 \(\bigcup_w w\bar C\)，`titsConeInterior cs` 是它在 \(V^*\) 的通常拓扑下的内部 \(U^\circ\)。
+
+  chamber-distance:
+    mathlib:
+      - name: Set.encard
+        module: Mathlib.Data.Set.Card
+        code: |-
+          noncomputable def encard (s : Set α) : ℕ∞ := ENat.card s
+    decls: [lemma_2_2_1]
+    note: |-
+      分隔 \(xC\) 与 \(yC\) 的正根超平面写成集合推导式 `{H | ∃ α, IsPosRoot cs α ∧ H = hyperplane α ∧ Separates α (chamber cs x) (chamber cs y)}`。Lemma 2.2(1) 说它的 `encard` 等于 `cs.length (y⁻¹ * x)`。`encard` 是取值在 `ℕ∞` 的基数，不需要事先知道集合有限。
+
+  finite-stabilizer:
+    decls:
+      - lemma_2_3
+      - corollary_2_4
+    note: |-
+      \(f\) 的稳定子写成集合 `{w : W | dualAct cs w f = f}`，“有限”是 Mathlib 的 `Set.Finite`。Lemma 2.3 对 Tits 锥里的 \(f\) 说：稳定子有限当且仅当 \(f\in U^\circ\)。Corollary 2.4 由此得出每个根超平面都与 \(U^\circ\) 相交。
+
+  dihedral-criterion:
+    decls: [lemma_2_5]
+    note: |-
+      Lemma 2.5：对两个不同的正根 \(\alpha\ne\beta\)，`hyperplane α ∩ hyperplane β ∩ titsConeInterior cs` 非空当且仅当 `|bil M α β| < 1`。
+
+  finite-cosine-set:
+    decls: [lemma_2_6]
+    note: |-
+      Lemma 2.6 把有限余弦集写成 `{c : ℝ | |c| < 1 ∧ ∃ α β, IsPosRoot cs α ∧ IsPosRoot cs β ∧ c = bil M α β}`，结论是它 `.Finite`。
+
+  dominance-order:
+    decls: [Dom]
+    note: |-
+      `Dom cs γ δ`：对所有 \(w\in W\)，只要 \(w\gamma\) 的坐标都 \(\le0\)，\(w\delta\) 的坐标也都 \(\le0\)。这个定义本身不要求 \(\gamma,\delta\) 是正根，用到它的陈述另加这条假设。
+
+  cone-types:
+    decls:
+      - cone
+      - mem_cone_iff_boundary
+    note: |-
+      `cone cs w` 是 \(\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\)，也就是 cone type \(\mathcal T(w)\)，即 Tang 的延拓锥 \(C(w)\)。`mem_cone_iff_boundary`：\(c\in\mathcal T(w)\) 当且仅当 \(\mathcal T(w)\) 的边界根都不是 \(c^{-1}\) 的反演根（边界根见 [[cone-boundary]]）。
+
+  # ---------- L3 ----------
+  weight-function:
+    decls:
+      - WeightFunction
+      - WeightFunction.ofLength
+      - appendix_A_weight
+    note: |-
+      `WeightFunction cs` 是一个结构：一个函数 `toFun : W → ℕ`，加上两条性质，长度可加时可加，在单反射上为正。陈述里 `L w` 直接表示 \(L(w)\)。“共轭的单反射取同值”不是公理，而是由这两条推出的定理 `appendix_A_weight`。等参数情形 \(L=\ell\) 是 `WeightFunction.ofLength cs`。
+
+  hecke-algebra:
+    decls:
+      - HeckeBasis
+      - { name: WeightFunction.xi, file: LusztigBound/Defs.lean }
+      - exists_hecke_algebra
+    note: |-
+      Lean 不构造一个特定的 Hecke 代数，而是写一个结构 `HeckeBasis cs L H`：环 `H` 是 `ℤ[T;T⁻¹]`-代数，带一组以 `W` 为指标的基 `basis`（即 \(T_w\)），满足两条乘法规则。二次关系写成 \(T_s^2=\xi_sT_s+T_e\)，其中 `L.xi i` 是 \(\xi_s=v^{L(s)}-v^{-L(s)}\)；它与 \((T_s-v^{L(s)})(T_s+v^{-L(s)})=0\) 等价。`exists_hecke_algebra` 证明这样的 `H` 存在。为什么这样写，见[怎么读 Lean 陈述](#/lean-reading)。
+
+  hecke-multiplication-rule:
+    decls:
+      - HeckeBasis.basis_mul_simple_of_not_isRightDescent
+      - HeckeBasis.basis_mul_simple_of_isRightDescent
+    note: |-
+      乘法规则是从 `HeckeBasis` 的两条公理推出的两个定理，按 `cs.IsRightDescent x i` 分情形：不是右下降时 \(T_xT_s=T_{xs}\)；是右下降时 \(T_xT_s=T_{xs}+\xi_sT_x\)。
+
+  structure-constants-f:
+    decls: [HeckeBasis.structConst]
+    note: |-
+      `hb.structConst x y z` 定义为 `hb.basis.repr (hb.basis x * hb.basis y) z`：把 \(T_xT_y\) 按基 \((T_z)\) 展开（`repr` 给出坐标），取 \(T_z\) 的坐标。所以它就是 \(f_{x,y,z}\in\mathcal A\)。带基的模和 `repr` 见 [[algebra-structure-constants]]。
+
+  deletion-expansion:
+    decls:
+      - equation_1_2
+      - deletionSequences
+      - WeightFunction.xiProd
+    note: |-
+      式 (1.2) 是 `equation_1_2`：对约化字 `ω`，\(T_xT_{\pi(\omega)}\) 等于对全部删除序列 `I ∈ deletionSequences cs x ω` 求和，每一项是系数 `L.xiProd ω I`（被删字母的 \(\xi_s\) 之积）乘以基元 \(T_{x\cdot\pi(\omega\setminus I)}\)。`deletionSequences cs x ω` 是 `{0, …, k−1}` 的子集中满足 `IsDeletionSequence` 的那些；`•` 是标量乘法。
+
+  naive-degree-bound:
+    decls: [degree_le_weight]
+    note: |-
+      `degree_le_weight`：若 \(v^n\) 在 \(f_{x,y,z}\) 中的系数非零，则 \(n\le L(y)\)。论文的 \(\min\{L(x),L(y),L(z)\}\) 里，Lean 只证了 \(L(y)\) 这一项。
+
+  bar-involution:
+    mathlib:
+      - name: LaurentPolynomial.invert
+        module: Mathlib.Algebra.Polynomial.Laurent
+        code: |-
+          def invert : R[T;T⁻¹] ≃ₐ[R] R[T;T⁻¹] := AddMonoidAlgebra.domCongr R R <| AddEquiv.neg _
+    decls:
+      - barRing
+      - HeckeBasis.IsBar
+      - bar_involution
+      - bar_involution_involutive
+    note: |-
+      系数上的 \(v\mapsto v^{-1}\) 是 `barRing`，即 Mathlib 的 `LaurentPolynomial.invert`。`hb.IsBar θ`：环同态 `θ : H →+* H` 对系数是半线性的（\(\theta(ah)=\bar a\,\theta(h)\)），并且 \(\theta(T_s)T_s=1\)，即 \(\theta(T_s)=T_s^{-1}\)。`bar_involution` 说这样的 `θ` 存在且唯一（`∃!`），`bar_involution_involutive` 说它是对合。
+
+  kl-basis:
+    decls:
+      - HeckeBasis.IsKL
+      - IsNegative
+      - HeckeBasis.stdCoeff
+      - kl_basis
+      - kl_basis_is_basis
+    note: |-
+      `hb.IsKL θ c`：对每个 \(w\)，`c w` 在 `θ` 下不变，并且 \(c_w-T_w\) 的每个标准坐标只含 \(v\) 的负幂（`IsNegative`）。`hb.stdCoeff h y` 是 \(h\) 的 \(T_y\) 坐标。`kl_basis` 说：给定 bar 对合，这样的 `c : W → H` 存在且唯一；`kl_basis_is_basis` 说它是 \(H\) 的基，每个元素都唯一地写成 `c` 的线性组合。
+
+  kl-polynomials:
+    decls: [KLData.p]
+    note: |-
+      Lean 用 Lusztig 的归一化：`D.p y w` 是 \(c_w\) 的 \(T_y\) 坐标 \(p_{y,w}\in\mathcal A\)。经典的 \(P_{y,w}(q)\) 没有单独定义。
+
+  kl-structure-constants:
+    decls:
+      - HeckeBasis.klStructConst
+      - lemma_13_5
+    note: |-
+      `hb.klStructConst x y z` 是 \(h_{x,y,z}\)：把 \(c_xc_y\) 按 KL 基展开后 \(c_z\) 的坐标。认证的陈述不依赖这个定义，而是对任意满足 `IsKL` 的 `c` 和任意展开 `c x * c y = Finsupp.linearCombination _ c l` 来陈述，其中 `l z` 就是 \(h_{x,y,z}\)。Lemma 13.5 是 `lemma_13_5`：标准基结构常数的界也是 \(h_{x,y,z}\) 的界。
+
+  # ---------- L4 ----------
+  boundedness-property:
+    decls: [HeckeBasis.IsBound]
+    note: |-
+      `hb.IsBound N`：对所有 \(x,y,z\in W\) 和 \(n\in\mathbb Z\)，只要 \(v^n\) 在 \(f_{x,y,z}\) 中的系数非零，就有 \(n\le N\)。这正是 \(v^{-N}f_{x,y,z}\in\mathbb Z[v^{-1}]\)。“\((W,S,L)\) 有界”写成 `∃ N : ℕ, hb.IsBound N`。
+
+  nlw-candidate:
+    decls:
+      - longestWeights
+      - nL
+      - nL_isGreatest
+    note: |-
+      \(N_L(W)\) 是 `nL cs L`：集合 `longestWeights cs L`（全部 \(L(w_I)\)，\(I\) 球形）的上确界 `sSup`。在自然数里，空集或无上界集合的 `sSup` 取 0，所以另有定理 `nL_isGreatest`：有限秩时这个集合有最大元，就是 `nL cs L`。
+
+  nlw-lower-bound:
+    decls:
+      - longest_coefficient
+      - bound_ge_nL
+    note: |-
+      `longest_coefficient`：对 \(W_I\) 的最长元 \(x\)，\(f_{x,x,x}\) 中 \(v^{L(x)}\) 的系数是 1，并且没有更高次的项。由此得到 `bound_ge_nL`：任何界 `N` 都满足 `nL cs L ≤ N`。
+
+  lusztig-conjecture-13-4:
+    decls:
+      - Conjecture_1_1
+      - conjecture_1_1
+    note: |-
+      猜想本身是一个命题 `Conjecture_1_1 cs L`，定义在 `ConjectureDefs.lean`：对每个 `ℤ[T;T⁻¹]`-代数 `H` 和其上的 Hecke 基 `hb`，都有 `hb.IsBound (nL cs L)`。定理 `conjecture_1_1` 说这个命题对每个有限秩的 `cs` 和每个 `L` 成立，由 comparator 认证。`.{u, v, w}` 只是宇宙层级的标注。
+
+  bound-hierarchy:
+    decls: [bound_iff_kl_bound]
+    note: |-
+      三个层级各有一条陈述。层级 B（存在统一的界）是 `theorem_1_3` 的结论 `∃ N, hb.IsBound N`。层级 A 与 B 等价、常数相同，是 `bound_iff_kl_bound`：左边是标准基结构常数的界，右边是所有 \(h_{x,y,z}\) 的次数 \(\le N\)，也就是所有 \(a(z)\le N\)。层级 C 是 `sharp_bound`，界取 `nL cs L`。
+
+  a-function:
+    decls:
+      - HeckeBasis.aFun
+      - { name: HeckeBasis.aSet, file: LusztigBound/KL/AFunction.lean }
+      - a_function
+    note: |-
+      `hb.aFun z` 是集合 `hb.aSet z`（在某个 \(h_{x,y,z}\) 中出现的 \(v\) 的指数 \(n\ge0\)）的上确界 `sSup`；\(0\) 总在这个集合里，因为 \(h_{1,z,z}=1\)。认证的陈述 `a_function` 不依赖这个定义：它断言存在 `a : W → ℕ`，使 \(h_{x,y,z}\) 的次数 \(\le a(z)\)，这个次数被取到，\(a(z)\le N_L(W)\)，并且某个 \(z\) 使 \(a(z)=N_L(W)\)。
+
+  a-function-vs-degree:
+    decls:
+      - bound_iff_kl_bound
+      - a_function_bound
+    note: |-
+      `bound_iff_kl_bound`：对同一个 \(N\)，`hb.IsBound N`（标准基结构常数的界）当且仅当所有 \(h_{x,y,z}\) 的次数 \(\le N\)，即所有 \(a(z)\le N\)。`a_function_bound` 是取 \(N=N_L(W)\) 时的一个方向。
+
+  cells:
+    mathlib:
+      - name: Relation.ReflTransGen
+        module: Mathlib.Logic.Relation
+        code: |-
+          inductive ReflTransGen (r : α → α → Prop) (a : α) : α → Prop
+            | refl : ReflTransGen r a a
+            | tail {b c : α} : ReflTransGen r a b → r b c → ReflTransGen r a c
+    decls:
+      - KLData.arrowL
+      - KLData.leL
+      - KLData.leLR
+      - KLData.eqvL
+    note: |-
+      `D.arrowL w w'` 说存在 \(s\) 使 \(h_{s,w',w}\ne0\)，即 \(c_w\) 出现在 \(c_sc_{w'}\) 中。`leL` 是它的自反传递闭包（Mathlib 的 `Relation.ReflTransGen`），`eqvL` 是两个方向都成立的 `leL`，左胞腔就是 `eqvL` 的等价类；`leLR` 把左、右两种箭头合在一起。胞腔本身没有作为集合单独定义，P1–P15 只用到这些关系。
+
+  asymptotic-ring-j:
+    decls:
+      - KLData.gamma
+      - KLData.distinguished
+    note: |-
+      \(J\) 环本身没有在 Lean 里定义，P1–P15 只用到它的结构常数：`D.gamma x y z` 是 \(h_{x,y,z^{-1}}\) 中 \(v^{a(z^{-1})}\) 的系数，即 \(\gamma_{x,y,z}\)。`D.distinguished` 是集合 \(\mathcal D\)。
+
+  lusztig-p1-p15:
+    decls:
+      - KLData
+      - klData_exists_iff
+      - KLData.P1
+      - KLData.P1_P15
+      - Conjectures_14_2
+    note: |-
+      每一条 P 都相对于一个 `D : KLData hb` 来陈述，它把 bar 对合、KL 基、结构常数 `h`、有界性和 a-函数打包在一起。`klData_exists_iff` 证明 `KLData hb` 存在当且仅当 \((W,S,L)\) 有界，所以 P1–P15 都以有界为前提。`Conjectures_14_2 cs L` 是“对每个 `hb` 和 `D`，P1 到 P15 都成立”，**只有陈述，没有证明**。逐条的读法见 [P1–P15 导读](#/p1-p15-guide)。
+
+  # ---------- L5 ----------
+  deletion-sequence:
+    decls:
+      - IsDeletionSequence
+      - deleteFrom
+    note: |-
+      字是列表 `ω : List B`，删除的位置是有限集 `I : Finset ℕ`（从 0 开始编号），`deleteFrom I 0 ω` 去掉 `ω` 中位置在 `I` 里的字母。`IsDeletionSequence cs x ω I`：对每个 \(i\in I\)，\(i\) 是 `ω` 的合法位置，并且 \(x\) 乘上 `ω` 的前 \(i\) 个字母（已删的去掉）之后，第 \(i\) 个字母是右下降，即这一步降长。`∃ h : i < ω.length` 里的 `h` 是“下标不越界”的证明，`ω[i]` 要用到它。
+
+  chamber-path:
+    decls:
+      - pathElt
+      - wallRoot
+      - wallRefl
+      - reflProd
+    note: |-
+      沿字 `ω` 从 \(x\) 出发：`pathElt cs x ω j` 是 \(x\) 乘上 `ω` 的前 \(j\) 个字母，即第 \(j\) 个 chamber 的标签；`wallRoot cs x ω j` 是第 \(j\) 步穿过的墙的根 \(x_j\alpha_s\)，`wallRefl` 是这面墙的反射；`reflProd cs x ω I k` 是前 \(k\) 步中被删除的那些墙反射的乘积。下标越界时取 `0` 或 `1`，只是为了让函数处处有定义。
+
+  intersecting-set:
+    decls: [IsIntersecting]
+    note: |-
+      `IsIntersecting cs 𝔔`：`𝔔` 是正根超平面的集合，并且任取 `H₁ H₂ ∈ 𝔔`，`H₁ ∩ H₂ ∩ titsConeInterior cs` 都非空。\(H_1=H_2\) 也包括在内，这时条件就是 Corollary 2.4，自动成立。
+
+  pairwise-intersection:
+    decls: [IntersectPairwise]
+    note: |-
+      `IntersectPairwise cs 𝔓₁ 𝔓₂`：跨两个集合的每一对 `H₁ ∈ 𝔓₁`、`H₂ ∈ 𝔓₂` 都满足 `H₁ ∩ H₂ ∩ titsConeInterior cs` 非空，即 \(H_1\Cap H_2\neq\emptyset\)。
+
+  separation-lemmas:
+    decls:
+      - lemma_2_10
+      - lemma_2_11
+      - lemma_2_12
+      - lemma_2_13
+    note: |-
+      四条引理都写成对偶空间中点的符号条件：\(f(\alpha)g(\alpha)<0\) 表示 \(H_\alpha\) 分隔 \(f\) 与 \(g\)，\(>0\) 表示二者在同侧。例如 Lemma 2.10：凸集 \(A\)（Mathlib 的 `Convex ℝ A`）中两点在 \(H_\alpha\) 的两侧或其上时，\(H_\alpha\cap A\) 非空；Lemma 2.13 说反射之后点落在哪一侧。
+
+  induction-invariants:
+    decls:
+      - Stage
+      - theorem_3_1
+    note: |-
+      五个不变量合成一个命题 `Stage cs x ω I i₁ i 𝔔`，依次对应论文的 C(n)、I(n)、H(n)、S(n)、U(n)：大小、相交、含墙 \(H_n\)、分隔、单侧。分隔条件用 chamber 里的点 `pt cs w`（它在 \(wC\) 里）写成符号条件。认证的陈述 `theorem_3_1` 把这五条直接展开写出，分隔用 `Separates`。
+
+  repair-construction:
+    decls:
+      - Step
+      - setA0
+      - setA
+      - setB
+      - setBσ
+      - nextSet
+    note: |-
+      归纳一步的处境打包成结构 `Step cs wa wb we t h 𝔔'`，字段的注释给出与论文记号的对应。修复构造由几个集合组成：`setA0` 是 \(\mathfrak A_0\)，`setA` 是传播闭包 \(\mathfrak A\)（逐层 `layer` 的并），`setB` 是保留部分 \(\mathfrak B=\mathfrak Q_{n-1}\setminus\mathfrak A\)，`setBσ` 是被 \(\sigma_n\) 翻转后会分隔的那部分 \(\mathfrak B_\sigma\)，`nextSet` 是新的 \(\mathfrak Q_n=\sigma_n(\mathfrak A)\cup\mathfrak B\cup\{H_n\}\)。
+
+  prop-3-11:
+    decls: [Step.proposition_3_11]
+    note: |-
+      Proposition 3.11 在 `Step` 的处境下陈述：`setA` 里的超平面都不在 `setBσ` 里。因为 `setB` 定义为 `𝔔' \ setA`，这就是 \(\mathfrak B_\sigma\subseteq\mathfrak B\)。
+
+  chen-hu-thm-1-4:
+    decls: [theorem_1_4]
+    note: |-
+      Theorem 1.4：约化字 `ω` 上的删除序列 `I` 给出一个相交集 `𝔔`，它的大小 `𝔔.encard` 等于删除个数 `I.card`。陈述里没有权函数，也没有 Hecke 代数，与论文一致。
+
+  chen-hu-thm-1-5:
+    decls: [theorem_1_5]
+    note: |-
+      Theorem 1.5：有限秩时存在 `N`，使每个相交集都满足 `𝔔.encard ≤ N`。陈述只要求存在这样的 `N`，论文的显式上界 \(R(r+2;m)\) 不在陈述里。
+
+  ramsey-gram:
+    decls:
+      - card_le_finrank_add_one_of_gram
+      - exists_card_bound_of_twoSpherical
+    note: |-
+      Gram 部分是 `card_le_finrank_add_one_of_gram`：在有限维实空间里，若一组向量对双线性型 `F` 自身的值都是 1、两两的值都是同一个 \(a\ne1\)，则向量个数至多是维数加 1。与 Ramsey 定理合起来得到 `exists_card_bound_of_twoSpherical`：2-spherical 根集的大小一致有界。
+
+  intersecting-invariant:
+    decls:
+      - intersectingCards
+      - nPrime
+      - nPrime_spec
+    note: |-
+      \(N'(W)\) 是 `nPrime cs`：相交集大小的集合 `intersectingCards cs` 的上确界 `sSup`。自然数集合无上界时 `sSup` 取 0，所以另有 `nPrime_spec`：有限秩时这个上确界被某个相交集取到，并且是所有相交集大小的上界。\(N'_L(W)=N'(W)\cdot\max_sL(s)\) 没有单独定义，它出现在 `theorem_1_3_explicit` 里。
+
+  chen-hu-main-theorem:
+    decls:
+      - theorem_1_3
+      - theorem_1_3_explicit
+    note: |-
+      `theorem_1_3` 的结论是 `∃ N : ℕ, ∀ H … (hb : HeckeBasis cs L H), hb.IsBound N`：\(N\) 只依赖 `cs` 和 `L`，对所有 Hecke 代数一致。`theorem_1_3_explicit` 给出论文的显式界：若所有 \(L(s)\le m\)，则 \(N'(W)\cdot m\) 是界，其中 `nPrime cs` 是 \(N'(W)\)。
+
+  example-5-3:
+    decls:
+      - M53
+      - example_5_3
+      - example_5_3_nL
+      - example_5_3_strict
+    note: |-
+      `M53` 是 Example 5.3 的 Coxeter 矩阵，指标集是 `Fin 4`。陈述对每个以 `M53` 为矩阵的 Coxeter 系统 `cs` 成立：`example_5_3` 给出大小为 7 的相交集，`example_5_3_nL` 算出等参数的 \(N(W)=6\)，`example_5_3_strict` 是 \(N(W)<N'(W)\)。
+
+  appendix-a-bruhat-paths:
+    decls:
+      - lemma_A_1
+      - equation_A_1
+    note: |-
+      Lean 里没有定义一般的 Bruhat 序：附录 A 只比较相差一个反射的两个元素，这时 Bruhat 序由长度决定，所以陈述都用 `cs.length` 来写。`lemma_A_1` 是 Lemma A.1；`equation_A_1` 把删除条件改写成一串长度严格上升的条件，即 Bruhat 图里的一条上升路径。
+
+  two-spherical-set:
+    decls: [TwoSpherical]
+    note: |-
+      `TwoSpherical cs Q` 针对有限集 `Q : Finset (B →₀ ℝ)`：`Q` 中都是正根，并且任意两个不同的根满足 `|bil M γ δ| < 1`。
+
+  inversion-set-inner-products:
+    decls:
+      - lemma_B_3
+      - lemma_B_2_2
+    note: |-
+      Lemma B.3 是 `lemma_B_3`：同一个 \(N(w)\) 中的两个根满足 `-1 < bil M α β`。Lemma B.2(2) 是 `lemma_B_2_2`：对两个根，`1 ≤ bil M α β` 当且仅当二者 dominance 可比（`Dom cs α β ∨ Dom cs β α`）。
+
+  appendix-b-theorem:
+    decls: [theorem_B_1]
+    note: |-
+      Theorem B.1：删除序列 `I` 给出一个 2-spherical 的根集 `Q`，`Q.card = I.card`，并且 `Q` 中每个根同时是 \(y\)（`cs.wordProd ω`）和 \(z\)（\(x\) 乘以删后的字）的反演根。
+
+  # ---------- L6 ----------
+  finite-type-known:
+    decls: [conjecture_1_1_finite]
+    note: |-
+      有限型就是多一个假设 `[Finite W]`。`conjecture_1_1_finite` 在这个假设下证明 `hb.IsBound (nL cs L)`；它用的是平凡次数界 \(\deg f_{x,y,z}\le L(y)\)，不依赖一般情形的证明。
+
+  # ---------- L8 ----------
+  degree-no-cancellation:
+    decls:
+      - DegLE
+      - Top
+      - PosLead
+      - HeckeBasis.posLead_structConst
+      - PosLead.degLE_of_sum
+    note: |-
+      三个谓词：`DegLE p n` 说次数 \(\le n\)；`Top p d` 说次数恰为 \(d\) 且首项系数 \(>0\)；`PosLead p` 说 \(p=0\) 或首项系数为正。`posLead_structConst` 证明每个 \(f_{x,y,z}\) 都满足 `PosLead`。“和的次数取最大”是 `PosLead.degLE_of_sum`：一族 `PosLead` 的多项式之和次数 \(\le n\) 时，每一项的次数都 \(\le n\)。
+
+  closed-coefficient:
+    decls:
+      - HeckeBasis.tau_mul_comm
+      - HeckeBasis.structConst_cyclic
+      - HeckeBasis.exists_top_diag
+    note: |-
+      迹 \(\tau(X)\) 是 \(X\) 的 \(T_e\) 坐标 `hb.basis.repr X 1`；`tau_mul_comm` 是 \(\tau(XY)=\tau(YX)\)，`structConst_cyclic` 是由此得到的对称性 \(f_{x,y,z}=f_{y,z^{-1},x^{-1}}\)。`exists_top_diag`：若 \(D\) 是界且某个 \(f_{x,y,z}\) 的次数恰为 \(D\)，则某个闭系数 \(f_{a,y,y}\) 的次数也恰为 \(D\)。这里“次数恰为 \(D\)”是 `Top`，包含首项系数为正。
+
+  fold-paths:
+    decls:
+      - { name: lstep, file: LusztigBound/Sharp/Paths.lean }
+      - { name: lend, file: LusztigBound/Sharp/Paths.lean }
+      - IsLPath
+      - lweight
+      - HeckeBasis.exists_isLPath_of_top
+    note: |-
+      路径是 `List (B × Bool)`：每一步是一个生成元 \(s\) 和一个布尔值，`true` 是折叠（状态不变），`false` 是穿越（\(w\mapsto sw\)）；`lstep` 走一步，`lend` 是终点。`IsLPath cs y p` 要求每次折叠时 \(s\) 是当前状态的左下降；`lweight L p` 是折叠步的 \(L(s)\) 之和。`exists_isLPath_of_top`：若依次用 `ω` 的字母左乘 \(T_y\)（`hb.lprod ω`）后，\(T_z\) 的坐标次数恰为 \(n\)（`Top`），则有一条字母为 `ω`、从 \(y\) 到 \(z\)、权为 \(n\) 的合法路径。
+
+  cone-boundary:
+    decls:
+      - boundary
+      - mem_cone_iff_boundary
+    note: |-
+      `boundary cs C` 是 \(C\) 的边界根：正根 \(\gamma\)，并且有 \(c\notin C\)、\(cs\in C\)，使 \(csc^{-1}\) 在几何表示里是关于 \(\gamma\) 的反射，即 \(\gamma\) 的墙隔开了 \(C\) 内外相邻的两个元素。`mem_cone_iff_boundary` 用这个集合刻画锥本身：\(c\in\mathcal T(w)\) 当且仅当没有边界根是 \(c^{-1}\) 的反演根。
+
+  maximal-path-cone:
+    decls:
+      - HeckeBasis.cone_eq_of_top
+      - HeckeBasis.Cut
+    note: |-
+      Lemma 4.1 是 `cone_eq_of_top`：若 \(D\) 是界且 \(f_{x,b,c}\) 的次数恰为 \(D\)（`Top`），则 `cone cs b = cone cs c`。`Cut` 描述在中间状态 \(d\) 处切开的情形：\(hk\) 长度可加，\(f_{k,b,d}\) 与 \(f_{h,d,c}\) 的次数恰好加起来是 \(D\)。
+
+  boundary-fold-roots:
+    decls: [HeckeBasis.exists_fold_of_mem_boundary]
+    note: |-
+      Lemma 4.4 是 `exists_fold_of_mem_boundary`：取 \(y\) 使某个 \(f_{a,y,y}\) 的次数恰为界 \(D\)，并且 \(y\) 是这样的元素中最短的（假设 `hmin`）。那么锥 `cone cs y` 的每个边界根 \(\gamma\) 都有 \(w\) 和 \(s\)，使 `cone cs w = cone cs y` 且 \(w\gamma=-\alpha_s\)。
+
+  boundary-simple-roots:
+    decls: [simple_of_mem_boundary]
+    note: |-
+      `simple_of_mem_boundary`：若锥 `cone cs y` 的每个边界根都满足 `hfold`（就是 Lemma 4.4 的结论），则每个边界根都是单根 `simpleRoot i`。陈述里没有 Hecke 代数：这一步是纯组合的。
+
+  tang-prop-5-5:
+    decls:
+      - HeckeBasis.MinimalStructure
+      - HeckeBasis.minimalStructure
+    note: |-
+      `MinimalStructure D` 是 Proposition 5.5 的结论：每个使某个 \(f_{a,y,y}\) 次数恰为 \(D\) 的最短 \(y\) 都写成 \(y=u\cdot w\)，其中 \(w\) 是有限 \(W_J\) 的最长元，\(u\) 乘 \(W_J\) 的元素都长度可加（\(u\) 是最短陪集代表），并且 \(\ell(uwu^{-1})=2\ell(u)+\ell(w)\)。`minimalStructure` 证明：有限秩时，只要 \(D\) 是界，这就成立。
+
+  parabolic-compression:
+    decls:
+      - HeckeBasis.Compression
+      - HeckeBasis.Compression.le
+    note: |-
+      压缩论证的前提打包成结构 `Compression D J u w a`：\(D\) 是界，\(W_J\) 有限且 \(w\) 是它的最长元，\(u\) 是最短陪集代表且 \(\ell(uwu^{-1})=2\ell(u)+\ell(w)\)，\(f_{a,uw,uw}\) 的次数恰为 \(D\)，并且 \(uw\) 在这样的元素中最短。由此 `Compression.le` 得到 \(D\le L(w)\)，再由 \(L(w_J)\le N_L(W)\) 得到最优界。
+
+  sharp-bound-theorem:
+    mathlib:
+      - name: IsLeast
+        module: Mathlib.Order.Bounds.Defs
+        code: |-
+          def IsLeast (s : Set α) (a : α) : Prop :=
+            a ∈ s ∧ a ∈ lowerBounds s
+    decls:
+      - sharp_bound
+      - sharp_bound_isLeast
+    note: |-
+      同一个结论有两种写法：`sharp_bound` 逐个系数地说 \(n\le N_L(W)\)；`sharp_bound_isLeast` 说 \(N_L(W)\) 是集合 `{N | hb.IsBound N}` 的最小元（Mathlib 的 `IsLeast`），即它是界，而且不能再小。逐项读法见[怎么读 Lean 陈述](#/lean-reading)，证明的步骤见[最优界的证明](#/sharp-guide)。

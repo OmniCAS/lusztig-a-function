@@ -20,6 +20,7 @@ const siteRoot = fileURLToPath(new URL(".", import.meta.url));
 const formalizationData = fileURLToPath(new URL("./lean/docs/formalization.json", import.meta.url));
 const paperIndexData = fileURLToPath(new URL("./content/paper-index.json", import.meta.url));
 const formalizationEnglish = fileURLToPath(new URL("./content/en/formalization.yaml", import.meta.url));
+const leanConceptsData = fileURLToPath(new URL("./content/lean-concepts.yaml", import.meta.url));
 const formalizationEnabled = (process.env.SITE_FORMALIZATION ?? "1") !== "" && existsSync(formalizationData);
 function formalizationIndex() {
   return {
@@ -27,7 +28,9 @@ function formalizationIndex() {
     transformIndexHtml(html) {
       const labels = JSON.parse(readFileSync(paperIndexData, "utf8"))[PAPER_ID]?.labels ?? {};
       const english = existsSync(formalizationEnglish) ? yaml.load(readFileSync(formalizationEnglish, "utf8")) ?? {} : {};
-      const index = JSON.stringify(siteIndex(JSON.parse(readFileSync(formalizationData, "utf8")), labels, english)).replace(/</g, "\\u003c");
+      // The concepts whose page has the section "Lean 里怎么表达" (formalization/views.js).
+      const conceptLean = Object.keys(yaml.load(readFileSync(leanConceptsData, "utf8"))?.concepts ?? {});
+      const index = JSON.stringify({ ...siteIndex(JSON.parse(readFileSync(formalizationData, "utf8")), labels, english), conceptLean }).replace(/</g, "\\u003c");
       return html.replace("</head>", `<script id="site-formalization" type="application/json">${index}</script></head>`);
     },
   };

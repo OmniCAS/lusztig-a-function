@@ -8,13 +8,15 @@ import {
   PAPER_ID, PAPER_STATUS, siteIndex, certifiedTargets, challengeConfig, closure, conceptIndex, coverage,
   matchesQuery, paperPage, paperRefKey, sourceURL,
 } from "../formalization/model.js";
-import { checkAgainstCheckout, checkFormalization, leanCheckout } from "./check_formalization.mjs";
+import { checkAgainstCheckout, checkFormalization, checkLeanConcepts, leanCheckout } from "./check_formalization.mjs";
 
 const data = JSON.parse(readFileSync(new URL("../lean/docs/formalization.json", import.meta.url), "utf8"));
 const registry = yaml.load(readFileSync(new URL("../content/registry.yaml", import.meta.url), "utf8"));
 const paperIndex = JSON.parse(readFileSync(new URL("../content/paper-index.json", import.meta.url), "utf8"));
 const conceptIds = new Set(registry.concepts.map(concept => concept.id));
 const byId = new Map(data.items.map(item => [item.id, item]));
+const leanConcepts = yaml.load(readFileSync(new URL("../content/lean-concepts.yaml", import.meta.url), "utf8"));
+const leanConceptsEnglish = yaml.load(readFileSync(new URL("../content/en/lean-concepts.yaml", import.meta.url), "utf8"));
 
 test("the committed registry passes the checks", () => {
   assert.deepEqual(checkFormalization(data, conceptIds), []);
@@ -135,4 +137,22 @@ test("the concept index lists the items that refer to a concept", () => {
     assert.ok(conceptIds.has(concept), concept);
     for (const entry of entries) assert.ok(byId.has(entry.id));
   }
+});
+
+test("the concept sections \"Lean 里怎么表达\" refer to existing concepts and declarations", () => {
+  assert.deepEqual(checkLeanConcepts(data, conceptIds, leanConcepts, leanConceptsEnglish), []);
+  assert.ok(Object.keys(leanConcepts.concepts).length >= 50);
+});
+
+test("the concept-section checks report unknown names and missing notes", () => {
+  const broken = structuredClone(leanConcepts);
+  broken.concepts["no-such-concept"] = { note: "x", decls: ["IsRoot"] };
+  broken.concepts["root-system"].decls.push("no_such_theorem", { name: "noSuchDef", file: "LusztigBound/GeomRep.lean" });
+  broken.concepts["coxeter-system"].mathlib.push({ name: "CoxeterSystem.length" });
+  const errors = checkLeanConcepts(data, conceptIds, broken, leanConceptsEnglish).join("\n");
+  assert.match(errors, /no-such-concept: no such concept/);
+  assert.match(errors, /no-such-concept: no English note/);
+  assert.match(errors, /no_such_theorem is not in the registry/);
+  assert.match(errors, /noSuchDef is not declared in lean\/LusztigBound\/GeomRep.lean/);
+  assert.match(errors, /Mathlib entry needs name, module and code/);
 });

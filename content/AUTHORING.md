@@ -7,6 +7,7 @@
 - 每个概念一个文件：`content/concepts/<id>.md`，`<id>` 与 `content/registry.yaml` 中一致。
 - 不写 front matter，不写 H1。标题、层级、类型、状态、依赖、出处摘要都在 `registry.yaml` 里，由网站自动展示。
 - 不要修改 `registry.yaml`。如果发现摘要、依赖或出处有错，写进最终回复，由协调者统一修改。
+- 概念页末尾的“Lean 里怎么表达”一节不写在正文里：它列在 `content/lean-concepts.yaml`（要展示的 Lean 声明与 Mathlib 定义，加一段说明），英文说明在 `content/en/lean-concepts.yaml`，由 `node scripts/check_formalization.mjs` 检查。
 
 ## 结构
 
