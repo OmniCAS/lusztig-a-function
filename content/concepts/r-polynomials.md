@@ -61,7 +61,7 @@ R-多项式是 KL 基存在性证明的核心输入。Lusztig Theorem 5.2 对 \(
 
 由性质 3 与归纳假设，\(\overline{a_x}=-a_x\)，所以取 \(u_x=-(a_x\text{ 的负次数部分})\) 即可，然后令 \(c_w=\sum_yu_yT_y\)。例：\(w=s\) 时 \(a_1=\xi_s\)，得 \(u_1=v^{-L(s)}\)，即 \(c_s=T_s+v^{-L(s)}\)。A₂ 中 \(w=st\)、\(x=e\) 时，\(a_e=2\xi v^{-1}+\xi^2=v^2-v^{-2}\)，得 \(u_e=v^{-2}\)，与 KL 基页中的 \(c_{st}\) 一致。
 
-同样，\(p_{y,w}\) 的首项 \(v^{-L(w)+L(y)}\)（从而 \(c_w\) 的支撑恰为 \([e,w]\)）是从性质 4 推出的（Lusztig Proposition 5.4）。KL 基接着定义 [[kl-structure-constants]]、[[a-function]] 与胞腔，所以 KL 基一侧的对象都以 R-多项式为起点。Chen–Hu 的证明只在标准基上工作，不计算 \(r_{y,w}\)。
+同样，\(p_{y,w}\) 的最低次项 \(v^{-L(w)+L(y)}\)（从而 \(c_w\) 的支撑恰为 \([e,w]\)）是从性质 4 推出的（Lusztig Proposition 5.4）。KL 基接着定义 [[kl-structure-constants]]、[[a-function]] 与胞腔，所以 KL 基一侧的对象都以 R-多项式为起点。Chen–Hu 的证明只在标准基上工作，不计算 \(r_{y,w}\)。
 
 ## 常见误区
 

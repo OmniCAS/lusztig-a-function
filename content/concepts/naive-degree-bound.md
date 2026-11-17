@@ -12,7 +12,7 @@
 
 **\(\le L(y)\)**：由 [[deletion-expansion]]，\(\deg_vf_{x,y,z}\) 是某个允许删除序列 \(I\) 的权 \(\operatorname{wt}(I)=\sum_nL(s_{i_n})\)。被删字母是约化字 \(y=s_1\cdots s_k\) 的一部分位置，而 \(L(y)=\sum_{j=1}^kL(s_j)\)，所以 \(\operatorname{wt}(I)\le L(y)\)。
 
-**\(\le L(x)\)**：用反自同构。Hecke 代数有唯一的对合反自同构 \(h\mapsto h^\flat\)，满足 \(T_s^\flat=T_s\)，从而 \(T_w^\flat=T_{w^{-1}}\)（二次关系与辫子关系在反转乘积顺序下不变）。对 \(T_xT_y=\sum_zf_{x,y,z}T_z\) 作用 \(\flat\)：
+**\(\le L(x)\)**：用反自同构。Hecke 代数有唯一的 \(\mathcal A\)-线性对合反自同构 \(h\mapsto h^\flat\)，满足 \(T_s^\flat=T_s\)，从而 \(T_w^\flat=T_{w^{-1}}\)（二次关系与辫子关系在反转乘积顺序下不变）。对 \(T_xT_y=\sum_zf_{x,y,z}T_z\) 作用 \(\flat\)：
 
 \[
 T_{y^{-1}}T_{x^{-1}}=\sum_zf_{x,y,z}\,T_{z^{-1}},\qquad\text{即}\quad f_{x,y,z}=f_{y^{-1},x^{-1},z^{-1}} .

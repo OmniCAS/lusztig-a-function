@@ -5,7 +5,7 @@
 1. \(c\) 是 bound：对所有 \(x,y,z\)，\(\deg f_{x,y,z}\le c\)；
 2. 对所有 \(x,y,z\)，\(\deg h_{x,y,z}\le c\)。
 
-当 \((W,S,L)\) 有界时，条件 2 就是“对所有 \(z\)，\([[a-function|a]](z)\le c\)”。因此
+当 \((W,S,L)\) 有界时，条件 2 就是“对所有 \(z\)，[[a-function|\(a(z)\)]]\(\le c\)”。因此
 
 \[
 \max_{z\in W}a(z)=\min\{N:\ N\text{ 是 bound}\}=\max_{x,y,z}\deg f_{x,y,z}.
