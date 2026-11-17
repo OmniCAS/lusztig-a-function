@@ -1079,6 +1079,15 @@ a.card:hover {
   line-height: 1.85;
 }
 
+/* The small link to the page on reading Lean statements, next to every Lean panel heading. */
+.how-to-read {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
 /* Figures in the text (public/figures/, drawn by scripts/make_figures.py). */
 .prose img {
   display: block;

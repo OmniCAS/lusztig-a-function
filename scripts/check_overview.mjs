@@ -22,6 +22,7 @@ const PAGES = {
   "paper.md": ["为什么重要", "证明路线", "主要结论", "局限与留下的问题"],
   "problem.md": ["猜想的完整陈述", "逐项解释陈述中的符号", "具体例子", "研究现状", "术语表"],
   "sharp.md": ["结论与现状", "证明路线", "短论证", "与 Chen–Hu 证明的关系", "论文与形式化"],
+  "lean-reading.md": ["主命题", "逐项对照", "通用的读法", "需要人来读和信任的部分"],
 };
 // The paper a bare label refers to on each page (default: Chen–Hu v10). On the guide to the sharp
 // bound bare labels are Tang's, and Chen–Hu labels carry "Chen–Hu".

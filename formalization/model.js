@@ -212,5 +212,6 @@ export function siteIndex(data, labels = {}, english = {}) {
     concepts: conceptIndex(data, english),
     paper: paperInventory(data, labels, english),
     items: searchIndex(data, english),
+    source: { certifiedTargets: data.source?.certifiedTargets ?? null },
   };
 }

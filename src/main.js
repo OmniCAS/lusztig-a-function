@@ -73,6 +73,7 @@ function siteNav() {
       { route: "paper-guide", href: "#/paper-guide", label: tr("论文导读", "The paper"), hint: tr("Chen–Hu 证明了什么，证明怎样展开", "What Chen–Hu proved and how the proof goes") },
       { route: "problem", href: "#/problem", label: tr("问题导读", "The problem"), hint: tr("Lusztig 的最优界猜想：完整命题与符号", "Lusztig's conjectured optimal bound, symbol by symbol") },
       { route: "sharp-guide", href: "#/sharp-guide", label: tr("最优界的证明", "The sharp bound"), hint: tr("Conjecture 13.4 怎样被证明：路线、短论证与形式化", "How Conjecture 13.4 is proved: the route, the short argument, the formalization") },
+      { route: "lean-reading", href: "#/lean-reading", label: tr("怎么读 Lean 陈述", "Reading the Lean statements"), hint: tr("给不读 Lean 的数学家：逐项对照主命题", "For mathematicians who do not read Lean: the main statement term by term") },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念", "All concepts, filtered by layer, kind and status") },
@@ -155,6 +156,14 @@ const OVERVIEW_DOCS = {
     get subtitle() { return tr("从一个达到最大次数的闭系数出发，经过路径、锥与边界根，压缩到一个有限抛物子群", "From a closed coefficient of maximal degree, through paths, cones and boundary roots, down to a finite parabolic subgroup"); },
     get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")]]; },
     concepts: ["sharp-bound-theorem", "closed-coefficient", "fold-paths", "cone-boundary", "boundary-fold-roots", "boundary-simple-roots", "tang-prop-5-5", "parabolic-compression"],
+  },
+  "lean-reading": {
+    file: "lean-reading",
+    get crumb() { return tr("怎么读 Lean 陈述", "Reading the Lean statements"); },
+    get title() { return tr("怎么读 Lean 陈述", "How to read the Lean statements"); },
+    get subtitle() { return tr("写给不读 Lean 的数学家：一条陈述怎样读成数学，哪些部分需要人来读和信任", "For mathematicians who do not read Lean: how a statement reads as mathematics, and which parts a human has to read and trust"); },
+    get other() { return [["sharp-guide", tr("最优界的证明", "The proof of the sharp bound")], ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")]]; },
+    concepts: ["lusztig-conjecture-13-4", "hecke-algebra", "structure-constants-f", "weight-function", "coxeter-system", "nlw-candidate", "boundedness-property"],
   },
 };
 
@@ -419,14 +428,17 @@ function viewHome() {
   const statementCount = concepts.filter((concept) => STATEMENT_KINDS.has(concept.kind)).length;
   const openCount = concepts.filter((concept) => statusOf(concept) === "conjecture").length;
 
+  const certifiedTotal = formalization.source?.certifiedTargets ?? formalizationItems.reduce((total, item) => total + item.certified.length, 0);
   const hero = renderMarkdown(
     [
       tr("对有限秩 Coxeter 系统 \\((W,S)\\) 与正权函数 \\(L\\)，带权 Hecke 代数中 \\(T_xT_y=\\sum_z f_{x,y,z}T_z\\)。",
         "For a Coxeter system \\((W,S)\\) of finite rank and a positive weight function \\(L\\), the weighted Hecke algebra has \\(T_xT_y=\\sum_z f_{x,y,z}T_z\\)."),
       tr("Lusztig 猜想（Conjecture 13.4）：所有 \\(f_{x,y,z}\\) 的 \\(v\\)-次数都不超过 \\(N_L(W)=\\max_{I\\ \\text{球形}}L(w_I)\\)，从而 a-函数以 \\(N_L(W)\\) 为界。",
         "Lusztig's conjecture (Conjecture 13.4): every \\(f_{x,y,z}\\) has \\(v\\)-degree at most \\(N_L(W)=\\max_{I\\ \\text{spherical}}L(w_I)\\), so the a-function is bounded by \\(N_L(W)\\)."),
-      tr("Chen–Hu 证明了存在某个一致界 \\(N'_L(W)\\)（因此 a-函数有界），但 \\(N'_L(W)\\) 可能严格大于 \\(N_L(W)\\)（Example 5.3）。最优界猜想随后由 Tang 的预印本给出证明；本站的 Lean 形式化验证了它，连同推论 \\(a(z)\\le N_L(W)\\)（comparator 认证）。",
-        "Chen–Hu proved that some uniform bound \\(N'_L(W)\\) exists (so the a-function is bounded), but \\(N'_L(W)\\) can be strictly larger than \\(N_L(W)\\) (Example 5.3). The optimal bound conjecture was then proved in a preprint by Tang; the Lean formalization of this site verifies it, together with the consequence \\(a(z)\\le N_L(W)\\) (certified by comparator)."),
+      tr("Chen–Hu 证明了存在某个一致界 \\(N'_L(W)\\)（因此 a-函数有界），但 \\(N'_L(W)\\) 可能严格大于 \\(N_L(W)\\)（Example 5.3）。",
+        "Chen–Hu proved that some uniform bound \\(N'_L(W)\\) exists (so the a-function is bounded), but \\(N'_L(W)\\) can be strictly larger than \\(N_L(W)\\) (Example 5.3)."),
+      ...(formalizationItems.length ? [tr(`本站的 Lean 形式化证明了三组结论，由 comparator 核验（连同论文的主要中间结论，共 ${certifiedTotal} 条陈述）：(1) Chen–Hu 的 Theorem 1.3；(2) Lusztig 的 Conjecture 13.4：\\(N_L(W)\\) 是界，而且是最小的界，证明沿用 Qiyue Tang 的预印本（尚未经同行评审），其中 Lemma 4.5 到 Theorem 5.4 一段换成了形式化中找到的更短的直接归纳；(3) Kazhdan–Lusztig 基的存在唯一性、Lusztig 的 Lemma 13.5，以及 \\(a(z)\\le N_L(W)\\)，等号对某个 \\(z\\) 取到。(2) 和依赖它的 \\(a(z)\\le N_L(W)\\) 目前由这份机器验证的证明确认，还不是文献中的定论。[怎么读 Lean 陈述](#/lean-reading)`,
+        `The Lean formalization of this site proves three groups of results, checked by comparator (${certifiedTotal} statements in all, with the main intermediate results of the paper): (1) Chen–Hu's Theorem 1.3; (2) Lusztig's Conjecture 13.4: \\(N_L(W)\\) is a bound and the least one, by a proof that follows Qiyue Tang's preprint (not yet refereed), with its Lemma 4.5 to Theorem 5.4 replaced by a shorter direct induction found during the formalization; (3) existence and uniqueness of the Kazhdan–Lusztig basis, Lusztig's Lemma 13.5, and \\(a(z)\\le N_L(W)\\), with equality for some \\(z\\). (2), and \\(a(z)\\le N_L(W)\\) which depends on it, are confirmed by this machine-checked proof; they are not yet settled in the literature. [How to read the Lean statements](#/lean-reading)`)] : []),
     ].join("\n\n"),
     resolve,
   ).html;
@@ -517,7 +529,7 @@ function viewHome() {
       <div class="doc-entry-text">${inlineMath(text)}</div>
     </a>`;
   const entriesClass = Object.keys(formalizationConcepts).length ? "doc-entries six" : "doc-entries five";
-  const certifiedCount = formalizationItems.reduce((total, item) => total + item.certified.length, 0);
+  const certifiedCount = formalization.source?.certifiedTargets ?? formalizationItems.reduce((total, item) => total + item.certified.length, 0);
   const formalPaper = (formalizationPaper?.items ?? []).filter(entry => ["certified", "proved", "definition"].includes(entry.status)).length;
   const formalizable = (formalizationPaper?.items ?? []).filter(entry => entry.status !== "informal").length;
   const leanStats = formalizationItems.length ? `
@@ -586,7 +598,7 @@ function viewHome() {
             <div class="hero-math">${hero}</div>
             <div class="actions">
               <a class="button primary" href="#/paper-guide">${tr("读论文导读", "Read the paper guide")}</a>
-              ${loadFormalization ? `<a class="button" href="#/lean">${tr("看 Lean 形式化", "See the Lean formalization")}</a>` : ""}
+              ${loadFormalization ? `<a class="button" href="#/lean">${tr("看 Lean 形式化", "See the Lean formalization")}</a><a class="button" href="#/lean-reading">${tr("怎么读 Lean 陈述", "How to read the Lean statements")}</a>` : ""}
               <a class="button" href="#/graph">${tr("概念依赖图", "Concept dependency graph")}</a>
             </div>
           </div>
@@ -655,6 +667,7 @@ function viewOverviewDoc(route) {
             <li><a href="#/lean/item/sharp-bound">${tr("Conjecture 1.1 的认证命题与证明要点", "The certified statements of Conjecture 1.1 and the proof outline")}</a></li>
             <li><a href="#/lean/item/sharp-simple">${tr("短论证的 Lean 条目", "The Lean item of the short argument")}</a></li>
             <li><a href="#/lean/graph?focus=sharp-bound">${tr("最优界的条目依赖图", "Item dependency graph of the sharp bound")}</a></li>
+            <li><a href="#/lean-reading">${tr("怎么读 Lean 陈述", "How to read the Lean statements")}</a></li>
           </ul>
         </section>` : ""}
         ${route === "paper-guide" && formalizationPaper ? `
@@ -664,6 +677,7 @@ function viewOverviewDoc(route) {
             <li><a href="#/lean">${tr("形式化总览：定理、证明路线、覆盖情况", "Formalization overview: theorems, proof route, coverage")}</a></li>
             <li><a href="#/paper/${formalizationPaper.id}?side=lean">${tr(`边读原文边对照（${formalizationPaper.items.length} 个编号条目）`, `Read the paper side by side (${formalizationPaper.items.length} numbered items)`)}</a></li>
             <li><a href="#/lean/graph?focus=thm-1-3">${tr("主定理的条目依赖图", "Item dependency graph of the main theorem")}</a></li>
+            <li><a href="#/lean-reading">${tr("怎么读 Lean 陈述", "How to read the Lean statements")}</a></li>
           </ul>
         </section>` : ""}
       </aside>
@@ -942,8 +956,8 @@ function formalizationEntry(entry) {
     "#/lean",
     tr("形式化", "Lean"),
     tr("Chen–Hu 论文的 Lean 形式化", "The Lean formalization of the Chen–Hu paper"),
-    tr("Theorem 1.3 和它的证明已写成 Lean 4，主要命题按论文的写法由 comparator 检查。按论文逐条对照，附条目的依赖图和 Lean 源码。",
-      "Theorem 1.3 and its proof are written in Lean 4, and the main statements, as the paper states them, are checked by comparator. Item by item against the paper, with the items' dependency graph and the Lean source."),
+    tr("Chen–Hu 的 Theorem 1.3、Lusztig 的最优界猜想与 \\(a(z)\\le N_L(W)\\) 都已写成 Lean 4，主要命题按论文的写法由 comparator 检查。按论文逐条对照，附条目的依赖图和 Lean 源码。",
+      "Chen–Hu's Theorem 1.3, Lusztig's sharp bound conjecture and \\(a(z)\\le N_L(W)\\) are written in Lean 4, and the main statements, as the paper states them, are checked by comparator. Item by item against the paper, with the items' dependency graph and the Lean source."),
   );
 }
 
@@ -959,7 +973,7 @@ function formalizationPanel(conceptId) {
   const sharp = items.some(item => item.group === "sharp" || item.id === "conjecture-1-1");
   return `
         <section class="panel">
-          <h4>${tr("Lean 形式化", "Lean formalization")} <small>${items.length}</small></h4>
+          <h4>${tr("Lean 形式化", "Lean formalization")} <small>${items.length}</small> <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></h4>
           <ul class="exp-mini">${items.map((item) => `<li><a href="#/lean/item/${item.id}">${escapeHTML(item.title)}</a> <span class="muted-text">${leanState(item)}</span></li>`).join("")}</ul>
           ${sharp ? `<p class="muted-text lean-caveat">${tr("Conjecture 1.1 已在 Lean 里证明并通过 comparator 认证（<a href=\"#/lean/item/sharp-bound\">条目</a>）。证明沿用 Qiyue Tang 的预印本（hexagon:2611.00210，未经同行评审），其中通向 Proposition 5.5 的一段论证换成了直接的归纳；它用到 Chen–Hu 的 Theorem 1.3。", "Conjecture 1.1 is proved in Lean and certified by comparator (<a href=\"#/lean/item/sharp-bound\">item</a>). The proof follows Qiyue Tang's preprint (hexagon:2611.00210, not refereed), with the part leading to Proposition 5.5 replaced by a direct induction; it uses Chen–Hu's Theorem 1.3.")}</p>` : ""}
         </section>`;
@@ -996,7 +1010,7 @@ function formalizationReaderPanel(paper) {
           </li>`;
   const filter = (status, label) => `<button type="button" class="chip${status ? "" : " active"}" data-lean-filter="${status}">${escapeHTML(label)}</button>`;
   return `
-      <p class="muted-text lean-summary">${tr(`论文的 ${inventory.items.length} 个编号条目逐条对应 Lean：点编号在左边翻到那一页，点条目看 Lean 陈述和证明要点。`, `The paper's ${inventory.items.length} numbered items, each matched with Lean: click a number to turn to its page on the left, click an item to see the Lean statement and the outline of the proof. `)}<a href="#/lean">${tr("形式化总览 →", "Formalization overview →")}</a></p>
+      <p class="muted-text lean-summary">${tr(`论文的 ${inventory.items.length} 个编号条目逐条对应 Lean：点编号在左边翻到那一页，点条目看 Lean 陈述和证明要点。`, `The paper's ${inventory.items.length} numbered items, each matched with Lean: click a number to turn to its page on the left, click an item to see the Lean statement and the outline of the proof. `)}<a href="#/lean">${tr("形式化总览 →", "Formalization overview →")}</a> <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></p>
       <div class="chips lean-filter" role="group" aria-label="${tr("按状态筛选", "Filter by status")}">${filter("", tr(`全部 ${inventory.items.length}`, `All ${inventory.items.length}`))}${Object.keys(PAPER_STATUS).filter(status => counts[status]).map(status => filter(status, `${PAPER_STATUS[status][0]} ${counts[status]}`)).join("")}</div>
       ${inventory.sections.map(section => {
         const list = inventory.items.map((entry, index) => ({ entry, index })).filter(({ entry }) => entry.section === section.id);
@@ -1515,7 +1529,7 @@ async function viewGraph(params) {
       <h4>${tr("直接被使用", "Used directly by")} <small>${concept.dependents.length}</small></h4>
       <div class="chips">${concept.dependents.map(conceptChip).join("") || `<span class="muted-text">${tr("无", "None")}</span>`}</div>
       <p class="muted-text">${tr(`全部前置 ${ancestors(concept.id).size} 个 · 全部下游 ${descendants(concept.id).size} 个`, `${ancestors(concept.id).size} prerequisites in all · ${descendants(concept.id).size} dependents in all`)}</p>
-      ${lean.length ? `<h4>${tr("Lean 形式化", "Lean formalization")} <small>${lean.length}</small></h4>
+      ${lean.length ? `<h4>${tr("Lean 形式化", "Lean formalization")} <small>${lean.length}</small> <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></h4>
         <ul class="exp-mini">${lean.map(item => `<li><a href="#/lean/item/${item.id}">${escapeHTML(item.title)}</a> <span class="muted-text">${leanState(item)}</span></li>`).join("")}</ul>` : ""}
       ${refs.length ? `<h4>${tr("出处", "Sources")}</h4>
         <div class="chips">${refs.slice(0, 8).map(ref => `<a class="chip" href="#/paper/${ref.paper.id}?p=${ref.page}">${escapeHTML(paperCite(ref.paper))} p.${ref.page}</a>`).join("")}</div>` : ""}`;
@@ -1604,6 +1618,7 @@ function render() {
     "paper-guide": () => viewOverviewDoc("paper-guide"),
     problem: () => viewOverviewDoc("problem"),
     "sharp-guide": () => viewOverviewDoc("sharp-guide"),
+    "lean-reading": () => viewOverviewDoc("lean-reading"),
     results: () => viewResults(route.params),
     list: () => viewList(route.params),
     c: () => viewConcept(route.arg, route.params),

@@ -283,7 +283,7 @@ function viewHome() {
         }).join("")}</tbody>
       </table>
 
-      <h2 class="section-title">${tr("comparator 认证的命题", "Statements certified by comparator")}</h2>
+      <h2 class="section-title">${tr("comparator 认证的命题", "Statements certified by comparator")} <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></h2>
       <p class="muted-text">${tr("这些命题按论文的写法放在 Challenge 文件里，由 comparator 检查：Solution 中的陈述与之相同，只用标准公理，并在 Lean 内核中重放通过。", "These statements are written in the Challenge files as the paper states them and checked by comparator: the statements in Solution are the same, only the standard axioms are used, and the proofs replay in the Lean kernel.")}</p>
       <table class="f-table">
         <thead><tr><th>${tr("命题", "Statement")}</th><th>${tr("目标名", "Target")}</th><th>${tr("配置", "Configuration")}</th></tr></thead>
@@ -483,7 +483,7 @@ function viewItem(id) {
         </header>
         <div class="prose">
           ${notes ? `<h2>${tr("证明怎么展开", "How the proof unfolds")}</h2>${notes}` : ""}
-          <h2>${tr("Lean 声明", "Lean declarations")}</h2>
+          <h2>${tr("Lean 声明", "Lean declarations")} <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></h2>
           ${declarations || `<p class="muted-text">${tr("还没有对应的 Lean 声明。", "No Lean declarations yet.")}</p>`}
         </div>
       </article>
