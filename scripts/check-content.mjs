@@ -119,7 +119,7 @@ for (const p of papers) {
   }
   if (!Array.isArray(p.cite) || !p.cite.length) err(`papers.yaml: ${p.id} needs at least one cite prefix`);
   if (p.file) {
-    // PDFs are deployed with the release but kept out of git, so a fresh checkout only warns.
+    // The PDFs are stored in Git; a copy without one still builds, so a missing file only warns.
     if (!fs.existsSync(path.join(root, "public", "papers", p.file))) warn(`papers.yaml: ${p.id} file public/papers/${p.file} not present`);
     if (!paperIndex[p.id]) warn(`papers.yaml: ${p.id} has no page index; run scripts/index_papers.py`);
   }

@@ -8,7 +8,7 @@
 
 - 概念、导读、案例与实验整理自 LeanProver 对这个问题的研究。站内标为“LeanProver 证明/证书”“LeanProver 计算证据”的结论（sandwich 必要条件、Example 5.3 的有限状态证书、秩 4 扫描、大标号尾部等）是 LeanProver 的结果，不是文献结论；其余标注文献出处。
 - `lean/` 是 Chen–Hu 论文的 Lean 4 形式化，以及 Lusztig 最优界猜想的 Lean 证明：沿用 Tang 的预印本（hexagon:2611.00210，未经同行评审），其中通向 Proposition 5.5 的一段论证换成了直接的归纳，由 comparator 认证；以及按 Lusztig 的书做的 bar 对合、Kazhdan–Lusztig 基与 Lemma 13.5，由此得到 a(z) ≤ N_L(W)。
-- 论文 PDF 是第三方文件，不放进 Git（见“论文 PDF”）。
+- 10 份论文 PDF 在仓库里（`public/papers/`，共约 7.7 MB，见“论文 PDF”）。
 
 ## 运行
 
@@ -16,7 +16,6 @@
 
 ```bash
 npm ci
-npm run papers -- <放论文 PDF 的目录>   # 可选，见“论文 PDF”
 npm run dev                             # http://localhost:10365
 npm run check                           # 内容检查（含英文版）+ 测试
 npm run build                           # 先 check 与 check:formalization，再构建到 dist/
@@ -89,13 +88,13 @@ scripts/comparator/run-all.sh                # comparator 验收（见 lean/READ
 
 ## 论文 PDF
 
-文献页可以在页内阅读 10 份原文 PDF。它们是第三方论文，不放进 Git（`.gitignore` 排除了 `public/papers/*.pdf`）。已有副本时用脚本复制进来，脚本按 `content/papers.yaml` 里记录的 SHA-256 逐个核对：
+文献页可以在页内阅读 10 份原文 PDF，它们放在 `public/papers/`，随仓库一起提交（共约 7.7 MB，单个文件不超过 3 MB，所以不用 Git LFS）。`content/papers.yaml` 记录每个文件的 SHA-256，`npm run check` 逐个核对；字节不符的 PDF 会让检查失败。换一个 PDF 的版本时，先改 `content/papers.yaml` 里的记录，再用脚本从本地目录复制并核对：
 
 ```bash
 npm run papers -- <放论文 PDF 的目录>
 ```
 
-缺少的 PDF 只影响对应的阅读器（显示一句说明和外部链接），检查照常通过（每个缺少的文件一条警告），构建照常进行；字节不符的 PDF 会让检查失败。
+Tang 的预印本只有书目信息，本站没有它的 PDF。缺少的 PDF 只影响对应的阅读器（显示一句说明和外部链接），检查照常通过（每个缺少的文件一条警告）。
 
 ## 目录
 
@@ -103,7 +102,7 @@ npm run papers -- <放论文 PDF 的目录>
 index.html            页面骨架与顶栏
 src/                  前端（路由、各页面视图、依赖图、PDF 阅读器、Markdown/公式渲染、i18n.js）
 content/              概念、案例、实验、导读、文献登记（写作规范见 content/AUTHORING.md）；content/en/ 是英文版
-public/papers/        论文 PDF（不入库）
+public/papers/        论文 PDF
 scripts/              内容检查、测试、论文同步
 formalization/        “形式化”一栏的页面、样式与数据模型
 lean/                 Lean 4 工程（形式化本身，见 lean/README.md）

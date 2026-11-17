@@ -1,5 +1,5 @@
 // Checks what the site publishes: no symlinks or credentials in the published folders, the paper
-// PDFs (when present; they are not in Git) have the bytes recorded in content/papers.yaml, and
+// PDFs (stored in Git; a missing one only warns) have the bytes recorded in content/papers.yaml, and
 // the page anchors of the main paper that were checked by hand are unchanged.
 import fs from 'node:fs';
 import path from 'node:path';

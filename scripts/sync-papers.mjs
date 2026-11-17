@@ -1,5 +1,5 @@
 // Copies the paper PDFs into public/papers/ from a local folder and checks every file against
-// the SHA-256 recorded in content/papers.yaml. The PDFs are not stored in Git.
+// the SHA-256 recorded in content/papers.yaml. The PDFs are stored in Git; this replaces them.
 // Usage: node scripts/sync-papers.mjs <folder containing the PDFs>
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
