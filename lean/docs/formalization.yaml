@@ -6,7 +6,9 @@
 # 约定：
 # - `items`：形式化的单元。
 #   - `paper`：论文（arXiv:2503.06432v10）里的编号；经典结果写出处。
-#   - `status`：proved（已证，无 sorry）/ planned（打算做）/ not-planned（不打算按这条路线做）。
+#   - `status`：proved（已证，无 sorry）/ stated（陈述已写成 Lean，没有证明；用于猜想和未证的命题，
+#     不能带 `certified`）/ planned（打算做）/ not-planned（不打算按这条路线做）。
+#   - `kind`：theorem / lemma / definition / construction / conjecture（猜想：只能是 stated）。
 #   - `certified`：comparator 检查的目标名列表（进了 Challenge 文件的命题）。
 #   - `lean`：声明全名与所在文件；第一个是主声明。
 #   - `concepts`：网站的概念 id（`content/registry.yaml`）。
@@ -2774,8 +2776,8 @@ items:
   title: Conjectures 14.2：P1–P15 的陈述（未证）
   paper: Lusztig 书 Conjectures 14.2；Chen–Hu §1.1
   group: p1-p15
-  kind: definition
-  status: proved
+  kind: conjecture
+  status: stated
   lean:
   - name: LusztigBound.Conjectures_14_2
     file: LusztigBound/CellDefs.lean
@@ -2820,8 +2822,8 @@ items:
   title: P1：a(z) ≤ Δ(z)
   paper: Lusztig 书 14.2 P1
   group: p1-p15
-  kind: definition
-  status: proved
+  kind: conjecture
+  status: stated
   lean:
   - name: LusztigBound.KLData.P1
     file: LusztigBound/CellDefs.lean
@@ -2843,8 +2845,8 @@ items:
   title: P2、P3、P5、P6、P13：集合 𝒟
   paper: Lusztig 书 14.2 P2、P3、P5、P6、P13
   group: p1-p15
-  kind: definition
-  status: proved
+  kind: conjecture
+  status: stated
   lean:
   - name: LusztigBound.KLData.P3
     file: LusztigBound/CellDefs.lean
@@ -2882,10 +2884,8 @@ items:
   title: P4、P9、P10、P11、P14：a-函数与胞腔
   paper: Lusztig 书 14.2 P4、P9、P10、P11、P14；14.11
   group: p1-p15
-  kind: definition
-  status: proved
-  certified:
-  - LusztigBound.p11_of_p4_p9_p10
+  kind: conjecture
+  status: stated
   lean:
   - name: LusztigBound.KLData.P4
     file: LusztigBound/CellDefs.lean
@@ -2897,10 +2897,6 @@ items:
     file: LusztigBound/CellDefs.lean
   - name: LusztigBound.KLData.P14
     file: LusztigBound/CellDefs.lean
-  - name: LusztigBound.p11_of_p4_p9_p10
-    file: ChallengeCells.lean
-  - name: LusztigBound.KLData.P11_of_P4_P9_P10
-    file: LusztigBound/KL/Cells.lean
   concepts:
   - lusztig-p1-p15
   - cells
@@ -2909,7 +2905,7 @@ items:
   uses:
   - cells-preorders
   - cells-kl-data
-  summary: 沿预序往下 a 不减（P4），所以 a 在每个双边胞腔上是常数。a 值相同又可比的两个元素在同一个胞腔里（P9、P10、P11）。\(z\) 与 \(z^{-1}\) 在同一个双边胞腔里（P14）。陈述已写成 Lean 命题，未证；已证并认证的是 P4、P9、P10 推出 P11。
+  summary: 沿预序往下 a 不减（P4），所以 a 在每个双边胞腔上是常数。a 值相同又可比的两个元素在同一个胞腔里（P9、P10、P11）。\(z\) 与 \(z^{-1}\) 在同一个双边胞腔里（P14）。陈述已写成 Lean 命题，未证。其中“P4、P9、P10 推出 P11”这一步已经单独证明，见 [14.11](#/item/conj-p11-from-p4-p9-p10)。
   notes: |
     - **P4**（`KLData.P4`）：\(z'\le_{LR}z\) ⟹ \(a(z')\ge a(z)\)。于是 \(z'\sim_{LR}z\) 时 \(a(z')=a(z)\)。
     - **P9**（`KLData.P9`）：\(z'\le_Lz\) 且 \(a(z')=a(z)\) ⟹ \(z'\sim_Lz\)。
@@ -2921,13 +2917,13 @@ items:
 
     Lusztig 的推导：\(\tilde P\) ⟹ P4（14.4）；\(\tilde P\)、P4、P8 ⟹ P9（14.9）；P9 ⟹ P10，对 \(z^{-1},z'^{-1}\) 用 P9（14.10）；P4、P9、P10 ⟹ P11（14.11）；P6、P13 ⟹ P14（14.14）。
 
-    其中 14.11 已在 Lean 里证明并认证（`p11_of_p4_p9_p10`）：沿着从 \(z'\) 到 \(z\) 的链，a 逐步不增（P4），两端相等所以处处相等，每一步用 P9 或 P10。这条推论也检查了 `leL`、`leR`、`leLR` 的方向与 P4 里不等号的方向互相一致。
+    其中 14.11 已在 Lean 里证明并认证，见 [P4、P9、P10 推出 P11](#/item/conj-p11-from-p4-p9-p10)。
 - id: conj-p7-p8
   title: P7、P8：γ 的循环对称与胞腔
   paper: Lusztig 书 14.2 P7、P8
   group: p1-p15
-  kind: definition
-  status: proved
+  kind: conjecture
+  status: stated
   lean:
   - name: LusztigBound.KLData.P7
     file: LusztigBound/CellDefs.lean
@@ -2952,8 +2948,8 @@ items:
   title: P12：a-函数与抛物子群
   paper: Lusztig 书 14.2 P12
   group: p1-p15
-  kind: definition
-  status: proved
+  kind: conjecture
+  status: stated
   lean:
   - name: LusztigBound.KLData.P12
     file: LusztigBound/CellDefs.lean
@@ -2977,8 +2973,8 @@ items:
   title: P15：两个变量的交换关系
   paper: Lusztig 书 14.2 P15；14.15
   group: p1-p15
-  kind: definition
-  status: proved
+  kind: conjecture
+  status: stated
   lean:
   - name: LusztigBound.KLData.P15
     file: LusztigBound/CellDefs.lean
@@ -3000,11 +2996,11 @@ items:
 
     P15 不在 14.4–14.14 的归约里，要单独证。Lusztig 在 14.15 里（假设 P4、P9、P10）把它化到 \(x=s\)、\(x'=s'\) 都是单反射的情形。
 - id: conj-p-tilde
-  title: 辅助命题 P̃ 与 Lusztig 的归约（14.3–14.14）
+  title: 辅助命题 P̃（一般不成立）与 Lusztig 的归约（14.3–14.14）
   paper: Lusztig 书 14.3–14.14
   group: p1-p15
   kind: definition
-  status: proved
+  status: stated
   lean:
   - name: LusztigBound.KLData.Ptilde
     file: LusztigBound/CellDefs.lean
@@ -3044,7 +3040,35 @@ items:
 
     结论：“P1、P2、P3、\(\tilde P\) 推出 P4–P14”这条路只适用于 \(\tilde P\) 成立的情形（例如等参数）。一般的权函数下，P4–P14 要用别的证法。
 
-    Lean 里目前只做了其中的 14.11（见 [P11](#/item/conj-p4-p9-p10-p11-p14)）。其余各步是代数推导，不需要正性，见[归约的形式化](#/item/conj-p-reduction)。
+    Lean 里目前只做了其中的 14.11（见 [P4、P9、P10 推出 P11](#/item/conj-p11-from-p4-p9-p10)）。其余各步是代数推导，不需要正性，见[归约的形式化](#/item/conj-p-reduction)。
+- id: conj-p11-from-p4-p9-p10
+  title: Lusztig 14.11：P4、P9、P10 推出 P11
+  paper: Lusztig 书 14.11
+  group: p1-p15
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.p11_of_p4_p9_p10
+  lean:
+  - name: LusztigBound.p11_of_p4_p9_p10
+    file: ChallengeCells.lean
+  - name: LusztigBound.KLData.P11_of_P4_P9_P10
+    file: LusztigBound/KL/Cells.lean
+  - name: LusztigBound.KLData.leLR_of_leL
+    file: LusztigBound/KL/Cells.lean
+  - name: LusztigBound.KLData.leLR_of_leR
+    file: LusztigBound/KL/Cells.lean
+  concepts:
+  - lusztig-p1-p15
+  - cells
+  uses:
+  - conj-p4-p9-p10-p11-p14
+  - cells-preorders
+  summary: 若 P4、P9、P10 成立，则 P11 成立。这是一条蕴含关系，已证并通过 comparator；P4、P9、P10 本身没有证明。
+  notes: |
+    证明：设 \(z'\le_{LR}z\) 且 \(a(z')=a(z)\)。取从 \(z'\) 到 \(z\) 的链，每一步是 \(\leftarrow_L\) 或 \(\leftarrow_R\)。由 P4，a 沿着链逐步不增；两端相等，所以处处相等。于是每一步都可以用 P9 或 P10，得到这一步的两端 \(\sim_L\) 或 \(\sim_R\)，从而 \(\sim_{LR}\)。
+
+    这是 Lusztig 的归约 14.4–14.14 里最简单的一步，也是目前唯一形式化了的一步。它同时检查了 `leL`、`leR`、`leLR` 的方向与 P4 里不等号的方向互相一致。
 - id: conj-p-reduction
   title: 归约 14.4–14.14 的形式化：P1、P2、P3、P̃ 推出 P4–P14
   paper: Lusztig 书 14.4–14.14

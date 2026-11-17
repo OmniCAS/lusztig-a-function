@@ -134,6 +134,10 @@ python3 scripts/export_formalization.py          # writes docs/formalization.jso
 python3 scripts/export_formalization.py --check  # fails if the registry and the sources disagree
 ```
 
+An item has the status `proved` (proved in Lean, no `sorry`), `stated` (the statement is written
+in Lean and is not proved: the conjectures P1–P15), `planned` or `not-planned`. A `stated` item
+never lists certified targets.
+
 The check also verifies that the certified targets of the registry are exactly the targets of
 the six comparator configurations. The JSON file (statements and line numbers taken from the
 sources) is what the site's formalization pages display; the site reads it from here, and its

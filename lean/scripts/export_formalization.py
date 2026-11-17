@@ -24,8 +24,8 @@ OUTPUT = ROOT / "docs" / "formalization.json"
 
 DECL = r"(theorem|lemma|def|structure|inductive|abbrev|instance)"
 PREFIX = r"^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:noncomputable\s+)?"
-STATUSES = {"proved", "planned", "not-planned"}
-KINDS = {"theorem", "lemma", "definition", "construction"}
+STATUSES = {"proved", "stated", "planned", "not-planned"}
+KINDS = {"theorem", "lemma", "definition", "construction", "conjecture"}
 PAPER_STATUSES = {"certified", "proved", "definition", "not-formalized", "informal"}
 
 
@@ -110,8 +110,14 @@ def build():
         for link in re.findall(r"\(#/item/([a-z0-9-]+)\)", item.get("notes", "") + item.get("summary", "")):
             if link not in ids:
                 errors.append(f"{where}: links to unknown item {link!r}")
-        if item["status"] == "proved" and not item.get("lean"):
-            errors.append(f"{where}: proved but no Lean declaration listed")
+        if item["status"] in ("proved", "stated") and not item.get("lean"):
+            errors.append(f"{where}: {item['status']} but no Lean declaration listed")
+        # `stated`: the statement is written in Lean and is not proved. Such an item must not carry
+        # certified targets, so that nothing about it can be read as "checked by comparator".
+        if item["status"] == "stated" and item.get("certified"):
+            errors.append(f"{where}: stated (not proved) but lists certified targets")
+        if item.get("kind") == "conjecture" and item["status"] == "proved":
+            errors.append(f"{where}: a conjecture cannot be marked proved; use kind theorem")
         for entry in item.get("lean", []):
             path = ROOT / entry["file"]
             if not path.exists():
@@ -162,9 +168,12 @@ def build():
         covering = [by_id[i] for i in entry.get("items", []) if i in by_id]
         if entry.get("status") == "certified" and not any(i.get("certified") for i in covering):
             errors.append(f"{where}: marked certified but no covering item has a certified target")
-        if entry.get("status") in ("certified", "proved", "definition") and \
+        if entry.get("status") in ("certified", "proved") and \
                 not any(i["status"] == "proved" for i in covering):
             errors.append(f"{where}: marked {entry['status']} but no covering item is proved")
+        if entry.get("status") == "definition" and \
+                not any(i["status"] in ("proved", "stated") for i in covering):
+            errors.append(f"{where}: marked definition but no covering item is proved or stated")
         if entry.get("status") == "not-formalized" and any(i["status"] == "proved" for i in covering):
             errors.append(f"{where}: marked not-formalized but a covering item is proved")
     # Text that still contains `sorry` in a listed file would contradict "proved".
@@ -193,6 +202,7 @@ def main():
         return 1
     text = json.dumps(registry, ensure_ascii=False, indent=2) + "\n"
     proved = sum(1 for item in registry["items"] if item["status"] == "proved")
+    stated = sum(1 for item in registry["items"] if item["status"] == "stated")
     declarations = sum(len(item.get("lean", [])) for item in registry["items"])
     if check:
         def without_source(value):
@@ -203,11 +213,11 @@ def main():
             print("error: docs/formalization.json is out of date; run scripts/export_formalization.py",
                   file=sys.stderr)
             return 1
-        print(f"formalization registry ok: {len(registry['items'])} items, {proved} proved, "
+        print(f"formalization registry ok: {len(registry['items'])} items, {proved} proved, {stated} stated (not proved), "
               f"{declarations} declarations")
         return 0
     OUTPUT.write_text(text, encoding="utf-8")
-    print(f"wrote {OUTPUT.relative_to(ROOT)}: {len(registry['items'])} items, {proved} proved, "
+    print(f"wrote {OUTPUT.relative_to(ROOT)}: {len(registry['items'])} items, {proved} proved, {stated} stated (not proved), "
           f"{declarations} declarations")
     return 0
 
