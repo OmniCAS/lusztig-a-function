@@ -1,0 +1,19 @@
+{
+    "challenge_module": "ChallengeCells",
+    "solution_module": "SolutionCells",
+    "theorem_names": [
+        "LusztigBound.klData_exists_iff",
+        "LusztigBound.klData_exists",
+        "LusztigBound.klData_unique",
+        "LusztigBound.klData_a_le_nL",
+        "LusztigBound.klData_leading_unique",
+        "LusztigBound.klData_leading_one",
+        "LusztigBound.p11_of_p4_p9_p10"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

@@ -1,10 +1,11 @@
 # Status
 
-Last updated: 2026-11-16 (Conjecture 1.1 proved; Kazhdan–Lusztig basis and the **a**-function).
+Last updated: 2026-11-17 (statements of Lusztig's conjectures P1–P15; before that: Conjecture 1.1
+proved; Kazhdan–Lusztig basis and the **a**-function).
 
 ## Proved and accepted by comparator
 
-`scripts/comparator/run-all.sh` ends, for each of the five configurations, with
+`scripts/comparator/run-all.sh` ends, for each of the six configurations, with
 
 ```
 Running Lean default kernel on solution.
@@ -19,12 +20,13 @@ Your solution is okay!
 
 | `comparator.sharp.json` (`ChallengeSharp.lean`), 4 targets | `conjecture_1_1` (Conjecture 1.1 = Lusztig's Conjecture 13.4: `N_L(W)` is a bound), `sharp_bound` (the same, written out: if `v^n` occurs in `f_{x,y,z}` then `n ≤ N_L(W)`), `sharp_bound_attained` (some `f_{x,x,x}` has the term `v^{N_L(W)}` with coefficient `1`), `sharp_bound_isLeast` (`N_L(W)` is the least bound, i.e. `max deg f_{x,y,z} = N_L(W)`) |
 | `comparator.kl.json` (`ChallengeKL.lean`), 9 targets | `bar_involution` (the bar involution exists and is unique), `bar_involution_involutive`, `kl_basis` (Lusztig's Theorem 5.2: the Kazhdan–Lusztig basis exists and is unique), `kl_basis_triangular`, `kl_basis_is_basis`, `lemma_13_5` (a bound for the `f_{x,y,z}` is a bound for the `h_{x,y,z}`), `bound_iff_kl_bound` (and conversely), `a_function_bound` (`deg h_{x,y,z} ≤ N_L(W)`), `a_function` (Lusztig's **a**-function exists, `a(z) ≤ N_L(W)`, and `a(z) = N_L(W)` for some `z`) |
+| `comparator.cells.json` (`ChallengeCells.lean`), 7 targets | `klData_exists_iff` (the Kazhdan–Lusztig datum behind Lusztig's conjectures P1–P15 exists exactly when `(W, S, L)` is bounded), `klData_exists` (it exists in finite rank), `klData_unique` (it is unique), `klData_a_le_nL` (`a(z) ≤ N_L(W)`), `klData_leading_unique` (`Δ(z)` and `n_z` are determined by `z`), `klData_leading_one` (`Δ(1) = 0`, `n_1 = 1`), `p11_of_p4_p9_p10` (Lusztig 14.11: P4, P9 and P10 imply P11). **P1–P15 themselves are not among the targets: they are stated, not proved.** |
 | `comparator.bounds.json` (`ChallengeBounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
 `Classical.choice`, and they replay in the Lean kernel. `lake build` has no `sorry` outside the
-five challenge files.
+six challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
@@ -43,7 +45,11 @@ What one has to read to know what is claimed (the trusted files):
   only;
 - for `ChallengeKL.lean`: `LusztigBound/Defs.lean`, `LusztigBound/KLDefs.lean` (the coefficient
   of `T_y` in an element of `H`, the involution of `𝒜`, `𝒜_{<0}`, bar involutions,
-  Kazhdan–Lusztig bases) and `LusztigBound/ConjectureDefs.lean` (for `N_L(W)`).
+  Kazhdan–Lusztig bases) and `LusztigBound/ConjectureDefs.lean` (for `N_L(W)`);
+- for `ChallengeCells.lean`: `LusztigBound/Defs.lean`, `LusztigBound/KLDefs.lean`,
+  `LusztigBound/CellDefs.lean` (the Kazhdan–Lusztig datum `KLData`, the integers `γ_{x,y,z}`, the
+  leading term of `p_{1,z}`, the set `𝒟`, the preorders `≤_L`, `≤_R`, `≤_LR`, and the statements
+  P1–P15 and `P̃`) and `LusztigBound/ConjectureDefs.lean` (for `N_L(W)`).
 
 ## Lusztig's sharp bound (Conjecture 1.1)
 
@@ -124,6 +130,58 @@ the solution, and an application `hb.basis.repr h y` elaborates with a different
 instance when more of Mathlib is imported. So the coefficient of `T_y` in `h` is a definition of
 the trusted file (`HeckeBasis.stdCoeff`), elaborated once.
 
+## Lusztig's conjectures P1–P15: statements only
+
+`LusztigBound/CellDefs.lean` states Lusztig's conjectures P1–P15 (G. Lusztig, *Hecke algebras
+with unequal parameters*, Conjectures 14.2) and the auxiliary statement `P̃` of 14.3 as Lean
+propositions. **They are not proved here.** What is proved, and accepted by comparator
+(`ChallengeCells.lean`, seven statements), is that the definitions are sound.
+
+| Lusztig's book | Here |
+| --- | --- |
+| 4.1, 5.2, 13.1, 13.2, 13.6: bar involution, `c_w`, `h_{x,y,z}`, boundedness, the **a**-function | the structure `KLData hb` (`CellDefs.lean`); it exists exactly when `(W, S, L)` is bounded, in particular in finite rank, and it is unique (`KL/Cells.lean`: `HeckeBasis.klData`, `nonempty_klData_iff`, `nonempty_klData`, `KLData.eq`) |
+| 13.6(c): `γ_{x,y,z}` | `KLData.gamma` |
+| 5.3, 14.1: `p_{y,w}`, `Δ(z)`, `n_z`, the set `𝒟` | `KLData.p`, the relation `KLData.IsLeading z d n` ("`Δ(z) = d` and `n_z = n`"), `KLData.distinguished`; `IsLeading.unique`, `isLeading_one` |
+| 8.1: `←_L`, `←_R`, `≤_L`, `≤_R`, `≤_LR`, `∼_L`, `∼_R`, `∼_LR` | `KLData.arrowL`, `arrowR`, `leL`, `leR`, `leLR`, `eqvL`, `eqvR`, `eqvLR` |
+| Conjectures 14.2: P1–P15 | `KLData.P1`, …, `KLData.P15`; all of them: `KLData.P1_P15`, `Conjectures_14_2 cs L` |
+| 14.3: `P̃` | `KLData.Ptilde` |
+| 14.11: P4, P9, P10 imply P11 | `KLData.P11_of_P4_P9_P10` |
+
+How the statements are written.
+
+- The statements are of the form "for every `D : KLData hb`". Since the datum exists and is
+  unique for a bounded `(W, S, L)`, they are statements about `(W, S, L)`; for an unbounded
+  `(W, S, L)` they are empty, in accordance with Lusztig's assumption in §14.
+- `Δ(z)` and `n_z` are given by a relation, not by functions: they are defined when
+  `p_{1,z} ≠ 0`, which follows from Lusztig 5.4 and is not formalized here (the statement is
+  `KLData.HasLeadingTerms`).
+- P12 speaks of a parabolic subgroup `W_I`. It is written with a second Coxeter system
+  `(W', S')` and an injective homomorphism `W' → W` mapping `S'` into `S`, with the weight
+  function `L' = L ∘ ι`.
+- P15 is an identity in `ℤ[v, v⁻¹, v', v'⁻¹]`. It is written as the family of identities in
+  `ℤ[v, v⁻¹]` between the coefficients of `v'^m`, `m ∈ ℤ`.
+
+What is known: for `L = ℓ` (and in the quasisplit case) P1–P15 hold for every bounded `W`
+(Lusztig, §15 and §16, using the positivity proved by Elias and Williamson), hence for every
+Coxeter group of finite rank by Theorem 1.3. For general weights they are open in general.
+Lusztig's 14.4–14.14 deduce P4–P14 from P1, P2, P3 and `P̃` without positivity; of these
+deductions only 14.11 is formalized.
+
+`P̃` is an auxiliary statement, proved by Lusztig in the split case. It is not one of the
+conjectures and it fails in general: for `B₂` with `L(s) = 1`, `L(t) = 2` (a quasisplit case,
+where P1–P15 hold) the quadruple `(x, y, z, z') = (sts, st, st, tst)` is a counterexample; see
+the docstring of `KLData.Ptilde`. This was found with the script below and checked by hand; we
+did not search the literature for it. So the deduction of P4–P14 from P1, P2, P3 and `P̃` is not
+a general route.
+
+A test of the statements. `scripts/check_p1_p15_small_groups.py` computes the Kazhdan–Lusztig
+basis of small finite groups (types `A₁`, `A₁ × A₁`, `A₂`, `A₃`, `B₂`, `B₃`, `I₂(5)`, `G₂`, with
+equal and unequal weights; about two minutes) and evaluates P1–P15 as they are written in
+`CellDefs.lean`: they hold in all cases, and four deliberately wrong variants (P4 with the
+inequality reversed, `γ_{x,y,z} = γ_{y,x,z}`, P8 without the inverses, P15 without the
+hypothesis `a(w) = a(y)`) fail in every non-commutative case. This is not a proof; it shows that
+the statements are not mis-stated.
+
 ## Coverage of the paper
 
 `docs/formalization.yaml` lists every numbered item of the paper with its status
@@ -174,6 +232,7 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
 | Tang's paper (Conjecture 1.1): §2, §3, Lemmas 4.1–4.4, Proposition 5.5, §6 | `Sharp/` |
 | minimal coset representatives, lengths with `w_I`, opposition | `Sharp/ParabolicLength.lean` |
 | bar involution, Kazhdan–Lusztig basis, Lusztig's Lemma 13.5, **a**-function | `KLDefs.lean`, `KL/` |
+| Lusztig's book §8.1, §13.6, §14.1–14.3: cells, `γ`, `Δ`, `𝒟`, the statements P1–P15 and `P̃` | `CellDefs.lean` (statements), `KL/Cells.lean` (the datum exists and is unique) |
 | Appendix A | `Bruhat.lean` |
 | Appendix B: Lemmas B.2, B.3, Theorem B.1 | `Dominance.lean`, `TwoSpherical.lean` |
 | Theorem 1.4 (via Appendix B), Theorem 1.3 | `Intersecting.lean`, `Main.lean` |
@@ -211,6 +270,6 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
 
 - §5.2 and §5.3 (affine type; hyperbolic type of rank 3). The paper itself omits details there;
   the arguments need affine Weyl groups and plane hyperbolic geometry.
-- Lusztig's conjectures P1–P15 (Lusztig's book, §14): not stated. Their statements need, beyond
-  the Kazhdan–Lusztig basis and the **a**-function (which are here), the elements `γ_{x,y,z}`,
-  the function `Δ`, the set `𝒟`, and the preorders `≤_L`, `≤_R`, `≤_{LR}` with their cells.
+- Lusztig's conjectures P1–P15 (Lusztig's book, §14): stated in `LusztigBound/CellDefs.lean`,
+  not proved; see the section on P1–P15 above. Also not proved: Lusztig's deductions 14.4–14.10
+  and 14.12–14.14, and the fact `p_{1,z} ≠ 0` (Lusztig 5.4).
