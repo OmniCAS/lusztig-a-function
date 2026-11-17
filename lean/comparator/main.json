@@ -1,0 +1,16 @@
+{
+    "challenge_module": "Challenge.Main",
+    "solution_module": "Solution.Main",
+    "theorem_names": [
+        "LusztigBound.theorem_1_3",
+        "LusztigBound.exists_hecke_algebra",
+        "LusztigBound.equation_1_2",
+        "LusztigBound.nL_isGreatest"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

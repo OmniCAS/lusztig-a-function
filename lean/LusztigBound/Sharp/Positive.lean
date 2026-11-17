@@ -10,7 +10,7 @@ with nonnegative integer coefficients). All that the degree arguments of the pap
 such a Laurent polynomial is zero or has a positive leading coefficient, and that this property
 is stable under sums and products; so leading terms cannot cancel.
 -/
-import LusztigBound.Hecke
+import LusztigBound.Reduction.Hecke
 
 namespace LusztigBound
 

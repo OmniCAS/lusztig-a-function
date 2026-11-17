@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the statements P1-P15 and P~, as they are written in `LusztigBound/CellDefs.lean`, on
+"""Check the statements P1-P15 and P~, as they are written in `LusztigBound/Defs/Cells.lean`, on
 small finite weighted Coxeter groups, by direct computation in the Hecke algebra.
 
 This is a test of the *statements*, not a proof. Every definition below mirrors the Lean

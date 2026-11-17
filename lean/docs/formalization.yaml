@@ -76,11 +76,11 @@ items:
   - LusztigBound.theorem_1_3
   lean:
   - name: LusztigBound.theorem_1_3
-    file: Challenge.lean
+    file: Challenge/Main.lean
   - name: LusztigBound.exists_bound
-    file: LusztigBound/Main.lean
+    file: LusztigBound/Bounds/Main.lean
   - name: LusztigBound.exists_path_bound
-    file: LusztigBound/Main.lean
+    file: LusztigBound/Bounds/Main.lean
   concepts:
   - chen-hu-main-theorem
   - boundedness-property
@@ -109,17 +109,17 @@ items:
   - LusztigBound.exists_hecke_algebra
   lean:
   - name: LusztigBound.exists_hecke_algebra
-    file: Challenge.lean
+    file: Challenge/Main.lean
   - name: LusztigBound.exists_heckeBasis
-    file: LusztigBound/HeckeExistence.lean
+    file: LusztigBound/Reduction/HeckeExistence.lean
   - name: LusztigBound.exists_basis_of_parameters
-    file: LusztigBound/HeckeExistence.lean
+    file: LusztigBound/Reduction/HeckeExistence.lean
   - name: LusztigBound.Lop_mul_Rop
-    file: LusztigBound/HeckeExistence.lean
+    file: LusztigBound/Reduction/HeckeExistence.lean
   - name: LusztigBound.simple_mul_eq_mul_simple
-    file: LusztigBound/HeckeExistence.lean
+    file: LusztigBound/Reduction/HeckeExistence.lean
   - name: LusztigBound.rho_injective
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   concepts:
   - hecke-algebra
   - hecke-multiplication-rule
@@ -147,13 +147,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.WeightFunction
-    file: LusztigBound/Defs.lean
+    file: LusztigBound/Defs/Hecke.lean
   - name: LusztigBound.HeckeBasis
-    file: LusztigBound/Defs.lean
+    file: LusztigBound/Defs/Hecke.lean
   - name: LusztigBound.HeckeBasis.structConst
-    file: LusztigBound/Defs.lean
+    file: LusztigBound/Defs/Hecke.lean
   - name: LusztigBound.HeckeBasis.IsBound
-    file: LusztigBound/Defs.lean
+    file: LusztigBound/Defs/Hecke.lean
   concepts:
   - weight-function
   - hecke-algebra
@@ -175,17 +175,17 @@ items:
   - LusztigBound.theorem_1_4
   lean:
   - name: LusztigBound.theorem_1_4
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.exists_isIntersecting_of_isDeletionSequence
-    file: LusztigBound/Intersecting.lean
+    file: LusztigBound/Geometry/Intersecting.lean
   - name: LusztigBound.exists_isIntersecting_of_path
-    file: LusztigBound/Intersecting.lean
+    file: LusztigBound/Geometry/Intersecting.lean
   - name: LusztigBound.path_of_isDeletionSequence
-    file: LusztigBound/Deletion.lean
+    file: LusztigBound/Reduction/Deletion.lean
   - name: LusztigBound.eq_of_hyperplane_eq
-    file: LusztigBound/Intersecting.lean
+    file: LusztigBound/Geometry/Intersecting.lean
   - name: LusztigBound.exists_isIntersecting_of_isDeletionSequence'
-    file: LusztigBound/Theorem31.lean
+    file: LusztigBound/Geometry/Theorem31.lean
   concepts:
   - chen-hu-thm-1-4
   - deletion-sequence
@@ -217,9 +217,9 @@ items:
   - LusztigBound.theorem_1_5
   lean:
   - name: LusztigBound.theorem_1_5
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.exists_encard_bound_of_isIntersecting
-    file: LusztigBound/Intersecting.lean
+    file: LusztigBound/Geometry/Intersecting.lean
   concepts:
   - chen-hu-thm-1-5
   - intersecting-set
@@ -241,13 +241,13 @@ items:
   - LusztigBound.lemma_2_5
   lean:
   - name: LusztigBound.lemma_2_5
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.hyperplane_inter_nonempty_iff
-    file: LusztigBound/TitsCone.lean
+    file: LusztigBound/Geometry/TitsCone.lean
   - name: LusztigBound.exists_inD_of_abs_bil_lt_one
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   - name: LusztigBound.exists_inD_of_quadratic
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   concepts:
   - dihedral-criterion
   - pairwise-intersection
@@ -276,13 +276,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Path
-    file: LusztigBound/Path.lean
+    file: LusztigBound/Reduction/Path.lean
   - name: LusztigBound.IsDeletionSequence
-    file: LusztigBound/DeletionDefs.lean
+    file: LusztigBound/Defs/Deletion.lean
   - name: LusztigBound.deleteFrom
-    file: LusztigBound/DeletionDefs.lean
+    file: LusztigBound/Defs/Deletion.lean
   - name: LusztigBound.path_of_deleteFrom
-    file: LusztigBound/Deletion.lean
+    file: LusztigBound/Reduction/Deletion.lean
   concepts:
   - deletion-sequence
   - deletion-expansion
@@ -298,13 +298,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.HeckeBasis.exists_path_of_coeff_ne_zero
-    file: LusztigBound/Hecke.lean
+    file: LusztigBound/Reduction/Hecke.lean
   - name: LusztigBound.HeckeBasis.isBound_of_path_bound
-    file: LusztigBound/Hecke.lean
+    file: LusztigBound/Reduction/Hecke.lean
   - name: LusztigBound.HeckeBasis.basis_mul_simple_of_isRightDescent
-    file: LusztigBound/Hecke.lean
+    file: LusztigBound/Reduction/Hecke.lean
   - name: LusztigBound.HeckeBasis.basis_mul_simple_of_not_isRightDescent
-    file: LusztigBound/Hecke.lean
+    file: LusztigBound/Reduction/Hecke.lean
   concepts:
   - deletion-expansion
   - naive-degree-bound
@@ -325,15 +325,15 @@ items:
   - LusztigBound.equation_1_2
   lean:
   - name: LusztigBound.equation_1_2
-    file: Challenge.lean
+    file: Challenge/Main.lean
   - name: LusztigBound.HeckeBasis.basis_mul_basis_wordProd
-    file: LusztigBound/Expansion.lean
+    file: LusztigBound/Reduction/Expansion.lean
   - name: LusztigBound.deletionSequences
-    file: LusztigBound/DeletionDefs.lean
+    file: LusztigBound/Defs/Deletion.lean
   - name: LusztigBound.WeightFunction.xiProd
-    file: LusztigBound/DeletionDefs.lean
+    file: LusztigBound/Defs/Deletion.lean
   - name: LusztigBound.isDeletionSequence_insert_append_singleton_iff
-    file: LusztigBound/Expansion.lean
+    file: LusztigBound/Reduction/Expansion.lean
   concepts:
   - deletion-expansion
   - deletion-sequence
@@ -354,17 +354,17 @@ items:
   status: proved
   lean:
   - name: LusztigBound.rho
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.bil
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.refl
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.isLiftable_refl
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.refl_mul_refl_pow_eq_one
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.bil_rho
-    file: LusztigBound/Roots.lean
+    file: LusztigBound/Roots/Basic.lean
   concepts:
   - geometric-representation
   - bilinear-form
@@ -385,15 +385,15 @@ items:
   status: proved
   lean:
   - name: LusztigBound.cheb
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.cheb_cos_mul_sin
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.refl_mul_refl_pow_left
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.rho_alternatingWord_simpleRoot
-    file: LusztigBound/Roots.lean
+    file: LusztigBound/Roots/Basic.lean
   - name: LusztigBound.cheb_strictMono
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   concepts:
   - dihedral-group
   - running-example-dihedral
@@ -413,13 +413,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.nonneg_rho_simpleRoot
-    file: LusztigBound/Roots.lean
+    file: LusztigBound/Roots/Basic.lean
   - name: LusztigBound.nonpos_rho_simpleRoot
-    file: LusztigBound/Roots.lean
+    file: LusztigBound/Roots/Basic.lean
   - name: LusztigBound.nonneg_rho_simpleRoot_aux
-    file: LusztigBound/Roots.lean
+    file: LusztigBound/Roots/Basic.lean
   - name: LusztigBound.isRightDescent_iff_nonpos
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   concepts:
   - descent-root-criterion
   - root-system
@@ -446,15 +446,15 @@ items:
   status: proved
   lean:
   - name: LusztigBound.IsRoot.nonneg_or_nonpos
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   - name: LusztigBound.IsPosRoot.refl_simpleRoot
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   - name: LusztigBound.IsRoot.exists_rho_eq_refl
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   - name: LusztigBound.IsRoot
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.IsPosRoot
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   concepts:
   - root-system
   - reflections
@@ -472,15 +472,15 @@ items:
   status: proved
   lean:
   - name: LusztigBound.finite_setOf_isInversion
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   - name: LusztigBound.isInversion_simpleRoot_iff
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   - name: LusztigBound.eq_of_isInversion_iff
-    file: LusztigBound/TitsCone.lean
+    file: LusztigBound/Geometry/TitsCone.lean
   - name: LusztigBound.IsInversion
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.ncard_setOf_isInversion
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   concepts:
   - inversion-set
   - chamber-distance
@@ -502,21 +502,21 @@ items:
   - LusztigBound.lemma_2_2_3
   lean:
   - name: LusztigBound.lemma_2_2_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.lemma_2_2_2
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.lemma_2_2_3
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.encard_separating_hyperplanes
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   - name: LusztigBound.ncard_separating_hyperplanes
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   - name: LusztigBound.separates_chamber_mul_simple_iff
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   - name: LusztigBound.isRightDescent_tfae
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   - name: LusztigBound.separates_chamber_iff
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   concepts:
   - chamber-distance
   - chambers-tits-cone
@@ -546,13 +546,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Dom
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.Dom.map_rho
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   - name: LusztigBound.Dom.of_neg
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   - name: LusztigBound.Dom.nonneg
-    file: LusztigBound/RootSystem.lean
+    file: LusztigBound/Roots/RootSystem.lean
   concepts:
   - dominance-order
   uses:
@@ -566,13 +566,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.lemma_B_3
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.neg_one_lt_bil_of_isInversion
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   - name: LusztigBound.neg_one_lt_bil_of_nonpos_of_nonneg
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   - name: LusztigBound.cheb_combo_injective
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   concepts:
   - inversion-set-inner-products
   - inversion-set
@@ -592,7 +592,7 @@ items:
   status: proved
   lean:
   - name: LusztigBound.dom_or_dom_of_one_le_bil
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   concepts:
   - dominance-order
   - dihedral-criterion
@@ -610,13 +610,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.not_dom_of_bil_lt_one
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   - name: LusztigBound.dom_chain
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   - name: LusztigBound.dom_step
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   - name: LusztigBound.exists_cheb_succ_nonpos
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   concepts:
   - dominance-order
   - dihedral-criterion
@@ -642,15 +642,15 @@ items:
   - LusztigBound.lemma_B_2_3
   lean:
   - name: LusztigBound.lemma_B_2_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.lemma_B_2_2
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.lemma_B_2_3
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.one_le_bil_iff_dom
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   - name: LusztigBound.dom_simpleRoot_iff
-    file: LusztigBound/Dominance.lean
+    file: LusztigBound/Roots/Dominance.lean
   concepts:
   - dominance-order
   - dihedral-criterion
@@ -669,23 +669,23 @@ items:
   status: proved
   lean:
   - name: LusztigBound.theorem_B_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.exists_twoSpherical_of_path
-    file: LusztigBound/TwoSpherical.lean
+    file: LusztigBound/Roots/TwoSpherical.lean
   - name: LusztigBound.exists_twoSpherical_stay
-    file: LusztigBound/TwoSpherical.lean
+    file: LusztigBound/Roots/TwoSpherical.lean
   - name: LusztigBound.exists_twoSpherical_move
-    file: LusztigBound/TwoSpherical.lean
+    file: LusztigBound/Roots/TwoSpherical.lean
   - name: LusztigBound.Reach
-    file: LusztigBound/TwoSpherical.lean
+    file: LusztigBound/Roots/TwoSpherical.lean
   - name: LusztigBound.StayInv
-    file: LusztigBound/TwoSpherical.lean
+    file: LusztigBound/Roots/TwoSpherical.lean
   - name: LusztigBound.Reach.stayInv
-    file: LusztigBound/TwoSpherical.lean
+    file: LusztigBound/Roots/TwoSpherical.lean
   - name: LusztigBound.TwoSpherical
-    file: LusztigBound/GeomRep.lean
+    file: LusztigBound/Defs/GeomRep.lean
   - name: LusztigBound.exists_twoSpherical_of_isDeletionSequence
-    file: LusztigBound/Intersecting.lean
+    file: LusztigBound/Geometry/Intersecting.lean
   concepts:
   - appendix-b-theorem
   - two-spherical-set
@@ -727,23 +727,23 @@ items:
   status: proved
   lean:
   - name: LusztigBound.IsIntersecting
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   - name: LusztigBound.titsConeInterior
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   - name: LusztigBound.titsCone
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   - name: LusztigBound.hyperplane
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   - name: LusztigBound.dualAct
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   - name: LusztigBound.dualTopology
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   - name: LusztigBound.chamber
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   - name: LusztigBound.Separates
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   - name: LusztigBound.IntersectPairwise
-    file: LusztigBound/TitsConeDefs.lean
+    file: LusztigBound/Defs/TitsCone.lean
   concepts:
   - chambers-tits-cone
   - root-hyperplanes
@@ -760,23 +760,23 @@ items:
   status: proved
   lean:
   - name: LusztigBound.lemma_2_3
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.mem_titsConeInterior_iff
-    file: LusztigBound/TitsCone.lean
+    file: LusztigBound/Geometry/TitsCone.lean
   - name: LusztigBound.InD
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   - name: LusztigBound.mem_titsCone_iff
-    file: LusztigBound/TitsCone.lean
+    file: LusztigBound/Geometry/TitsCone.lean
   - name: LusztigBound.exists_isOpen_subset_inD
-    file: LusztigBound/TitsCone.lean
+    file: LusztigBound/Geometry/TitsCone.lean
   - name: LusztigBound.finite_stabilizer_of_inD
-    file: LusztigBound/TitsCone.lean
+    file: LusztigBound/Geometry/TitsCone.lean
   - name: LusztigBound.exists_rho_nonneg_simpleRoot
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   - name: LusztigBound.closure_fundChamber
-    file: LusztigBound/TitsCone.lean
+    file: LusztigBound/Geometry/TitsCone.lean
   - name: LusztigBound.finite_stabilizer_iff_mem_titsConeInterior
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   concepts:
   - finite-stabilizer
   - chambers-tits-cone
@@ -810,9 +810,9 @@ items:
   status: proved
   lean:
   - name: LusztigBound.corollary_2_4
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.hyperplane_inter_titsConeInterior_nonempty
-    file: LusztigBound/TitsCone.lean
+    file: LusztigBound/Geometry/TitsCone.lean
   concepts:
   - root-hyperplanes
   - chambers-tits-cone
@@ -832,15 +832,15 @@ items:
   - LusztigBound.remark_2_9_2
   lean:
   - name: LusztigBound.remark_2_9_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.remark_2_9_2
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.IsIntersecting.image_dualAct
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   - name: LusztigBound.isIntersecting_singleton
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   - name: LusztigBound.dualAct_image_hyperplane
-    file: LusztigBound/Chambers.lean
+    file: LusztigBound/Geometry/Chambers.lean
   concepts:
   - intersecting-set
   - root-hyperplanes
@@ -859,9 +859,9 @@ items:
   - LusztigBound.lemma_2_10
   lean:
   - name: LusztigBound.lemma_2_10
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.hyperplane_inter_nonempty_of_convex
-    file: LusztigBound/Separation.lean
+    file: LusztigBound/Geometry/Separation.lean
   concepts:
   - separation-lemmas
   - convex-cone
@@ -880,9 +880,9 @@ items:
   - LusztigBound.lemma_2_11
   lean:
   - name: LusztigBound.lemma_2_11
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.hyperplane_inter_nonempty_of_separates
-    file: LusztigBound/Separation.lean
+    file: LusztigBound/Geometry/Separation.lean
   concepts:
   - separation-lemmas
   - convex-cone
@@ -900,9 +900,9 @@ items:
   - LusztigBound.lemma_2_12
   lean:
   - name: LusztigBound.lemma_2_12
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.hyperplane_inter_nonempty_of_four_points
-    file: LusztigBound/Separation.lean
+    file: LusztigBound/Geometry/Separation.lean
   concepts:
   - separation-lemmas
   - convex-cone
@@ -919,9 +919,9 @@ items:
   - LusztigBound.lemma_2_13
   lean:
   - name: LusztigBound.lemma_2_13
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.sameSide_refl_of_separates
-    file: LusztigBound/Separation.lean
+    file: LusztigBound/Geometry/Separation.lean
   concepts:
   - separation-lemmas
   - convex-cone
@@ -938,17 +938,17 @@ items:
   status: proved
   lean:
   - name: LusztigBound.lemma_2_6
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.finite_colours
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   - name: LusztigBound.bil_mem_colours
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   - name: LusztigBound.colours
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   - name: LusztigBound.finite_rootsOn_of_inD
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   - name: LusztigBound.finite_setOf_abs_bil_lt_one
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   concepts:
   - finite-cosine-set
   - spherical-subset
@@ -969,13 +969,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.pathElt
-    file: LusztigBound/ChamberPathDefs.lean
+    file: LusztigBound/Defs/ChamberPath.lean
   - name: LusztigBound.wallRoot
-    file: LusztigBound/ChamberPathDefs.lean
+    file: LusztigBound/Defs/ChamberPath.lean
   - name: LusztigBound.wallRefl
-    file: LusztigBound/ChamberPathDefs.lean
+    file: LusztigBound/Defs/ChamberPath.lean
   - name: LusztigBound.reflProd
-    file: LusztigBound/ChamberPathDefs.lean
+    file: LusztigBound/Defs/ChamberPath.lean
   concepts:
   - chamber-path
   - deletion-sequence
@@ -1005,19 +1005,19 @@ items:
   status: proved
   lean:
   - name: LusztigBound.pt
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.separates_chamber_iff_pt
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.sameSide_chamber_iff_pt
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.not_separates_chamber_iff_pt
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.pt_ne_zero
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.pt_mem_titsConeInterior
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.pt_mul_pt_eq_of_hyperplane_eq
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   concepts:
   - chambers-tits-cone
   - root-hyperplanes
@@ -1038,13 +1038,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.pt_pathElt_wallRoot_pos
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.pt_pathElt_wallRoot_neg
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.exists_wall_of_pt_mul_neg
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.pt_mul_neg_of_le
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   concepts:
   - chamber-path
   - chamber-distance
@@ -1069,9 +1069,9 @@ items:
   - LusztigBound.lemma_2_14
   lean:
   - name: LusztigBound.lemma_2_14
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.sameSide_and_separates_wallRoot
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   concepts:
   - chamber-path
   - separation-lemmas
@@ -1089,13 +1089,13 @@ items:
   - LusztigBound.lemma_2_15
   lean:
   - name: LusztigBound.lemma_2_15
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.separates_wallRoot_reflProd
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.reflProd_mul_deleted
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.pt_reflProd_wallRoot_neg
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   concepts:
   - chamber-path
   - deletion-sequence
@@ -1118,11 +1118,11 @@ items:
   - LusztigBound.corollary_2_16
   lean:
   - name: LusztigBound.corollary_2_16
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.sameSide_wallRoot_reflProd_succ
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   - name: LusztigBound.pt_reflProd_succ_wallRoot_pos
-    file: LusztigBound/ChamberPath.lean
+    file: LusztigBound/Geometry/ChamberPath.lean
   concepts:
   - chamber-path
   uses:
@@ -1136,21 +1136,21 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.setA0
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.layer
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.setA
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.setB
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.setBσ
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.nextSet
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Chain
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - repair-construction
   - induction-invariants
@@ -1175,11 +1175,11 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_3_1
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.lemma_3_3_2
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.lemma_3_3_3
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - induction-invariants
   - chamber-path
@@ -1199,7 +1199,7 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_4
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - pairwise-intersection
   - separation-lemmas
@@ -1218,9 +1218,9 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_5_1
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.lemma_3_5_2
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - repair-construction
   - separation-lemmas
@@ -1240,7 +1240,7 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_6
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - repair-construction
   uses:
@@ -1254,9 +1254,9 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_7_1
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.lemma_3_7_2
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - repair-construction
   uses:
@@ -1271,11 +1271,11 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_8
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.hyperplane_notMem_image_setA
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.encard_nextSet
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - induction-invariants
   - repair-construction
@@ -1292,7 +1292,7 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_9
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - pairwise-intersection
   - repair-construction
@@ -1307,9 +1307,9 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_10
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.isIntersecting_nextSet
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - induction-invariants
   - intersecting-set
@@ -1327,9 +1327,9 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_12
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.mul_pos_of_not_meet
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - prop-3-11
   - separation-lemmas
@@ -1348,9 +1348,9 @@ items:
   status: proved
   lean:
   - name: LusztigBound.lemma_3_13
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.convex_halfSpace
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - prop-3-11
   - convex-cone
@@ -1367,9 +1367,9 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.lemma_3_14
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.exists_chain
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - prop-3-11
   uses:
@@ -1391,7 +1391,7 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.proposition_3_11
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - prop-3-11
   - repair-construction
@@ -1413,11 +1413,11 @@ items:
   status: proved
   lean:
   - name: LusztigBound.Step.S_next
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.U_next
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   - name: LusztigBound.Step.exists_next
-    file: LusztigBound/InductionStep.lean
+    file: LusztigBound/Geometry/InductionStep.lean
   concepts:
   - induction-invariants
   uses:
@@ -1437,13 +1437,13 @@ items:
   - LusztigBound.theorem_3_1
   lean:
   - name: LusztigBound.theorem_3_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.exists_intersecting_stage
-    file: LusztigBound/Theorem31.lean
+    file: LusztigBound/Geometry/Theorem31.lean
   - name: LusztigBound.exists_stage
-    file: LusztigBound/Theorem31.lean
+    file: LusztigBound/Geometry/Theorem31.lean
   - name: LusztigBound.Stage
-    file: LusztigBound/Theorem31.lean
+    file: LusztigBound/Geometry/Theorem31.lean
   concepts:
   - induction-invariants
   - chen-hu-thm-1-4
@@ -1469,11 +1469,11 @@ items:
   status: proved
   lean:
   - name: LusztigBound.theorem_4_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.exists_ramsey_bound
-    file: LusztigBound/Ramsey.lean
+    file: LusztigBound/Ramsey/Ramsey.lean
   - name: LusztigBound.exists_monochromatic_of_ramseyAux_le
-    file: LusztigBound/Ramsey.lean
+    file: LusztigBound/Ramsey/Ramsey.lean
   concepts:
   - ramsey-theorem
   uses: []
@@ -1490,7 +1490,7 @@ items:
   status: proved
   lean:
   - name: LusztigBound.card_le_finrank_add_one_of_gram
-    file: LusztigBound/Gram.lean
+    file: LusztigBound/Ramsey/Gram.lean
   concepts:
   - ramsey-gram
   - bilinear-form
@@ -1506,7 +1506,7 @@ items:
   status: proved
   lean:
   - name: LusztigBound.exists_card_bound_of_twoSpherical
-    file: LusztigBound/Theorem15.lean
+    file: LusztigBound/Ramsey/Theorem15.lean
   concepts:
   - chen-hu-thm-1-5
   - ramsey-gram
@@ -1528,21 +1528,21 @@ items:
   - LusztigBound.nL_isGreatest
   lean:
   - name: LusztigBound.Conjecture_1_1
-    file: LusztigBound/ConjectureDefs.lean
+    file: LusztigBound/Defs/Conjecture.lean
   - name: LusztigBound.nL
-    file: LusztigBound/ConjectureDefs.lean
+    file: LusztigBound/Defs/Conjecture.lean
   - name: LusztigBound.longestWeights
-    file: LusztigBound/ConjectureDefs.lean
+    file: LusztigBound/Defs/Conjecture.lean
   - name: LusztigBound.IsLongest
-    file: LusztigBound/ConjectureDefs.lean
+    file: LusztigBound/Defs/Conjecture.lean
   - name: LusztigBound.parabolic
-    file: LusztigBound/ConjectureDefs.lean
+    file: LusztigBound/Defs/Conjecture.lean
   - name: LusztigBound.WeightFunction.ofLength
-    file: LusztigBound/ConjectureDefs.lean
+    file: LusztigBound/Defs/Conjecture.lean
   - name: LusztigBound.nL_isGreatest
-    file: Challenge.lean
+    file: Challenge/Main.lean
   - name: LusztigBound.isGreatest_nL
-    file: LusztigBound/Conjecture.lean
+    file: LusztigBound/Bounds/Conjecture.lean
   concepts:
   - sharp-bound-theorem
   - lusztig-conjecture-13-4
@@ -1568,11 +1568,11 @@ items:
   - LusztigBound.section_5_1
   lean:
   - name: LusztigBound.section_5_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.encard_le_nL_of_finite
-    file: LusztigBound/Conjecture.lean
+    file: LusztigBound/Bounds/Conjecture.lean
   - name: LusztigBound.isInversion_of_forall_length_le
-    file: LusztigBound/Conjecture.lean
+    file: LusztigBound/Bounds/Conjecture.lean
   concepts:
   - chen-hu-special-cases
   - finite-type-known
@@ -1595,17 +1595,17 @@ items:
   - LusztigBound.example_5_3
   lean:
   - name: LusztigBound.example_5_3
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.exists_isIntersecting_encard_seven
-    file: LusztigBound/Example53.lean
+    file: LusztigBound/Bounds/Example53.lean
   - name: LusztigBound.M53
-    file: LusztigBound/Example53Defs.lean
+    file: LusztigBound/Defs/Example53.lean
   - name: LusztigBound.roots53
-    file: LusztigBound/Example53.lean
+    file: LusztigBound/Bounds/Example53.lean
   - name: LusztigBound.abs_bil_roots53_lt_one
-    file: LusztigBound/Example53.lean
+    file: LusztigBound/Bounds/Example53.lean
   - name: LusztigBound.isPosRoot_roots53
-    file: LusztigBound/Example53.lean
+    file: LusztigBound/Bounds/Example53.lean
   concepts:
   - example-5-3
   - example-5-3-certificate
@@ -1629,13 +1629,13 @@ items:
   status: proved
   lean:
   - name: LusztigBound.length_mul_refl_lt_iff
-    file: LusztigBound/Bruhat.lean
+    file: LusztigBound/Geometry/Bruhat.lean
   - name: LusztigBound.nonneg_rho_of_length_lt_mul
-    file: LusztigBound/Bruhat.lean
+    file: LusztigBound/Geometry/Bruhat.lean
   - name: LusztigBound.exists_isPosRoot_of_isReflection
-    file: LusztigBound/Bruhat.lean
+    file: LusztigBound/Geometry/Bruhat.lean
   - name: LusztigBound.rho_mul_refl_mul_rho_inv
-    file: LusztigBound/Bruhat.lean
+    file: LusztigBound/Geometry/Bruhat.lean
   concepts:
   - descent-root-criterion
   - reflections
@@ -1658,9 +1658,9 @@ items:
   - LusztigBound.lemma_A_1
   lean:
   - name: LusztigBound.lemma_A_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.length_mul_refl_mul_lt_iff
-    file: LusztigBound/Bruhat.lean
+    file: LusztigBound/Geometry/Bruhat.lean
   concepts:
   - appendix-a-bruhat-paths
   - bruhat-order
@@ -1680,13 +1680,13 @@ items:
   - LusztigBound.equation_A_1
   lean:
   - name: LusztigBound.equation_A_1
-    file: ChallengeGeometry.lean
+    file: Challenge/Geometry.lean
   - name: LusztigBound.isDeletionSequence_iff_bruhat_path
-    file: LusztigBound/Bruhat.lean
+    file: LusztigBound/Geometry/Bruhat.lean
   - name: LusztigBound.deleted_split
-    file: LusztigBound/Bruhat.lean
+    file: LusztigBound/Geometry/Bruhat.lean
   - name: LusztigBound.mul_inv_reflProd_mul_wordProd
-    file: LusztigBound/Bruhat.lean
+    file: LusztigBound/Geometry/Bruhat.lean
   concepts:
   - appendix-a-bruhat-paths
   - bruhat-graph
@@ -1715,19 +1715,19 @@ items:
   - LusztigBound.nPrime_spec
   lean:
   - name: LusztigBound.theorem_1_3_explicit
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.nPrime_spec
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.nPrime
-    file: LusztigBound/BoundDefs.lean
+    file: LusztigBound/Defs/Bound.lean
   - name: LusztigBound.intersectingCards
-    file: LusztigBound/BoundDefs.lean
+    file: LusztigBound/Defs/Bound.lean
   - name: LusztigBound.isGreatest_nPrime
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.encard_le_nPrime
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.HeckeBasis.isBound_nPrime_mul
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   concepts:
   - chen-hu-main-theorem
   - bound-hierarchy
@@ -1752,17 +1752,17 @@ items:
   - LusztigBound.degree_le_weight
   lean:
   - name: LusztigBound.degree_le_weight
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.HeckeBasis.le_weight_of_coeff_ne_zero
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.HeckeBasis.repr_basis_mul_basis_wordProd
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.WeightFunction.coeff_xiProd
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.WeightFunction.posWeight
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.WeightFunction.posWeight_range
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   concepts:
   - naive-degree-bound
   - deletion-expansion
@@ -1780,23 +1780,23 @@ items:
   status: proved
   lean:
   - name: LusztigBound.mem_of_mem_reduced_word
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   - name: LusztigBound.not_isRightDescent_of_mem_parabolic
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   - name: LusztigBound.rho_apply_of_mem_parabolic
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   - name: LusztigBound.IsLongest.isRightDescent
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   - name: LusztigBound.mem_parabolicRoots_of_isInversion
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   - name: LusztigBound.parabolicRoots_subset
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   - name: LusztigBound.length_le_of_parabolicRoots_subset
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   - name: LusztigBound.length_le_of_mem_parabolic_pair
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   - name: LusztigBound.exists_isLongest_of_finite
-    file: LusztigBound/Parabolic.lean
+    file: LusztigBound/Bounds/Parabolic.lean
   concepts:
   - parabolic-subgroup
   - spherical-subset
@@ -1826,19 +1826,19 @@ items:
   - LusztigBound.section_5_nL_le_nPrime
   lean:
   - name: LusztigBound.bound_ge_nL
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.longest_coefficient
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.section_5_nL_le_nPrime
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.HeckeBasis.coeff_structConst_longest
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.HeckeBasis.nL_le_of_isBound
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.nL_ofLength_le_nPrime
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.nL_le_nPrime_mul
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   concepts:
   - nlw-lower-bound
   - longest-element-square
@@ -1867,17 +1867,17 @@ items:
   - LusztigBound.section_5_1_eq
   lean:
   - name: LusztigBound.conjecture_1_1_finite
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.section_5_1_eq
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.HeckeBasis.isBound_nL_of_finite
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.length_mul_inv_add_of_forall_length_le
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.WeightFunction.le_of_forall_length_le
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   - name: LusztigBound.nPrime_eq_nL_of_finite
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   concepts:
   - finite-type-known
   - lusztig-conjecture-13-4
@@ -1904,9 +1904,9 @@ items:
   - LusztigBound.appendix_A_weight
   lean:
   - name: LusztigBound.appendix_A_weight
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.WeightFunction.simple_eq_of_conj
-    file: LusztigBound/Bounds.lean
+    file: LusztigBound/Bounds/Bounds.lean
   concepts:
   - appendix-a-bruhat-paths
   - weight-function
@@ -2126,13 +2126,13 @@ items:
   - name: LusztigBound.length_mul_add_two_mul
     file: LusztigBound/Sharp/Cone.lean
   - name: LusztigBound.cone
-    file: LusztigBound/ConeDefs.lean
+    file: LusztigBound/Defs/Cone.lean
   - name: LusztigBound.mem_cone_iff
     file: LusztigBound/Sharp/Cone.lean
   - name: LusztigBound.isInversion_simple_mul_iff
     file: LusztigBound/Sharp/Cone.lean
   - name: LusztigBound.boundary
-    file: LusztigBound/ConeDefs.lean
+    file: LusztigBound/Defs/Cone.lean
   - name: LusztigBound.exists_witness_of_mem_boundary
     file: LusztigBound/Sharp/Cone.lean
   - name: LusztigBound.length_mul_refl_of_mem_boundary
@@ -2295,7 +2295,7 @@ items:
   - name: LusztigBound.simple_of_rho_mem_boundary_aux
     file: LusztigBound/Sharp/Simple.lean
   - name: LusztigBound.tang_boundary_simple
-    file: ChallengeBoundary.lean
+    file: Challenge/Boundary.lean
   - name: LusztigBound.HeckeBasis.simple_of_mem_boundary_of_minimal
     file: LusztigBound/Sharp/Boundary.lean
   - name: LusztigBound.boundary_eq_of_simple
@@ -2335,7 +2335,7 @@ items:
   - LusztigBound.tang_proposition_5_5
   lean:
   - name: LusztigBound.tang_proposition_5_5
-    file: ChallengeBoundary.lean
+    file: Challenge/Boundary.lean
   - name: LusztigBound.HeckeBasis.exists_parabolic_factorization_of_minimal
     file: LusztigBound/Sharp/Boundary.lean
   - name: LusztigBound.HeckeBasis.minimalStructure
@@ -2368,13 +2368,13 @@ items:
   - LusztigBound.canonical_simple_system_parabolic
   lean:
   - name: LusztigBound.tang_proposition_4_6
-    file: ChallengeBoundary.lean
+    file: Challenge/Boundary.lean
   - name: LusztigBound.canonical_simple_system_parabolic
-    file: ChallengeBoundary.lean
+    file: Challenge/Boundary.lean
   - name: LusztigBound.canonicalSimpleSystem
-    file: LusztigBound/ConeDefs.lean
+    file: LusztigBound/Defs/Cone.lean
   - name: LusztigBound.reflectionRoots
-    file: LusztigBound/ConeDefs.lean
+    file: LusztigBound/Defs/Cone.lean
   - name: LusztigBound.canonicalSimpleSystem_boundary
     file: LusztigBound/Sharp/Boundary.lean
   - name: LusztigBound.canonicalSimpleSystem_parabolic
@@ -2405,7 +2405,7 @@ items:
   - LusztigBound.tang_proposition_5_1
   lean:
   - name: LusztigBound.tang_proposition_5_1
-    file: ChallengeBoundary.lean
+    file: Challenge/Boundary.lean
   - name: LusztigBound.HeckeBasis.exists_boundary_eq_of_minimal
     file: LusztigBound/Sharp/Boundary.lean
   concepts:
@@ -2427,7 +2427,7 @@ items:
   - LusztigBound.tang_theorem_5_4
   lean:
   - name: LusztigBound.tang_theorem_5_4
-    file: ChallengeBoundary.lean
+    file: Challenge/Boundary.lean
   - name: LusztigBound.exists_longest_of_boundary_eq
     file: LusztigBound/Sharp/Boundary.lean
   - name: LusztigBound.simple_of_boundary_eq
@@ -2470,13 +2470,13 @@ items:
   - LusztigBound.sharp_bound_isLeast
   lean:
   - name: LusztigBound.conjecture_1_1
-    file: ChallengeSharp.lean
+    file: Challenge/Sharp.lean
   - name: LusztigBound.sharp_bound
-    file: ChallengeSharp.lean
+    file: Challenge/Sharp.lean
   - name: LusztigBound.sharp_bound_attained
-    file: ChallengeSharp.lean
+    file: Challenge/Sharp.lean
   - name: LusztigBound.sharp_bound_isLeast
-    file: ChallengeSharp.lean
+    file: Challenge/Sharp.lean
   - name: LusztigBound.HeckeBasis.isLeast_nL
     file: LusztigBound/Sharp/Main.lean
   - name: LusztigBound.HeckeBasis.isBound_nL
@@ -2499,7 +2499,7 @@ items:
   - lower-bound
   summary: 对任意有限秩的正权 Coxeter 群 \((W,S,L)\)：若 \(v^n\) 出现在某个结构常数 \(f_{x,y,z}\) 里，则 \(n\le N_L(W)\)；\(v^{N_L(W)}\) 以系数 1 出现在某个 \(f_{x,x,x}\) 里；所以 \(N_L(W)\) 是最小的界，\(\max\deg f_{x,y,z}=N_L(W)\)。这是 Conjecture 1.1（Lusztig 的 Conjecture 13.4）。
   notes: |
-    四条认证的命题：`conjecture_1_1`（命题 `Conjecture_1_1` 成立）、`sharp_bound`（同一件事，展开写）、`sharp_bound_attained`、`sharp_bound_isLeast`。它们只依赖 `Defs.lean` 和 `ConjectureDefs.lean` 里的定义。
+    四条认证的命题：`conjecture_1_1`（命题 `Conjecture_1_1` 成立）、`sharp_bound`（同一件事，展开写）、`sharp_bound_attained`、`sharp_bound_isLeast`。它们只依赖 `Defs/Hecke.lean` 和 `Defs/Conjecture.lean` 里的定义。
 
     证明的骨架（Tang）：设 \(D\) 是最小的界（存在性是 Chen–Hu 的 [Theorem 1.3](#/item/thm-1-3)）。某个 \(f_{a,y,y}\) 的次数是 \(D\)，取最短的这样的 \(y\)（[约化](#/item/sharp-reduction)）。[Proposition 5.5](#/item/sharp-prop-5-5) 给出 \(y=uw_J\)，[抛物压缩](#/item/sharp-compression)给出 \(D\le L(w_J)\le N_L(W)\)。反向不等式是[下界](#/item/lower-bound)。
 
@@ -2515,13 +2515,13 @@ items:
   - LusztigBound.bar_involution_involutive
   lean:
   - name: LusztigBound.bar_involution
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.bar_involution_involutive
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.HeckeBasis.IsBar
-    file: LusztigBound/KLDefs.lean
+    file: LusztigBound/Defs/KL.lean
   - name: LusztigBound.barRing
-    file: LusztigBound/KLDefs.lean
+    file: LusztigBound/Defs/KL.lean
   - name: LusztigBound.HeckeBasis.bar
     file: LusztigBound/KL/Bar.lean
   - name: LusztigBound.HeckeBasis.isBar_bar
@@ -2562,17 +2562,17 @@ items:
   - LusztigBound.kl_basis_is_basis
   lean:
   - name: LusztigBound.kl_basis
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.kl_basis_triangular
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.kl_basis_is_basis
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.HeckeBasis.IsKL
-    file: LusztigBound/KLDefs.lean
+    file: LusztigBound/Defs/KL.lean
   - name: LusztigBound.IsNegative
-    file: LusztigBound/KLDefs.lean
+    file: LusztigBound/Defs/KL.lean
   - name: LusztigBound.HeckeBasis.stdCoeff
-    file: LusztigBound/KLDefs.lean
+    file: LusztigBound/Defs/KL.lean
   - name: LusztigBound.HeckeBasis.kl
     file: LusztigBound/KL/Basis.lean
   - name: LusztigBound.HeckeBasis.isKL_kl
@@ -2621,9 +2621,9 @@ items:
   - LusztigBound.bound_iff_kl_bound
   lean:
   - name: LusztigBound.lemma_13_5
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.bound_iff_kl_bound
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.HeckeBasis.degLE_klStructConst
     file: LusztigBound/KL/AFunction.lean
   - name: LusztigBound.HeckeBasis.isBound_of_degLE_klStructConst
@@ -2659,9 +2659,9 @@ items:
   - LusztigBound.a_function
   lean:
   - name: LusztigBound.a_function
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.a_function_bound
-    file: ChallengeKL.lean
+    file: Challenge/KL.lean
   - name: LusztigBound.HeckeBasis.aFun
     file: LusztigBound/KL/AFunction.lean
   - name: LusztigBound.HeckeBasis.aFun_le_nL
@@ -2716,21 +2716,21 @@ items:
   - LusztigBound.example_5_3_strict
   lean:
   - name: LusztigBound.example_5_3_nL
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.example_5_3_strict
-    file: ChallengeBounds.lean
+    file: Challenge/Bounds.lean
   - name: LusztigBound.nL_M53
-    file: LusztigBound/Example53Longest.lean
+    file: LusztigBound/Bounds/Example53Longest.lean
   - name: LusztigBound.nL_lt_nPrime_M53
-    file: LusztigBound/Example53Longest.lean
+    file: LusztigBound/Bounds/Example53Longest.lean
   - name: LusztigBound.length_le_six_of_finite
-    file: LusztigBound/Example53Longest.lean
+    file: LusztigBound/Bounds/Example53Longest.lean
   - name: LusztigBound.not_isLongest_of_mem
-    file: LusztigBound/Example53Longest.lean
+    file: LusztigBound/Bounds/Example53Longest.lean
   - name: LusztigBound.length_le_six_of_mem_parabolic_A3
-    file: LusztigBound/Example53Longest.lean
+    file: LusztigBound/Bounds/Example53Longest.lean
   - name: LusztigBound.IsA3Root
-    file: LusztigBound/Example53Longest.lean
+    file: LusztigBound/Bounds/Example53Longest.lean
   concepts:
   - example-5-3
   - nlw-candidate
@@ -2762,15 +2762,15 @@ items:
   - LusztigBound.klData_a_le_nL
   lean:
   - name: LusztigBound.KLData
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.klData_exists_iff
-    file: ChallengeCells.lean
+    file: Challenge/Cells.lean
   - name: LusztigBound.klData_exists
-    file: ChallengeCells.lean
+    file: Challenge/Cells.lean
   - name: LusztigBound.klData_unique
-    file: ChallengeCells.lean
+    file: Challenge/Cells.lean
   - name: LusztigBound.klData_a_le_nL
-    file: ChallengeCells.lean
+    file: Challenge/Cells.lean
   - name: LusztigBound.HeckeBasis.klData
     file: LusztigBound/KL/Cells.lean
   - name: LusztigBound.KLData.eq
@@ -2795,7 +2795,7 @@ items:
   - thm-1-3
   summary: 把 bar 对合、Kazhdan–Lusztig 基 \(c_w\)、结构常数 \(h_{x,y,z}\) 和 a-函数合成一个结构 `KLData`。这样的数据存在当且仅当 \((W,S,L)\) 有界（有限秩时总存在），并且唯一。P1–P15 都写成“对 `KLData hb` 的每个元素 `D`”的命题。
   notes: |
-    P1–P15 同时谈到 \(c_w\)、\(h_{x,y,z}\) 和 \(a\)。陈述文件 `CellDefs.lean` 是可信文件，不能依赖证明，所以不能直接引用证明里构造出来的 `kl`、`aFun`。做法是把这些对象连同刻画它们的条件写成一个结构：
+    P1–P15 同时谈到 \(c_w\)、\(h_{x,y,z}\) 和 \(a\)。陈述文件 `Defs/Cells.lean` 是可信文件，不能依赖证明，所以不能直接引用证明里构造出来的 `kl`、`aFun`。做法是把这些对象连同刻画它们的条件写成一个结构：
 
     - `bar`、`isBar`：bar 对合（半线性，\(\overline{T_s}=T_s^{-1}\)）；
     - `c`、`isKL`：\(\bar c_w=c_w\)，\(c_w\equiv T_w\pmod{H_{<0}}\)；
@@ -2816,21 +2816,21 @@ items:
   status: proved
   lean:
   - name: LusztigBound.KLData.leL
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.arrowL
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.arrowR
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.leR
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.leLR
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.eqvL
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.eqvR
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.eqvLR
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - cells
   - kl-structure-constants
@@ -2860,19 +2860,19 @@ items:
   - LusztigBound.klData_leading_one
   lean:
   - name: LusztigBound.KLData.gamma
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.p
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.IsLeading
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.distinguished
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.HasLeadingTerms
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.klData_leading_unique
-    file: ChallengeCells.lean
+    file: Challenge/Cells.lean
   - name: LusztigBound.klData_leading_one
-    file: ChallengeCells.lean
+    file: Challenge/Cells.lean
   - name: LusztigBound.KLData.IsLeading.unique
     file: LusztigBound/KL/Cells.lean
   - name: LusztigBound.KLData.isLeading_one
@@ -2902,9 +2902,9 @@ items:
   status: stated
   lean:
   - name: LusztigBound.Conjectures_14_2
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P1_P15
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - lusztig-p1-p15
   - asymptotic-ring-j
@@ -2948,7 +2948,7 @@ items:
   status: stated
   lean:
   - name: LusztigBound.KLData.P1
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - lusztig-p1-p15
   - a-function
@@ -2971,15 +2971,15 @@ items:
   status: stated
   lean:
   - name: LusztigBound.KLData.P3
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P2
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P5
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P6
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P13
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - lusztig-p1-p15
   - cells
@@ -3010,15 +3010,15 @@ items:
   status: stated
   lean:
   - name: LusztigBound.KLData.P4
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P9
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P10
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P11
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P14
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - lusztig-p1-p15
   - cells
@@ -3048,9 +3048,9 @@ items:
   status: stated
   lean:
   - name: LusztigBound.KLData.P7
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   - name: LusztigBound.KLData.P8
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - lusztig-p1-p15
   - asymptotic-ring-j
@@ -3074,7 +3074,7 @@ items:
   status: stated
   lean:
   - name: LusztigBound.KLData.P12
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - lusztig-p1-p15
   - a-function
@@ -3099,7 +3099,7 @@ items:
   status: stated
   lean:
   - name: LusztigBound.KLData.P15
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - lusztig-p1-p15
   - asymptotic-ring-j
@@ -3125,7 +3125,7 @@ items:
   status: stated
   lean:
   - name: LusztigBound.KLData.Ptilde
-    file: LusztigBound/CellDefs.lean
+    file: LusztigBound/Defs/Cells.lean
   concepts:
   - lusztig-p1-p15
   - a-function
@@ -3173,7 +3173,7 @@ items:
   - LusztigBound.p11_of_p4_p9_p10
   lean:
   - name: LusztigBound.p11_of_p4_p9_p10
-    file: ChallengeCells.lean
+    file: Challenge/Cells.lean
   - name: LusztigBound.KLData.P11_of_P4_P9_P10
     file: LusztigBound/KL/Cells.lean
   - name: LusztigBound.KLData.leLR_of_leL

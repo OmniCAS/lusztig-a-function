@@ -6,7 +6,7 @@ positivity (§2 of Q. Tang, *Lusztig's sharp bound for Hecke algebras*, hexagon:
 For `X ∈ H` we write `[T_z] X` for `hb.basis.repr X z`, and `τ(X) = [T_e] X`.
 -/
 import LusztigBound.Sharp.Positive
-import LusztigBound.Bounds
+import LusztigBound.Bounds.Bounds
 
 namespace LusztigBound
 

@@ -1,5 +1,5 @@
 /-
-The Kazhdan–Lusztig datum of `LusztigBound/CellDefs.lean` exists and is unique, and first
+The Kazhdan–Lusztig datum of `LusztigBound/Defs/Cells.lean` exists and is unique, and first
 consequences of the definitions of that file. The conjectures P1–P15 themselves are not proved
 here.
 
@@ -13,7 +13,7 @@ here.
   `Δ(1) = 0`, `n_1 = 1`.
 * `KLData.P11_of_P4_P9_P10`: P4, P9 and P10 imply P11 (Lusztig 14.11).
 -/
-import LusztigBound.CellDefs
+import LusztigBound.Defs.Cells
 import LusztigBound.KL.AFunction
 
 namespace LusztigBound

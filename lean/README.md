@@ -20,7 +20,7 @@ Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
 ## Main statement
 
-`Challenge.lean` states Theorem 1.3 of the paper:
+`Challenge/Main.lean` states Theorem 1.3 of the paper:
 
 ```lean
 theorem LusztigBound.theorem_1_3 {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}
@@ -34,7 +34,7 @@ i.e. for a positively weighted Coxeter group `(W, S, L)` of finite rank there is
 (`T_x T_y = ∑ f_{x,y,z} T_z`). Here `HeckeBasis cs L H` says that the `ℤ[v, v⁻¹]`-algebra `H`
 has a basis `T_w` (`w ∈ W`) with `T_w T_{w'} = T_{ww'}` when `ℓ(ww') = ℓ(w) + ℓ(w')` and
 `T_s² = (v^{L(s)} - v^{-L(s)}) T_s + T_e`. The theorem is stated for every such `H`; a second
-statement of `Challenge.lean` says that one exists:
+statement of `Challenge/Main.lean` says that one exists:
 
 ```lean
 theorem LusztigBound.exists_hecke_algebra {B : Type u} {W : Type v} [Group W]
@@ -43,18 +43,18 @@ theorem LusztigBound.exists_hecke_algebra {B : Type u} {W : Type v} [Group W]
       Nonempty (LusztigBound.HeckeBasis cs L H)
 ```
 
-`Challenge.lean` also states the expansion (1.2) and that the number `N_L(W)` of Conjecture 1.1
+`Challenge/Main.lean` also states the expansion (1.2) and that the number `N_L(W)` of Conjecture 1.1
 is a well-defined maximum. The definitions these statements depend on are in
-`LusztigBound/Defs.lean`, `LusztigBound/DeletionDefs.lean` and
-`LusztigBound/ConjectureDefs.lean`.
+`LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Deletion.lean` and
+`LusztigBound/Defs/Conjecture.lean`.
 
-`ChallengeGeometry.lean` states the rest of the paper in its own wording: the lemmas of §2
+`Challenge/Geometry.lean` states the rest of the paper in its own wording: the lemmas of §2
 (Lemma 2.2 to Corollary 2.16), Theorems 1.4 and 1.5, Theorem 3.1, Theorem 4.1, §5.1,
-Example 5.3, Appendix A and Appendix B. `ChallengeBounds.lean` states the facts about the value
+Example 5.3, Appendix A and Appendix B. `Challenge/Bounds.lean` states the facts about the value
 of the bound: the constant `N'(W) L_m` of §1.2, the lower bound `N_L(W)`, the finite case, and
 `N(W) = 6` in Example 5.3.
 
-`ChallengeSharp.lean` states Conjecture 1.1 (Lusztig's Conjecture 13.4) and its sharp form:
+`Challenge/Sharp.lean` states Conjecture 1.1 (Lusztig's Conjecture 13.4) and its sharp form:
 
 ```lean
 theorem LusztigBound.conjecture_1_1 {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}
@@ -73,17 +73,17 @@ the `f_{x,y,z}`, and it is the least one. The proof is in `LusztigBound/Sharp/`.
 Tang's paper, except that Proposition 5.5 is reached by a direct induction instead of
 Lemma 4.5, Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4; see `STATUS.md`. The
 statements of Propositions 4.6, 5.1, 5.5 and Theorem 5.4 are proved from that induction and
-checked by comparator (`ChallengeBoundary.lean`); the paper's proofs of them are not formalized.
+checked by comparator (`Challenge/Boundary.lean`); the paper's proofs of them are not formalized.
 
-`ChallengeKL.lean` states what the title of the paper is about: the bar involution, the
+`Challenge/KL.lean` states what the title of the paper is about: the bar involution, the
 Kazhdan–Lusztig basis `c_w` (Lusztig's Theorem 5.2), Lusztig's Lemma 13.5 (a bound for the
 `f_{x,y,z}` is a bound for the structure constants `h_{x,y,z}` of the basis `c_w`, and
 conversely), and Lusztig's **a**-function: `a(z) ≤ N_L(W)` for all `z`, with equality for some
 `z`. The proofs are in `LusztigBound/KL/`.
 
-`LusztigBound/CellDefs.lean` states Lusztig's conjectures P1–P15 (Lusztig's book, Conjectures
+`LusztigBound/Defs/Cells.lean` states Lusztig's conjectures P1–P15 (Lusztig's book, Conjectures
 14.2) as Lean propositions, together with the cells, the integers `γ_{x,y,z}`, the function `Δ`
-and the set `𝒟` they refer to. **P1–P15 are stated, not proved.** `ChallengeCells.lean` checks
+and the set `𝒟` they refer to. **P1–P15 are stated, not proved.** `Challenge/Cells.lean` checks
 that the definitions are sound: the Kazhdan–Lusztig datum the statements speak about exists in
 finite rank and is unique.
 
@@ -92,39 +92,29 @@ formalized, and for how the proofs differ from the papers.
 
 ## Layout
 
+What is claimed is in two places: the statements in `Challenge/` and the definitions they refer
+to in `LusztigBound/Defs/`. Everything else is the development that proves them.
+
 | Path | Content |
 | --- | --- |
-| `Challenge.lean`, `ChallengeGeometry.lean`, `ChallengeBounds.lean`, `ChallengeSharp.lean`, `ChallengeKL.lean`, `ChallengeCells.lean`, `ChallengeBoundary.lean` | the statements, with `sorry` (trusted) |
-| `Solution.lean`, `SolutionGeometry.lean`, `SolutionBounds.lean`, `SolutionSharp.lean`, `SolutionKL.lean`, `SolutionCells.lean`, `SolutionBoundary.lean` | the same statements, proved from the development |
-| `LusztigBound/Defs.lean` | weight functions, Hecke algebra, bound (trusted) |
-| `LusztigBound/DeletionDefs.lean` | deletion sequences, condition (1.3), `ξ_I` (trusted) |
-| `LusztigBound/ConjectureDefs.lean` | parabolic subgroups, `N_L(W)`, Conjecture 1.1 (trusted) |
-| `LusztigBound/ConeDefs.lean` | continuation cones, boundaries, the canonical simple system of a reflection subgroup (trusted) |
-| `LusztigBound/KLDefs.lean` | the involution of `ℤ[v, v⁻¹]`, bar involutions, Kazhdan–Lusztig bases (trusted) |
-| `LusztigBound/CellDefs.lean` | the Kazhdan–Lusztig datum, cells, `γ_{x,y,z}`, `Δ`, `𝒟`, and the statements of Lusztig's conjectures P1–P15 (trusted; the conjectures are not proved) |
-| `LusztigBound/TitsConeDefs.lean` | dual space, hyperplanes, chambers, Tits cone, intersecting sets (trusted) |
-| `LusztigBound/ChamberPathDefs.lean` | the notation `x_n`, `σ_n`, `H_n`, `e_n` of §2.3 (trusted) |
-| `LusztigBound/Example53Defs.lean` | the Coxeter matrix of Example 5.3 (trusted) |
-| `LusztigBound/BoundDefs.lean` | the number `N'(W)` (trusted) |
-| `LusztigBound/GeomRep.lean` | geometric representation, Coxeter relations, roots (its definitions are trusted) |
-| `LusztigBound/Path.lean`, `Hecke.lean`, `Deletion.lean`, `Expansion.lean` | §1.2: the expansion (1.2) and the degree bound |
-| `LusztigBound/Roots.lean`, `RootSystem.lean` | positivity of roots, inversion sets |
-| `LusztigBound/Dominance.lean`, `TwoSpherical.lean` | Appendix B |
-| `LusztigBound/Ramsey.lean`, `Gram.lean`, `Theorem15.lean` | §4: Ramsey's theorem, the Gram matrix bound, Lemma 2.6, Theorem 1.5 |
-| `LusztigBound/TitsCone.lean`, `Chambers.lean`, `Separation.lean` | §2.1–2.2: Lemmas 2.2–2.13 |
-| `LusztigBound/Intersecting.lean` | Theorems 1.4 and 1.5 in the wording of the main text |
-| `LusztigBound/ChamberPath.lean` | §2.3: Lemmas 2.14, 2.15, Corollary 2.16 |
-| `LusztigBound/InductionStep.lean`, `Theorem31.lean` | §3: the construction (3.2), Lemmas 3.3–3.14, Proposition 3.11, Theorem 3.1 |
-| `LusztigBound/Conjecture.lean`, `Example53.lean` | §5.1, Example 5.3 |
-| `LusztigBound/Parabolic.lean`, `Bounds.lean`, `Example53Longest.lean` | standard parabolic subgroups; the constant `N'(W) L_m`, the lower bound `N_L(W)`, the finite case; `N(W) = 6` in Example 5.3 |
-| `LusztigBound/Sharp/` | Conjecture 1.1 (Lusztig's sharp bound), after Tang: degree calculus, trace, cones and boundaries, paths, fold roots, the boundary roots are simple, parabolic compression; `Sharp/Main.lean` has the theorem |
-| `LusztigBound/KL/` | the bar involution, the Kazhdan–Lusztig basis (Lusztig's Theorem 5.2), Lemma 13.5, the **a**-function; `KL/Cells.lean`: the datum behind P1–P15 exists and is unique |
-| `LusztigBound/Bruhat.lean` | Appendix A |
-| `LusztigBound/Main.lean` | Theorem 1.3 |
-| `LusztigBound/HeckeExistence.lean` | existence of the Hecke algebra |
-| `comparator.json`, `comparator.geometry.json`, `comparator.bounds.json`, `comparator.sharp.json`, `comparator.kl.json`, `comparator.cells.json`, `comparator.boundary.json`, `scripts/comparator/` | acceptance check with `comparator` |
+| `Challenge/` | the statements checked by comparator, with `sorry` (trusted). `Main.lean`: Theorem 1.3, existence of the Hecke algebra, (1.2), `N_L(W)`. `Geometry.lean`: §2–§5 and the appendices. `Bounds.lean`: the value of the bound. `Sharp.lean`: Conjecture 1.1. `Boundary.lean`: Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4. `KL.lean`: the Kazhdan–Lusztig basis and the **a**-function. `Cells.lean`: the datum behind Lusztig's conjectures P1–P15 |
+| `Solution/` | the same statements, file by file, proved from the development |
+| `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` (`comparator/x.json`) |
+| `LusztigBound/Defs/` | the trusted definitions. `Hecke.lean`: weight functions, Hecke algebra, bound. `Deletion.lean`: deletion sequences, condition (1.3), `ξ_I`. `Conjecture.lean`: parabolic subgroups, `N_L(W)`, Conjecture 1.1. `GeomRep.lean`: geometric representation, Coxeter relations, roots (its definitions are trusted). `TitsCone.lean`: dual space, hyperplanes, chambers, Tits cone, intersecting sets. `ChamberPath.lean`: the notation of §2.3. `Bound.lean`: the number `N'(W)`. `Example53.lean`: the Coxeter matrix of Example 5.3. `Cone.lean`: continuation cones, boundaries, canonical simple systems. `KL.lean`: bar involutions, Kazhdan–Lusztig bases. `Cells.lean`: the Kazhdan–Lusztig datum, cells, `γ_{x,y,z}`, `Δ`, `𝒟`, and the statements of Lusztig's conjectures P1–P15 (not proved) |
+| `LusztigBound/Reduction/` | §1.2: paths, deletion sequences, the expansion (1.2) and the degree bound (`Path.lean`, `Hecke.lean`, `Deletion.lean`, `Expansion.lean`); existence of the Hecke algebra (`HeckeExistence.lean`) |
+| `LusztigBound/Roots/` | §2.1: positivity of roots, inversion sets (`Basic.lean`, `RootSystem.lean`); Appendix B (`Dominance.lean`, `TwoSpherical.lean`) |
+| `LusztigBound/Ramsey/` | §4: Ramsey's theorem, the Gram matrix bound, Lemma 2.6, Theorem 1.5 (`Ramsey.lean`, `Gram.lean`, `Theorem15.lean`) |
+| `LusztigBound/Geometry/` | §2.1–2.2: Lemmas 2.2–2.13 (`TitsCone.lean`, `Chambers.lean`, `Separation.lean`); Theorems 1.4 and 1.5 in the wording of the main text (`Intersecting.lean`); §2.3 (`ChamberPath.lean`); §3: the construction (3.2), Lemmas 3.3–3.14, Proposition 3.11, Theorem 3.1 (`InductionStep.lean`, `Theorem31.lean`); Appendix A (`Bruhat.lean`) |
+| `LusztigBound/Bounds/` | Theorem 1.3 (`Main.lean`); §5.1 and Example 5.3 (`Conjecture.lean`, `Example53.lean`); standard parabolic subgroups, the constant `N'(W) L_m`, the lower bound `N_L(W)`, the finite case, `N(W) = 6` in Example 5.3 (`Parabolic.lean`, `Bounds.lean`, `Example53Longest.lean`) |
+| `LusztigBound/Sharp/` | Conjecture 1.1 (Lusztig's sharp bound), after Tang: degree calculus, trace, cones and boundaries, paths, fold roots, the boundary roots are simple, parabolic compression; `Main.lean` has the theorem; `Boundary.lean` has the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4 |
+| `LusztigBound/KL/` | the bar involution, the Kazhdan–Lusztig basis (Lusztig's Theorem 5.2), Lemma 13.5, the **a**-function; `Cells.lean`: the datum behind P1–P15 exists and is unique |
+| `scripts/comparator/` | acceptance check with `comparator` |
 | `scripts/check_p1_p15_small_groups.py` | a numerical test of the statements P1–P15 on small finite groups (not a proof) |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the formalized items (see below) |
+| `docs/layout-mapping.json` | old path → new path for the files moved on 2026-11-17 |
+
+The files in `Challenge/` and in `LusztigBound/Defs/` import nothing of this repository outside
+`LusztigBound/Defs/`; `scripts/export_formalization.py --check` verifies this.
 
 `docs/formalization.yaml` is a registry: for each formalized item the paper reference, the Lean
 declarations, the status, a short account of the proof, the items it uses, and links to the
@@ -163,7 +153,7 @@ and the proofs replay in the Lean kernel.
 ```bash
 scripts/comparator/setup.sh     # once: builds comparator + lean4export at the toolchain tag into .tools/
 scripts/comparator/run-all.sh   # all seven configurations; each prints "Your solution is okay!" on success
-scripts/comparator/run.sh comparator.geometry.json   # a single configuration
+scripts/comparator/run.sh comparator/geometry.json   # a single configuration
 ```
 
 `comparator` sandboxes the build with `landrun` (Linux Landlock). Where `landrun` is not

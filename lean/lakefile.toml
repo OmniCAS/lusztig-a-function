@@ -1,5 +1,5 @@
 name = "LusztigBound"
-defaultTargets = ["LusztigBound", "Challenge", "Solution", "ChallengeGeometry", "SolutionGeometry", "ChallengeBounds", "SolutionBounds", "ChallengeSharp", "SolutionSharp", "ChallengeKL", "SolutionKL", "ChallengeCells", "SolutionCells", "ChallengeBoundary", "SolutionBoundary"]
+defaultTargets = ["LusztigBound", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,44 +12,11 @@ rev = "v4.35.0"
 [[lean_lib]]
 name = "LusztigBound"
 
+# The statements checked by comparator, with `sorry` (Challenge/) and proved (Solution/).
 [[lean_lib]]
 name = "Challenge"
+globs = ["Challenge.+"]
 
 [[lean_lib]]
 name = "Solution"
-
-[[lean_lib]]
-name = "ChallengeGeometry"
-
-[[lean_lib]]
-name = "SolutionGeometry"
-
-[[lean_lib]]
-name = "ChallengeBounds"
-
-[[lean_lib]]
-name = "SolutionBounds"
-
-[[lean_lib]]
-name = "ChallengeSharp"
-
-[[lean_lib]]
-name = "SolutionSharp"
-
-[[lean_lib]]
-name = "ChallengeKL"
-
-[[lean_lib]]
-name = "SolutionKL"
-
-[[lean_lib]]
-name = "ChallengeCells"
-
-[[lean_lib]]
-name = "SolutionCells"
-
-[[lean_lib]]
-name = "ChallengeBoundary"
-
-[[lean_lib]]
-name = "SolutionBoundary"
+globs = ["Solution.+"]

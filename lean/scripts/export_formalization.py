@@ -147,10 +147,10 @@ def build():
         item["usedBy"] = used_by[item["id"]]
     # Every certified target must be listed in a comparator configuration, and conversely.
     configured = []
-    for config in sorted(ROOT.glob("comparator*.json")):
+    for config in sorted((ROOT / "comparator").glob("*.json")):
         configured += json.loads(config.read_text(encoding="utf-8"))["theorem_names"]
     for target in sorted(set(certified) - set(configured)):
-        errors.append(f"certified target {target} is in no comparator*.json")
+        errors.append(f"certified target {target} is in no comparator/*.json")
     for target in sorted(set(configured) - set(certified)):
         errors.append(f"comparator target {target} is not listed as certified in the registry")
     # The inventory of the paper's numbered items.
@@ -176,6 +176,15 @@ def build():
             errors.append(f"{where}: marked definition but no covering item is proved or stated")
         if entry.get("status") == "not-formalized" and any(i["status"] == "proved" for i in covering):
             errors.append(f"{where}: marked not-formalized but a covering item is proved")
+    # The layout's trust invariant: the statement files (Challenge/) and the trusted definitions
+    # (LusztigBound/Defs/) import nothing of this repository outside LusztigBound/Defs/.
+    for path in sorted((ROOT / "Challenge").glob("*.lean")) + \
+            sorted((ROOT / "LusztigBound" / "Defs").glob("*.lean")):
+        for line in path.read_text(encoding="utf-8").split("\n"):
+            match = re.match(r"^import (\S+)", line)
+            if match and not match.group(1).startswith(("Mathlib.", "LusztigBound.Defs.")):
+                errors.append(f"{path.relative_to(ROOT)}: imports {match.group(1)}, which is "
+                              "outside LusztigBound/Defs/")
     # Text that still contains `sorry` in a listed file would contradict "proved".
     for file, lines in sources.items():
         if file.startswith("Challenge"):
@@ -188,7 +197,7 @@ def build():
         "date": git("log", "-1", "--format=%cs"),
         "certifiedTargets": len(set(certified)),
         "leanLines": sum(len(p.read_text(encoding="utf-8").split("\n"))
-                         for p in sorted((ROOT / "LusztigBound").glob("*.lean"))),
+                         for p in sorted((ROOT / "LusztigBound").rglob("*.lean"))),
     }
     return registry, errors
 

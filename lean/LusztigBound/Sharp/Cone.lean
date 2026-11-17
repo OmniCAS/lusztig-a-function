@@ -5,11 +5,11 @@ algebras*, hexagon:2611.00210; Lemma 3.1 is due to Parkinson and Yau).
 Conventions of the paper: `N(w) = {β ∈ Φ⁺ | w β ∈ Φ⁻}` (here `IsInversion cs w β`) and
 `Inv(c) = N(c⁻¹)`. The continuation cone of `w` is
 `C(w) = {c | ℓ(wc) = ℓ(w) + ℓ(c)}`, and `c ∈ C(w)` iff `N(w) ∩ Inv(c) = ∅` (3.3). The
-definitions `cone` and `boundary` are in `LusztigBound/ConeDefs.lean`.
+definitions `cone` and `boundary` are in `LusztigBound/Defs/Cone.lean`.
 -/
 import LusztigBound.Sharp.Longest
-import LusztigBound.Bruhat
-import LusztigBound.ConeDefs
+import LusztigBound.Geometry.Bruhat
+import LusztigBound.Defs.Cone
 
 namespace LusztigBound
 

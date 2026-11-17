@@ -16,14 +16,14 @@ Your solution is okay!
 
 | Configuration | Targets |
 | --- | --- |
-| `comparator.json` (`Challenge.lean`), 4 targets | `theorem_1_3` (Theorem 1.3), `exists_hecke_algebra` (an algebra with a `HeckeBasis` exists, so Theorem 1.3 is not vacuous), `equation_1_2` (the expansion (1.2)), `nL_isGreatest` (the number `N_L(W)` of Conjecture 1.1 is a well-defined maximum) |
-| `comparator.geometry.json` (`ChallengeGeometry.lean`), 29 targets | `lemma_2_2_1`, `lemma_2_2_2`, `lemma_2_2_3`, `lemma_2_3`, `corollary_2_4`, `lemma_2_5`, `lemma_2_6`, `remark_2_9_1`, `remark_2_9_2`, `lemma_2_10`, `lemma_2_11`, `lemma_2_12`, `lemma_2_13`, `lemma_2_14`, `lemma_2_15`, `corollary_2_16`, `theorem_1_4`, `theorem_1_5`, `theorem_3_1`, `section_5_1`, `example_5_3`, `lemma_A_1`, `equation_A_1`, `theorem_B_1`, `lemma_B_2_1`, `lemma_B_2_2`, `lemma_B_2_3`, `lemma_B_3`, `theorem_4_1` |
+| `comparator/main.json` (`Challenge/Main.lean`), 4 targets | `theorem_1_3` (Theorem 1.3), `exists_hecke_algebra` (an algebra with a `HeckeBasis` exists, so Theorem 1.3 is not vacuous), `equation_1_2` (the expansion (1.2)), `nL_isGreatest` (the number `N_L(W)` of Conjecture 1.1 is a well-defined maximum) |
+| `comparator/geometry.json` (`Challenge/Geometry.lean`), 29 targets | `lemma_2_2_1`, `lemma_2_2_2`, `lemma_2_2_3`, `lemma_2_3`, `corollary_2_4`, `lemma_2_5`, `lemma_2_6`, `remark_2_9_1`, `remark_2_9_2`, `lemma_2_10`, `lemma_2_11`, `lemma_2_12`, `lemma_2_13`, `lemma_2_14`, `lemma_2_15`, `corollary_2_16`, `theorem_1_4`, `theorem_1_5`, `theorem_3_1`, `section_5_1`, `example_5_3`, `lemma_A_1`, `equation_A_1`, `theorem_B_1`, `lemma_B_2_1`, `lemma_B_2_2`, `lemma_B_2_3`, `lemma_B_3`, `theorem_4_1` |
 
-| `comparator.sharp.json` (`ChallengeSharp.lean`), 4 targets | `conjecture_1_1` (Conjecture 1.1 = Lusztig's Conjecture 13.4: `N_L(W)` is a bound), `sharp_bound` (the same, written out: if `v^n` occurs in `f_{x,y,z}` then `n ≤ N_L(W)`), `sharp_bound_attained` (some `f_{x,x,x}` has the term `v^{N_L(W)}` with coefficient `1`), `sharp_bound_isLeast` (`N_L(W)` is the least bound, i.e. `max deg f_{x,y,z} = N_L(W)`) |
-| `comparator.kl.json` (`ChallengeKL.lean`), 9 targets | `bar_involution` (the bar involution exists and is unique), `bar_involution_involutive`, `kl_basis` (Lusztig's Theorem 5.2: the Kazhdan–Lusztig basis exists and is unique), `kl_basis_triangular`, `kl_basis_is_basis`, `lemma_13_5` (a bound for the `f_{x,y,z}` is a bound for the `h_{x,y,z}`), `bound_iff_kl_bound` (and conversely), `a_function_bound` (`deg h_{x,y,z} ≤ N_L(W)`), `a_function` (Lusztig's **a**-function exists, `a(z) ≤ N_L(W)`, and `a(z) = N_L(W)` for some `z`) |
-| `comparator.cells.json` (`ChallengeCells.lean`), 7 targets | `klData_exists_iff` (the Kazhdan–Lusztig datum behind Lusztig's conjectures P1–P15 exists exactly when `(W, S, L)` is bounded), `klData_exists` (it exists in finite rank), `klData_unique` (it is unique), `klData_a_le_nL` (`a(z) ≤ N_L(W)`), `klData_leading_unique` (`Δ(z)` and `n_z` are determined by `z`), `klData_leading_one` (`Δ(1) = 0`, `n_1 = 1`), `p11_of_p4_p9_p10` (Lusztig 14.11: P4, P9 and P10 imply P11). **P1–P15 themselves are not among the targets: they are stated, not proved.** |
-| `comparator.boundary.json` (`ChallengeBoundary.lean`), 6 targets | `tang_boundary_simple` (for the element `y` of Tang's paper, `∂C(y) = Π_K` with `K` the right descent set of `y`), `tang_proposition_4_6` (`∂C(y)` is the canonical simple system of a finite reflection subgroup), `tang_proposition_5_1` (`∂C(y) = d Π_J`), `tang_theorem_5_4` (a cone with `∂C = d Π_J` has `∂C = Π_K`, `C = C(w_K)`, and its representatives are `p w_K`), `tang_proposition_5_5` (`y = u w_J`, `C(y) = C(w_J)`, `ℓ(u w_J u⁻¹) = 2ℓ(u) + ℓ(w_J)`), `canonical_simple_system_parabolic` (the canonical simple system of `W_K` is `Π_K`). These are the statements of the paper; the proofs are not the paper's, see below. |
-| `comparator.bounds.json` (`ChallengeBounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
+| `comparator/sharp.json` (`Challenge/Sharp.lean`), 4 targets | `conjecture_1_1` (Conjecture 1.1 = Lusztig's Conjecture 13.4: `N_L(W)` is a bound), `sharp_bound` (the same, written out: if `v^n` occurs in `f_{x,y,z}` then `n ≤ N_L(W)`), `sharp_bound_attained` (some `f_{x,x,x}` has the term `v^{N_L(W)}` with coefficient `1`), `sharp_bound_isLeast` (`N_L(W)` is the least bound, i.e. `max deg f_{x,y,z} = N_L(W)`) |
+| `comparator/kl.json` (`Challenge/KL.lean`), 9 targets | `bar_involution` (the bar involution exists and is unique), `bar_involution_involutive`, `kl_basis` (Lusztig's Theorem 5.2: the Kazhdan–Lusztig basis exists and is unique), `kl_basis_triangular`, `kl_basis_is_basis`, `lemma_13_5` (a bound for the `f_{x,y,z}` is a bound for the `h_{x,y,z}`), `bound_iff_kl_bound` (and conversely), `a_function_bound` (`deg h_{x,y,z} ≤ N_L(W)`), `a_function` (Lusztig's **a**-function exists, `a(z) ≤ N_L(W)`, and `a(z) = N_L(W)` for some `z`) |
+| `comparator/cells.json` (`Challenge/Cells.lean`), 7 targets | `klData_exists_iff` (the Kazhdan–Lusztig datum behind Lusztig's conjectures P1–P15 exists exactly when `(W, S, L)` is bounded), `klData_exists` (it exists in finite rank), `klData_unique` (it is unique), `klData_a_le_nL` (`a(z) ≤ N_L(W)`), `klData_leading_unique` (`Δ(z)` and `n_z` are determined by `z`), `klData_leading_one` (`Δ(1) = 0`, `n_1 = 1`), `p11_of_p4_p9_p10` (Lusztig 14.11: P4, P9 and P10 imply P11). **P1–P15 themselves are not among the targets: they are stated, not proved.** |
+| `comparator/boundary.json` (`Challenge/Boundary.lean`), 6 targets | `tang_boundary_simple` (for the element `y` of Tang's paper, `∂C(y) = Π_K` with `K` the right descent set of `y`), `tang_proposition_4_6` (`∂C(y)` is the canonical simple system of a finite reflection subgroup), `tang_proposition_5_1` (`∂C(y) = d Π_J`), `tang_theorem_5_4` (a cone with `∂C = d Π_J` has `∂C = Π_K`, `C = C(w_K)`, and its representatives are `p w_K`), `tang_proposition_5_5` (`y = u w_J`, `C(y) = C(w_J)`, `ℓ(u w_J u⁻¹) = 2ℓ(u) + ℓ(w_J)`), `canonical_simple_system_parabolic` (the canonical simple system of `W_K` is `Π_K`). These are the statements of the paper; the proofs are not the paper's, see below. |
+| `comparator/bounds.json` (`Challenge/Bounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
@@ -32,28 +32,29 @@ seven challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
-What one has to read to know what is claimed (the trusted files):
+What one has to read to know what is claimed (the trusted files; all of them are in `Challenge/`
+and `LusztigBound/Defs/`, and they import nothing of this repository outside `LusztigBound/Defs/`):
 
-- for `Challenge.lean`: `LusztigBound/Defs.lean`, `LusztigBound/DeletionDefs.lean`,
-  `LusztigBound/ConjectureDefs.lean`;
-- for `ChallengeGeometry.lean`, in addition: the definitions in `LusztigBound/GeomRep.lean`
+- for `Challenge/Main.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Deletion.lean`,
+  `LusztigBound/Defs/Conjecture.lean`;
+- for `Challenge/Geometry.lean`, in addition: the definitions in `LusztigBound/Defs/GeomRep.lean`
   (`simpleRoot`, `bil`, `refl`, `rho`, `IsRoot`, `Nonneg`, `Nonpos`, `IsPosRoot`, `IsInversion`,
-  `TwoSpherical`, `Dom`), `LusztigBound/TitsConeDefs.lean`, `LusztigBound/ChamberPathDefs.lean`
-  and `LusztigBound/Example53Defs.lean`;
-- for `ChallengeBounds.lean`: `LusztigBound/Defs.lean`, `LusztigBound/ConjectureDefs.lean`,
-  `LusztigBound/BoundDefs.lean` (the number `N'(W)`), `LusztigBound/TitsConeDefs.lean` with the
-  definitions in `LusztigBound/GeomRep.lean`, and `LusztigBound/Example53Defs.lean`;
-- for `ChallengeSharp.lean`: `LusztigBound/Defs.lean` and `LusztigBound/ConjectureDefs.lean`
+  `TwoSpherical`, `Dom`), `LusztigBound/Defs/TitsCone.lean`, `LusztigBound/Defs/ChamberPath.lean`
+  and `LusztigBound/Defs/Example53.lean`;
+- for `Challenge/Bounds.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Conjecture.lean`,
+  `LusztigBound/Defs/Bound.lean` (the number `N'(W)`), `LusztigBound/Defs/TitsCone.lean` with the
+  definitions in `LusztigBound/Defs/GeomRep.lean`, and `LusztigBound/Defs/Example53.lean`;
+- for `Challenge/Sharp.lean`: `LusztigBound/Defs/Hecke.lean` and `LusztigBound/Defs/Conjecture.lean`
   only;
-- for `ChallengeKL.lean`: `LusztigBound/Defs.lean`, `LusztigBound/KLDefs.lean` (the coefficient
+- for `Challenge/KL.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/KL.lean` (the coefficient
   of `T_y` in an element of `H`, the involution of `𝒜`, `𝒜_{<0}`, bar involutions,
-  Kazhdan–Lusztig bases) and `LusztigBound/ConjectureDefs.lean` (for `N_L(W)`);
-- for `ChallengeCells.lean`: `LusztigBound/Defs.lean`, `LusztigBound/KLDefs.lean`,
-  `LusztigBound/CellDefs.lean` (the Kazhdan–Lusztig datum `KLData`, the integers `γ_{x,y,z}`, the
+  Kazhdan–Lusztig bases) and `LusztigBound/Defs/Conjecture.lean` (for `N_L(W)`);
+- for `Challenge/Cells.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/KL.lean`,
+  `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum `KLData`, the integers `γ_{x,y,z}`, the
   leading term of `p_{1,z}`, the set `𝒟`, the preorders `≤_L`, `≤_R`, `≤_LR`, and the statements
-  P1–P15 and `P̃`) and `LusztigBound/ConjectureDefs.lean` (for `N_L(W)`);
-- for `ChallengeBoundary.lean`: `LusztigBound/Defs.lean`, `LusztigBound/ConjectureDefs.lean`, the
-  definitions in `LusztigBound/GeomRep.lean`, and `LusztigBound/ConeDefs.lean` (continuation
+  P1–P15 and `P̃`) and `LusztigBound/Defs/Conjecture.lean` (for `N_L(W)`);
+- for `Challenge/Boundary.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Conjecture.lean`, the
+  definitions in `LusztigBound/Defs/GeomRep.lean`, and `LusztigBound/Defs/Cone.lean` (continuation
   cones, boundaries, the positive roots and the canonical simple system of a reflection
   subgroup).
 
@@ -61,7 +62,7 @@ What one has to read to know what is claimed (the trusted files):
 
 Conjecture 1.1 of the paper (Lusztig's Conjecture 13.4) is **proved**: for every positively
 weighted Coxeter group of finite rank, `N_L(W)` is a bound, and it is the least bound
-(`max deg f_{x,y,z} = N_L(W)`). The four statements of `ChallengeSharp.lean` are accepted by
+(`max deg f_{x,y,z} = N_L(W)`). The four statements of `Challenge/Sharp.lean` are accepted by
 comparator. In the library: `HeckeBasis.isLeast_nL`, `HeckeBasis.isBound_nL`,
 `conjecture_1_1_holds` (`LusztigBound/Sharp/Main.lean`).
 
@@ -76,10 +77,10 @@ exists).
 | §3: the length formula, continuation cones (3.3), boundaries, Lemma 3.1, (3.4) | `Sharp/Cone.lean` |
 | §4: Lemma 4.1, Lemma 4.2; paths with folds and crossings, the degree is the largest fold weight, the states of a maximal path have the cone of the starting point | `Sharp/Maximal.lean`, `Sharp/Paths.lean` |
 | §4: Lemma 4.3, Lemma 4.4 (every boundary root is a fold root) | `Sharp/FoldRoots.lean` |
-| §4–§5: Lemma 4.5, Proposition 4.6, Proposition 5.1, Lemmas 5.2, 5.3, Theorem 5.4 | **the paper's proofs are not formalized**; replaced by `simple_of_mem_boundary` (`Sharp/Simple.lean`), see below. The *statements* of Proposition 4.6, Proposition 5.1 and Theorem 5.4 are proved from it in `Sharp/Boundary.lean` and accepted by comparator (`ChallengeBoundary.lean`). Lemma 4.5, Lemma 5.2, Lemma 5.3: not formalized |
+| §4–§5: Lemma 4.5, Proposition 4.6, Proposition 5.1, Lemmas 5.2, 5.3, Theorem 5.4 | **the paper's proofs are not formalized**; replaced by `simple_of_mem_boundary` (`Sharp/Simple.lean`), see below. The *statements* of Proposition 4.6, Proposition 5.1 and Theorem 5.4 are proved from it in `Sharp/Boundary.lean` and accepted by comparator (`Challenge/Boundary.lean`). Lemma 4.5, Lemma 5.2, Lemma 5.3: not formalized |
 | Proposition 5.5 | `exists_parabolic_factorization` (`Sharp/Simple.lean`), `HeckeBasis.minimalStructure` (`Sharp/Main.lean`); as stated in the paper, with `C(y) = C(w_J)`: `HeckeBasis.exists_parabolic_factorization_of_minimal` (`Sharp/Boundary.lean`), certified |
 | §6: Lemma 6.1, Lemma 6.2, Proposition 6.3, Lemma 6.4, Lemma 6.5, Proposition 6.6, Lemma 6.7, the final inequality | `Sharp/Longest.lean`, `Sharp/Demazure.lean`, `Sharp/Compression.lean` |
-| Lower bound `D ≥ N_L(W)` | `HeckeBasis.nL_le_of_isBound` (`Bounds.lean`) |
+| Lower bound `D ≥ N_L(W)` | `HeckeBasis.nL_le_of_isBound` (`Bounds/Bounds.lean`) |
 
 **The replaced part.** Let `y` be the element of the paper (a shortest `y` such that some
 `f_{a,y,y}` has the maximal degree `D`), `C = C(y)` its continuation cone and `∂C` the boundary.
@@ -104,7 +105,7 @@ opposition):
 With `∂C ⊆ Π`, Proposition 5.5 follows as in the paper: `J` is the right descent set of `y`,
 `u = y w_J`, and `u⁻¹ ∈ C` by (3.4).
 
-**The statements of the replaced part** (`Sharp/Boundary.lean`, `ChallengeBoundary.lean`). From
+**The statements of the replaced part** (`Sharp/Boundary.lean`, `Challenge/Boundary.lean`). From
 `∂C(y) ⊆ Π` one gets `∂C(y) = Π_K`, `K` the right descent set of `y` (if `i` is a right descent
 of `y`, take `c = s_i` in the definition of the boundary). Hence:
 
@@ -112,7 +113,7 @@ of `y`, take `c = s_i` in the definition of the boundary). Hence:
 - Proposition 4.6: the reflection subgroup generated by the `r_γ`, `γ ∈ ∂C(y)`, is `W_K`, which
   is finite, and the canonical simple system of `W_K` is `Π_K`. The canonical simple system of a
   subgroup `R` is defined as in Dyer's work, as the set of the `β ∈ Ψ⁺_R` with
-  `N(r_β) ∩ Ψ⁺_R = {β}` (`canonicalSimpleSystem` in `ConeDefs.lean`); Dyer's theorem that `R`
+  `N(r_β) ∩ Ψ⁺_R = {β}` (`canonicalSimpleSystem` in `Defs/Cone.lean`); Dyer's theorem that `R`
   is a Coxeter group is not needed for the statement and is not formalized;
 - Theorem 5.4 is about an arbitrary cone with `∂C = d Π_J`, so it does not follow from the
   result on `y`. It is proved by the same induction on `ℓ(d)`, which is simpler here because all
@@ -130,7 +131,7 @@ on coefficients, without the matrices `λ_W`, `V`, `V*` indexed by `W`.
 The abstract of the paper says that Lusztig's **a**-function is bounded; the paper quotes this
 from Lusztig's book (it follows from a bound by Lemma 13.5). This is formalized in
 `LusztigBound/KL/`, after G. Lusztig, *Hecke algebras with unequal parameters*, and the nine
-statements of `ChallengeKL.lean` are accepted by comparator.
+statements of `Challenge/KL.lean` are accepted by comparator.
 
 | Lusztig's book | Here |
 | --- | --- |
@@ -155,14 +156,14 @@ the trusted file (`HeckeBasis.stdCoeff`), elaborated once.
 
 ## Lusztig's conjectures P1–P15: statements only
 
-`LusztigBound/CellDefs.lean` states Lusztig's conjectures P1–P15 (G. Lusztig, *Hecke algebras
+`LusztigBound/Defs/Cells.lean` states Lusztig's conjectures P1–P15 (G. Lusztig, *Hecke algebras
 with unequal parameters*, Conjectures 14.2) and the auxiliary statement `P̃` of 14.3 as Lean
 propositions. **They are not proved here.** What is proved, and accepted by comparator
-(`ChallengeCells.lean`, seven statements), is that the definitions are sound.
+(`Challenge/Cells.lean`, seven statements), is that the definitions are sound.
 
 | Lusztig's book | Here |
 | --- | --- |
-| 4.1, 5.2, 13.1, 13.2, 13.6: bar involution, `c_w`, `h_{x,y,z}`, boundedness, the **a**-function | the structure `KLData hb` (`CellDefs.lean`); it exists exactly when `(W, S, L)` is bounded, in particular in finite rank, and it is unique (`KL/Cells.lean`: `HeckeBasis.klData`, `nonempty_klData_iff`, `nonempty_klData`, `KLData.eq`) |
+| 4.1, 5.2, 13.1, 13.2, 13.6: bar involution, `c_w`, `h_{x,y,z}`, boundedness, the **a**-function | the structure `KLData hb` (`Defs/Cells.lean`); it exists exactly when `(W, S, L)` is bounded, in particular in finite rank, and it is unique (`KL/Cells.lean`: `HeckeBasis.klData`, `nonempty_klData_iff`, `nonempty_klData`, `KLData.eq`) |
 | 13.6(c): `γ_{x,y,z}` | `KLData.gamma` |
 | 5.3, 14.1: `p_{y,w}`, `Δ(z)`, `n_z`, the set `𝒟` | `KLData.p`, the relation `KLData.IsLeading z d n` ("`Δ(z) = d` and `n_z = n`"), `KLData.distinguished`; `IsLeading.unique`, `isLeading_one` |
 | 8.1: `←_L`, `←_R`, `≤_L`, `≤_R`, `≤_LR`, `∼_L`, `∼_R`, `∼_LR` | `KLData.arrowL`, `arrowR`, `leL`, `leR`, `leLR`, `eqvL`, `eqvR`, `eqvLR` |
@@ -202,7 +203,7 @@ route.
 A test of the statements. `scripts/check_p1_p15_small_groups.py` computes the Kazhdan–Lusztig
 basis of small finite groups (types `A₁`, `A₁ × A₁`, `A₂`, `A₃`, `B₂`, `B₃`, `I₂(5)`, `G₂`, with
 equal and unequal weights; about two minutes) and evaluates P1–P15 as they are written in
-`CellDefs.lean`: they hold in all cases, and four deliberately wrong variants (P4 with the
+`Defs/Cells.lean`: they hold in all cases, and four deliberately wrong variants (P4 with the
 inequality reversed, `γ_{x,y,z} = γ_{y,x,z}`, P8 without the inverses, P15 without the
 hypothesis `a(w) = a(y)`) fail in every non-commutative case. This is not a proof: no
 mis-statement was found on these groups, and the results agree with what is known there.
@@ -221,7 +222,7 @@ mis-statement was found on these groups, and the results agree with what is know
 | §2.1–2.2: Lemma 2.2, Lemma 2.3, Corollary 2.4, Lemma 2.5, Lemma 2.6, Definitions 2.7, 2.8, Remark 2.9, Lemmas 2.10–2.13 | certified |
 | §2.3: Lemma 2.14, Lemma 2.15, Corollary 2.16 | certified |
 | §3: Theorem 3.1 | certified |
-| §3: Lemmas 3.3–3.10, Proposition 3.11, Lemmas 3.12–3.14 | proved (`InductionStep.lean`); they are the steps of Theorem 3.1 and are not separate comparator targets |
+| §3: Lemmas 3.3–3.10, Proposition 3.11, Lemmas 3.12–3.14 | proved (`Geometry/InductionStep.lean`); they are the steps of Theorem 3.1 and are not separate comparator targets |
 | §4: Theorem 4.1 (Ramsey), the Ramsey–Gram argument | certified / proved |
 | §5.1 (finite type) | certified: `N'(W) ≤ N(W)` and the equality `N'(W) = N(W)` |
 | Example 5.3 | certified: an intersecting set with 7 elements, `N(W) = 6`, `N'(W) > N(W)` |
@@ -232,36 +233,36 @@ mis-statement was found on these groups, and the results agree with what is know
 
 Theorem 1.4 has two independent proofs here: through Appendix B (the one used for the certified
 `theorem_1_4`) and through §2.3–§3 of the main text
-(`exists_isIntersecting_of_isDeletionSequence'` in `Theorem31.lean`).
+(`exists_isIntersecting_of_isDeletionSequence'` in `Geometry/Theorem31.lean`).
 
 ## Where things are
 
 | Paper | Lean |
 | --- | --- |
-| §1.1 weight functions, Hecke algebra, bound | `Defs.lean` |
-| (1.2), (1.3) | `DeletionDefs.lean`, `Deletion.lean`, `Expansion.lean`; the reduction of §1.2: `Path.lean`, `Hecke.lean` |
-| Conjecture 1.1, `N_L(W)`, §5.1 | `ConjectureDefs.lean`, `Conjecture.lean` |
-| §2.1 geometric representation, Coxeter relations | `GeomRep.lean` |
-| §2.1 root system, `Φ = Φ⁺ ⊔ Φ⁻` | `Roots.lean`, `RootSystem.lean` |
-| §2.1–2.2 dual space, hyperplanes, chambers, Tits cone, intersecting sets | `TitsConeDefs.lean` |
-| Lemma 2.2, Remark 2.9, `|N(w)| = ℓ(w)` | `Chambers.lean` |
-| Lemma 2.3, Corollary 2.4, Lemma 2.5 | `TitsCone.lean`, `Chambers.lean` |
-| Lemma 2.6, Theorem 4.1, Theorem 1.5 | `Theorem15.lean`, `Ramsey.lean`, `Gram.lean`, `Intersecting.lean` |
-| Lemmas 2.10–2.13 | `Separation.lean` |
-| §2.3: notation, Lemmas 2.14, 2.15, Corollary 2.16 | `ChamberPathDefs.lean`, `ChamberPath.lean` |
-| §3.1–3.4: construction (3.2), Lemmas 3.3–3.14, Proposition 3.11 | `InductionStep.lean` |
-| Theorem 3.1 | `Theorem31.lean` |
-| Example 5.3 | `Example53Defs.lean`, `Example53.lean`, `Example53Longest.lean` |
-| `N'(W)`, the constant of Theorem 1.3, the lower bound `N_L(W)`, finite `W` | `BoundDefs.lean`, `Bounds.lean` |
-| standard parabolic subgroups | `Parabolic.lean` |
-| Tang's paper (Conjecture 1.1): §2, §3, Lemmas 4.1–4.4, Proposition 5.5, §6; the statements of Propositions 4.6, 5.1 and Theorem 5.4 | `Sharp/`, `ConeDefs.lean` (cones, boundaries, canonical simple systems) |
+| §1.1 weight functions, Hecke algebra, bound | `Defs/Hecke.lean` |
+| (1.2), (1.3) | `Defs/Deletion.lean`, `Reduction/Deletion.lean`, `Reduction/Expansion.lean`; the reduction of §1.2: `Reduction/Path.lean`, `Reduction/Hecke.lean` |
+| Conjecture 1.1, `N_L(W)`, §5.1 | `Defs/Conjecture.lean`, `Bounds/Conjecture.lean` |
+| §2.1 geometric representation, Coxeter relations | `Defs/GeomRep.lean` |
+| §2.1 root system, `Φ = Φ⁺ ⊔ Φ⁻` | `Roots/Basic.lean`, `Roots/RootSystem.lean` |
+| §2.1–2.2 dual space, hyperplanes, chambers, Tits cone, intersecting sets | `Defs/TitsCone.lean` |
+| Lemma 2.2, Remark 2.9, `|N(w)| = ℓ(w)` | `Geometry/Chambers.lean` |
+| Lemma 2.3, Corollary 2.4, Lemma 2.5 | `Geometry/TitsCone.lean`, `Geometry/Chambers.lean` |
+| Lemma 2.6, Theorem 4.1, Theorem 1.5 | `Ramsey/Theorem15.lean`, `Ramsey/Ramsey.lean`, `Ramsey/Gram.lean`, `Geometry/Intersecting.lean` |
+| Lemmas 2.10–2.13 | `Geometry/Separation.lean` |
+| §2.3: notation, Lemmas 2.14, 2.15, Corollary 2.16 | `Defs/ChamberPath.lean`, `Geometry/ChamberPath.lean` |
+| §3.1–3.4: construction (3.2), Lemmas 3.3–3.14, Proposition 3.11 | `Geometry/InductionStep.lean` |
+| Theorem 3.1 | `Geometry/Theorem31.lean` |
+| Example 5.3 | `Defs/Example53.lean`, `Bounds/Example53.lean`, `Bounds/Example53Longest.lean` |
+| `N'(W)`, the constant of Theorem 1.3, the lower bound `N_L(W)`, finite `W` | `Defs/Bound.lean`, `Bounds/Bounds.lean` |
+| standard parabolic subgroups | `Bounds/Parabolic.lean` |
+| Tang's paper (Conjecture 1.1): §2, §3, Lemmas 4.1–4.4, Proposition 5.5, §6; the statements of Propositions 4.6, 5.1 and Theorem 5.4 | `Sharp/`, `Defs/Cone.lean` (cones, boundaries, canonical simple systems) |
 | minimal coset representatives, lengths with `w_I`, opposition | `Sharp/ParabolicLength.lean` |
-| bar involution, Kazhdan–Lusztig basis, Lusztig's Lemma 13.5, **a**-function | `KLDefs.lean`, `KL/` |
-| Lusztig's book §8.1, §13.6, §14.1–14.3: cells, `γ`, `Δ`, `𝒟`, the statements P1–P15 and `P̃` | `CellDefs.lean` (statements), `KL/Cells.lean` (the datum exists and is unique) |
-| Appendix A | `Bruhat.lean` |
-| Appendix B: Lemmas B.2, B.3, Theorem B.1 | `Dominance.lean`, `TwoSpherical.lean` |
-| Theorem 1.4 (via Appendix B), Theorem 1.3 | `Intersecting.lean`, `Main.lean` |
-| existence of the Hecke algebra (Lusztig's book, Prop. 3.3; Humphreys §7.1–7.3) | `HeckeExistence.lean` |
+| bar involution, Kazhdan–Lusztig basis, Lusztig's Lemma 13.5, **a**-function | `Defs/KL.lean`, `KL/` |
+| Lusztig's book §8.1, §13.6, §14.1–14.3: cells, `γ`, `Δ`, `𝒟`, the statements P1–P15 and `P̃` | `Defs/Cells.lean` (statements), `KL/Cells.lean` (the datum exists and is unique) |
+| Appendix A | `Geometry/Bruhat.lean` |
+| Appendix B: Lemmas B.2, B.3, Theorem B.1 | `Roots/Dominance.lean`, `Roots/TwoSpherical.lean` |
+| Theorem 1.4 (via Appendix B), Theorem 1.3 | `Geometry/Intersecting.lean`, `Bounds/Main.lean` |
+| existence of the Hecke algebra (Lusztig's book, Prop. 3.3; Humphreys §7.1–7.3) | `Reduction/HeckeExistence.lean` |
 
 ## Differences from the paper
 
@@ -295,6 +296,6 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
 
 - §5.2 and §5.3 (affine type; hyperbolic type of rank 3). The paper itself omits details there;
   the arguments need affine Weyl groups and plane hyperbolic geometry.
-- Lusztig's conjectures P1–P15 (Lusztig's book, §14): stated in `LusztigBound/CellDefs.lean`,
+- Lusztig's conjectures P1–P15 (Lusztig's book, §14): stated in `LusztigBound/Defs/Cells.lean`,
   not proved; see the section on P1–P15 above. Also not proved: Lusztig's deductions 14.4–14.10
   and 14.12–14.14, and the fact `p_{1,z} ≠ 0` (Lusztig 5.4).

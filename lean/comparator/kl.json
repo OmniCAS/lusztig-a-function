@@ -1,0 +1,21 @@
+{
+    "challenge_module": "Challenge.KL",
+    "solution_module": "Solution.KL",
+    "theorem_names": [
+        "LusztigBound.bar_involution",
+        "LusztigBound.bar_involution_involutive",
+        "LusztigBound.kl_basis",
+        "LusztigBound.kl_basis_triangular",
+        "LusztigBound.kl_basis_is_basis",
+        "LusztigBound.lemma_13_5",
+        "LusztigBound.bound_iff_kl_bound",
+        "LusztigBound.a_function_bound",
+        "LusztigBound.a_function"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

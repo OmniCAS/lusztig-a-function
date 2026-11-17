@@ -10,7 +10,7 @@ The bar involution of the Hecke algebra (G. Lusztig, *Hecke algebras with unequa
 The map is defined on the standard basis by `∑ a_w T_w ↦ ∑ ā_w T_{w⁻¹}⁻¹`; it is multiplicative
 because `θ(T_s T_w) = θ(T_s) θ(T_w)` for all `s`, `w`.
 -/
-import LusztigBound.KLDefs
+import LusztigBound.Defs.KL
 import LusztigBound.Sharp.Trace
 
 namespace LusztigBound

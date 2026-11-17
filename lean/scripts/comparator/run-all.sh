@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Run `comparator` on every challenge/solution pair of this repository:
-#   comparator.json           Theorem 1.3, existence of the Hecke algebra, (1.2), N_L(W)
-#   comparator.geometry.json  the statements of §2, §3, §4, §5, Appendix A and Appendix B
-#   comparator.bounds.json    the value of the bound: N'(W) L_m, N_L(W), the finite case, Example 5.3
-#   comparator.sharp.json     Lusztig's sharp bound: Conjecture 1.1, and N_L(W) is the least bound
-#   comparator.kl.json        the Kazhdan-Lusztig basis, Lusztig's Lemma 13.5, the a-function and a <= N_L(W)
-#   comparator.cells.json     the data behind Lusztig's conjectures P1-P15 exists and is unique (P1-P15 are not proved)
-#   comparator.boundary.json  the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4 (proved by another argument)
+#   comparator/main.json           Theorem 1.3, existence of the Hecke algebra, (1.2), N_L(W)
+#   comparator/geometry.json  the statements of §2, §3, §4, §5, Appendix A and Appendix B
+#   comparator/bounds.json    the value of the bound: N'(W) L_m, N_L(W), the finite case, Example 5.3
+#   comparator/sharp.json     Lusztig's sharp bound: Conjecture 1.1, and N_L(W) is the least bound
+#   comparator/kl.json        the Kazhdan-Lusztig basis, Lusztig's Lemma 13.5, the a-function and a <= N_L(W)
+#   comparator/cells.json     the data behind Lusztig's conjectures P1-P15 exists and is unique (P1-P15 are not proved)
+#   comparator/boundary.json  the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4 (proved by another argument)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator.json comparator.geometry.json comparator.bounds.json comparator.sharp.json comparator.kl.json comparator.cells.json comparator.boundary.json; do
+for config in comparator/main.json comparator/geometry.json comparator/bounds.json comparator/sharp.json comparator/kl.json comparator/cells.json comparator/boundary.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done

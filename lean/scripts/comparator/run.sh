@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Run `comparator` on this project: check that `Solution.lean` proves exactly the statement
-# given in `Challenge.lean`, using only the permitted axioms, and that the Lean kernel accepts
+# Run `comparator` on this project: check that `Solution/Main.lean` proves exactly the statement
+# given in `Challenge/Main.lean`, using only the permitted axioms, and that the Lean kernel accepts
 # the proof.
 #
-# Usage: scripts/comparator/run.sh [config.json]      (default: comparator.json)
+# Usage: scripts/comparator/run.sh [config.json]      (default: comparator/main.json)
 #
 # Exit status 0 and the final line "Your solution is okay!" mean the main theorem passes.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 TOOLS="${COMPARATOR_TOOLS_DIR:-$ROOT/.tools}"
-CONFIG="${1:-comparator.json}"
+CONFIG="${1:-comparator/main.json}"
 
 COMPARATOR_BIN="$TOOLS/comparator/.lake/build/bin/comparator"
 export COMPARATOR_LEAN4EXPORT="${COMPARATOR_LEAN4EXPORT:-$TOOLS/lean4export/.lake/build/bin/lean4export}"
