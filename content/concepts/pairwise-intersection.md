@@ -46,7 +46,7 @@ P\neq Q:\qquad P\mathbin{\overset{\circ}{\cap}}Q\neq\varnothing
 ## 在本问题中的作用
 
 - [[intersecting-set]] 的定义就是"与自身两两相交"。
-- [[repair-construction]] 中的传播层 \(\mathfrak{A}_{i+1}\) 由"\(P\) 不与 \(\sigma_n(\mathfrak{A}_i)\) 两两相交"定义。空集约定保证传播在有限步内停止。
+- [[repair-construction]] 中的传播层 \(\mathfrak{A}_{i+1}\) 由"\(P\) 不与 \(\sigma_n(\mathfrak{A}_i)\) 两两相交"定义。空集约定（加上 \(\mathfrak{Q}_{n-1}\) 有限）保证传播在有限步内停止。
 - 证明不变量 \(\mathbf{I}(n)\) 的引理都用这种语言陈述：Lemma 3.4（\(H_n\) 与 \(\mathfrak{Q}_{n-1}\) 两两相交）、Lemma 3.9（\(\sigma_n(\mathfrak{A})\) 与 \(\mathfrak{B}\) 两两相交）、Lemma 3.10。
 - 经 Lemma 2.5，两两相交变成内积条件 \(|B|<1\)，这是 [[ramsey-gram]] 中给边染色的出发点。
 

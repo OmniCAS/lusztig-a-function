@@ -17,7 +17,7 @@
 ## 例子
 
 - **\(A_2\)，\(x=y=w_0\)，\(I=\{1,2,3\}\).** 构造中没有墙被翻，\(\mathfrak{Q}=\{H_{\alpha_t},H_{\alpha_s+\alpha_t},H_{\alpha_s}\}\)，大小 \(3=p\)（[[induction-invariants]]）。
-- **仿射 \(\widetilde A_2\)，\(x=rsrtr\)，\(y=trtst\)，\(I=(1,3,5)\).** \(H_1\) 与 \(H_3\) 平行，\(\{H_1,H_2,H_3\}\) 不是相交集；构造给出 \(\mathfrak{Q}=\{H_{\delta+\alpha_r+\alpha_s},H_{\delta+\alpha_r},H_{\delta-\alpha_s}\}\)。其中 \(H_{\delta+\alpha_r+\alpha_s}\) 是 gallery 在未删除的第 2 步穿过的墙（[[repair-construction]] 例子 1，由本页直接计算）。
+- **仿射 \(\widetilde A_2\)，\(x=rsrtr\)，\(y=trtst\)，\(I=(1,3,5)\).** \(H_1\) 与 \(H_3\) 平行，\(\{H_1,H_2,H_3\}\) 不是相交集；构造给出 \(\mathfrak{Q}=\{H_{\delta+\alpha_r+\alpha_s},H_{\delta+\alpha_r},H_{\delta-\alpha_s}\}\)。其中 \(H_{\delta+\alpha_r+\alpha_s}\) 是 gallery 在未删除的第 2 步穿过的墙（[[repair-construction]] 例子 1，由该页直接计算）。
 
 ## 在本问题中的作用
 

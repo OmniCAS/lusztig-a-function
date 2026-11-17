@@ -1,8 +1,6 @@
 ## 陈述
 
 **问题（已解决，见下）。** 设 \((W,S)\) 是有限秩 Coxeter 系统，\(\ell\) 为长度函数，
-
-**现状（2026-11）。** 答案是肯定的。Conjecture 13.4 已被证明（[[lusztig-conjecture-13-4]]：Tang 的预印本，本站 Lean 形式化验证），而 [[sandwich-necessary]] 说明 \(N(W)\) 是界时最大球形 sandwich 总是长度可加的，所以对一切有限秩 Coxeter 群都成立。本页其余部分写于此之前，记录的是当时寻找反例与证明的工作。
 \[
 N(W)=\max\{\ell(w_I):\ I\subseteq S,\ W_I\text{ 有限}\}.
 \]
@@ -15,6 +13,8 @@ x\in W^I=\{x\in W:\ell(xw_I)=\ell(x)+\ell(w_I)\},\qquad y\in{}^IW=\{y\in W:\ell(
 \ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\ ?
 \]
 这里 \(W^I\)、\({}^IW\) 就是最短陪集代表（等价性见 [[sandwich-necessary]]）。这个长度可加性叫**最大球形 sandwich 命题**。
+
+**现状（2026-11）。** 答案是肯定的。Conjecture 13.4 已被证明（[[lusztig-conjecture-13-4]]：Tang 的预印本，本站 Lean 形式化验证），而 [[sandwich-necessary]] 说明 \(N(W)\) 是界时最大球形 sandwich 总是长度可加的，所以对一切有限秩 Coxeter 群都成立。本页其余部分写于此之前，记录的是当时寻找反例与证明的工作。
 
 [[sandwich-necessary]] 证明了：等参数的 [[lusztig-conjecture-13-4]] 推出 sandwich 命题。因此：
 

@@ -25,7 +25,7 @@
 这些 \(P_j\) 都在 \(\mathfrak{Q}_{n-1}\) 中，所以两两相交，并且都与 \(H_n\) 相交（Lemma 3.4）。记 \(P^{x_1,-}\) 为 \(V^*\setminus P\) 中不含 \(x_1C\) 的开半空间。证明分三个引理和一个收尾：
 
 - **Lemma 3.12**（\(i\ge2\)，\(2\le j\le i\)）：\(P_{j-2}\mathbin{\overset{\circ}{\cap}}H_n\) 与 \(P_j\mathbin{\overset{\circ}{\cap}}H_n\) 在 \(\sigma_nP_{j-1}\) 的同一侧。理由：由 (3.4)，\(\sigma_nP_{j-1}\) 在 \(U^\circ\) 中完全避开 \(P_j\) 与 \(P_{j-2}\)；而 \(P_j\) 与 \(P_{j-2}\) 在 \(U^\circ\) 中有交点。所以 \(P_j\cap U^\circ\) 与 \(P_{j-2}\cap U^\circ\) 整体落在 \(\sigma_nP_{j-1}\) 的同一侧。
-- **Lemma 3.13**（仿射几何）：若存在 \(g_1,g_2\in H_n^{x_1,-}\cap(\sigma_nP_j)^{x_1,-}\) 被 \(P_j\) 分隔，则
+- **Lemma 3.13**：若存在 \(g_1,g_2\in H_n^{x_1,-}\cap(\sigma_nP_j)^{x_1,-}\) 被 \(P_j\) 分隔，则
   \[
   P_j\cap H_n^{x_1,-}=P_j\cap(\sigma_nP_j)^{x_1,-}.
   \]

@@ -15,7 +15,7 @@ W^I=\{x\in W:\ell(xw_I)=\ell(x)+\ell(w_I)\},\qquad {}^IW=\{y\in W:\ell(w_Iy)=\el
 \boxed{\ \ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y).\ }
 \]
 
-结论中的长度可加性本身叫**最大球形 sandwich 命题**。上面的定理说的是：等参数的 [[lusztig-conjecture-13-4]] 推出 sandwich 命题。sandwich 命题本身对一般 Coxeter 系统是否成立仍未解决；目前也没有找到满足“达到 \(N(W)\)”这一限定的反例。
+结论中的长度可加性本身叫**最大球形 sandwich 命题**。上面的定理说的是：等参数的 [[lusztig-conjecture-13-4]] 推出 sandwich 命题。Conjecture 13.4 现已被证明（Tang 的预印本，本站 Lean 形式化验证），所以 sandwich 命题对一切有限秩 Coxeter 系统成立（[[sandwich-open-question]]）。
 
 ### 证明
 

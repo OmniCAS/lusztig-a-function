@@ -42,7 +42,7 @@ T_xT_{ys}=\sum_zf_zT_{zs}+\sum_{z:\ zs<z}\xi_sf_zT_z .
 这里 \(\mathcal{A}\) 是"必须留在原地"的根：\(\mathcal{A}_0\) 若被 \(s\) 移动，就会离开 \(N(z)\)；\(\mathcal{A}_i\) 若被移动，就会与留下的 \(\mathcal{A}_{i-1}\) 破坏 2-sphericity。三条性质的验证工具全部来自 [[inversion-set-inner-products]]：
 
 - **(i)** 由 \(\mathcal{A}\) 的闭包定义，\(\mathcal{A}\cup s\mathcal{B}\) 是 2-spherical 的。对 \(\alpha\in\mathcal{Q}_z\)：由 \(\alpha,\alpha_s\in N(z)\) 与 Lemma B.3 得 \(B(\alpha,\alpha_s)>-1\)；由 \(y\alpha\in\Phi^-\)、\(y\alpha_s\in\Phi^+\) 与 Lemma B.2(3) 得 \(B(\alpha,\alpha_s)<1\)（否则 \(\alpha\operatorname{dom}\alpha_s\)）。\(s\mathcal{Q}_z\) 中的根同理。
-- **(ii)** \(\alpha_s\notin\mathcal{A}\)（因 \(\mathcal{A}\subseteq N(y)\)），\(\alpha_s\notin s\mathcal{B}\)（因 \(\mathcal{B}\subseteq\Phi^+\)）。\(\mathcal{A}\cap s\mathcal{B}=\varnothing\) 由 \(\mathcal{A}_0\) 的定义与 \(\mathcal{Q}_z\) 的 2-sphericity 得到。
+- **(ii)** \(\alpha_s\notin\mathcal{A}\)（因 \(\mathcal{A}\subseteq N(y)\)），\(\alpha_s\notin s\mathcal{B}\)（因 \(\mathcal{B}\subseteq\Phi^+\)）。\(\mathcal{A}_0\cap s\mathcal{B}=\varnothing\) 由 \(\mathcal{A}_0\) 的定义与 \(\mathcal{B}\subseteq N(z)\) 得到；对 \(i>0\)，\(\mathcal{A}_i\cap s\mathcal{B}=\varnothing\) 由 \(\mathcal{A}_i\) 的定义与 \(\mathcal{Q}_z\) 的 2-sphericity 得到。
 - **(iii)** 分三步。
   - Step 1：\(\mathcal{A}\subseteq N(z)\)，\(s\mathcal{B}\cup\{\alpha_s\}\subseteq N(ys)\cap N(z)\)。
   - Step 2：\(\mathcal{A}_0\cup\mathcal{A}_1\subseteq N(ys)\)，并得到符号：\(\alpha\in\mathcal{A}_0\) 时 \(B(\alpha,\alpha_s)>0\)（式 (B.3)），\(\beta\in\mathcal{A}_1\) 时 \(B(\beta,\alpha_s)<0\)（式 (B.5)）。
@@ -55,7 +55,7 @@ Hecke 乘法每右乘一个 \(T_s\)，有两种情况：
 - 不删除（(I)）：已有的根全部被 \(s\) 搬走；
 - 删除（(II)）：加入新根 \(\alpha_s\)，同时为了留在 \(N(z)\) 中并保持 2-spherical，一部分根原地不动（\(\mathcal{A}\)），其余被 \(s\) 搬走（\(\mathcal{B}\to s\mathcal{B}\)）。
 
-**与 §3 的比较**（本页的观察）。用 \(s\) 作用整个 \(\mathcal{Q}'\)（保持 2-sphericity）得到 \(s\mathcal{A}\cup\mathcal{B}\cup\{-\alpha_s\}\)。对应的超平面集合是 \(\{H_{s\alpha}\}_{\alpha\in\mathcal{A}}\cup\{H_\beta\}_{\beta\in\mathcal{B}}\cup\{H_{\alpha_s}\}\)，恰好是 §3 中 \(\sigma_n(\mathfrak{A})\cup\mathfrak{B}\cup\{H_n\}\) 的形状（[[repair-construction]]）。附录 B 中"不动的是 \(\mathcal{A}\)、被反射的是 \(\mathcal{B}\)"，只是坐标系不同。
+**与 §3 的比较**（本页的观察）。用 \(s\) 作用整个 \(\mathcal{Q}'\)（两两内积不变）得到 \(s\mathcal{A}\cup\mathcal{B}\cup\{-\alpha_s\}\)。对应的超平面集合是 \(\{H_{s\alpha}\}_{\alpha\in\mathcal{A}}\cup\{H_\beta\}_{\beta\in\mathcal{B}}\cup\{H_{\alpha_s}\}\)，恰好是 §3 中 \(\sigma_n(\mathfrak{A})\cup\mathfrak{B}\cup\{H_n\}\) 的形状（[[repair-construction]]）。附录 B 中"不动的是 \(\mathcal{A}\)、被反射的是 \(\mathcal{B}\)"，只是坐标系不同。
 
 **与 Theorem 1.4 的关系.**
 

@@ -97,7 +97,7 @@ T_{ts}T_{st}=T_e+\xi_tT_t+\xi_sT_{tst},\qquad T_{sts}T_{sts}=T_e+\xi_sT_s+\xi_tT
 
 ### 三、一般情形会怎样
 
-\(A_2\) 由有限性兜底：每个 \(y\) 都有 \(L(y)\le L(w_0)\)，平凡界就够了。\(\widetilde A_1\) 无限，但删除是“一次性”的。一般的无限群两者兼有：内部可以有很大的有限抛物子群（如 [[example-5-3]] 中的 \(A_3\) 与 \(I_2(6)\)），删除也可能在几个有限块之间累积；而 \(\min\{L(x),L(y)\}\) 随长度无限增长，不是一致界。于是问题分成[[bound-hierarchy|三个层级]]：\(a\) 有界与存在某个 bound 等价，Chen–Hu 证明了后者，界为 \(N'_L(W)=N'(W)L_m\)（[[chen-hu-main-theorem]]）；\(N_L(W)\) 本身是 bound（[[lusztig-conjecture-13-4]]）一般仍开放。上面两例都有 \(N'_L(W)=N_L(W)\)（\(N'(A_2)=3\)，\(N'(\widetilde A_1)=1\)）；但 Example 5.3 中 \(N'(W)\ge7>6=N(W)\)，Chen–Hu 的界在那里不是最优的，这也不构成猜想的反例。
+\(A_2\) 由有限性兜底：每个 \(y\) 都有 \(L(y)\le L(w_0)\)，平凡界就够了。\(\widetilde A_1\) 无限，但删除是“一次性”的。一般的无限群两者兼有：内部可以有很大的有限抛物子群（如 [[example-5-3]] 中的 \(A_3\) 与 \(I_2(6)\)），删除也可能在几个有限块之间累积；而 \(\min\{L(x),L(y)\}\) 随长度无限增长，不是一致界。于是问题分成[[bound-hierarchy|三个层级]]：\(a\) 有界与存在某个 bound 等价，Chen–Hu 证明了后者，界为 \(N'_L(W)=N'(W)L_m\)（[[chen-hu-main-theorem]]）；\(N_L(W)\) 本身是 bound（[[lusztig-conjecture-13-4]]）在 Chen–Hu 时一般仍开放，后来由 Tang 的预印本证明，并由本站的 Lean 形式化验证。上面两例都有 \(N'_L(W)=N_L(W)\)（\(N'(A_2)=3\)，\(N'(\widetilde A_1)=1\)）；但 Example 5.3 中 \(N'(W)\ge7>6=N(W)\)，Chen–Hu 的界在那里不是最优的，这也不构成猜想的反例。
 
 ## 直观理解
 

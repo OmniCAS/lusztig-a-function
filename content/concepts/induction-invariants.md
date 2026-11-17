@@ -39,7 +39,7 @@ Remark 3.2 解释了字母：C、I、H、S、U 分别代表 cardinality、inters
 
 四个 chamber 恰好占据 \(P\) 与 \(H_n\) 切出的四个象限。由 Lemma 2.12（[[separation-lemmas]]），\(P\mathbin{\overset{\circ}{\cap}}H_n\neq\varnothing\)（Lemma 3.4）。这就是新墙总能与旧墙相交的原因。
 
-**\(\mathbf{H}\)** 让当前墙留在集合里，下一步的情形 1 直接由 Lemma 2.14 与 Corollary 2.16 处理。
+**\(\mathbf{H}\)** 让当前墙留在集合里；验证 \(\mathbf{S}(n)\)、\(\mathbf{U}(n)\) 时的情形 1（\(P=H_n\)）直接由 Lemma 2.14 与 Corollary 2.16 处理。
 
 ## 例子
 
