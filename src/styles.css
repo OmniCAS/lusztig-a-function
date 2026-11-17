@@ -1814,9 +1814,21 @@ body[data-route="graph"] .app {
   }
 
   .nav {
+    position: relative;
     order: 3;
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
+  }
+
+  .nav-item {
+    position: static;
+  }
+
+  .nav-menu {
+    left: 0;
+    right: 0;
+    min-width: 0;
   }
 
   .nav-top {
