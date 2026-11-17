@@ -5,7 +5,7 @@
 - **线性超平面**：非零线性函数的零集。Chen–Hu 中对 \(\alpha\in V\) 记 \(H_\alpha=\{f\in V^*:\langle f,\alpha\rangle=0\}\)。
 - 它把 \(V^*\setminus H_\alpha\) 分成两个**开半空间** \(\{\langle f,\alpha\rangle>0\}\) 与 \(\{\langle f,\alpha\rangle<0\}\)。若 \(\langle f,\alpha\rangle\langle g,\alpha\rangle<0\)，称 \(H_\alpha\) **分隔** \(f\) 与 \(g\)；对 \(A,B\subset V^*\setminus H_\alpha\)，若 \(A\) 全在一侧、\(B\) 全在另一侧，称 \(H_\alpha\) 分隔 \(A\) 与 \(B\)。
 - **凸集**：对任意 \(f,g\in A\)，线段 \([f,g]=\{\lambda f+(1-\lambda)g:0\le\lambda\le1\}\subseteq A\)。**凸锥**：非空，且 \(f,g\in A,\ \lambda,\mu>0\Rightarrow\lambda f+\mu g\in A\)。
-- 凸集（凸锥）的交仍是凸集（凸锥）；开半空间是凸锥；凸集的内部与闭包仍凸。
+- 凸集的交仍是凸集，凸锥的交（非空时）仍是凸锥；开半空间是凸锥；凸集的内部与闭包仍凸。
 - **零点引理**（Chen–Hu Lemma 2.10）：若 \(A\) 凸，\(f_1,f_2\in A\) 且 \(\langle f_1,\alpha\rangle\langle f_2,\alpha\rangle\le0\)，则 \(H_\alpha\cap A\ne\varnothing\)。证明：在线段 \([f_1,f_2]\subseteq A\) 上用介值定理。
 
 ## 直观理解

@@ -6,7 +6,7 @@
 \mathcal{T}(w)=\{v\in W : \ell(wv)=\ell(w)+\ell(v)\},
 \]
 
-即所有能接在 \(w\) 后面而不发生约化的元素（注册表中记作 \(T(w)\)，这里用 \(\mathcal{T}\) 以免与 Hecke 基 \(T_w\) 混淆）。全体 cone type 记作 \(\mathbb{T}=\{\mathcal{T}(w): w\in W\}\)。
+即所有能接在 \(w\) 后面而不发生约化的元素（记作 \(\mathcal{T}(w)\)，以免与 Hecke 基 \(T_w\) 混淆）。全体 cone type 记作 \(\mathbb{T}=\{\mathcal{T}(w): w\in W\}\)。
 
 用 Chen–Hu 的 [[inversion-set]] 约定 \(N(w)=\{\alpha>0: w\alpha<0\}\)，有以下等价刻画（由 Parkinson–Yau Proposition 1.14、Theorem 1.16 换算约定得到；他们的 \(\Phi(x)\) 等于这里的 \(N(x^{-1})\)）：
 

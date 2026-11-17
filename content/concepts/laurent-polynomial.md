@@ -31,7 +31,7 @@ Lusztig 2003 §5.1 记 \(\mathcal A_{\le n}=\bigoplus_{m\le n}\mathbb Zv^m\)，�
 - [[structure-constants-f]] \(f_{x,y,z}\in\mathcal A\)；[[boundedness-property]]：\(N\) 是 bound 当且仅当对所有 \(x,y,z\) 有 \(\deg f_{x,y,z}\le N\)（Lusztig 2003 §13.2）。
 - [[deletion-expansion]]：每一项 \(\xi_I\) 的次数是 \(\sum_nL(s_{i_n})\le pL_m\)，求和不升次，所以只需一致地控制删除个数 \(p\)（Chen–Hu v10 §1.2）。这个论证只需要上界，不怕相消。
 - 反过来要证明某个高次项**确实出现**，就必须排除相消。LeanProver 的 sandwich 必要性证明用的是展开系数关于 \(\xi\) 的非负性（项目报告 `maximal-spherical-sandwich.md`）。
-- [[a-function]]：\(a(z)\) 由 \(h_{x,y,z}\in v^{a(z)}\mathbb Z[v^{-1}]\) 定义。
+- [[a-function]]：\(a(z)\) 是使 \(h_{x,y,z}\in v^{a(z)}\mathbb Z[v^{-1}]\) 对所有 \(x,y\) 成立的最小整数。
 
 ## 出处
 

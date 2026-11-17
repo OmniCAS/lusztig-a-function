@@ -6,7 +6,7 @@
 \forall w\in W:\quad w\alpha\in\Phi^-\ \Longrightarrow\ w\beta\in\Phi^- .
 \]
 
-用 [[inversion-set]] 的语言：\(\alpha\operatorname{dom}\beta\) 当且仅当对所有 \(w\)，\(\alpha\in N(w)\Rightarrow\beta\in N(w)\)。这是 \(\Phi^+\) 上的偏序（[[poset]]），由 Brink–Howlett 引入。Chen–Hu 附录 B 用同样的式子在整个 \(\Phi\) 上定义它；Parkinson–Yau 写成“\(w^{-1}\beta<0\Rightarrow w^{-1}\alpha<0\)”，由于 \(w\) 取遍 \(W\)，三者是同一个条件。
+用 [[inversion-set]] 的语言：\(\alpha\operatorname{dom}\beta\) 当且仅当对所有 \(w\)，\(\alpha\in N(w)\Rightarrow\beta\in N(w)\)。这是 \(\Phi^+\) 上的偏序（[[poset]]），由 Brink–Howlett 引入。Chen–Hu 附录 B 用同样的式子在整个 \(\Phi\) 上定义它；Parkinson–Yau 把支配的一方记作 \(\beta\)：“\(\beta\) 支配 \(\alpha\)”指 \(w^{-1}\beta<0\Rightarrow w^{-1}\alpha<0\)；由于 \(w\) 取遍 \(W\)，互换字母后这与上面是同一个条件。
 
 Chen–Hu Lemma B.2 汇总的性质（引自 Fu 2012 Lemma 3.2 与 Björner–Brenti Lemma 4.7.4）：
 

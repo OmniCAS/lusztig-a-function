@@ -30,7 +30,7 @@
 
 - [[weight-function]] 与 [[hecke-algebra]] 都以长度可加为条件：\(\ell(ww')=\ell(w)+\ell(w')\) 时 \(L(ww')=L(w)+L(w')\)，\(T_wT_{w'}=T_{ww'}\)。
 - [[deletion-expansion]] 从 \(y\) 的一个约化字 \(y=s_1\cdots s_k\) 出发；[[deletion-sequence]] 的条件是 Chen–Hu v10 式 (1.3)。
-- [[cone-types]] \(T(w)=\{v:\ell(wv)=\ell(w)+\ell(v)\}\) 与 sandwich 命题 \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) 都是长度可加的陈述。
+- [[cone-types]] \(\mathcal{T}(w)=\{v:\ell(wv)=\ell(w)+\ell(v)\}\) 与 sandwich 命题 \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) 都是长度可加的陈述。
 - [[nlw-candidate]]：等参数时 \(N(W)=\max\ell(w_I)\)。
 
 ## 常见误区

@@ -27,7 +27,7 @@ w=u\,v,\qquad u\in W^I,\ v\in W_I,\qquad \ell(w)=\ell(u)+\ell(v).
 \ell(xw_I)=\ell(x)+\ell(w_I),\qquad\ell(w_Iy)=\ell(w_I)+\ell(y).
 \]
 
-LeanProver 的 sandwich 命题问的是三项是否同时可加：\(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\)。此外 \({}^IW\) 恰是 \(w_I\) 的 cone type：\(T(w_I)=\{v:\ell(w_Iv)=\ell(w_I)+\ell(v)\}={}^IW\)。
+LeanProver 的 sandwich 命题问的是三项是否同时可加：\(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\)。此外 \({}^IW\) 恰是 \(w_I\) 的 cone type：\(\mathcal{T}(w_I)=\{v:\ell(w_Iv)=\ell(w_I)+\ell(v)\}={}^IW\)。
 
 ## 直观理解
 
@@ -42,7 +42,7 @@ LeanProver 的 sandwich 命题问的是三项是否同时可加：\(\ell(xw_Iy)=
 ## 在本问题中的作用
 
 - [[sandwich-necessary]] 用这里的语言陈述：若 \(N(W)\) 是 bound，则对 \(\ell(w_I)=N(W)\)、\(x\in W^I\)、\(y\in{}^IW\) 三项可加。证明的出发点是 \(T_{xw_I}=T_xT_{w_I}\)、\(T_{w_Iy}=T_{w_I}T_y\)，从而 \(T_{xw_I}T_{w_Iy}=T_xT_{w_I}^2T_y\)（[[longest-element-square]]）。
-- [[sandwich-cone-type]]：\(T(w_I)={}^IW\)，且 \(x\in W^I\) 时 \(T(xw_I)\subseteq T(w_I)\)，于是 sandwich 命题等价于 \(T(xw_I)=T(w_I)\)。
+- [[sandwich-cone-type]]：\(\mathcal{T}(w_I)={}^IW\)，且 \(x\in W^I\) 时 \(\mathcal{T}(xw_I)\subseteq \mathcal{T}(w_I)\)，于是 sandwich 命题等价于 \(\mathcal{T}(xw_I)=\mathcal{T}(w_I)\)。
 - [[lowest-two-sided-cell]]：Shi 在仿射 Weyl 群中刻画的最低双边胞腔正是长度可加的 \(x\cdot w_J\cdot y\) 形状。
 
 ## 常见误区

@@ -30,12 +30,12 @@
 - \(A_2\)：\(w_I=sts=tst\)，\(\ell=3\)，\(D_L=D_R=\{s,t\}\)，作为排列是对换 \((13)\)。
 - \(I_2(m)\)：\(w_I=sts\cdots\)（\(m\) 个字母），\(\ell=m\)；\(m\) 为偶数时 \(L(w_I)=\tfrac m2(L(s)+L(t))\)，奇数时 \(L(w_I)=mL(s)\)。
 - \(A_3\)：\(w_0=s_1s_2s_1s_3s_2s_1\)，\(\ell=6\)；共轭 \(w_0\) 交换 \(s_1\leftrightarrow s_3\)、固定 \(s_2\)（\(S_4\) 中 \(w_0\) 是反转排列 4321）。
-- Chen–Hu Example 5.3：球形子集中长度最大的是 \(\{s_2,s_3,s_4\}\cong A_3\) 与 \(\{s_1,s_2\}\cong I_2(6)\)，长度都是 6，故 \(N(W)=6\)；\(\{s_1,s_2,s_3\}\cong\widetilde G_2\) 不是球形的。取 \(L(s_1)=a\)、\(L(s_2)=L(s_3)=L(s_4)=b\)，两者的权分别是 \(3a+3b\) 与 \(6b\)，\(N_L(W)=\max\{3a+3b,6b\}\)（项目报告 `example-5.3-finite-state-proof.md`）。
+- Chen–Hu Example 5.3：球形子集中长度最大的是 \(\{s_2,s_3,s_4\}\cong A_3\) 与 \(\{s_1,s_2\}\cong I_2(6)\)，长度都是 6，故 \(N(W)=6\)；\(\{s_1,s_2,s_3\}\cong\widetilde G_2\) 不是球形的。取 \(L(s_1)=a\)、\(L(s_2)=L(s_3)=L(s_4)=b\)，两者的权分别是 \(6b\) 与 \(3a+3b\)，\(N_L(W)=\max\{3a+3b,6b\}\)（项目报告 `example-5.3-finite-state-proof.md`）。
 
 ## 在本问题中的作用
 
 - [[nlw-candidate]] 的定义；[[nlw-lower-bound]]：\(T_{w_I}^2\) 中 \(T_{w_I}\) 的系数次数恰为 \(L(w_I)\)（[[longest-element-square]]，证明用到“\(I\) 中每个字母都是 \(w_I\) 的右下降”），所以 \(N_L(W)\) 不能再小。
-- [[sandwich-necessary]] 取 \(\ell(w_I)=N(W)\) 的 \(I\)，用到 \(D_R(w_I)=I\)、\(xw_I\) 是陪集最长元、\(T(w_I)={}^IW\)。[[sandwich-cone-type]] 的 gate 表述是：\(w_I\) 是右下降集恰为 \(I\) 的唯一最短 cone-type 代表。
+- [[sandwich-necessary]] 取 \(\ell(w_I)=N(W)\) 的 \(I\)，用到 \(D_R(w_I)=I\)、\(xw_I\) 是陪集最长元、\(\mathcal{T}(w_I)={}^IW\)。[[sandwich-cone-type]] 的 gate 表述是：\(w_I\) 是右下降集恰为 \(I\) 的唯一最短 cone-type 代表。
 - [[finite-stabilizer]]：\(I\) 球形时面 \(C_I\) 落在 \(U^\circ\) 中。
 - [[large-label-tail]]：秩 4、最大有限标号 \(M\) 很大时，达到 \(N(W)\) 的 \(I\) 只能是 \(I_2(M)\)、\(A_1\times I_2(M)\) 或并列的 \(A_1\times I_2(M-1)\)。
 
