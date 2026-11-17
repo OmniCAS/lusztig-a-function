@@ -71,7 +71,9 @@ theorem LusztigBound.sharp_bound_isLeast {B : Type u} {W : Type v} [Group W]
 i.e. `N_L(W) = max_I L(w_I)` (over the `I ⊆ S` with `W_I` finite) is a bound for the degrees of
 the `f_{x,y,z}`, and it is the least one. The proof is in `LusztigBound/Sharp/`. It follows
 Tang's paper, except that Proposition 5.5 is reached by a direct induction instead of
-Lemma 4.5, Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4; see `STATUS.md`.
+Lemma 4.5, Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4; see `STATUS.md`. The
+statements of Propositions 4.6, 5.1, 5.5 and Theorem 5.4 are proved from that induction and
+checked by comparator (`ChallengeBoundary.lean`); the paper's proofs of them are not formalized.
 
 `ChallengeKL.lean` states what the title of the paper is about: the bar involution, the
 Kazhdan–Lusztig basis `c_w` (Lusztig's Theorem 5.2), Lusztig's Lemma 13.5 (a bound for the
@@ -85,18 +87,19 @@ and the set `𝒟` they refer to. **P1–P15 are stated, not proved.** `Challeng
 that the definitions are sound: the Kazhdan–Lusztig datum the statements speak about exists in
 finite rank and is unique.
 
-See `STATUS.md` for the list of the 64 statements checked by comparator, for what is not
+See `STATUS.md` for the list of the 70 statements checked by comparator, for what is not
 formalized, and for how the proofs differ from the papers.
 
 ## Layout
 
 | Path | Content |
 | --- | --- |
-| `Challenge.lean`, `ChallengeGeometry.lean`, `ChallengeBounds.lean`, `ChallengeSharp.lean`, `ChallengeKL.lean`, `ChallengeCells.lean` | the statements, with `sorry` (trusted) |
-| `Solution.lean`, `SolutionGeometry.lean`, `SolutionBounds.lean`, `SolutionSharp.lean`, `SolutionKL.lean`, `SolutionCells.lean` | the same statements, proved from the development |
+| `Challenge.lean`, `ChallengeGeometry.lean`, `ChallengeBounds.lean`, `ChallengeSharp.lean`, `ChallengeKL.lean`, `ChallengeCells.lean`, `ChallengeBoundary.lean` | the statements, with `sorry` (trusted) |
+| `Solution.lean`, `SolutionGeometry.lean`, `SolutionBounds.lean`, `SolutionSharp.lean`, `SolutionKL.lean`, `SolutionCells.lean`, `SolutionBoundary.lean` | the same statements, proved from the development |
 | `LusztigBound/Defs.lean` | weight functions, Hecke algebra, bound (trusted) |
 | `LusztigBound/DeletionDefs.lean` | deletion sequences, condition (1.3), `ξ_I` (trusted) |
 | `LusztigBound/ConjectureDefs.lean` | parabolic subgroups, `N_L(W)`, Conjecture 1.1 (trusted) |
+| `LusztigBound/ConeDefs.lean` | continuation cones, boundaries, the canonical simple system of a reflection subgroup (trusted) |
 | `LusztigBound/KLDefs.lean` | the involution of `ℤ[v, v⁻¹]`, bar involutions, Kazhdan–Lusztig bases (trusted) |
 | `LusztigBound/CellDefs.lean` | the Kazhdan–Lusztig datum, cells, `γ_{x,y,z}`, `Δ`, `𝒟`, and the statements of Lusztig's conjectures P1–P15 (trusted; the conjectures are not proved) |
 | `LusztigBound/TitsConeDefs.lean` | dual space, hyperplanes, chambers, Tits cone, intersecting sets (trusted) |
@@ -119,7 +122,7 @@ formalized, and for how the proofs differ from the papers.
 | `LusztigBound/Bruhat.lean` | Appendix A |
 | `LusztigBound/Main.lean` | Theorem 1.3 |
 | `LusztigBound/HeckeExistence.lean` | existence of the Hecke algebra |
-| `comparator.json`, `comparator.geometry.json`, `comparator.bounds.json`, `comparator.sharp.json`, `comparator.kl.json`, `comparator.cells.json`, `scripts/comparator/` | acceptance check with `comparator` |
+| `comparator.json`, `comparator.geometry.json`, `comparator.bounds.json`, `comparator.sharp.json`, `comparator.kl.json`, `comparator.cells.json`, `comparator.boundary.json`, `scripts/comparator/` | acceptance check with `comparator` |
 | `scripts/check_p1_p15_small_groups.py` | a numerical test of the statements P1–P15 on small finite groups (not a proof) |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the formalized items (see below) |
 
@@ -139,7 +142,7 @@ in Lean and is not proved: the conjectures P1–P15), `planned` or `not-planned`
 never lists certified targets.
 
 The check also verifies that the certified targets of the registry are exactly the targets of
-the six comparator configurations. The JSON file (statements and line numbers taken from the
+the seven comparator configurations. The JSON file (statements and line numbers taken from the
 sources) is what the site's formalization pages display; the site reads it from here, and its
 `npm run check:formalization` checks the line numbers against the sources.
 
@@ -159,7 +162,7 @@ and the proofs replay in the Lean kernel.
 
 ```bash
 scripts/comparator/setup.sh     # once: builds comparator + lean4export at the toolchain tag into .tools/
-scripts/comparator/run-all.sh   # all six configurations; each prints "Your solution is okay!" on success
+scripts/comparator/run-all.sh   # all seven configurations; each prints "Your solution is okay!" on success
 scripts/comparator/run.sh comparator.geometry.json   # a single configuration
 ```
 

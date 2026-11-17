@@ -55,7 +55,7 @@ groups:
   summary: 论文 §1.1、§1.2 与 §5 关于界的具体数值的论断：显式的界 \(N'_L(W)=N'(W)L_m\)，任何界都不小于 \(N_L(W)\)，有限群时 \(N_L(W)\) 是界，以及 Example 5.3 的 \(N(W)=6\)。
 - id: sharp
   title: Conjecture 1.1 的证明：Lusztig 的最优界
-  summary: Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\(N_L(W)\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Lemma 4.5、Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。
+  summary: Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\(N_L(W)\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Lemma 4.5、Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。被换掉的那段里，Proposition 4.6、Proposition 5.1、Theorem 5.4 的陈述后来也证明并认证了（由这个归纳推出），论文对它们的证明没有形式化；Lemma 4.5、5.2、5.3 没有形式化。
 - id: kl
   title: Kazhdan–Lusztig 基与 a-函数
   summary: Lusztig《Hecke algebras with unequal parameters》§4、§5、§13 的内容：bar 对合、Kazhdan–Lusztig 基 \(c_w\) 的存在唯一性（Theorem 5.2）、结构常数 \(h_{x,y,z}\) 与界的关系（Lemma 13.5）、a-函数。结合[最优界](#/item/sharp-bound)得到 \(a(z)\le N_L(W)\)，并且 \(\max_z a(z)=N_L(W)\)。
@@ -2126,13 +2126,13 @@ items:
   - name: LusztigBound.length_mul_add_two_mul
     file: LusztigBound/Sharp/Cone.lean
   - name: LusztigBound.cone
-    file: LusztigBound/Sharp/Cone.lean
+    file: LusztigBound/ConeDefs.lean
   - name: LusztigBound.mem_cone_iff
     file: LusztigBound/Sharp/Cone.lean
   - name: LusztigBound.isInversion_simple_mul_iff
     file: LusztigBound/Sharp/Cone.lean
   - name: LusztigBound.boundary
-    file: LusztigBound/Sharp/Cone.lean
+    file: LusztigBound/ConeDefs.lean
   - name: LusztigBound.exists_witness_of_mem_boundary
     file: LusztigBound/Sharp/Cone.lean
   - name: LusztigBound.length_mul_refl_of_mem_boundary
@@ -2287,11 +2287,21 @@ items:
   group: sharp
   kind: theorem
   status: proved
+  certified:
+  - LusztigBound.tang_boundary_simple
   lean:
   - name: LusztigBound.simple_of_mem_boundary
     file: LusztigBound/Sharp/Simple.lean
   - name: LusztigBound.simple_of_rho_mem_boundary_aux
     file: LusztigBound/Sharp/Simple.lean
+  - name: LusztigBound.tang_boundary_simple
+    file: ChallengeBoundary.lean
+  - name: LusztigBound.HeckeBasis.simple_of_mem_boundary_of_minimal
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.boundary_eq_of_simple
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.simpleRoot_mem_boundary
+    file: LusztigBound/Sharp/Boundary.lean
   concepts:
   - boundary-simple-roots
   - cone-types
@@ -2311,13 +2321,23 @@ items:
     - 对每个 \(\eta\in\partial C\)，\(u\,d^{-1}\eta\) 是正根。否则 \(\beta=d^{-1}\eta\) 是 \(W_I\) 的正根；取 \(w\) 使 \(C(w)=C\)、\(w\eta=-\alpha_{t'}\)，写 \(wd=qw_I\)，则 \(q\) 把 \(W_I\) 的正根 \(-w_I\beta\) 映到单根 \(\alpha_{t'}\)，所以 \(-w_I\beta\) 是单根，由 opposition \(\beta\) 是单根 \(\alpha_{i}\)，于是 \(i\in J\)，而 \(u\alpha_i\) 是正的。
     - 因此由 (3.4)，\(c=du^{-1}\in C\)，\(\ell(yc)=\ell(y)+\ell(c)\)。又 \(yc=(ydw_I)(w_Iw_Jw_I)\)，算出 \(\ell(c)=\ell(d)-(\ell(w_I)-\ell(w_J))<\ell(d)\)。
     - \(\gamma=c\,(u\alpha_j)\)，\(u\alpha_j\) 是单根（两次 opposition）。对 \(c\) 用归纳假设。
+
+    认证的形式（`tang_boundary_simple`）：对论文里的 \(y\)，\(\partial C(y)=\{\alpha_i\mid i\text{ 是 }y\text{ 的右下降}\}\)。反过来的包含是容易的：\(i\) 是 \(y\) 的右下降时，在边界的定义里取 \(c=s_i\)，就得到 \(\alpha_i\in\partial C(y)\)。
+
+    被换掉的那段里的三条结论，[Proposition 4.6](#/item/sharp-prop-4-6)、[Proposition 5.1](#/item/sharp-prop-5-1)、[Theorem 5.4](#/item/sharp-thm-5-4)，可以从这里推出，陈述都已认证。论文对它们的证明没有形式化。
 - id: sharp-prop-5-5
   title: Proposition 5.5：最短的 y 形如 u·w_J
   paper: Tang, Proposition 5.5
   group: sharp
   kind: theorem
   status: proved
+  certified:
+  - LusztigBound.tang_proposition_5_5
   lean:
+  - name: LusztigBound.tang_proposition_5_5
+    file: ChallengeBoundary.lean
+  - name: LusztigBound.HeckeBasis.exists_parabolic_factorization_of_minimal
+    file: LusztigBound/Sharp/Boundary.lean
   - name: LusztigBound.HeckeBasis.minimalStructure
     file: LusztigBound/Sharp/Main.lean
   - name: LusztigBound.exists_parabolic_factorization
@@ -2335,6 +2355,108 @@ items:
   summary: 设 \(D\) 是界，\(f_{a,y,y}\) 的次数为 \(D\)，\(y\) 是这样的元素里最短的。则 \(y=uw_J\)：\(J\) 是 \(y\) 的右下降集，\(W_J\) 有限，\(u\) 是 \(yW_J\) 的最短代表，并且 \(\ell(uw_Ju^{-1})=2\ell(u)+\ell(w_J)\)。
   notes: |
     由[边界根都是单根](#/item/sharp-simple)，\(\partial C(y)=\{\alpha_i\mid i\in J\}\)。\(u=yw_J\) 没有 \(J\) 中的右下降，所以 \(u\) 不反转任何边界根，由 (3.4) 得 \(u^{-1}\in C(y)\)，即 \(\ell(yu^{-1})=\ell(y)+\ell(u)\)；而 \(yu^{-1}=uw_Ju^{-1}\)，\(\ell(y)=\ell(u)+\ell(w_J)\)。
+
+    认证的形式（`tang_proposition_5_5`）与论文的陈述一致，还包括 \(C(y)=C(w_J)\)：两边都是“\(c^{-1}\) 没有 \(J\) 中右下降”的那些 \(c\)。
+- id: sharp-prop-4-6
+  title: Proposition 4.6 的陈述：∂C(y) 是有限反射子群的典范单根系
+  paper: Tang, Proposition 4.6（陈述；证明不同）
+  group: sharp
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.tang_proposition_4_6
+  - LusztigBound.canonical_simple_system_parabolic
+  lean:
+  - name: LusztigBound.tang_proposition_4_6
+    file: ChallengeBoundary.lean
+  - name: LusztigBound.canonical_simple_system_parabolic
+    file: ChallengeBoundary.lean
+  - name: LusztigBound.canonicalSimpleSystem
+    file: LusztigBound/ConeDefs.lean
+  - name: LusztigBound.reflectionRoots
+    file: LusztigBound/ConeDefs.lean
+  - name: LusztigBound.canonicalSimpleSystem_boundary
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.canonicalSimpleSystem_parabolic
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.mem_reflectionRoots_parabolic_iff
+    file: LusztigBound/Sharp/Boundary.lean
+  concepts:
+  - boundary-simple-roots
+  - cone-boundary
+  - parabolic-subgroup
+  uses:
+  - sharp-simple
+  - sharp-cone
+  summary: 对论文里的 \(y\)，边界 \(\partial C(y)\) 是反射子群 \(H=\langle r_\gamma\mid\gamma\in\partial C(y)\rangle\) 的典范单根系，并且 \(H\) 有限。这是 Tang 的 Proposition 4.6 的陈述；这里由[边界根都是单根](#/item/sharp-simple)推出，论文用 Dyer 理论的证明没有形式化。
+  notes: |
+    典范单根系（Dyer）在 Lean 里的定义（`canonicalSimpleSystem`）：设 \(R\) 是 \(W\) 的子群，\(\Psi^+_R\) 是反射 \(r_\beta\) 落在 \(R\) 里的正根 \(\beta\) 的集合（`reflectionRoots`）。\(\beta\in\Psi^+_R\) 属于典范单根系，当且仅当 \(r_\beta\) 在 \(\Psi^+_R\) 里只把 \(\beta\) 自己变成负根，即 \(N(r_\beta)\cap\Psi^+_R=\{\beta\}\)。这个定义不依赖“\(R\) 是 Coxeter 群”这条定理。
+
+    证明：由[边界根都是单根](#/item/sharp-simple)，\(\partial C(y)=\Pi_K\)，\(K\) 是 \(y\) 的右下降集。于是 \(H=W_K\)，它有限（\(K\) 的元素都是 \(y\) 的右下降）。剩下的是一条一般的事实：标准抛物子群 \(W_K\) 的典范单根系就是 \(\Pi_K\)（`canonical_simple_system_parabolic`，对任意 \(K\) 成立，也已认证）。它的证明：\(\Psi^+_{W_K}\) 是 \(W_K\) 的正根；若 \(\beta\) 在典范单根系里，取 \(r_\beta\) 的一个右下降 \(i\)，则 \(\alpha_i\in N(r_\beta)\cap\Psi^+_{W_K}\)，所以 \(\alpha_i=\beta\)；反过来 \(s_i\) 只把 \(\alpha_i\) 变成负根。
+
+    与论文的区别：论文先证明 \(\partial C\) 是典范单根系（对每一对边界根分析二面体子群，再用 Dyer 的判别法），由此出发得到后面的结论；这里顺序相反，先得到 \(\partial C=\Pi_K\)，这条陈述成了推论。论文的 Lemma 4.5（\(N(w)\cap\Psi^+_R\) 是 \(R\) 的反演集）没有用到，也没有形式化。
+- id: sharp-prop-5-1
+  title: Proposition 5.1 的陈述：∂C(y) = dΠ_J
+  paper: Tang, Proposition 5.1（陈述；证明不同）
+  group: sharp
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.tang_proposition_5_1
+  lean:
+  - name: LusztigBound.tang_proposition_5_1
+    file: ChallengeBoundary.lean
+  - name: LusztigBound.HeckeBasis.exists_boundary_eq_of_minimal
+    file: LusztigBound/Sharp/Boundary.lean
+  concepts:
+  - boundary-simple-roots
+  - cone-boundary
+  - spherical-subset
+  uses:
+  - sharp-simple
+  summary: 对论文里的 \(y\)，存在 \(J\subseteq S\)（\(W_J\) 有限）和 \(d\in W\) 使 \(\partial C(y)=d\,\Pi_J\)。这是 Tang 的 Proposition 5.1 的陈述；这里它是[边界根都是单根](#/item/sharp-simple)的直接推论（取 \(d=e\)），论文的证明没有形式化。
+  notes: |
+    论文的证明用“有限子群含于某个有限标准抛物子群的共轭”，得到的 \(d\) 一般不是单位元，之后还要用 Theorem 5.4 把 \(d\) 消掉。这里已经知道 \(\partial C(y)=\Pi_K\)，所以取 \(d=e\)、\(J=K\) 就行。也就是说，这条陈述在这里比结论弱，只是为了与论文逐条对应而列出。
+- id: sharp-thm-5-4
+  title: Theorem 5.4：边界形如 dΠ_J 的锥
+  paper: Tang, Theorem 5.4（陈述相同；证明不同）
+  group: sharp
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.tang_theorem_5_4
+  lean:
+  - name: LusztigBound.tang_theorem_5_4
+    file: ChallengeBoundary.lean
+  - name: LusztigBound.exists_longest_of_boundary_eq
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.simple_of_boundary_eq
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.length_mul_inv_lt
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.cone_eq_cone_longest
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.mem_cone_longest_iff
+    file: LusztigBound/Sharp/Boundary.lean
+  - name: LusztigBound.exists_factorization_of_cone_eq
+    file: LusztigBound/Sharp/Boundary.lean
+  concepts:
+  - boundary-simple-roots
+  - cone-boundary
+  - coset-representatives
+  uses:
+  - sharp-cone
+  - sharp-parabolic-length
+  - sharp-simple
+  summary: 设 \(C=C(y)\) 是一个 continuation cone，边界形如 \(\partial C=d\,\Pi_J\)。则有 \(K\subseteq S\)（\(W_K\) 有限，最长元 \(w_K\)）使 \(\partial C=\Pi_K\)、\(C=C(w_K)\)，并且每个满足 \(C(g)=C\) 的 \(g\) 都能写成 \(g=pw_K\)，\(\ell(g)=\ell(p)+\ell(w_K)\)，\(p\) 是 \(pW_K\) 的最短代表。这是 Tang 的 Theorem 5.4，对任意这样的锥成立。
+  notes: |
+    这一条不是[边界根都是单根](#/item/sharp-simple)的推论：那里的假设是“每个边界根都是折叠根”，这里的假设是“边界形如 \(d\,\Pi_J\)”，锥是任意的。但同样的归纳在这里更简单。
+
+    对 \(\ell(d)\) 归纳证明 \(\partial C\subseteq\Pi\)（`simple_of_boundary_eq`）。\(d=e\) 时没有要证的。否则取 \(d\) 的右下降 \(t\)；由 (3.4)，\(d\in C\)（因为 \(d^{-1}\) 把边界根变成单根）；\(t\notin J\)（否则 \(d\alpha_t\) 既是正根又是负根）。令 \(I=J\cup\{t\}\)。\(yd\) 以 \(I\) 的元素为右下降，所以 \(W_I\) 有限。令 \(u=w_Iw_J\)，\(c=du^{-1}\)。\(u\) 把 \(\Pi_J\) 映成一组单根 \(\Pi_{J'}\)（两次 opposition），所以 \(c^{-1}\) 把每个边界根变成单根，由 (3.4) 得 \(c\in C\)；长度的计算与[那个归纳](#/item/sharp-simple)里的一样，给出 \(\ell(c)<\ell(d)\)；而 \(\partial C=d\,\Pi_J=c\,\Pi_{J'}\)。对 \(c\) 用归纳假设。这里不需要折叠根：所有边界根都已经知道是 \(d\alpha_i\)。
+
+    有了 \(\partial C\subseteq\Pi\)，其余的结论对任何“边界根都是单根”的锥都成立：\(\partial C=\Pi_K\)，\(K\) 是 \(y\) 的右下降集（`boundary_eq_of_simple`）；\(C(y)=C(w_K)\)，因为由 (3.4) 两边都是“\(c^{-1}\) 没有 \(K\) 中右下降”的那些 \(c\)（`cone_eq_cone_longest`）；\(C(g)=C\) 时 \(K\) 的元素都是 \(g\) 的右下降，所以 \(g=(gw_K)w_K\)（`exists_factorization_of_cone_eq`）。
+
+    与论文的区别：论文用 Lemma 5.2、5.3（公共右后缀、弱序里的并）。这两条引理这里没有用到，也没有形式化。陈述里“\(W_J\) 有限”这个假设在这个证明里用不到。
 - id: sharp-bound
   title: Conjecture 1.1 成立：N_L(W) 是界，而且是最小的界
   paper: Conjecture 1.1；Tang, Theorem 1.1

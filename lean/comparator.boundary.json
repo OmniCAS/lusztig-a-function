@@ -1,0 +1,18 @@
+{
+    "challenge_module": "ChallengeBoundary",
+    "solution_module": "SolutionBoundary",
+    "theorem_names": [
+        "LusztigBound.tang_boundary_simple",
+        "LusztigBound.tang_proposition_4_6",
+        "LusztigBound.tang_proposition_5_1",
+        "LusztigBound.tang_theorem_5_4",
+        "LusztigBound.tang_proposition_5_5",
+        "LusztigBound.canonical_simple_system_parabolic"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

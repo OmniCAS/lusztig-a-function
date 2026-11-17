@@ -4,10 +4,12 @@ algebras*, hexagon:2611.00210; Lemma 3.1 is due to Parkinson and Yau).
 
 Conventions of the paper: `N(w) = {β ∈ Φ⁺ | w β ∈ Φ⁻}` (here `IsInversion cs w β`) and
 `Inv(c) = N(c⁻¹)`. The continuation cone of `w` is
-`C(w) = {c | ℓ(wc) = ℓ(w) + ℓ(c)}`, and `c ∈ C(w)` iff `N(w) ∩ Inv(c) = ∅` (3.3).
+`C(w) = {c | ℓ(wc) = ℓ(w) + ℓ(c)}`, and `c ∈ C(w)` iff `N(w) ∩ Inv(c) = ∅` (3.3). The
+definitions `cone` and `boundary` are in `LusztigBound/ConeDefs.lean`.
 -/
 import LusztigBound.Sharp.Longest
 import LusztigBound.Bruhat
+import LusztigBound.ConeDefs
 
 namespace LusztigBound
 
@@ -116,10 +118,6 @@ theorem length_mul_add_two_mul (w c : W) :
   omega
 
 /-! ### Continuation cones -/
-
-/-- The continuation cone `C(w) = {c | ℓ(wc) = ℓ(w) + ℓ(c)}`. -/
-def cone (w : W) : Set W :=
-  {c | cs.length (w * c) = cs.length w + cs.length c}
 
 theorem mem_cone {w c : W} : c ∈ cone cs w ↔ cs.length (w * c) = cs.length w + cs.length c :=
   Iff.rfl
@@ -287,12 +285,6 @@ theorem eq_of_refl_eq {γ δ : B →₀ ℝ} (hγ : IsPosRoot cs γ) (hδ : IsPo
     exact hγ.isRoot.not_nonpos_of_nonneg hγ.nonneg hn
 
 /-! ### The boundary of a cone -/
-
-/-- The boundary `∂C` of a set `C ⊆ W` (paper, §3): the positive roots `γ` for which there are
-`c ∉ C` and `s ∈ S` with `c s ∈ C` and `r_γ c = c s`, i.e. `r_γ = c s c⁻¹`. -/
-def boundary (C : Set W) : Set (B →₀ ℝ) :=
-  {γ | IsPosRoot cs γ ∧ ∃ (c : W) (s : B), c ∉ C ∧ c * cs.simple s ∈ C ∧
-    rho cs (c * cs.simple s * c⁻¹) = refl M γ}
 
 /-- The pair `(c, s)` of the definition of a boundary root of `C(w)`: `c s < c`, `γ = -c α_s`,
 and `N(w) ∩ Inv(c) = {γ}`. -/

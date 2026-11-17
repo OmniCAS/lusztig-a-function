@@ -53,7 +53,7 @@
     {
       "id": "sharp",
       "title": "Conjecture 1.1 的证明：Lusztig 的最优界",
-      "summary": "Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\\(N_L(W)\\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Lemma 4.5、Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。"
+      "summary": "Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\\(N_L(W)\\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Lemma 4.5、Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。被换掉的那段里，Proposition 4.6、Proposition 5.1、Theorem 5.4 的陈述后来也证明并认证了（由这个归纳推出），论文对它们的证明没有形式化；Lemma 4.5、5.2、5.3 没有形式化。"
     },
     {
       "id": "kl",
@@ -4509,15 +4509,15 @@
         {
           "name": "LusztigBound.length_mul_add_two_mul",
           "file": "LusztigBound/Sharp/Cone.lean",
-          "line": 50,
+          "line": 52,
           "keyword": "theorem",
           "doc": "`ℓ(wc) + 2 |N(w) ∩ Inv(c)| = ℓ(w) + ℓ(c)`: a positive root separates `cC` and `w⁻¹C` iff\nit separates exactly one of the pairs `(cC, C)` and `(C, w⁻¹C)`.",
           "code": "theorem length_mul_add_two_mul (w c : W) :\n    cs.length (w * c) +\n        2 * {γ : B →₀ ℝ | IsInversion cs w γ ∧ IsInversion cs c⁻¹ γ}.ncard =\n      cs.length w + cs.length c"
         },
         {
           "name": "LusztigBound.cone",
-          "file": "LusztigBound/Sharp/Cone.lean",
-          "line": 121,
+          "file": "LusztigBound/ConeDefs.lean",
+          "line": 19,
           "keyword": "def",
           "doc": "The continuation cone `C(w) = {c | ℓ(wc) = ℓ(w) + ℓ(c)}`.",
           "code": "def cone (w : W) : Set W"
@@ -4525,7 +4525,7 @@
         {
           "name": "LusztigBound.mem_cone_iff",
           "file": "LusztigBound/Sharp/Cone.lean",
-          "line": 131,
+          "line": 129,
           "keyword": "theorem",
           "doc": "(3.3): `c ∈ C(w)` iff `N(w) ∩ Inv(c) = ∅`.",
           "code": "theorem mem_cone_iff {w c : W} :\n    c ∈ cone cs w ↔ ∀ γ : B →₀ ℝ, IsInversion cs w γ → ¬IsInversion cs c⁻¹ γ"
@@ -4533,15 +4533,15 @@
         {
           "name": "LusztigBound.isInversion_simple_mul_iff",
           "file": "LusztigBound/Sharp/Cone.lean",
-          "line": 196,
+          "line": 194,
           "keyword": "theorem",
           "doc": "(3.1): if `s w < w`, then `N(sw) = N(w) \\ {-w⁻¹ α_s}`. Here: `β ∈ N(sw)` iff `β ∈ N(w)` and\n`w β ≠ -α_s`.",
           "code": "theorem isInversion_simple_mul_iff {w : W} {s : B} (hs : cs.IsLeftDescent w s) {β : B →₀ ℝ} :\n    IsInversion cs (cs.simple s * w) β ↔\n      IsInversion cs w β ∧ rho cs w β ≠ -simpleRoot s"
         },
         {
           "name": "LusztigBound.boundary",
-          "file": "LusztigBound/Sharp/Cone.lean",
-          "line": 293,
+          "file": "LusztigBound/ConeDefs.lean",
+          "line": 24,
           "keyword": "def",
           "doc": "The boundary `∂C` of a set `C ⊆ W` (paper, §3): the positive roots `γ` for which there are\n`c ∉ C` and `s ∈ S` with `c s ∈ C` and `r_γ c = c s`, i.e. `r_γ = c s c⁻¹`.",
           "code": "def boundary (C : Set W) : Set (B →₀ ℝ)"
@@ -4549,7 +4549,7 @@
         {
           "name": "LusztigBound.exists_witness_of_mem_boundary",
           "file": "LusztigBound/Sharp/Cone.lean",
-          "line": 354,
+          "line": 346,
           "keyword": "theorem",
           "doc": "**Lemma 3.1(i).** For a boundary root `γ` of a cone `C` there is a single `c_γ` such that\n`N(w) ∩ Inv(c_γ) = {γ}` for every `w` with `C(w) = C`.",
           "code": "theorem exists_witness_of_mem_boundary {C : Set W} {γ : B →₀ ℝ} (hγ : γ ∈ boundary cs C) :\n    ∃ cγ : W, ∀ w : W, cone cs w = C →\n      ∀ β : B →₀ ℝ, IsInversion cs w β ∧ IsInversion cs cγ⁻¹ β ↔ β = γ"
@@ -4557,7 +4557,7 @@
         {
           "name": "LusztigBound.length_mul_refl_of_mem_boundary",
           "file": "LusztigBound/Sharp/Cone.lean",
-          "line": 370,
+          "line": 362,
           "keyword": "theorem",
           "doc": "**Lemma 3.1(ii).** For a boundary root `γ` of `C(w)` with reflection `t = r_γ`,\n`ℓ(w r_γ) = ℓ(w) - 1`.",
           "code": "theorem length_mul_refl_of_mem_boundary {w t : W} {γ : B →₀ ℝ}\n    (hγ : γ ∈ boundary cs (cone cs w)) (ht : rho cs t = refl M γ) :\n    cs.length (w * t) + 1 = cs.length w"
@@ -4565,7 +4565,7 @@
         {
           "name": "LusztigBound.mem_cone_iff_boundary",
           "file": "LusztigBound/Sharp/Cone.lean",
-          "line": 391,
+          "line": 383,
           "keyword": "theorem",
           "doc": "**Lemma 3.1(iii)**, (3.4): `C(w) = {c | c⁻¹ γ > 0 for every boundary root γ}`.",
           "code": "theorem mem_cone_iff_boundary {w c : W} :\n    c ∈ cone cs w ↔ ∀ γ ∈ boundary cs (cone cs w), ¬IsInversion cs c⁻¹ γ"
@@ -4587,7 +4587,9 @@
         "sharp-maximal",
         "sharp-fold-roots",
         "sharp-parabolic-length",
-        "sharp-simple"
+        "sharp-simple",
+        "sharp-prop-4-6",
+        "sharp-thm-5-4"
       ]
     },
     {
@@ -4876,7 +4878,8 @@
       "notes": "长度公式都从 \\(\\ell(wc)+2|N(w)\\cap\\mathrm{Inv}(c)|=\\ell(w)+\\ell(c)\\)（[延拓锥](#/item/sharp-cone)）读出：\\(N(w_I)\\) 包含 \\(W_I\\) 的全部正根。opposition：\\(\\ell(w_Is_iw_I)=1\\)，所以它是单反射 \\(s_j\\)，而它是正根 \\(-w_I\\alpha_i\\) 的反射。\n\n最后一条：写 \\(\\delta=\\sum_{i\\in I}c_i\\alpha_i\\)，\\(c_i\\ge0\\)。各 \\(q\\alpha_i\\) 非负，它们的非负组合是单根 \\(\\alpha_t\\)，所以 \\(c_i>0\\) 的 \\(q\\alpha_i\\) 只有第 \\(t\\) 个坐标，是根，故等于 \\(\\alpha_t=q\\delta\\)。\n",
       "usedBy": [
         "sharp-simple",
-        "sharp-prop-5-5"
+        "sharp-prop-5-5",
+        "sharp-thm-5-4"
       ]
     },
     {
@@ -4886,6 +4889,9 @@
       "group": "sharp",
       "kind": "theorem",
       "status": "proved",
+      "certified": [
+        "LusztigBound.tang_boundary_simple"
+      ],
       "lean": [
         {
           "name": "LusztigBound.simple_of_mem_boundary",
@@ -4902,6 +4908,38 @@
           "keyword": "theorem",
           "doc": "The induction on `ℓ(d)`: if `d ∈ C(y)` and `d α_j` is a boundary root, then `d α_j` is a\nsimple root.",
           "code": "theorem simple_of_rho_mem_boundary_aux [Finite B] {y : W}\n    (hfold : ∀ γ ∈ boundary cs (cone cs y), ∃ (w : W) (s : B),\n      cone cs w = cone cs y ∧ rho cs w γ = -simpleRoot s) :\n    ∀ (n : ℕ) (d : W), cs.length d = n → d ∈ cone cs y → ∀ j : B,\n      rho cs d (simpleRoot j) ∈ boundary cs (cone cs y) →\n      ∃ i, rho cs d (simpleRoot j) = simpleRoot i"
+        },
+        {
+          "name": "LusztigBound.tang_boundary_simple",
+          "file": "ChallengeBoundary.lean",
+          "line": 37,
+          "keyword": "theorem",
+          "doc": "**The boundary of the element `y` of the paper consists of simple roots**: `∂C(y) = Π_K`,\nwhere `K` is the right descent set of `y`. This is what the direct induction of the\nformalization proves; the statements below follow from it.",
+          "code": "theorem LusztigBound.tang_boundary_simple {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)\n    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) {D : ℕ} (hD : hb.IsBound D) {a y : W}\n    (htop : (hb.structConst a y y).coeff (D : ℤ) ≠ 0)\n    (hmin : ∀ a' y' : W, (hb.structConst a' y' y').coeff (D : ℤ) ≠ 0 →\n      cs.length y ≤ cs.length y') :\n    LusztigBound.boundary cs (LusztigBound.cone cs y) =\n      {γ | ∃ i, cs.IsRightDescent y i ∧ γ = LusztigBound.simpleRoot i}"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.simple_of_mem_boundary_of_minimal",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 376,
+          "keyword": "theorem",
+          "doc": "**The boundary of the element `y` of the paper consists of simple roots.** Let `D` be a\nbound, let `v^D` occur in `f_{a,y,y}`, and let `y` have minimal length among the elements with\nthis property. Then every boundary root of `C(y)` is a simple root. (Lemma 4.4 of the paper and\nthe induction of `Simple.lean`.)",
+          "code": "theorem simple_of_mem_boundary_of_minimal [Finite B] {D : ℕ} (hD : hb.IsBound D) {a y : W}\n    (htop : (hb.structConst a y y).coeff (D : ℤ) ≠ 0)\n    (hmin : ∀ a' y' : W, (hb.structConst a' y' y').coeff (D : ℤ) ≠ 0 →\n      cs.length y ≤ cs.length y') :\n    ∀ γ ∈ boundary cs (cone cs y), ∃ i, γ = simpleRoot i"
+        },
+        {
+          "name": "LusztigBound.boundary_eq_of_simple",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 50,
+          "keyword": "theorem",
+          "doc": "If every boundary root of `C(y)` is simple, then `∂C(y) = Π_K`, where `K` is the right\ndescent set of `y`.",
+          "code": "theorem boundary_eq_of_simple {y : W}\n    (hsimple : ∀ γ ∈ boundary cs (cone cs y), ∃ i, γ = simpleRoot i) :\n    boundary cs (cone cs y) = {γ | ∃ i, cs.IsRightDescent y i ∧ γ = simpleRoot i}"
+        },
+        {
+          "name": "LusztigBound.simpleRoot_mem_boundary",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 37,
+          "keyword": "theorem",
+          "doc": "For a right descent `i` of `y`, the simple root `α_i` is a boundary root of `C(y)`: take\n`c = s_i` in the definition.",
+          "code": "theorem simpleRoot_mem_boundary {y : W} {i : B} (hi : cs.IsRightDescent y i) :\n    simpleRoot i ∈ boundary cs (cone cs y)"
         }
       ],
       "concepts": [
@@ -4916,9 +4954,12 @@
         "sharp-cone"
       ],
       "summary": "设 \\(C=C(y)\\)，并且每个边界根 \\(\\eta\\in\\partial C\\) 都形如 \\(-w^{-1}\\alpha_s\\)，\\(C(w)=C\\)（[Lemma 4.4](#/item/sharp-fold-roots) 对论文里的 \\(y\\) 给出这一点）。则 \\(\\partial C\\) 的每个元素都是单根。",
-      "notes": "论文的路线：\\(\\partial C\\) 是一个有限反射子群的单根系（Proposition 4.6，用 Dyer 的反射子群理论）；\\(\\partial C=d\\Pi_J\\)（Proposition 5.1，用“有限子群含于有限抛物子群的共轭”）；再由 Lemma 5.2、5.3（Bruhat 子字性质、弱序中的并）和 Theorem 5.4 得 \\(\\partial C=\\Pi_K\\)。这里用一个直接的归纳，只用 [Lemma 3.1](#/item/sharp-cone)、Lemma 4.4 和[有限抛物子群的标准事实](#/item/sharp-parabolic-length)。\n\n边界根可写成 \\(\\gamma=d\\alpha_j\\)，\\(d\\in C\\)（边界定义里的那一对）。对 \\(\\ell(d)\\) 归纳。若 \\(d\\ne e\\)，取 \\(d\\) 的右下降 \\(t\\)，令 \\(J=\\{i\\mid d\\alpha_i\\in\\partial C\\}\\)，\\(I=J\\cup\\{t\\}\\)。\n\n- 对每个 \\(C(w)=C\\) 的 \\(w\\)，\\(wd\\) 以 \\(I\\) 的元素为右下降（\\(d\\in C(w)\\)，且 \\(\\partial C\\subseteq N(w)\\)）。所以 \\(W_I\\) 有限，\\(wd=qw_I\\)，\\(q\\) 是 \\(qW_I\\) 的最短代表。令 \\(u=w_Iw_J\\)。\n- 对每个 \\(\\eta\\in\\partial C\\)，\\(u\\,d^{-1}\\eta\\) 是正根。否则 \\(\\beta=d^{-1}\\eta\\) 是 \\(W_I\\) 的正根；取 \\(w\\) 使 \\(C(w)=C\\)、\\(w\\eta=-\\alpha_{t'}\\)，写 \\(wd=qw_I\\)，则 \\(q\\) 把 \\(W_I\\) 的正根 \\(-w_I\\beta\\) 映到单根 \\(\\alpha_{t'}\\)，所以 \\(-w_I\\beta\\) 是单根，由 opposition \\(\\beta\\) 是单根 \\(\\alpha_{i}\\)，于是 \\(i\\in J\\)，而 \\(u\\alpha_i\\) 是正的。\n- 因此由 (3.4)，\\(c=du^{-1}\\in C\\)，\\(\\ell(yc)=\\ell(y)+\\ell(c)\\)。又 \\(yc=(ydw_I)(w_Iw_Jw_I)\\)，算出 \\(\\ell(c)=\\ell(d)-(\\ell(w_I)-\\ell(w_J))<\\ell(d)\\)。\n- \\(\\gamma=c\\,(u\\alpha_j)\\)，\\(u\\alpha_j\\) 是单根（两次 opposition）。对 \\(c\\) 用归纳假设。\n",
+      "notes": "论文的路线：\\(\\partial C\\) 是一个有限反射子群的单根系（Proposition 4.6，用 Dyer 的反射子群理论）；\\(\\partial C=d\\Pi_J\\)（Proposition 5.1，用“有限子群含于有限抛物子群的共轭”）；再由 Lemma 5.2、5.3（Bruhat 子字性质、弱序中的并）和 Theorem 5.4 得 \\(\\partial C=\\Pi_K\\)。这里用一个直接的归纳，只用 [Lemma 3.1](#/item/sharp-cone)、Lemma 4.4 和[有限抛物子群的标准事实](#/item/sharp-parabolic-length)。\n\n边界根可写成 \\(\\gamma=d\\alpha_j\\)，\\(d\\in C\\)（边界定义里的那一对）。对 \\(\\ell(d)\\) 归纳。若 \\(d\\ne e\\)，取 \\(d\\) 的右下降 \\(t\\)，令 \\(J=\\{i\\mid d\\alpha_i\\in\\partial C\\}\\)，\\(I=J\\cup\\{t\\}\\)。\n\n- 对每个 \\(C(w)=C\\) 的 \\(w\\)，\\(wd\\) 以 \\(I\\) 的元素为右下降（\\(d\\in C(w)\\)，且 \\(\\partial C\\subseteq N(w)\\)）。所以 \\(W_I\\) 有限，\\(wd=qw_I\\)，\\(q\\) 是 \\(qW_I\\) 的最短代表。令 \\(u=w_Iw_J\\)。\n- 对每个 \\(\\eta\\in\\partial C\\)，\\(u\\,d^{-1}\\eta\\) 是正根。否则 \\(\\beta=d^{-1}\\eta\\) 是 \\(W_I\\) 的正根；取 \\(w\\) 使 \\(C(w)=C\\)、\\(w\\eta=-\\alpha_{t'}\\)，写 \\(wd=qw_I\\)，则 \\(q\\) 把 \\(W_I\\) 的正根 \\(-w_I\\beta\\) 映到单根 \\(\\alpha_{t'}\\)，所以 \\(-w_I\\beta\\) 是单根，由 opposition \\(\\beta\\) 是单根 \\(\\alpha_{i}\\)，于是 \\(i\\in J\\)，而 \\(u\\alpha_i\\) 是正的。\n- 因此由 (3.4)，\\(c=du^{-1}\\in C\\)，\\(\\ell(yc)=\\ell(y)+\\ell(c)\\)。又 \\(yc=(ydw_I)(w_Iw_Jw_I)\\)，算出 \\(\\ell(c)=\\ell(d)-(\\ell(w_I)-\\ell(w_J))<\\ell(d)\\)。\n- \\(\\gamma=c\\,(u\\alpha_j)\\)，\\(u\\alpha_j\\) 是单根（两次 opposition）。对 \\(c\\) 用归纳假设。\n\n认证的形式（`tang_boundary_simple`）：对论文里的 \\(y\\)，\\(\\partial C(y)=\\{\\alpha_i\\mid i\\text{ 是 }y\\text{ 的右下降}\\}\\)。反过来的包含是容易的：\\(i\\) 是 \\(y\\) 的右下降时，在边界的定义里取 \\(c=s_i\\)，就得到 \\(\\alpha_i\\in\\partial C(y)\\)。\n\n被换掉的那段里的三条结论，[Proposition 4.6](#/item/sharp-prop-4-6)、[Proposition 5.1](#/item/sharp-prop-5-1)、[Theorem 5.4](#/item/sharp-thm-5-4)，可以从这里推出，陈述都已认证。论文对它们的证明没有形式化。\n",
       "usedBy": [
-        "sharp-prop-5-5"
+        "sharp-prop-5-5",
+        "sharp-prop-4-6",
+        "sharp-prop-5-1",
+        "sharp-thm-5-4"
       ]
     },
     {
@@ -4928,7 +4969,26 @@
       "group": "sharp",
       "kind": "theorem",
       "status": "proved",
+      "certified": [
+        "LusztigBound.tang_proposition_5_5"
+      ],
       "lean": [
+        {
+          "name": "LusztigBound.tang_proposition_5_5",
+          "file": "ChallengeBoundary.lean",
+          "line": 101,
+          "keyword": "theorem",
+          "doc": "**Proposition 5.5 of Tang's paper** (statement). For the element `y` of the paper there\nare `J ⊆ S` with `W_J` finite, with longest element `w_J`, and `u ∈ W` which is minimal in\n`u W_J`, such that `y = u w_J`, `C(y) = C(w_J)` and `ℓ(u w_J u⁻¹) = 2 ℓ(u) + ℓ(w_J)`.",
+          "code": "theorem LusztigBound.tang_proposition_5_5 {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)\n    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) {D : ℕ} (hD : hb.IsBound D) {a y : W}\n    (htop : (hb.structConst a y y).coeff (D : ℤ) ≠ 0)\n    (hmin : ∀ a' y' : W, (hb.structConst a' y' y').coeff (D : ℤ) ≠ 0 →\n      cs.length y ≤ cs.length y') :\n    ∃ (J : Set B) (u w : W), (LusztigBound.parabolic cs J : Set W).Finite ∧\n      LusztigBound.IsLongest cs J w ∧\n      (∀ k ∈ LusztigBound.parabolic cs J, cs.length (u * k) = cs.length u + cs.length k) ∧\n      y = u * w ∧ LusztigBound.cone cs y = LusztigBound.cone cs w ∧\n      cs.length (u * w * u⁻¹) = 2 * cs.length u + cs.length w"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.exists_parabolic_factorization_of_minimal",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 387,
+          "keyword": "theorem",
+          "doc": "**Proposition 5.5 of the paper, with the equality of cones.** For the element `y` of the\npaper: `y = u w_J`, `C(y) = C(w_J)` and `ℓ(u w_J u⁻¹) = 2 ℓ(u) + ℓ(w_J)`, where `W_J` is finite\nwith longest element `w_J` and `u` is minimal in `u W_J`.",
+          "code": "theorem exists_parabolic_factorization_of_minimal [Finite B] {D : ℕ} (hD : hb.IsBound D)\n    {a y : W} (htop : (hb.structConst a y y).coeff (D : ℤ) ≠ 0)\n    (hmin : ∀ a' y' : W, (hb.structConst a' y' y').coeff (D : ℤ) ≠ 0 →\n      cs.length y ≤ cs.length y') :\n    ∃ (J : Set B) (u w : W), (parabolic cs J : Set W).Finite ∧ IsLongest cs J w ∧\n      (∀ k ∈ parabolic cs J, cs.length (u * k) = cs.length u + cs.length k) ∧\n      y = u * w ∧ cone cs y = cone cs w ∧\n      cs.length (u * w * u⁻¹) = 2 * cs.length u + cs.length w"
+        },
         {
           "name": "LusztigBound.HeckeBasis.minimalStructure",
           "file": "LusztigBound/Sharp/Main.lean",
@@ -4959,10 +5019,214 @@
         "sharp-parabolic-length"
       ],
       "summary": "设 \\(D\\) 是界，\\(f_{a,y,y}\\) 的次数为 \\(D\\)，\\(y\\) 是这样的元素里最短的。则 \\(y=uw_J\\)：\\(J\\) 是 \\(y\\) 的右下降集，\\(W_J\\) 有限，\\(u\\) 是 \\(yW_J\\) 的最短代表，并且 \\(\\ell(uw_Ju^{-1})=2\\ell(u)+\\ell(w_J)\\)。",
-      "notes": "由[边界根都是单根](#/item/sharp-simple)，\\(\\partial C(y)=\\{\\alpha_i\\mid i\\in J\\}\\)。\\(u=yw_J\\) 没有 \\(J\\) 中的右下降，所以 \\(u\\) 不反转任何边界根，由 (3.4) 得 \\(u^{-1}\\in C(y)\\)，即 \\(\\ell(yu^{-1})=\\ell(y)+\\ell(u)\\)；而 \\(yu^{-1}=uw_Ju^{-1}\\)，\\(\\ell(y)=\\ell(u)+\\ell(w_J)\\)。\n",
+      "notes": "由[边界根都是单根](#/item/sharp-simple)，\\(\\partial C(y)=\\{\\alpha_i\\mid i\\in J\\}\\)。\\(u=yw_J\\) 没有 \\(J\\) 中的右下降，所以 \\(u\\) 不反转任何边界根，由 (3.4) 得 \\(u^{-1}\\in C(y)\\)，即 \\(\\ell(yu^{-1})=\\ell(y)+\\ell(u)\\)；而 \\(yu^{-1}=uw_Ju^{-1}\\)，\\(\\ell(y)=\\ell(u)+\\ell(w_J)\\)。\n\n认证的形式（`tang_proposition_5_5`）与论文的陈述一致，还包括 \\(C(y)=C(w_J)\\)：两边都是“\\(c^{-1}\\) 没有 \\(J\\) 中右下降”的那些 \\(c\\)。\n",
       "usedBy": [
         "sharp-bound"
       ]
+    },
+    {
+      "id": "sharp-prop-4-6",
+      "title": "Proposition 4.6 的陈述：∂C(y) 是有限反射子群的典范单根系",
+      "paper": "Tang, Proposition 4.6（陈述；证明不同）",
+      "group": "sharp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.tang_proposition_4_6",
+        "LusztigBound.canonical_simple_system_parabolic"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.tang_proposition_4_6",
+          "file": "ChallengeBoundary.lean",
+          "line": 51,
+          "keyword": "theorem",
+          "doc": "**Proposition 4.6 of Tang's paper** (statement). For the element `y` of the paper, the\nboundary `∂C(y)` is the canonical simple system of the reflection subgroup\n`⟨r_γ | γ ∈ ∂C(y)⟩`, and this subgroup is finite.",
+          "code": "theorem LusztigBound.tang_proposition_4_6 {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)\n    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) {D : ℕ} (hD : hb.IsBound D) {a y : W}\n    (htop : (hb.structConst a y y).coeff (D : ℤ) ≠ 0)\n    (hmin : ∀ a' y' : W, (hb.structConst a' y' y').coeff (D : ℤ) ≠ 0 →\n      cs.length y ≤ cs.length y') :\n    (Subgroup.closure {t : W | ∃ γ ∈ LusztigBound.boundary cs (LusztigBound.cone cs y),\n        LusztigBound.rho cs t = LusztigBound.refl M γ} : Set W).Finite ∧\n      LusztigBound.canonicalSimpleSystem cs\n        (Subgroup.closure {t : W | ∃ γ ∈ LusztigBound.boundary cs (LusztigBound.cone cs y),\n          LusztigBound.rho cs t = LusztigBound.refl M γ}) =\n        LusztigBound.boundary cs (LusztigBound.cone cs y)"
+        },
+        {
+          "name": "LusztigBound.canonical_simple_system_parabolic",
+          "file": "ChallengeBoundary.lean",
+          "line": 117,
+          "keyword": "theorem",
+          "doc": "**The canonical simple system of a standard parabolic subgroup `W_K` is `Π_K`.** This\nchecks the definition of the canonical simple system used in Proposition 4.6.",
+          "code": "theorem LusztigBound.canonical_simple_system_parabolic {B : Type u} {W : Type v}\n    [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (K : Set B) :\n    LusztigBound.canonicalSimpleSystem cs (LusztigBound.parabolic cs K) =\n      {γ | ∃ i ∈ K, γ = LusztigBound.simpleRoot i}"
+        },
+        {
+          "name": "LusztigBound.canonicalSimpleSystem",
+          "file": "LusztigBound/ConeDefs.lean",
+          "line": 38,
+          "keyword": "def",
+          "doc": "The **canonical simple system** of a reflection subgroup `R` (Dyer): the roots `β ∈ Ψ⁺_R`\nsuch that `β` is the only element of `Ψ⁺_R` which the reflection `r_β` maps to a negative root,\ni.e. `N(r_β) ∩ Ψ⁺_R = {β}`. The corresponding reflections are Dyer's canonical generators of\n`R`.",
+          "code": "def canonicalSimpleSystem (R : Subgroup W) : Set (B →₀ ℝ)"
+        },
+        {
+          "name": "LusztigBound.reflectionRoots",
+          "file": "LusztigBound/ConeDefs.lean",
+          "line": 31,
+          "keyword": "def",
+          "doc": "The positive roots `Ψ⁺_R` of a subgroup `R` of `W` (paper, §4): the positive roots `β` whose\nreflection `r_β` lies in `R`. (The reflection `r_β` is the element `t ∈ W` which acts as the\nreflection in `β` in the geometric representation.)",
+          "code": "def reflectionRoots (R : Subgroup W) : Set (B →₀ ℝ)"
+        },
+        {
+          "name": "LusztigBound.canonicalSimpleSystem_boundary",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 329,
+          "keyword": "theorem",
+          "doc": "**Proposition 4.6 of the paper, for a boundary of simple roots.** If every boundary root of\n`C(y)` is simple, then `∂C(y)` is the canonical simple system of the reflection subgroup\n`⟨r_γ | γ ∈ ∂C(y)⟩`, and this subgroup is finite.",
+          "code": "theorem canonicalSimpleSystem_boundary [Finite B] {y : W}\n    (hsimple : ∀ γ ∈ boundary cs (cone cs y), ∃ i, γ = simpleRoot i) :\n    (Subgroup.closure {t : W | ∃ γ ∈ boundary cs (cone cs y), rho cs t = refl M γ} :\n        Set W).Finite ∧\n      canonicalSimpleSystem cs\n        (Subgroup.closure {t : W | ∃ γ ∈ boundary cs (cone cs y), rho cs t = refl M γ}) =\n        boundary cs (cone cs y)"
+        },
+        {
+          "name": "LusztigBound.canonicalSimpleSystem_parabolic",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 274,
+          "keyword": "theorem",
+          "doc": "**The canonical simple system of a standard parabolic subgroup `W_K` is `Π_K`.**",
+          "code": "theorem canonicalSimpleSystem_parabolic (K : Set B) :\n    canonicalSimpleSystem cs (parabolic cs K) = {γ | ∃ i ∈ K, γ = simpleRoot i}"
+        },
+        {
+          "name": "LusztigBound.mem_reflectionRoots_parabolic_iff",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 260,
+          "keyword": "theorem",
+          "doc": "The positive roots of the reflection subgroup `W_K` are the positive roots in `W_K Π_K`.",
+          "code": "theorem mem_reflectionRoots_parabolic_iff {K : Set B} {β : B →₀ ℝ} :\n    β ∈ reflectionRoots cs (parabolic cs K) ↔ IsPosRoot cs β ∧ β ∈ parabolicRoots cs K"
+        }
+      ],
+      "concepts": [
+        "boundary-simple-roots",
+        "cone-boundary",
+        "parabolic-subgroup"
+      ],
+      "uses": [
+        "sharp-simple",
+        "sharp-cone"
+      ],
+      "summary": "对论文里的 \\(y\\)，边界 \\(\\partial C(y)\\) 是反射子群 \\(H=\\langle r_\\gamma\\mid\\gamma\\in\\partial C(y)\\rangle\\) 的典范单根系，并且 \\(H\\) 有限。这是 Tang 的 Proposition 4.6 的陈述；这里由[边界根都是单根](#/item/sharp-simple)推出，论文用 Dyer 理论的证明没有形式化。",
+      "notes": "典范单根系（Dyer）在 Lean 里的定义（`canonicalSimpleSystem`）：设 \\(R\\) 是 \\(W\\) 的子群，\\(\\Psi^+_R\\) 是反射 \\(r_\\beta\\) 落在 \\(R\\) 里的正根 \\(\\beta\\) 的集合（`reflectionRoots`）。\\(\\beta\\in\\Psi^+_R\\) 属于典范单根系，当且仅当 \\(r_\\beta\\) 在 \\(\\Psi^+_R\\) 里只把 \\(\\beta\\) 自己变成负根，即 \\(N(r_\\beta)\\cap\\Psi^+_R=\\{\\beta\\}\\)。这个定义不依赖“\\(R\\) 是 Coxeter 群”这条定理。\n\n证明：由[边界根都是单根](#/item/sharp-simple)，\\(\\partial C(y)=\\Pi_K\\)，\\(K\\) 是 \\(y\\) 的右下降集。于是 \\(H=W_K\\)，它有限（\\(K\\) 的元素都是 \\(y\\) 的右下降）。剩下的是一条一般的事实：标准抛物子群 \\(W_K\\) 的典范单根系就是 \\(\\Pi_K\\)（`canonical_simple_system_parabolic`，对任意 \\(K\\) 成立，也已认证）。它的证明：\\(\\Psi^+_{W_K}\\) 是 \\(W_K\\) 的正根；若 \\(\\beta\\) 在典范单根系里，取 \\(r_\\beta\\) 的一个右下降 \\(i\\)，则 \\(\\alpha_i\\in N(r_\\beta)\\cap\\Psi^+_{W_K}\\)，所以 \\(\\alpha_i=\\beta\\)；反过来 \\(s_i\\) 只把 \\(\\alpha_i\\) 变成负根。\n\n与论文的区别：论文先证明 \\(\\partial C\\) 是典范单根系（对每一对边界根分析二面体子群，再用 Dyer 的判别法），由此出发得到后面的结论；这里顺序相反，先得到 \\(\\partial C=\\Pi_K\\)，这条陈述成了推论。论文的 Lemma 4.5（\\(N(w)\\cap\\Psi^+_R\\) 是 \\(R\\) 的反演集）没有用到，也没有形式化。\n",
+      "usedBy": []
+    },
+    {
+      "id": "sharp-prop-5-1",
+      "title": "Proposition 5.1 的陈述：∂C(y) = dΠ_J",
+      "paper": "Tang, Proposition 5.1（陈述；证明不同）",
+      "group": "sharp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.tang_proposition_5_1"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.tang_proposition_5_1",
+          "file": "ChallengeBoundary.lean",
+          "line": 68,
+          "keyword": "theorem",
+          "doc": "**Proposition 5.1 of Tang's paper** (statement). For the element `y` of the paper there\nare `J ⊆ S` with `W_J` finite and `d ∈ W` such that `∂C(y) = d Π_J`.",
+          "code": "theorem LusztigBound.tang_proposition_5_1 {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W)\n    (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) {D : ℕ} (hD : hb.IsBound D) {a y : W}\n    (htop : (hb.structConst a y y).coeff (D : ℤ) ≠ 0)\n    (hmin : ∀ a' y' : W, (hb.structConst a' y' y').coeff (D : ℤ) ≠ 0 →\n      cs.length y ≤ cs.length y') :\n    ∃ (J : Set B) (d : W), (LusztigBound.parabolic cs J : Set W).Finite ∧\n      LusztigBound.boundary cs (LusztigBound.cone cs y) =\n        {γ | ∃ i ∈ J, γ = LusztigBound.rho cs d (LusztigBound.simpleRoot i)}"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.exists_boundary_eq_of_minimal",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 420,
+          "keyword": "theorem",
+          "doc": "**Proposition 5.1 of the paper**, for the element `y` of the paper: `∂C(y) = d Π_J` with\n`W_J` finite. Here `d = e` and `J` is the right descent set of `y`.",
+          "code": "theorem exists_boundary_eq_of_minimal [Finite B] {D : ℕ} (hD : hb.IsBound D) {a y : W}\n    (htop : (hb.structConst a y y).coeff (D : ℤ) ≠ 0)\n    (hmin : ∀ a' y' : W, (hb.structConst a' y' y').coeff (D : ℤ) ≠ 0 →\n      cs.length y ≤ cs.length y') :\n    ∃ (J : Set B) (d : W), (parabolic cs J : Set W).Finite ∧\n      boundary cs (cone cs y) = {γ | ∃ i ∈ J, γ = rho cs d (simpleRoot i)}"
+        }
+      ],
+      "concepts": [
+        "boundary-simple-roots",
+        "cone-boundary",
+        "spherical-subset"
+      ],
+      "uses": [
+        "sharp-simple"
+      ],
+      "summary": "对论文里的 \\(y\\)，存在 \\(J\\subseteq S\\)（\\(W_J\\) 有限）和 \\(d\\in W\\) 使 \\(\\partial C(y)=d\\,\\Pi_J\\)。这是 Tang 的 Proposition 5.1 的陈述；这里它是[边界根都是单根](#/item/sharp-simple)的直接推论（取 \\(d=e\\)），论文的证明没有形式化。",
+      "notes": "论文的证明用“有限子群含于某个有限标准抛物子群的共轭”，得到的 \\(d\\) 一般不是单位元，之后还要用 Theorem 5.4 把 \\(d\\) 消掉。这里已经知道 \\(\\partial C(y)=\\Pi_K\\)，所以取 \\(d=e\\)、\\(J=K\\) 就行。也就是说，这条陈述在这里比结论弱，只是为了与论文逐条对应而列出。\n",
+      "usedBy": []
+    },
+    {
+      "id": "sharp-thm-5-4",
+      "title": "Theorem 5.4：边界形如 dΠ_J 的锥",
+      "paper": "Tang, Theorem 5.4（陈述相同；证明不同）",
+      "group": "sharp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.tang_theorem_5_4"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.tang_theorem_5_4",
+          "file": "ChallengeBoundary.lean",
+          "line": 84,
+          "keyword": "theorem",
+          "doc": "**Theorem 5.4 of Tang's paper** (statement). Let `C = C(y)` be a continuation cone whose\nboundary has the form `∂C = d Π_J` with `W_J` finite. Then there is `K ⊆ S` with `W_K` finite,\nwith longest element `w_K`, such that `∂C = Π_K` and `C = C(w_K)`; and every `g` with `C(g) = C`\nhas a factorization `g = p w_K` with `ℓ(g) = ℓ(p) + ℓ(w_K)` and `p` minimal in `p W_K`.",
+          "code": "theorem LusztigBound.tang_theorem_5_4 {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} [Finite B] (cs : CoxeterSystem M W) (y d : W) (J : Set B)\n    (hJ : (LusztigBound.parabolic cs J : Set W).Finite)\n    (h : LusztigBound.boundary cs (LusztigBound.cone cs y) =\n      {γ | ∃ i ∈ J, γ = LusztigBound.rho cs d (LusztigBound.simpleRoot i)}) :\n    ∃ (K : Set B) (wK : W), (LusztigBound.parabolic cs K : Set W).Finite ∧\n      LusztigBound.IsLongest cs K wK ∧\n      LusztigBound.boundary cs (LusztigBound.cone cs y) =\n        {γ | ∃ i ∈ K, γ = LusztigBound.simpleRoot i} ∧\n      LusztigBound.cone cs y = LusztigBound.cone cs wK ∧\n      ∀ g : W, LusztigBound.cone cs g = LusztigBound.cone cs y → ∃ p : W, g = p * wK ∧\n        (∀ i ∈ K, ¬cs.IsRightDescent p i) ∧ cs.length g = cs.length p + cs.length wK"
+        },
+        {
+          "name": "LusztigBound.exists_longest_of_boundary_eq",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 244,
+          "keyword": "theorem",
+          "doc": "**Theorem 5.4 of the paper.** Let `C = C(y)` be a continuation cone whose boundary has the\nform `∂C = d Π_J`. Then there is `K ⊆ S` with `W_K` finite, with longest element `w_K`, such that\n`∂C = Π_K` and `C = C(w_K)`, and every `g` with `C(g) = C` is `p w_K` with `p` minimal in\n`p W_K`. (`K` is the right descent set of `y`.)",
+          "code": "theorem exists_longest_of_boundary_eq [Finite B] {y d : W} {J : Set B}\n    (hB : boundary cs (cone cs y) = {γ | ∃ i ∈ J, γ = rho cs d (simpleRoot i)}) :\n    ∃ (K : Set B) (wK : W), (parabolic cs K : Set W).Finite ∧ IsLongest cs K wK ∧\n      boundary cs (cone cs y) = {γ | ∃ i ∈ K, γ = simpleRoot i} ∧ cone cs y = cone cs wK ∧\n      ∀ g : W, cone cs g = cone cs y → ∃ p : W, g = p * wK ∧\n        (∀ i ∈ K, ¬cs.IsRightDescent p i) ∧ cs.length g = cs.length p + cs.length wK"
+        },
+        {
+          "name": "LusztigBound.simple_of_boundary_eq",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 154,
+          "keyword": "theorem",
+          "doc": "**Theorem 5.4 of the paper, first assertion.** If `∂C(y) = d Π_J`, then every boundary root\nof `C(y)` is a simple root. Induction on `ℓ(d)`: if `d ≠ e`, let `t` be a right descent of `d`\nand `I = J ∪ {t}`; then `y d = q w_I`, the element `c = d (w_I w_J)⁻¹` lies in `C(y)`, it is\nshorter than `d`, and `∂C(y) = c Π_{J'}` where `Π_{J'} = w_I w_J Π_J`.",
+          "code": "theorem simple_of_boundary_eq [Finite B] {y : W} :\n    ∀ (n : ℕ) (d : W) (J : Set B), cs.length d = n →\n      boundary cs (cone cs y) = {γ | ∃ i ∈ J, γ = rho cs d (simpleRoot i)} →\n      ∀ γ ∈ boundary cs (cone cs y), ∃ i, γ = simpleRoot i"
+        },
+        {
+          "name": "LusztigBound.length_mul_inv_lt",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 119,
+          "keyword": "theorem",
+          "doc": "The length computation of the induction: with `I = J ∪ {t}`, `t ∉ J`, and `w_I`, `w_J` the\nlongest elements, if `y d` has all of `I` as right descents and `c = d (w_I w_J)⁻¹ ∈ C(y)`, then\n`ℓ(c) < ℓ(d)`.",
+          "code": "theorem length_mul_inv_lt {y d : W} {t : B} {I J : Set B} {wI wJ : W}\n    (hdC : d ∈ cone cs y) (hdesc : ∀ i ∈ I, cs.IsRightDescent (y * d) i)\n    (hwI : IsLongest cs I wI) (hwJ : IsLongest cs J wJ) (hJI : J ⊆ I) (htI : t ∈ I)\n    (htJ : t ∉ J) (hcC : d * (wI * wJ)⁻¹ ∈ cone cs y) :\n    cs.length (d * (wI * wJ)⁻¹) < cs.length d"
+        },
+        {
+          "name": "LusztigBound.cone_eq_cone_longest",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 89,
+          "keyword": "theorem",
+          "doc": "If every boundary root of `C(y)` is simple and `w_K` is the longest element of `W_K`, `K`\nthe right descent set of `y`, then `C(y) = C(w_K)`.",
+          "code": "theorem cone_eq_cone_longest {y : W}\n    (hsimple : ∀ γ ∈ boundary cs (cone cs y), ∃ i, γ = simpleRoot i) {wK : W}\n    (hw : IsLongest cs {i : B | cs.IsRightDescent y i} wK) : cone cs y = cone cs wK"
+        },
+        {
+          "name": "LusztigBound.mem_cone_longest_iff",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 75,
+          "keyword": "theorem",
+          "doc": "The cone of a longest element `w_K` consists of the `c` such that no `i ∈ K` is a right\ndescent of `c⁻¹`.",
+          "code": "theorem mem_cone_longest_iff {K : Set B} {wK : W} (hw : IsLongest cs K wK) {c : W} :\n    c ∈ cone cs wK ↔ ∀ i ∈ K, ¬cs.IsRightDescent c⁻¹ i"
+        },
+        {
+          "name": "LusztigBound.exists_factorization_of_cone_eq",
+          "file": "LusztigBound/Sharp/Boundary.lean",
+          "line": 97,
+          "keyword": "theorem",
+          "doc": "Every `g` with `C(g) = C(y)` is `p w_K` with `p` minimal in `p W_K`, where `K` is the right\ndescent set of `y`.",
+          "code": "theorem exists_factorization_of_cone_eq {y g : W} (hg : cone cs g = cone cs y) {wK : W}\n    (hw : IsLongest cs {i : B | cs.IsRightDescent y i} wK) :\n    ∃ p : W, g = p * wK ∧ (∀ i ∈ {i : B | cs.IsRightDescent y i}, ¬cs.IsRightDescent p i) ∧\n      cs.length g = cs.length p + cs.length wK"
+        }
+      ],
+      "concepts": [
+        "boundary-simple-roots",
+        "cone-boundary",
+        "coset-representatives"
+      ],
+      "uses": [
+        "sharp-cone",
+        "sharp-parabolic-length",
+        "sharp-simple"
+      ],
+      "summary": "设 \\(C=C(y)\\) 是一个 continuation cone，边界形如 \\(\\partial C=d\\,\\Pi_J\\)。则有 \\(K\\subseteq S\\)（\\(W_K\\) 有限，最长元 \\(w_K\\)）使 \\(\\partial C=\\Pi_K\\)、\\(C=C(w_K)\\)，并且每个满足 \\(C(g)=C\\) 的 \\(g\\) 都能写成 \\(g=pw_K\\)，\\(\\ell(g)=\\ell(p)+\\ell(w_K)\\)，\\(p\\) 是 \\(pW_K\\) 的最短代表。这是 Tang 的 Theorem 5.4，对任意这样的锥成立。",
+      "notes": "这一条不是[边界根都是单根](#/item/sharp-simple)的推论：那里的假设是“每个边界根都是折叠根”，这里的假设是“边界形如 \\(d\\,\\Pi_J\\)”，锥是任意的。但同样的归纳在这里更简单。\n\n对 \\(\\ell(d)\\) 归纳证明 \\(\\partial C\\subseteq\\Pi\\)（`simple_of_boundary_eq`）。\\(d=e\\) 时没有要证的。否则取 \\(d\\) 的右下降 \\(t\\)；由 (3.4)，\\(d\\in C\\)（因为 \\(d^{-1}\\) 把边界根变成单根）；\\(t\\notin J\\)（否则 \\(d\\alpha_t\\) 既是正根又是负根）。令 \\(I=J\\cup\\{t\\}\\)。\\(yd\\) 以 \\(I\\) 的元素为右下降，所以 \\(W_I\\) 有限。令 \\(u=w_Iw_J\\)，\\(c=du^{-1}\\)。\\(u\\) 把 \\(\\Pi_J\\) 映成一组单根 \\(\\Pi_{J'}\\)（两次 opposition），所以 \\(c^{-1}\\) 把每个边界根变成单根，由 (3.4) 得 \\(c\\in C\\)；长度的计算与[那个归纳](#/item/sharp-simple)里的一样，给出 \\(\\ell(c)<\\ell(d)\\)；而 \\(\\partial C=d\\,\\Pi_J=c\\,\\Pi_{J'}\\)。对 \\(c\\) 用归纳假设。这里不需要折叠根：所有边界根都已经知道是 \\(d\\alpha_i\\)。\n\n有了 \\(\\partial C\\subseteq\\Pi\\)，其余的结论对任何“边界根都是单根”的锥都成立：\\(\\partial C=\\Pi_K\\)，\\(K\\) 是 \\(y\\) 的右下降集（`boundary_eq_of_simple`）；\\(C(y)=C(w_K)\\)，因为由 (3.4) 两边都是“\\(c^{-1}\\) 没有 \\(K\\) 中右下降”的那些 \\(c\\)（`cone_eq_cone_longest`）；\\(C(g)=C\\) 时 \\(K\\) 的元素都是 \\(g\\) 的右下降，所以 \\(g=(gw_K)w_K\\)（`exists_factorization_of_cone_eq`）。\n\n与论文的区别：论文用 Lemma 5.2、5.3（公共右后缀、弱序里的并）。这两条引理这里没有用到，也没有形式化。陈述里“\\(W_J\\) 有限”这个假设在这个证明里用不到。\n",
+      "usedBy": []
     },
     {
       "id": "sharp-bound",
@@ -6965,9 +7229,9 @@
     }
   ],
   "source": {
-    "commit": "be966856039551f90db19c74f7b42a30adbb623d",
+    "commit": "a6b58b0d791f1b4cd0bbd074bab09eca7ae753cc",
     "date": "2026-11-17",
-    "certifiedTargets": 64,
-    "leanLines": 8121
+    "certifiedTargets": 70,
+    "leanLines": 8164
   }
 }
