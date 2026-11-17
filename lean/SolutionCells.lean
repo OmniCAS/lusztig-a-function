@@ -62,8 +62,8 @@ theorem LusztigBound.klData_leading_one {B : Type u} {W : Type v} [Group W]
     D.IsLeading 1 0 1 :=
   D.isLeading_one
 
-/-- **Lusztig 14.11**: P4, P9 and P10 imply P11. (A first consequence of the definitions; it
-checks that the directions of `≤_L`, `≤_R`, `≤_LR` and of the inequality in P4 fit together.) -/
+/-- **Lusztig 14.11**: P4, P9 and P10 imply P11. This is an implication between unproved
+statements; it is the simplest step of Lusztig's deductions 14.4–14.14. -/
 theorem LusztigBound.p11_of_p4_p9_p10 {B : Type u} {W : Type v} [Group W]
     {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)
     (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)

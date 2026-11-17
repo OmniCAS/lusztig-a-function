@@ -61,7 +61,7 @@ groups:
   summary: Lusztig《Hecke algebras with unequal parameters》§4、§5、§13 的内容：bar 对合、Kazhdan–Lusztig 基 \(c_w\) 的存在唯一性（Theorem 5.2）、结构常数 \(h_{x,y,z}\) 与界的关系（Lemma 13.5）、a-函数。结合[最优界](#/item/sharp-bound)得到 \(a(z)\le N_L(W)\)，并且 \(\max_z a(z)=N_L(W)\)。
 - id: p1-p15
   title: Lusztig 的猜想 P1–P15：陈述
-  summary: Lusztig 书 §14 对有界的 \((W,S,L)\) 提出的 15 条性质，讲 a-函数、胞腔和 \(h_{x,y,z}\) 的首项系数 \(\gamma_{x,y,z}\) 之间的关系。这一组只有陈述：P1–P15 写成了 Lean 命题，没有证明。已证并通过 comparator 的是这些陈述依赖的数据存在且唯一，以及一条简单的推论（P4、P9、P10 推出 P11）。陈述本身在一批小群上做过数值检验。
+  summary: Lusztig 书 §14 对有界的 \((W,S,L)\) 提出的 15 条性质，讲 a-函数、胞腔和整数 \(\gamma_{x,y,z}\)（\(h_{x,y,z^{-1}}\) 里 \(v^{a(z^{-1})}\) 的系数）之间的关系。这一组只有陈述：P1–P15 写成了 Lean 命题，没有证明。已证并通过 comparator 的是这些陈述依赖的数据存在且唯一，以及一条简单的推论（P4、P9、P10 推出 P11）。陈述本身在一批小群上做过数值检验。
 - id: open
   title: 未形式化
   summary: 论文里还没有写成 Lean 的部分，以及原因。
@@ -2817,7 +2817,7 @@ items:
 
     Lusztig 在 14.3–14.14 证明了 P4–P14 可以由 P1、P2、P3 和一条辅助命题 \(\tilde P\) 推出，并在等参数情形证明了 \(\tilde P\)。但 \(\tilde P\) 不是猜想的一部分，不等参数时它可以不成立，见 [\(\tilde P\) 与归约](#/item/conj-p-tilde)。
 
-    对陈述的检验：`scripts/check_p1_p15_small_groups.py` 在 \(A_1\)、\(A_1\times A_1\)、\(A_2\)、\(A_3\)、\(B_2\)、\(B_3\)、\(I_2(5)\)、\(G_2\) 上（含多组不等的权）直接算出 Kazhdan–Lusztig 基，逐条检验这里写下的 P1–P15，全部成立。故意写错的四个变体（P4 的不等号反向；\(\gamma_{x,y,z}=\gamma_{y,x,z}\)；P8 去掉逆；P15 去掉条件 \(a(w)=a(y)\)）在非交换的群上都不成立。这不是证明：它说明陈述没有写错，并且与已知结果（对称群等参数、二面体群任意权）一致。
+    对陈述的检验：`scripts/check_p1_p15_small_groups.py` 在 \(A_1\)、\(A_1\times A_1\)、\(A_2\)、\(A_3\)、\(B_2\)、\(B_3\)、\(I_2(5)\)、\(G_2\) 上（含多组不等的权）直接算出 Kazhdan–Lusztig 基，逐条检验这里写下的 P1–P15，全部成立。故意写错的四个变体（P4 的不等号反向；\(\gamma_{x,y,z}=\gamma_{y,x,z}\)；P8 去掉逆；P15 去掉条件 \(a(w)=a(y)\)）在测试过的每一个非交换的群上都不成立。这不是证明：在这些群上没有发现陈述写错，结果与已知结论（对称群等参数、二面体群任意权）一致。
 - id: conj-p1
   title: P1：a(z) ≤ Δ(z)
   paper: Lusztig 书 14.2 P1
@@ -2871,11 +2871,11 @@ items:
     - **P3**（`KLData.P3`）：对每个 \(y\)，存在唯一的 \(d\in\mathcal D\) 使 \(\gamma_{y^{-1},y,d}\ne0\)。
     - **P5**（`KLData.P5`）：\(d\in\mathcal D\) 且 \(\gamma_{y^{-1},y,d}\ne0\) ⟹ \(\gamma_{y^{-1},y,d}=n_d=\pm1\)。Lean 里把“\(d\in\mathcal D\) 且 \(n_d=n\)”写成 `IsLeading d (a d) n`。
     - **P6**（`KLData.P6`）：\(d\in\mathcal D\) ⟹ \(d^2=1\)。
-    - **P13**（`KLData.P13`）：每个左胞腔 \(\Gamma\) 恰含一个 \(d\in\mathcal D\)，并且对所有 \(x\in\Gamma\) 有 \(\gamma_{x^{-1},x,d}\ne0\)。Lean 里左胞腔用它的一个元素 \(x\) 给出：\(\Gamma=\{d\mid d\sim_Lx\}\)。
+    - **P13**（`KLData.P13`）：每个左胞腔 \(\Gamma\) 恰含一个 \(d\in\mathcal D\)，并且对所有 \(x\in\Gamma\) 有 \(\gamma_{x^{-1},x,d}\ne0\)。Lean 里不单独引入 \(\Gamma\)，写成两句：对每个 \(x\in W\)，恰有一个 \(d\in\mathcal D\) 满足 \(d\sim_Lx\)；并且只要 \(d\in\mathcal D\)、\(d\sim_Lx\)，就有 \(\gamma_{x^{-1},x,d}\ne0\)。
 
     合起来的图像：\(\mathcal D\) 是一组对合，每个左胞腔一个；P3 里 \(y\) 对应的 \(d\) 就是 \(y\) 所在左胞腔里的那一个。\(\mathcal D\) 的元素叫 distinguished involution。
 
-    在渐近环 \(J\) 里（乘法 \(t_xt_y=\sum_z\gamma_{x,y,z^{-1}}t_z\)），这几条正好说明 \(\sum_{d\in\mathcal D}n_dt_d\) 是单位元（\(\mathcal D\) 有限时）。算一下：\(t_x\cdot\sum_dn_dt_d=\sum_{d,z}n_d\gamma_{x,d,z^{-1}}t_z\)。由 P7，\(\gamma_{x,d,z^{-1}}=\gamma_{z^{-1},x,d}\)；由 P2，只剩 \(z=x\) 的项；由 P3 和 P5，恰有一个 \(d\) 有贡献，贡献是 \(n_d\cdot n_d=1\)。
+    在渐近环 \(J\) 里（乘法 \(t_xt_y=\sum_z\gamma_{x,y,z^{-1}}t_z\)），P2、P3、P5 加上 P7 说明 \(\sum_{d\in\mathcal D}n_dt_d\) 是单位元（\(\mathcal D\) 有限时；Lusztig 18.3）。算右乘：\(t_x\cdot\sum_dn_dt_d=\sum_{d,z}n_d\gamma_{x,d,z^{-1}}t_z\)。由 P7，\(\gamma_{x,d,z^{-1}}=\gamma_{z^{-1},x,d}\)；由 P2，只剩 \(z=x\) 的项；由 P3 和 P5，恰有一个 \(d\) 有贡献，贡献是 \(n_d\cdot n_d=1\)。所以 \(t_x\cdot\sum_dn_dt_d=t_x\)；左乘同理。
 
     Lusztig 的推导：P1、P3 ⟹ P5，用恒等式 \(\sum_{d\in\mathcal D}\gamma_{y^{-1},y,d}\,n_d=1\)（14.5）；P2、P3 ⟹ P6（14.6）；\(\tilde P\)、P2、P3、P4、P6、P8 ⟹ P13（14.13）。
 
@@ -2913,7 +2913,7 @@ items:
     - **P11**（`KLData.P11`）：同上，换成 \(LR\)。
     - **P14**（`KLData.P14`）：\(z\sim_{LR}z^{-1}\)。
 
-    图像：a 把 \(W\) 分层，在预序里越靠下的元素 a 越大。例子 \(W=\{1,s\}\)：\(s\le_L1\)，\(a(s)=L(s)>0=a(1)\)。P9–P11 说同一层里没有严格的上下关系：层内可比就等价。于是 \(\{c_w\mid a(w)\ge a\}\) 张成双边理想 \(H_{\ge a}\)（由 P4），而 \(H_{\ge a}/H_{\ge a+1}\) 按左胞腔分解成左模的直和（由 P9；Lusztig 在 18.2 的证明里这样用）。
+    图像：a 把 \(W\) 分层，在预序里越靠下的元素 a 越大。例子 \(W=\{1,s\}\)：\(s\le_L1\)，\(a(s)=L(s)>0=a(1)\)。P9–P11 说同一层里没有严格的上下关系：层内可比就等价。于是对每个整数 \(n\)，\(\{c_w\mid a(w)\ge n\}\) 张成双边理想 \(H_{\ge n}\)（由 P4），而 \(H_{\ge n}/H_{\ge n+1}\) 按左胞腔分解成左模的直和（由 P9；Lusztig 在 18.2 的证明里这样用）。
 
     Lusztig 的推导：\(\tilde P\) ⟹ P4（14.4）；\(\tilde P\)、P4、P8 ⟹ P9（14.9）；P9 ⟹ P10，对 \(z^{-1},z'^{-1}\) 用 P9（14.10）；P4、P9、P10 ⟹ P11（14.11）；P6、P13 ⟹ P14（14.14）。
 
@@ -2962,7 +2962,7 @@ items:
   - a-function
   summary: 设 \(I\subseteq S\)，\(y\in W_I\)。在 \(W_I\) 里算出的 \(a(y)\) 等于在 \(W\) 里算出的 \(a(y)\)。陈述已写成 Lean 命题，未证。
   notes: |
-    陈述（`KLData.P12`）。抛物子群在 Lean 里写成第二个 Coxeter 系统 \((W',S')\)，加一个单的群同态 \(\iota\colon W'\to W\)，它把 \(S'\) 映进 \(S\)（\(\iota(s'_i)=s_{f(i)}\)），权函数取 \(L'=L\circ\iota\)。这时 \(\iota\) 把 \((W',S')\) 等同于 \((W_I,I)\)，\(I=f(B')\)，而每个 \((W_I,I)\) 都可以这样得到。命题是：对 \(y\in W'\)，\(a'(y)=a(\iota(y))\)，其中 \(a'\) 是 \((W',S',L')\) 的 Hecke 代数的 a-函数。这样写就不需要先建立“\(W_I\) 自己是 Coxeter 系统”。
+    陈述（`KLData.P12`）。抛物子群在 Lean 里写成第二个 Coxeter 系统 \((W',S')\)，加一个单的群同态 \(\iota\colon W'\to W\)，它把 \(S'\) 映进 \(S\)（\(S'=\{s'_i\mid i\in B'\}\)，\(\iota(s'_i)=s_{f(i)}\)，\(f\colon B'\to B\)），权函数取 \(L'=L\circ\iota\)。这时 \(\iota\) 把 \((W',S')\) 等同于 \((W_I,I)\)，\(I=\{s_{f(i)}\mid i\in B'\}\)，而每个 \((W_I,I)\) 都可以这样得到。命题是：对 \(y\in W'\)，\(a'(y)=a(\iota(y))\)，其中 \(a'\) 是 \((W',S',L')\) 的 Hecke 代数的 a-函数。这样写就不需要先建立“\(W_I\) 自己是 Coxeter 系统”。
 
     意义：a-函数是局部的。\(a_I(y)\le a(y)\) 是容易的一边：\(W_I\) 的 Hecke 代数是 \(H\) 的子代数，\(W_I\) 里的 \(h_{x,y,z}\) 就是 \(W\) 里的。难的是反过来：\(a(y)\) 要看所有 \(x,x'\in W\) 的 \(h_{x,x',y}\)，而 \(a_I(y)\) 只看 \(x,x'\in W_I\)；P12 说多出来的那些不会让次数更高。
 
@@ -3068,7 +3068,7 @@ items:
   notes: |
     证明：设 \(z'\le_{LR}z\) 且 \(a(z')=a(z)\)。取从 \(z'\) 到 \(z\) 的链，每一步是 \(\leftarrow_L\) 或 \(\leftarrow_R\)。由 P4，a 沿着链逐步不增；两端相等，所以处处相等。于是每一步都可以用 P9 或 P10，得到这一步的两端 \(\sim_L\) 或 \(\sim_R\)，从而 \(\sim_{LR}\)。
 
-    这是 Lusztig 的归约 14.4–14.14 里最简单的一步，也是目前唯一形式化了的一步。它同时检查了 `leL`、`leR`、`leLR` 的方向与 P4 里不等号的方向互相一致。
+    这是 Lusztig 的归约 14.4–14.14 里最简单的一步，也是目前唯一形式化了的一步。它不能用来检验预序或不等号的方向有没有写反：把 P4 的不等号反过来，这个证明照样成立。方向由[数值检验](#/item/conj-p-statement)里“P4 反向”这个对照来检验。
 - id: conj-p-reduction
   title: 归约 14.4–14.14 的形式化：P1、P2、P3、P̃ 推出 P4–P14
   paper: Lusztig 书 14.4–14.14

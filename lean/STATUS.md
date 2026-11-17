@@ -181,8 +181,8 @@ basis of small finite groups (types `A₁`, `A₁ × A₁`, `A₂`, `A₃`, `B�
 equal and unequal weights; about two minutes) and evaluates P1–P15 as they are written in
 `CellDefs.lean`: they hold in all cases, and four deliberately wrong variants (P4 with the
 inequality reversed, `γ_{x,y,z} = γ_{y,x,z}`, P8 without the inverses, P15 without the
-hypothesis `a(w) = a(y)`) fail in every non-commutative case. This is not a proof; it shows that
-the statements are not mis-stated.
+hypothesis `a(w) = a(y)`) fail in every non-commutative case. This is not a proof: no
+mis-statement was found on these groups, and the results agree with what is known there.
 
 ## Coverage of the paper
 

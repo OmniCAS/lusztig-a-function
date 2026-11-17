@@ -234,9 +234,10 @@ def P11 : Prop :=
 `a(y)` computed in terms of `W`.
 
 The parabolic subgroup is given here as a second Coxeter system `(W', S')` with an injective
-group homomorphism `ι : W' → W` which maps `S'` into `S` (`ι(s'_i) = s_{f(i)}`), and with the
-weight function `L' = L ∘ ι`. Then `ι` identifies `(W', S')` with `(W_I, I)` for `I = f(B')`,
-and every `(W_I, I)` arises in this way. The statement is `a'(y) = a(ι(y))` for `y ∈ W'`, where
+group homomorphism `ι : W' → W` which maps `S'` into `S` (`S' = {s'_i | i ∈ B'}` and
+`ι(s'_i) = s_{f(i)}` for a map `f : B' → B`), and with the weight function `L' = L ∘ ι`. Then `ι`
+identifies `(W', S')` with `(W_I, I)` for `I = {s_{f(i)} | i ∈ B'}`, and every `(W_I, I)` arises
+in this way. The statement is `a'(y) = a(ι(y))` for `y ∈ W'`, where
 `a'` is the **a**-function of a Hecke algebra `H'` of `(W', S', L')`. -/
 def P12 : Prop :=
   ∀ (B' : Type u) (W' : Type v) [Group W'] (M' : CoxeterMatrix B') (cs' : CoxeterSystem M' W')
@@ -248,7 +249,9 @@ def P12 : Prop :=
 /-- **P13.** Any left cell `Γ` of `W` contains a unique element `d ∈ 𝒟`. We have
 `γ_{x⁻¹,x,d} ≠ 0` for all `x ∈ Γ`.
 
-The left cell `Γ` is given by one of its elements `x`: `Γ = {d | d ∼_L x}`. -/
+The left cell `Γ` is not introduced separately. The statement has two parts: for every `x ∈ W`
+there is exactly one `d ∈ 𝒟` with `d ∼_L x`; and whenever `d ∈ 𝒟` and `d ∼_L x`, we have
+`γ_{x⁻¹,x,d} ≠ 0`. -/
 def P13 : Prop :=
   (∀ x : W, ∃! d : W, d ∈ D.distinguished ∧ D.eqvL d x) ∧
     ∀ x d : W, d ∈ D.distinguished → D.eqvL d x → D.gamma x⁻¹ x d ≠ 0
