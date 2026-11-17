@@ -67,6 +67,8 @@ T_{st}T_{ts}=T_e+\xi\,T_s+\xi\,T_{sts},
 
 ## 在本问题中的作用
 
+Tang 的最优界证明用它的左乘镜像：沿 \(a\) 的约化字左乘，“删除”变成“折叠”（[[fold-paths]]）。
+
 这是 Chen–Hu 证明的出发点（§1.2）：由次数公式，只需证明所有允许删除序列的长度 \(p\) 有统一上界。Theorem 1.4 把每个满足 (1.3) 的删除序列送到一个大小为 \(p\) 的相交集（[[chen-hu-thm-1-4]]），Theorem 1.5 说相交集大小有界，合起来得 bound \(N'(W)L_m\)。几何上，第 \(n\) 次删除对应 gallery \(xC\to\cdots\to xyC\) 在第 \(i_n\) 步穿过的墙 \(H_n\)，条件 (1.3) 等价于 Lemma 2.15 的分隔关系（[[deletion-sequence]]、[[chamber-path]]）。附录 A 把 \(z_I\) 写成 \(xt_{i_1}\cdots t_{i_p}y\)，其中 \(t_i=s_1\cdots s_{i-1}s_is_{i-1}\cdots s_1\)，(1.3) 变成 Bruhat 序中的递增路径（[[appendix-a-bruhat-paths]]）；附录 B 对 \(\ell(y)\) 归纳，直接追踪每项 \(f_zT_z\)。
 
 LeanProver 的强猜想研究也以它为准：Lusztig 猜想等价于“每个允许删除序列满足 \(\operatorname{wt}(I)\le N_L(W)\)”（`lusztig-strong-conjecture.md` §6），精确验证器与有限状态证书都只追踪删除分支（[[exact-verifier]]）。

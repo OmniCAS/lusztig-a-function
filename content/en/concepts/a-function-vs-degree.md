@@ -47,7 +47,8 @@ So a “degree bound” is just the same quantity read in two different bases, a
 ## Role in the problem
 
 - Chen–Hu prove only a bound for the standard basis (Level B), and 1 ⇒ 2 immediately gives that \(a\) is bounded (Level A). See [[bound-hierarchy]].
-- The theorems of Xi and Zhou are stated in terms of the \(a\)-function, but their proofs control \(\deg f\) directly (Xi §2.9 proves \(\deg f_{x,y,z}\le a_0\), Zhou Theorem 3.13 proves \(\deg f_{x,y,z}\le m_{sr}\)) and then translate via 2 ⇔ 1. So what these papers actually give is the optimal bound in the standard basis, from which the [[sandwich-necessary|sandwich necessary condition]] can then be derived via \(T_{w_I}^2\).
+- Both directions are certified in Lean (Lusztig 2003 Lemma 13.5 and its converse, [item](#/lean/item/kl-lemma-13-5)); with [[sharp-bound-theorem|the sharp bound theorem]] this gives \(\max_za(z)=N_L(W)\).
+- The theorems of Xi and Zhou are stated in terms of the \(a\)-function, but their proofs control \(\deg f\) directly (Xi §2.9 proves \(\deg f_{x,y,z}\le a_0\), Zhou Lemma 3.12 proves \(\deg f_{x,y,z}\le m_{sr}\)) and then translate via 2 ⇔ 1. So what these papers actually give is the optimal bound in the standard basis, from which the [[sandwich-necessary|sandwich necessary condition]] can then be derived via \(T_{w_I}^2\).
 - Combined with the fact that \(N_L(W)\) is a lower bound, [[lusztig-conjecture-13-4]] is equivalent to \(\max_z a(z)=N_L(W)\); for equal parameters this is Xi 1994 Question 1.13(iv).
 
 ## Common pitfalls
@@ -58,7 +59,7 @@ So a “degree bound” is just the same quantity read in two different bases, a
 ## Sources
 
 - Lusztig 2003 (arXiv v2) §13.1(a)–(c), Lemma 13.5, §13.6, §13.11.
-- Xi 2012 (arXiv:1106.2424v1) §1.4(a), §2.9; Zhou 2013 (arXiv:1107.1995v1) §1.2, Theorem 3.13.
+- Xi 2012 (arXiv:1106.2424v1) §1.4(a), §2.9; Zhou 2013 (J. Algebra 384) §1.2, Lemma 3.12.
 - Shi–Yang 2016 equation (3.2.1) (citing Shi–Yang 2015 Lemma 2.1; the original has not been checked).
 - Li–Shi 2019 Lemma 2.1(2)–(3).
 - The main project's `progress.md`, entry of 2026-10-15 (notes from rereading Xi §1.4(a) and Zhou §1.2).

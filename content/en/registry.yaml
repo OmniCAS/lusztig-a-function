@@ -28,6 +28,9 @@ layers:
   L7:
     title: "LeanProver research frontier"
     summary: "Necessary conditions, the cone-type equivalence, finite-state certificates, the rank-4 scan, the large-label tail and the formalization."
+  L8:
+    title: "The proof of the sharp bound"
+    summary: "The proof of Conjecture 13.4: it follows Tang's preprint, with the step “the boundary roots are simple” replaced by a direct induction found by LeanProver; every step is verified in Lean."
 
 kinds:
   background: Background
@@ -45,6 +48,7 @@ statuses:
   paper: Proved by Chen–Hu
   literature: Proved in the literature
   conjecture: Open conjecture
+  preprint-verified: Preprint argument, verified in Lean
   project-proved: LeanProver proof/certificate
   project-evidence: LeanProver computational evidence
   idea: Unverified idea
@@ -57,8 +61,29 @@ targets:
   sandwich-open-question: "A necessary condition for the optimal bound: does sandwich hold?"
   tail-obligations: "LeanProver: the large-label tail in rank 4"
   running-example-dihedral: "Running examples: A₂ and Ã₁"
+  sharp-bound-theorem: "The sharp bound: N_L(W) is the least bound"
 
 concepts:
+  degree-no-cancellation:
+    summary: "Each ξ_s = v^{L(s)} − v^{−L(s)} has leading coefficient +1, and a structure constant is a sum of products of the ξ_s with nonnegative integer coefficients; so leading terms of such polynomials never cancel when they are added: the degree of a sum is the maximum, the degree of a product is the sum."
+  closed-coefficient:
+    summary: "τ(X), the coefficient of T_e in X, satisfies τ(XY) = τ(YX), which gives the symmetries of the structure constants; if some f_{x,y,z} has the maximal degree D, then so does some closed coefficient f_{a,y,y} (Lemma 2.2)."
+  fold-paths:
+    summary: "Multiply on the left along a reduced word of a, starting at y; each step either crosses (w ↦ sw) or, when sw < w, folds (the state stays, a factor ξ_s). f_{a,y,z} is the sum over the paths from y to z, and its degree is the largest fold weight. It is the left-multiplication mirror of the deletion expansion."
+  cone-boundary:
+    summary: "Tang's continuation cone C(w) is the cone type 𝒯(w). Its boundary ∂C consists of the walls that enclose C; each boundary root has a witness that separates it alone (Lemma 3.1), and c ∈ C exactly when c flips no boundary root."
+  maximal-path-cone:
+    summary: "If deg f_{x,b,c} equals the maximal degree D, then 𝒯(b) = 𝒯(c) (Lemma 4.1); along a path of fold weight D every intermediate state has the same cone as the start (Lemma 4.2)."
+  boundary-fold-roots:
+    summary: "Take y shortest such that some f_{a,y,y} has the maximal degree. Every boundary root of the cone 𝒯(y) is the fold root −w^{−1}α_s of some fold of that maximal closed path (Lemma 4.4); otherwise multiplying the whole path on the right by the reflection r_γ gives a shorter y."
+  boundary-simple-roots:
+    summary: "If every boundary root of a cone C is a fold root, then all of them are simple. Induction on the length of d, replacing d by a shorter c in a coset of a finite parabolic subgroup while keeping the wall. It replaces Tang's Lemma 4.5 to Theorem 5.4 and needs no theory of reflection subgroups."
+  tang-prop-5-5:
+    summary: "The boundary roots are simple, so the boundary of 𝒯(y) is exactly {α_i : i ∈ J}, where J is the right descent set of y and W_J is finite; hence y = u·w_J with u a minimal coset representative, and u·w_J·u^{−1} is reduced."
+  parabolic-compression:
+    summary: "Compress the action of T_a on the coset uW_J into an element P of the Hecke algebra of W_J; comparing the degrees of one coefficient of P^K and of T_a^K gives D ≤ L(w_J) ≤ N_L(W)."
+  sharp-bound-theorem:
+    summary: "For a positively weighted Coxeter group of finite rank, max deg f_{x,y,z} = N_L(W), i.e. Lusztig's Conjecture 13.4 holds. The proof follows Tang's preprint, with one part replaced by a direct induction found by LeanProver, and is verified in Lean throughout; its starting point is Chen–Hu's Theorem 1.3."
   group-presentation:
     summary: Defines a group by generators and relations ⟨S | R⟩; Coxeter groups are presentations of a special kind.
   group-action:

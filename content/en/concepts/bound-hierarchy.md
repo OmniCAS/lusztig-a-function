@@ -25,7 +25,7 @@ The real dividing line lies between “some bound exists” and “the bound is 
 |---|---|---|
 | A | \(a\) is uniformly bounded | Proved (follows from B) |
 | B | A bound exists | Proved: Chen–Hu Theorem 1.3, with bound \(N'_L(W)\) |
-| C | \(N_L(W)\) is a bound | Proved (Tang's preprint, verified by this site's Lean formalization); see [[lusztig-conjecture-13-4]] |
+| C | \(N_L(W)\) is a bound | Proved (Tang's preprint, verified by this site's Lean formalization); see [[sharp-bound-theorem|the sharp bound theorem]] |
 
 ## Examples
 

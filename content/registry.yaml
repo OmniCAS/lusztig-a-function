@@ -25,6 +25,9 @@ layers:
   - id: L7
     title: "LeanProver 研究前沿"
     summary: "LeanProver 的必要条件、cone-type 等价、有限状态证书、秩 4 扫描、大标号尾部与形式化。"
+  - id: L8
+    title: "最优界的证明"
+    summary: "Conjecture 13.4 的证明：沿用 Tang 的预印本，其中“边界根都是单根”一步换成 LeanProver 的直接归纳；每一步都由 Lean 验证。"
 
 kinds:
   background: 基础知识
@@ -42,6 +45,7 @@ statuses:
   paper: Chen–Hu 证明
   literature: 文献证明
   conjecture: 开放猜想
+  preprint-verified: 预印本论证，Lean 验证
   project-proved: LeanProver 证明/证书
   project-evidence: LeanProver 计算证据
   idea: 未验证想法
@@ -61,6 +65,8 @@ targets:
     title: "LeanProver：秩 4 大标号尾部"
   - id: running-example-dihedral
     title: "贯穿算例：A₂ 与 Ã₁"
+  - id: sharp-bound-theorem
+    title: "最优界：N_L(W) 是最小的界"
 
 concepts:
   # ---------------------------------------------------------------- L0
@@ -1104,3 +1110,103 @@ concepts:
     summary: "只研究可实现的相交集、建立加权相交不变量、替换 Ramsey 粗界、分类 N'(W) > N(W) 的最小现象。"
     deps: [chen-hu-main-theorem, example-5-3, lusztig-conjecture-13-4, example-5-3-certificate]
     sources: ["项目报告 conjectures-and-next-questions.md", "项目报告 lusztig-strong-conjecture.md §8", "项目报告 computational-verification.md §12"]
+
+  - id: degree-no-cancellation
+    title: "次数不相消"
+    en: "No cancellation of leading terms"
+    layer: L8
+    kind: lemma
+    status: preprint-verified
+    summary: "每个 ξ_s = v^{L(s)} − v^{−L(s)} 的首项系数是 +1，结构常数是这些 ξ_s 的乘积的非负整系数和；这样的多项式相加时首项不会相消：和的次数取最大，积的次数相加。"
+    deps: [structure-constants-f, deletion-expansion, laurent-polynomial]
+    sources: ["Tang 2026 Lemma 2.1"]
+
+  - id: closed-coefficient
+    title: "迹与闭系数"
+    en: "Trace and closed coefficients"
+    layer: L8
+    kind: lemma
+    status: preprint-verified
+    summary: "τ(X) 取 X 中 T_e 的系数，τ(XY) = τ(YX)，由此得到结构常数的对称性；若某个 f_{x,y,z} 的次数是最大次数 D，则某个闭系数 f_{a,y,y} 的次数也是 D（Lemma 2.2）。"
+    deps: [degree-no-cancellation, structure-constants-f, boundedness-property]
+    sources: ["Tang 2026 §2", "Tang 2026 Lemma 2.2"]
+
+  - id: fold-paths
+    title: "折叠路径"
+    en: "Fold paths"
+    layer: L8
+    kind: method
+    status: preprint-verified
+    summary: "沿 a 的约化字从 y 出发逐个左乘：每一步要么穿越（w ↦ sw），要么在 sw < w 时折叠（状态不变，乘 ξ_s）。f_{a,y,z} 是从 y 到 z 的路径之和，次数是最大的折叠权。它是删除展开的左乘镜像。"
+    deps: [deletion-expansion, hecke-multiplication-rule, degree-no-cancellation]
+    sources: ["Tang 2026 §2"]
+
+  - id: cone-boundary
+    title: "延拓锥的边界"
+    en: "The boundary of a continuation cone"
+    layer: L8
+    kind: definition
+    status: preprint-verified
+    summary: "Tang 的延拓锥 C(w) 就是 cone type 𝒯(w)。它的边界 ∂C 是围出 C 的那些墙：每个边界根都有一个只隔开它的见证（Lemma 3.1），并且 c ∈ C 当且仅当 c 不翻转任何边界根。"
+    deps: [cone-types, inversion-set, reflections, chambers-tits-cone]
+    sources: ["Tang 2026 §3", "Tang 2026 Lemma 3.1"]
+
+  - id: maximal-path-cone
+    title: "最大路径上锥不变"
+    en: "The cone is constant along a maximal path"
+    layer: L8
+    kind: lemma
+    status: preprint-verified
+    summary: "若 deg f_{x,b,c} 等于最大次数 D，则 𝒯(b) = 𝒯(c)（Lemma 4.1）；折叠权为 D 的路径上，每个中间状态的锥都和起点相同（Lemma 4.2）。"
+    deps: [fold-paths, cone-boundary, closed-coefficient]
+    sources: ["Tang 2026 Lemma 4.1", "Tang 2026 Lemma 4.2"]
+
+  - id: boundary-fold-roots
+    title: "边界根都是折叠根"
+    en: "Boundary roots are fold roots"
+    layer: L8
+    kind: lemma
+    status: preprint-verified
+    summary: "取最短的 y，使某个 f_{a,y,y} 达到最大次数。锥 𝒯(y) 的每个边界根都是那条最大闭路径上某次折叠的折叠根 −w^{−1}α_s（Lemma 4.4）：否则把整条路径右乘反射 r_γ，就得到更短的 y。"
+    deps: [maximal-path-cone, cone-boundary, fold-paths]
+    sources: ["Tang 2026 Lemma 4.3", "Tang 2026 Lemma 4.4"]
+
+  - id: boundary-simple-roots
+    title: "边界根都是单根（短论证）"
+    en: "Boundary roots are simple (the short argument)"
+    layer: L8
+    kind: theorem
+    status: project-proved
+    summary: "若锥 C 的每个边界根都是折叠根，则它们都是单根。对 d 的长度归纳：在一个有限抛物子群的陪集里把 d 换成更短的 c，同时保持墙不变。它代替 Tang 的 Lemma 4.5 到 Theorem 5.4，不用反射子群理论。"
+    deps: [boundary-fold-roots, cone-boundary, spherical-subset, coset-representatives, parabolic-subgroup]
+    sources: ["Tang 2026 Proposition 4.6", "Tang 2026 Proposition 5.1", "Tang 2026 Theorem 5.4", "Lean: LusztigBound/Sharp/Simple.lean"]
+
+  - id: tang-prop-5-5
+    title: "Proposition 5.5：y = u·w_J"
+    en: "Proposition 5.5: y = u·w_J"
+    layer: L8
+    kind: lemma
+    status: preprint-verified
+    summary: "边界根都是单根，所以 𝒯(y) 的边界恰是 {α_i : i ∈ J}，J 是 y 的右下降集，W_J 有限；于是 y = u·w_J，u 是最短陪集代表，并且 u·w_J·u^{−1} 是约化的。"
+    deps: [boundary-simple-roots, spherical-subset, coset-representatives]
+    sources: ["Tang 2026 Proposition 5.5"]
+
+  - id: parabolic-compression
+    title: "抛物压缩"
+    en: "Parabolic compression"
+    layer: L8
+    kind: method
+    status: preprint-verified
+    summary: "把 T_a 在陪集 uW_J 上的作用压缩成 W_J 的 Hecke 代数里的一个元素 P；比较 P^K 与 T_a^K 中同一个系数的次数，得到 D ≤ L(w_J) ≤ N_L(W)。"
+    deps: [tang-prop-5-5, closed-coefficient, longest-element-square, degree-no-cancellation]
+    sources: ["Tang 2026 §6", "Tang 2026 Proposition 6.3", "Tang 2026 Lemma 6.4", "Tang 2026 Lemma 6.5", "Tang 2026 Proposition 6.6"]
+
+  - id: sharp-bound-theorem
+    title: "最优界：N_L(W) 是最小的界"
+    en: "The sharp bound: N_L(W) is the least bound"
+    layer: L8
+    kind: theorem
+    status: preprint-verified
+    summary: "对有限秩正权 Coxeter 群，max deg f_{x,y,z} = N_L(W)，即 Lusztig 的 Conjecture 13.4 成立。证明沿用 Tang 的预印本，其中一段换成 LeanProver 的直接归纳，全部由 Lean 验证；起点是 Chen–Hu 的 Theorem 1.3。"
+    deps: [lusztig-conjecture-13-4, chen-hu-main-theorem, nlw-lower-bound, parabolic-compression]
+    sources: ["Tang 2026 Theorem 1.1", "Tang 2026 §1.4", "Chen–Hu v10 Theorem 1.3"]

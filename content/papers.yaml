@@ -83,6 +83,13 @@ papers:
     file: parkinson-yau-2022-arxiv-2107.09962.pdf
     sha256: 76c8ca8cea2ff7ddec018403ca5e65f06ae7703ef099e1e8925495a05c8c8d9b
 
+  - id: tang-2026
+    cite: ["Tang 2026"]
+    authors: "Qiyue Tang"
+    title: "Lusztig's sharp bound for Hecke algebras"
+    venue: "预印本 hexagon:2611.00210（未经同行评审）；证明由本站的 Lean 形式化验证"
+    year: 2026
+
   - id: hu-2023
     cite: ["Hu arXiv:2309.00593"]
     authors: "Hongsheng Hu"

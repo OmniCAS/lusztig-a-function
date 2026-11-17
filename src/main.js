@@ -72,6 +72,7 @@ function siteNav() {
     { id: "guides", label: tr("导读", "Guides"), items: [
       { route: "paper-guide", href: "#/paper-guide", label: tr("论文导读", "The paper"), hint: tr("Chen–Hu 证明了什么，证明怎样展开", "What Chen–Hu proved and how the proof goes") },
       { route: "problem", href: "#/problem", label: tr("问题导读", "The problem"), hint: tr("Lusztig 的最优界猜想：完整命题与符号", "Lusztig's conjectured optimal bound, symbol by symbol") },
+      { route: "sharp-guide", href: "#/sharp-guide", label: tr("最优界的证明", "The sharp bound"), hint: tr("Conjecture 13.4 怎样被证明：路线、短论证与形式化", "How Conjecture 13.4 is proved: the route, the short argument, the formalization") },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念", "All concepts, filtered by layer, kind and status") },
@@ -136,7 +137,7 @@ const OVERVIEW_DOCS = {
     get crumb() { return tr("论文导读", "The paper"); },
     get title() { return tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved"); },
     get subtitle() { return tr("有限秩 Coxeter 群的 a-函数有界：证明了什么、为什么重要、证明怎样展开", "The a-function of a Coxeter group of finite rank is bounded: what was proved, why it matters, and how the proof goes"); },
-    get other() { return ["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")]; },
+    get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["sharp-guide", tr("最优界的证明", "The proof of the sharp bound")]]; },
     concepts: ["chen-hu-main-theorem", "chen-hu-thm-1-4", "chen-hu-thm-1-5", "prop-3-11", "ramsey-gram", "example-5-3", "appendix-b-theorem"],
   },
   problem: {
@@ -144,8 +145,16 @@ const OVERVIEW_DOCS = {
     get crumb() { return tr("问题导读", "The problem"); },
     get title() { return tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture"); },
     get subtitle() { return tr("先给出完整命题，再逐个解释其中的符号", "The full statement first, then each of its symbols explained"); },
-    get other() { return ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")]; },
+    get other() { return [["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")], ["sharp-guide", tr("最优界的证明", "The proof of the sharp bound")]]; },
     concepts: ["lusztig-conjecture-13-4", "nlw-candidate", "structure-constants-f", "a-function", "bound-hierarchy", "sandwich-necessary", "sandwich-open-question"],
+  },
+  "sharp-guide": {
+    file: "sharp",
+    get crumb() { return tr("最优界的证明", "The sharp bound"); },
+    get title() { return tr("最优界的证明：Conjecture 13.4 是怎样证明的", "The sharp bound: how Conjecture 13.4 is proved"); },
+    get subtitle() { return tr("从一个达到最大次数的闭系数出发，经过路径、锥与边界根，压缩到一个有限抛物子群", "From a closed coefficient of maximal degree, through paths, cones and boundary roots, down to a finite parabolic subgroup"); },
+    get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")]]; },
+    concepts: ["sharp-bound-theorem", "closed-coefficient", "fold-paths", "cone-boundary", "boundary-fold-roots", "boundary-simple-roots", "tang-prop-5-5", "parabolic-compression"],
   },
 };
 
@@ -175,6 +184,7 @@ const STATUS_ORDER = [
   "conjecture",
   "paper",
   "literature",
+  "preprint-verified",
   "project-proved",
   "project-evidence",
   "idea",
@@ -297,7 +307,7 @@ function readerContent(paper, page) {
   return `<section class="pdf-frame" data-paper-reader="${paper.id}" data-page="${page || ""}" aria-label="${escapeHTML(paper.title)}"><p class="paper-status" role="status">${tr("正在读取原文…", "Loading the source…")}</p></section>`;
 }
 
-// The PDFs of the papers are not in Git (see README); a missing one would be answered with the
+// A copy of the site can lack a paper's PDF (see README); a missing one would be answered with the
 // site's own page and show the site inside the reader. The frame gets its address only after the
 // file has been found to be a PDF.
 const pdfChecks = new Map();
@@ -506,7 +516,7 @@ function viewHome() {
       <strong>${escapeHTML(title)}</strong>
       <div class="doc-entry-text">${inlineMath(text)}</div>
     </a>`;
-  const entriesClass = Object.keys(formalizationConcepts).length ? "doc-entries five" : "doc-entries";
+  const entriesClass = Object.keys(formalizationConcepts).length ? "doc-entries six" : "doc-entries five";
   const certifiedCount = formalizationItems.reduce((total, item) => total + item.certified.length, 0);
   const formalPaper = (formalizationPaper?.items ?? []).filter(entry => ["certified", "proved", "definition"].includes(entry.status)).length;
   const formalizable = (formalizationPaper?.items ?? []).filter(entry => entry.status !== "informal").length;
@@ -528,6 +538,13 @@ function viewHome() {
         tr("Lusztig 猜想说的是什么", "What Lusztig's conjecture says"),
         tr("Conjecture 13.4：对所有 \\(x,y,z\\)，\\(\\deg f_{x,y,z}\\le N_L(W)=\\max_I L(w_I)\\)。先给出完整命题，再逐个解释 Hecke 代数、结构常数、球形子集、\\(w_I\\) 与 a-函数。",
           "Conjecture 13.4: for all \\(x,y,z\\), \\(\\deg f_{x,y,z}\\le N_L(W)=\\max_I L(w_I)\\). The full statement first, then the Hecke algebra, the structure constants, spherical subsets, \\(w_I\\) and the a-function, one at a time."),
+      )}
+      ${entry(
+        "#/sharp-guide",
+        tr("最优界的证明", "The sharp bound"),
+        tr("Conjecture 13.4 是怎样证明的", "How Conjecture 13.4 is proved"),
+        tr("闭系数与最短的 \\(y\\) → 折叠路径与锥 → 边界根都是折叠根 → 边界根都是单根（本站的短论证）→ \\(y=u\\,w_J\\) → 抛物压缩，得到 \\(D\\le N_L(W)\\)。沿用 Tang 的预印本，每一步都由 Lean 验证。",
+          "Closed coefficients and the shortest \\(y\\) → fold paths and cones → boundary roots are fold roots → boundary roots are simple (the short argument of this site) → \\(y=u\\,w_J\\) → parabolic compression, giving \\(D\\le N_L(W)\\). It follows Tang's preprint; every step is verified in Lean."),
       )}
       ${entry(
         "#/cases",
@@ -622,7 +639,7 @@ function viewOverviewDoc(route) {
         <section class="panel">
           <h4>${tr("相关页面", "Related pages")}</h4>
           <ul class="exp-mini">
-            <li><a href="#/${doc.other[0]}">${escapeHTML(doc.other[1])}</a></li>
+            ${doc.other.map(([route, label]) => `<li><a href="#/${route}">${escapeHTML(label)}</a></li>`).join("")}
             ${main?.file ? `<li><a href="#/paper/${main.id}">${tr(`${escapeHTML(main.cite[0])} 原文`, `${escapeHTML(main.cite[0])}, the original`)}</a></li>` : ""}
             <li><a href="#/experiments">${tr("计算实验与证明尝试", "Computations and proof attempts")}</a></li>
           </ul>
@@ -631,6 +648,15 @@ function viewOverviewDoc(route) {
           <h4>${tr("核心概念", "Key concepts")}</h4>
           <div class="chips">${doc.concepts.filter((id) => byId.has(id)).map((id) => conceptLink(byId.get(id))).join("")}</div>
         </section>
+        ${route === "sharp-guide" && loadFormalization ? `
+        <section class="panel">
+          <h4>${tr("Lean 形式化", "Lean formalization")}</h4>
+          <ul class="exp-mini">
+            <li><a href="#/lean/item/sharp-bound">${tr("Conjecture 1.1 的认证命题与证明要点", "The certified statements of Conjecture 1.1 and the proof outline")}</a></li>
+            <li><a href="#/lean/item/sharp-simple">${tr("短论证的 Lean 条目", "The Lean item of the short argument")}</a></li>
+            <li><a href="#/lean/graph?focus=sharp-bound">${tr("最优界的条目依赖图", "Item dependency graph of the sharp bound")}</a></li>
+          </ul>
+        </section>` : ""}
         ${route === "paper-guide" && formalizationPaper ? `
         <section class="panel">
           <h4>${tr("Lean 形式化", "Lean formalization")}</h4>
@@ -1577,6 +1603,7 @@ function render() {
     home: () => viewHome(),
     "paper-guide": () => viewOverviewDoc("paper-guide"),
     problem: () => viewOverviewDoc("problem"),
+    "sharp-guide": () => viewOverviewDoc("sharp-guide"),
     results: () => viewResults(route.params),
     list: () => viewList(route.params),
     c: () => viewConcept(route.arg, route.params),

@@ -72,6 +72,7 @@ const LAYER_COLORS = [
   "#dc2626",
   "#9333ea",
   "#db2777",
+  "#0d9488",
 ];
 
 const layerIndex = new Map(layers.map((layer, index) => [layer.id, index]));

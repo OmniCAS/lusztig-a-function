@@ -3230,6 +3230,7 @@
         }
       ],
       "concepts": [
+        "sharp-bound-theorem",
         "lusztig-conjecture-13-4",
         "nlw-candidate",
         "spherical-subset",
@@ -4088,6 +4089,7 @@
         }
       ],
       "concepts": [
+        "degree-no-cancellation",
         "laurent-polynomial",
         "structure-constants-f",
         "deletion-expansion"
@@ -4178,6 +4180,7 @@
         }
       ],
       "concepts": [
+        "closed-coefficient",
         "hecke-algebra",
         "hecke-multiplication-rule",
         "structure-constants-f"
@@ -4255,6 +4258,7 @@
         }
       ],
       "concepts": [
+        "parabolic-compression",
         "longest-element-square",
         "parabolic-subgroup",
         "spherical-subset"
@@ -4314,6 +4318,7 @@
         }
       ],
       "concepts": [
+        "parabolic-compression",
         "hecke-multiplication-rule",
         "longest-element-square",
         "descent-set"
@@ -4402,6 +4407,7 @@
         }
       ],
       "concepts": [
+        "parabolic-compression",
         "lusztig-conjecture-13-4",
         "parabolic-subgroup",
         "coset-representatives",
@@ -4469,6 +4475,8 @@
         }
       ],
       "concepts": [
+        "closed-coefficient",
+        "sharp-bound-theorem",
         "lusztig-conjecture-13-4",
         "bound-hierarchy",
         "nlw-candidate"
@@ -4558,6 +4566,7 @@
         }
       ],
       "concepts": [
+        "cone-boundary",
         "cone-types",
         "inversion-set",
         "reflections"
@@ -4633,6 +4642,7 @@
         }
       ],
       "concepts": [
+        "maximal-path-cone",
         "cone-types",
         "structure-constants-f",
         "descent-set"
@@ -4706,6 +4716,7 @@
         }
       ],
       "concepts": [
+        "fold-paths",
         "deletion-expansion",
         "hecke-multiplication-rule",
         "cone-types"
@@ -4762,6 +4773,7 @@
         }
       ],
       "concepts": [
+        "boundary-fold-roots",
         "cone-types",
         "inversion-set",
         "reflections"
@@ -4843,6 +4855,7 @@
         }
       ],
       "concepts": [
+        "boundary-simple-roots",
         "parabolic-subgroup",
         "coset-representatives",
         "spherical-subset",
@@ -4886,6 +4899,7 @@
         }
       ],
       "concepts": [
+        "boundary-simple-roots",
         "cone-types",
         "parabolic-subgroup",
         "coset-representatives"
@@ -4927,6 +4941,7 @@
         }
       ],
       "concepts": [
+        "tang-prop-5-5",
         "cone-types",
         "coset-representatives",
         "weak-order",
@@ -5023,6 +5038,7 @@
         }
       ],
       "concepts": [
+        "sharp-bound-theorem",
         "lusztig-conjecture-13-4",
         "nlw-candidate",
         "bound-hierarchy",
@@ -6191,7 +6207,7 @@
     }
   ],
   "source": {
-    "commit": "ba05c8ef6dd7e37e1f6dc96c756aa0840d894727",
+    "commit": "23204374fd333c96f946523a5d05d00f8a9dc081",
     "date": "2026-11-17",
     "certifiedTargets": 57,
     "leanLines": 7799

@@ -67,6 +67,8 @@ where the three terms correspond to \(I=\varnothing\), \(I=\{2\}\) and \(I=\{1\}
 
 ## Role in the problem
 
+Tang's proof of the sharp bound uses its left-multiplication mirror: multiplying on the left along a reduced word of \(a\), a “deletion” becomes a “fold” ([[fold-paths]]).
+
 This is the starting point of Chen–Hu's proof (§1.2): by the degree formula, it suffices to prove that the lengths \(p\) of all allowed deletion sequences have a uniform upper bound. Theorem 1.4 sends each deletion sequence satisfying (1.3) to an intersecting set of size \(p\) ([[chen-hu-thm-1-4]]), and Theorem 1.5 says that the sizes of intersecting sets are bounded; together they give the bound \(N'(W)L_m\). Geometrically, the \(n\)-th deletion corresponds to the wall \(H_n\) crossed at step \(i_n\) by the gallery \(xC\to\cdots\to xyC\), and condition (1.3) is equivalent to the separation relation of Lemma 2.15 ([[deletion-sequence]], [[chamber-path]]). Appendix A writes \(z_I\) as \(xt_{i_1}\cdots t_{i_p}y\), where \(t_i=s_1\cdots s_{i-1}s_is_{i-1}\cdots s_1\), and (1.3) becomes an increasing path in the Bruhat order ([[appendix-a-bruhat-paths]]); Appendix B proceeds by induction on \(\ell(y)\) and tracks each term \(f_zT_z\) directly.
 
 LeanProver's work on the strong conjecture is also based on it: Lusztig's conjecture is equivalent to “every allowed deletion sequence satisfies \(\operatorname{wt}(I)\le N_L(W)\)” (`lusztig-strong-conjecture.md` §6), and both the exact verifier and the finite-state certificates track only the deletion branches ([[exact-verifier]]).

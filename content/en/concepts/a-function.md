@@ -34,6 +34,7 @@ c_{w_0}c_{w_0}=\sum_{y\in W}v^{2L(y)-L(w_0)}\,c_{w_0}.
 ## Role in the problem
 
 - Lusztig defines \(a\) through \(h_{x,y,z}\), but controlling the KL basis directly is hard. Lemma 13.5 says that a bound for the standard basis automatically gives \(a(z)\le N\), so [[chen-hu-main-theorem|Chen–Hu Theorem 1.3]] implies \(a\le N'_L(W)\); this is the “boundedness of the \(a\)-function” of the paper's title.
+- With the sharp bound, \(a(z)\le N_L(W)\), and the maximum is exactly \(N_L(W)\) ([[sharp-bound-theorem|the sharp bound theorem]]; certified in Lean, [item](#/lean/item/a-function)).
 - P1–P15, the theory of cells and the ring \(J\) all use \(a\) as their basic tool.
 - The converse also holds: \(a\le c\) everywhere implies that \(c\) is a bound. Hence \(\max_z a(z)\) is exactly the smallest bound, and Conjecture 13.4 is equivalent to \(\max a=N_L(W)\). See [[a-function-vs-degree]].
 

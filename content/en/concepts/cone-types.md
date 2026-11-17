@@ -46,6 +46,8 @@ All 6 are distinct (in a finite group the longest element of \(\mathcal{T}(w)\) 
 
 ## Role in the problem
 
+The proof of the sharp bound is built on cone types too: Tang's continuation cone \(C(w)\) is \(\mathcal{T}(w)\), and the heart of the proof is the study of the boundary of the cone of the shortest \(y\) ([[cone-boundary]], [[boundary-simple-roots]]).
+
 LeanProver's line of research on sandwich is built entirely on cone types. For spherical \(I\), the sandwich proposition “\(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) for all \(x\in W^I,\ y\in{}^IW\)” is equivalent to “\(\mathcal{T}(xw_I)=\mathcal{T}(w_I)\) for all \(x\in W^I\)”; assuming further that \(\ell(w_I)=N(W)\), it is in turn equivalent to \(w_I\) being the unique shortest cone-type representative whose right descent set is exactly \(I\) ([[sandwich-cone-type]]). Since there are finitely many cone types, this becomes a finite problem that can be decided with the [[cone-type-automaton]].
 
 ## Common pitfalls

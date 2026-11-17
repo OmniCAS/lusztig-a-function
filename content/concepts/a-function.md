@@ -34,6 +34,7 @@ c_{w_0}c_{w_0}=\sum_{y\in W}v^{2L(y)-L(w_0)}\,c_{w_0}.
 ## 在本问题中的作用
 
 - Lusztig 用 \(h_{x,y,z}\) 定义 \(a\)，但直接控制 KL 基很难。Lemma 13.5 说标准基的 bound 自动给出 \(a(z)\le N\)，所以 [[chen-hu-main-theorem|Chen–Hu Theorem 1.3]] 推出 \(a\le N'_L(W)\)，这就是论文标题中的“\(a\)-函数有界”。
+- 有了最优界，\(a(z)\le N_L(W)\)，并且最大值恰是 \(N_L(W)\)（[[sharp-bound-theorem|最优界定理]]；在 Lean 中认证，[条目](#/lean/item/a-function)）。
 - P1–P15、胞腔理论与 \(J\) 环都以 \(a\) 为基本工具。
 - 反方向也成立：\(a\) 处处 \(\le c\) 推出 \(c\) 是 bound。因此 \(\max_z a(z)\) 恰好是最小 bound，Conjecture 13.4 等价于 \(\max a=N_L(W)\)。见[[a-function-vs-degree]]。
 

@@ -21,7 +21,11 @@ const byId = new Map(registry.concepts.map((c) => [c.id, c]));
 const PAGES = {
   "paper.md": ["为什么重要", "证明路线", "主要结论", "局限与留下的问题"],
   "problem.md": ["猜想的完整陈述", "逐项解释陈述中的符号", "具体例子", "研究现状", "术语表"],
+  "sharp.md": ["结论与现状", "证明路线", "短论证", "与 Chen–Hu 证明的关系", "论文与形式化"],
 };
+// The paper a bare label refers to on each page (default: Chen–Hu v10). On the guide to the sharp
+// bound bare labels are Tang's, and Chen–Hu labels carry "Chen–Hu".
+const DEFAULT_CITE = { "sharp.md": "Tang 2026" };
 
 const FORBIDDEN = [
   /学习路径/, /学习路线/, /已掌握/, /掌握程度/, /进度/, /建议下一步/, /下一步建议/,
@@ -63,7 +67,10 @@ const EXTERNAL = {
   "Li–Shi 2019": { labels: ["lemma 2.1"], sections: [] },
   "Hu arXiv:2309.00593": { labels: ["corollary 2.14", "proposition 2.13"], sections: ["1"] },
   "Björner–Brenti 2005": { labels: ["proposition 4.5.5"], sections: [] },
-  "Tang 2026": { labels: ["proposition 5.5", "theorem 1.1"], sections: [] },
+  "Tang 2026": { labels: ["theorem 1.1", "lemma 2.1", "lemma 2.2", "lemma 3.1", "lemma 4.1", "lemma 4.2", "lemma 4.3",
+    "lemma 4.4", "lemma 4.5", "proposition 4.6", "proposition 5.1", "lemma 5.2", "lemma 5.3", "theorem 5.4", "proposition 5.5",
+    "lemma 6.1", "lemma 6.2", "proposition 6.3", "lemma 6.4", "lemma 6.5", "proposition 6.6", "lemma 6.7"],
+    sections: ["1.4", "2", "3", "4", "5", "6"] },
 };
 const CITE_PREFIXES = ["Chen–Hu v10", "Chen–Hu", ...Object.keys(EXTERNAL), "Shi–Yang 2016", "Shi–Yang 2015",
   "Belolipetsky 2004", "Gao 2022", "Parkinson–Yau 2022"];
@@ -164,7 +171,7 @@ for (const [file, requiredHeadings] of Object.entries(PAGES)) {
   for (const m of prose.matchAll(KIND_RE)) {
     const kind = singular(m[1]);
     const nums = m[2].split(/\s*[–、,]\s*/);
-    const ctx = citeContext(prose, m.index);
+    const ctx = citeContext(prose, m.index) ?? DEFAULT_CITE[file] ?? null;
     for (const n of nums) {
       const key = `${kind} ${n.toLowerCase()}`;
       if (isChenHu(ctx)) {
@@ -179,7 +186,7 @@ for (const [file, requiredHeadings] of Object.entries(PAGES)) {
     }
   }
   for (const m of prose.matchAll(/§\s*(\d+(?:\.\d+)*)(?:\s*[–-]\s*(\d+(?:\.\d+)*))?/g)) {
-    const ctx = citeContext(prose, m.index);
+    const ctx = citeContext(prose, m.index) ?? DEFAULT_CITE[file] ?? null;
     for (const n of [m[1], m[2]].filter(Boolean)) {
       if (isChenHu(ctx)) {
         seen.v10.add(`§${n}`);
@@ -190,7 +197,7 @@ for (const [file, requiredHeadings] of Object.entries(PAGES)) {
       }
     }
   }
-  for (const m of prose.matchAll(/\(((?:[AB]|\d+)\.\d+)\)/g)) {
+  for (const m of DEFAULT_CITE[file] ? [] : prose.matchAll(/\(((?:[AB]|\d+)\.\d+)\)/g)) {
     seen.v10.add(`(${m[1]})`);
     if (!V10_EQUATIONS.has(m[1])) errors.push(`equation (${m[1]}) is not a Chen–Hu v10 equation number`);
   }

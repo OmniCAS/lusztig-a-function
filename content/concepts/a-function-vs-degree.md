@@ -47,7 +47,8 @@ f_{x,y,z}=\sum_u p_{z,u}f'_{x,y,u},\qquad f'_{x,y,z}=\sum_u q'_{z,u}f_{x,y,u},\q
 ## 在本问题中的作用
 
 - Chen–Hu 只证明标准基的 bound（层级 B），由 1 ⇒ 2 立得 \(a\) 有界（层级 A）。见[[bound-hierarchy]]。
-- Xi 与 Zhou 的定理按 \(a\)-函数陈述，证明却都是直接控制 \(\deg f\)（Xi §2.9 证 \(\deg f_{x,y,z}\le a_0\)，Zhou Theorem 3.13 证 \(\deg f_{x,y,z}\le m_{sr}\)），再用 2 ⇔ 1 翻译。因此这些文献实际给出的是标准基最优界，可以接着用 \(T_{w_I}^2\) 推出 [[sandwich-necessary|sandwich 必要条件]]。
+- 两个方向都在 Lean 中认证（Lusztig 2003 Lemma 13.5 及其逆命题，[条目](#/lean/item/kl-lemma-13-5)）；结合[[sharp-bound-theorem|最优界定理]]得到 \(\max_za(z)=N_L(W)\)。
+- Xi 与 Zhou 的定理按 \(a\)-函数陈述，证明却都是直接控制 \(\deg f\)（Xi §2.9 证 \(\deg f_{x,y,z}\le a_0\)，Zhou Lemma 3.12 证 \(\deg f_{x,y,z}\le m_{sr}\)），再用 2 ⇔ 1 翻译。因此这些文献实际给出的是标准基最优界，可以接着用 \(T_{w_I}^2\) 推出 [[sandwich-necessary|sandwich 必要条件]]。
 - 结合 \(N_L(W)\) 是下界，[[lusztig-conjecture-13-4]] 等价于 \(\max_z a(z)=N_L(W)\)；等参数时这就是 Xi 1994 Question 1.13(iv)。
 
 ## 常见误区
@@ -58,7 +59,7 @@ f_{x,y,z}=\sum_u p_{z,u}f'_{x,y,u},\qquad f'_{x,y,z}=\sum_u q'_{z,u}f_{x,y,u},\q
 ## 出处
 
 - Lusztig 2003（arXiv v2）§13.1(a)–(c)，Lemma 13.5，§13.6，§13.11。
-- Xi 2012（arXiv:1106.2424v1）§1.4(a)、§2.9；Zhou 2013（arXiv:1107.1995v1）§1.2、Theorem 3.13。
+- Xi 2012（arXiv:1106.2424v1）§1.4(a)、§2.9；Zhou 2013（J. Algebra 384）§1.2、Lemma 3.12。
 - Shi–Yang 2016 式 (3.2.1)（引 Shi–Yang 2015 Lemma 2.1，未核实原文）。
 - Li–Shi 2019 Lemma 2.1(2)–(3)。
 - 主项目 `progress.md` 2026-10-15 条目（Xi §1.4(a)、Zhou §1.2 的重读记录）。

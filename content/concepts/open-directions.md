@@ -1,6 +1,6 @@
 ## 内容
 
-本页汇总 LeanProver 提出、**尚未验证**的后续方向。它们是研究建议，不是定理，也不是正式的猜想。背景是：[[chen-hu-main-theorem]] 给出的界是 \(N'_L(W)=N'(W)\cdot\max_sL(s)\)，而 [[lusztig-conjecture-13-4]] 要的是 \(N_L(W)\)。两者之间有两次信息损失：
+本页汇总 LeanProver 提出、**尚未验证**的后续方向。它们是研究建议，不是定理，也不是正式的猜想。背景是：[[chen-hu-main-theorem]] 给出的界是 \(N'_L(W)=N'(W)\cdot\max_sL(s)\)，而 [[lusztig-conjecture-13-4]] 要的是 \(N_L(W)\)（后者现已证明，用的是另一种方法，见 [[sharp-bound-theorem|最优界定理]]；下面的方向关于改进 Chen–Hu 方法本身）。两者之间有两次信息损失：
 
 1. 把“真正能由 Hecke 删除实现的墙”放宽成“全部两两相交的墙”（[[chen-hu-thm-1-4]] 只有“删除序列 \(\Rightarrow\) 相交集”这一个方向）；
 2. 把每次删除的真实权重 \(L(s_{i_n})\) 放宽成 \(\max_sL(s)\)。

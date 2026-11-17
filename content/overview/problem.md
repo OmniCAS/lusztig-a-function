@@ -185,7 +185,7 @@ N_L(W)\ \le\ b(W)\ \le\ N'_L(W),
 
 ### 最优界：Tang 的证明与 Lean 验证（2026-11）
 
-最优界猜想后来被证明了。Qiyue Tang 的预印本 *Lusztig's sharp bound for Hecke algebras*（hexagon:2611.00210，未经同行评审）给出证明；本站的 Lean 形式化沿用这个证明（其中通向 Tang 2026 Proposition 5.5 的一段论证换成了直接的归纳），完整地验证了它，并通过 comparator 认证：\(N_L(W)\) 是界，而且是最小的界（见[形式化条目](#/lean/item/sharp-bound)）。它用到 Chen–Hu 的 Theorem 1.3。结论由形式化验证，而不是由已发表的文献确立；下面关于 sandwich 的讨论写于证明出现之前；按 [[sandwich-necessary]]，猜想成立意味着 sandwich 命题对一切有限秩 Coxeter 群成立。
+最优界猜想后来被证明了。Qiyue Tang 的预印本 *Lusztig's sharp bound for Hecke algebras*（hexagon:2611.00210，未经同行评审）给出证明；本站的 Lean 形式化沿用这个证明（其中通向 Tang 2026 Proposition 5.5 的一段论证换成了直接的归纳），完整地验证了它，并通过 comparator 认证：\(N_L(W)\) 是界，而且是最小的界（见[形式化条目](#/lean/item/sharp-bound)）。它用到 Chen–Hu 的 Theorem 1.3。结论由形式化验证，而不是由已发表的文献确立；下面关于 sandwich 的讨论写于证明出现之前；按 [[sandwich-necessary]]，猜想成立意味着 sandwich 命题对一切有限秩 Coxeter 群成立。证明怎样展开见[最优界的证明](#/sharp-guide)导读。
 
 ### 一个必要条件：最大球形 sandwich
 

@@ -445,6 +445,7 @@ select {
 .status-paper { background: #dbeafe; color: #1d4ed8; }
 .status-literature { background: #e0f2fe; color: #0369a1; }
 .status-conjecture { background: #fee2e2; color: #b91c1c; }
+.status-preprint-verified { background: #ccfbf1; color: #0f766e; }
 .status-project-proved { background: #dcfce7; color: #15803d; }
 .status-project-evidence { background: #fef3c7; color: #b45309; }
 .status-idea { background: #f3e8ff; color: #7e22ce; }
@@ -1582,7 +1583,7 @@ body[data-route="paper"] .app {
 .status-p-not-formalized { background: #f3e8ff; color: #7e22ce; }
 .status-p-informal { background: #e7ecf3; color: #475569; }
 
-/* A paper whose PDF is not in this copy of the site (the PDFs are not in Git). */
+/* A paper whose PDF is not in this copy of the site. */
 .pdf-missing {
   display: flex;
   align-items: center;
@@ -2064,6 +2065,23 @@ a.wiki.exp {
 /* Five entries when the formalization module is part of the site. */
 .doc-entries.five {
   grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Six entries: three guides, cases, experiments, the formalization. */
+.doc-entries.six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .doc-entries.six {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .doc-entries.six {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 1400px) {

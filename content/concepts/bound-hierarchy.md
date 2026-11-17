@@ -25,7 +25,7 @@ N_L(W)\ \le\ b(W)\ \le\ N'_L(W)=N'(W)\cdot L_m ,
 |---|---|---|
 | A | \(a\) 一致有界 | 已证（由 B 推出） |
 | B | 存在 bound | 已证：Chen–Hu Theorem 1.3，bound 为 \(N'_L(W)\) |
-| C | \(N_L(W)\) 是 bound | 已证明（Tang 的预印本，本站 Lean 形式化验证）；见 [[lusztig-conjecture-13-4]] |
+| C | \(N_L(W)\) 是 bound | 已证明（Tang 的预印本，本站 Lean 形式化验证）；见 [[sharp-bound-theorem|最优界定理]] |
 
 ## 例子
 

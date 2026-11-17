@@ -1,6 +1,6 @@
 ## Content
 
-This page collects follow-up directions proposed by LeanProver that are **not yet verified**. They are research suggestions, not theorems, and not formal conjectures either. The background: the bound given by [[chen-hu-main-theorem]] is \(N'_L(W)=N'(W)\cdot\max_sL(s)\), whereas [[lusztig-conjecture-13-4]] asks for \(N_L(W)\). Between the two there are two losses of information:
+This page collects follow-up directions proposed by LeanProver that are **not yet verified**. They are research suggestions, not theorems, and not formal conjectures either. The background: the bound given by [[chen-hu-main-theorem]] is \(N'_L(W)=N'(W)\cdot\max_sL(s)\), whereas [[lusztig-conjecture-13-4]] asks for \(N_L(W)\) (the latter is now proved, by a different method, see [[sharp-bound-theorem|the sharp bound theorem]]; the directions below are about improving Chen–Hu's method itself). Between the two there are two losses of information:
 
 1. “the walls that can really be realized by Hecke deletions” are relaxed to “all pairwise intersecting walls” ([[chen-hu-thm-1-4]] has only the one direction “deletion sequence \(\Rightarrow\) intersecting set”);
 2. the true weight \(L(s_{i_n})\) of each deletion is relaxed to \(\max_sL(s)\).

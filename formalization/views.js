@@ -186,7 +186,7 @@ const ROUTE = () => [
     { id: "sharp-reduction", text: tr("取最小的界 \\(D\\)（由 Chen–Hu 的 Theorem 1.3 存在）和使某个 \\(f_{a,y,y}\\) 的次数为 \\(D\\) 的最短 \\(y\\)；只需证明 \\(y\\) 有 Proposition 5.5 的结构。", "Take the least bound \\(D\\) (which exists by Chen–Hu's Theorem 1.3) and a shortest \\(y\\) such that some \\(f_{a,y,y}\\) has degree \\(D\\); it suffices to show that \\(y\\) has the structure of Proposition 5.5."), children: [
       { id: "sharp-prop-5-5", text: tr("Proposition 5.5：\\(y=u\\,w_J\\)。", "Proposition 5.5: \\(y=u\\,w_J\\).") , children: [
         { id: "sharp-fold-roots", text: tr("最大次数的路径与延拓锥：锥的每个边界根都出现在折叠处（Lemma 4.3、4.4）。", "Maximal paths and continuation cones: every boundary root of the cone occurs at a fold (Lemmas 4.3, 4.4).") },
-        { id: "sharp-simple", text: tr("边界根都是单根：直接的归纳，代替 Tang 的 Proposition 4.6–Theorem 5.4。", "The boundary roots are simple: a direct induction, replacing Tang's Proposition 4.6 to Theorem 5.4.") },
+        { id: "sharp-simple", text: tr("边界根都是单根：直接的归纳，代替 Tang 的 Lemma 4.5–Theorem 5.4。", "The boundary roots are simple: a direct induction, replacing Tang's Lemma 4.5 to Theorem 5.4.") },
       ] },
       { id: "sharp-compression", text: tr("抛物压缩：\\(D\\le L(w_J)\\le N_L(W)\\)（Tang §6）。", "Parabolic compression: \\(D\\le L(w_J)\\le N_L(W)\\) (Tang, §6).") },
     ] },

@@ -193,7 +193,7 @@ N_L(W)\ \le\ b(W)\ \le\ N'_L(W).
 
 左边是平凡下界（由 \(T_{w_I}^2\) 的展开得到），右边是 Theorem 1.3。Lusztig 2003 Conjecture 13.4 断言左边取等号（[[bound-hierarchy]]）。Chen–Hu 没有在任何新的情形中证明它；§5 中的 \(N'(W)=N(W)\) 都是用新方法重新得到已知结果。最优界猜想的完整陈述与其中每个符号的含义见[问题导读](#/problem)页。除此之外，还留下这些问题：
 
-- **最优界（2026-11 更新）。** 左边的等号后来被证明了：Qiyue Tang 的预印本（hexagon:2611.00210，未经同行评审）证明了 Lusztig 2003 Conjecture 13.4，本站的 Lean 形式化沿用这个证明（其中一段换成了直接的归纳）并完整验证了它，通过 comparator 认证（[[lusztig-conjecture-13-4]]）。所以 \(b(W)=N_L(W)\)；Chen–Hu 的 Theorem 1.3 是这个证明用到的前提。
+- **最优界（2026-11 更新）。** 左边的等号后来被证明了：Qiyue Tang 的预印本（hexagon:2611.00210，未经同行评审）证明了 Lusztig 2003 Conjecture 13.4，本站的 Lean 形式化沿用这个证明（其中一段换成了直接的归纳）并完整验证了它，通过 comparator 认证（[[lusztig-conjecture-13-4]]）。所以 \(b(W)=N_L(W)\)；Chen–Hu 的 Theorem 1.3 是这个证明用到的前提。证明怎样展开见[最优界的证明](#/sharp-guide)。
 - **P1–P15 在一般不等参数情形仍是猜想。** Theorem 1.3 只去掉了“有界”这一前提。等参数的证明依赖 KL 正性（Lusztig 2003 §15.1），而不等参数时 KL 结构常数的首项系数可以是负数，例如 \(I_2(4)\) 中 \(L(s_2)>L(s_1)\) 的情形（Lusztig 2003 §13.11）。这些情形中 \(J\) 的结合性也随之悬而未决。
 - **\(N'(W)\) 的精确值。** 论文没有确定 \(N'(W)\)，即使在 Example 5.3 中也只知道 \(N'(W)\ge7\)。
 - **可能的改进方向。** 只统计删除序列真正能产生的相交集；给墙加权以替代 \(pL_m\)；用更精细的论证代替 Ramsey 粗估（[[open-directions]]，均为未验证的想法）。LeanProver 从另一侧入手，证明了最优界猜想的一个必要条件（[[sandwich-necessary]]）。

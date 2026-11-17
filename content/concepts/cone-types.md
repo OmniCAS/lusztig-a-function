@@ -46,6 +46,8 @@ v\in\mathcal{T}(w)\iff N(w)\cap N(v^{-1})=\varnothing\iff v^{-1}\beta\in\Phi^+\ 
 
 ## 在本问题中的作用
 
+最优界的证明也建立在 cone type 上：Tang 的延拓锥 \(C(w)\) 就是 \(\mathcal{T}(w)\)，证明的核心是研究最短的 \(y\) 的锥的边界（[[cone-boundary]]、[[boundary-simple-roots]]）。
+
 LeanProver 的 sandwich 研究线完全建立在 cone type 上。对球形 \(I\)，sandwich 命题“\(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) 对所有 \(x\in W^I,\ y\in{}^IW\)”等价于“\(\mathcal{T}(xw_I)=\mathcal{T}(w_I)\) 对所有 \(x\in W^I\)”；再假设 \(\ell(w_I)=N(W)\)，它又等价于 \(w_I\) 是右下降集恰为 \(I\) 的唯一最短 cone-type 代表（[[sandwich-cone-type]]）。有限多个 cone type 使这成为可由 [[cone-type-automaton]] 判定的有限问题。
 
 ## 常见误区
