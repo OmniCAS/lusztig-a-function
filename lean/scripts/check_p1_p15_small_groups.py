@@ -16,9 +16,9 @@ What to expect.
 * The controls are deliberately wrong variants of P4, P7, P8 and P15. They should fail in
   every non-commutative group of the list.
 * P~ (Lusztig 14.3) is an auxiliary statement, not one of the conjectures. Lusztig proves it in
-  the split and quasisplit cases. The computation shows that it holds in the equal parameter
-  cases of the list and FAILS for B2 and G2 with unequal weights; the script prints one
-  counterexample. So the route "P1, P2, P3, P~ imply P4-P14" is not available in general.
+  the split case. The computation shows that it holds in the equal parameter cases of the list
+  and in the commutative case A1 x A1, and FAILS for B2, G2 and B3 with unequal weights; the
+  script prints one counterexample. So the route "P1, P2, P3, P~ imply P4-P14" is not available in general.
 
 Usage: python3 scripts/check_p1_p15_small_groups.py [--quick]
        (--quick leaves out A3 and B3; the full run takes a few minutes because of B3)

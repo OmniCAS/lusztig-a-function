@@ -7,9 +7,11 @@ Status on 2026-11-17. The targets are the 24 statements of `Challenge/Deductions
 `Solution/Deductions.lean`, `comparator/deductions.json`, a line in
 `scripts/comparator/run-all.sh`, and move 14.11 here.
 
-The conjectures P1–P15 themselves are not targets. Note that the auxiliary statement `P̃` fails
-for unequal weights (docstring of `KLData.Ptilde`), so the deductions with hypothesis `P̃` are
-useful only where `P̃` holds, for instance for `L = ℓ`.
+The conjectures P1–P15 themselves are not targets. Note that the auxiliary statement `P̃` can
+fail for unequal weights: in the numerical test it fails for `B₂`, `G₂` and `B₃` with unequal
+weights and holds for equal weights and for the commutative group `A₁ × A₁` (docstring of
+`KLData.Ptilde`). So the deductions with hypothesis `P̃` are useful only where `P̃` holds, for
+instance for `L = ℓ`.
 
 ## Work packages
 
