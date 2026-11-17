@@ -1,0 +1,2667 @@
+# 形式化条目清单：论文条目 ↔ Lean 声明 ↔ 状态 ↔ 证明要点。
+#
+# 这是“形式化”模块的数据源。`scripts/export_formalization.py` 读取本文件，从 Lean 源码里取出
+# 每个声明的陈述和行号，写成 `docs/formalization.json`，网站（本仓库的根目录）直接读取它。
+#
+# 约定：
+# - `items`：形式化的单元。
+#   - `paper`：论文（arXiv:2503.06432v10）里的编号；经典结果写出处。
+#   - `status`：proved（已证，无 sorry）/ planned（打算做）/ not-planned（不打算按这条路线做）。
+#   - `certified`：comparator 检查的目标名列表（进了 Challenge 文件的命题）。
+#   - `lean`：声明全名与所在文件；第一个是主声明。
+#   - `concepts`：网站的概念 id（`content/registry.yaml`）。
+#   - `uses`：本清单里它直接依赖的条目 id。
+#   - `summary`、`notes`：公式用 \( \) 与 \[ \]；`[[id]]` 链接到网站的概念页，
+#     `[文字](#/item/<id>)` 链接到本清单的条目。
+# - `paperItems`：论文的全部编号条目，按出现顺序；`status` 是
+#   certified（原文形式，comparator 认证）/ proved（已证，未单独认证）/ definition（定义已有）/
+#   not-formalized（未形式化）/ informal（说明性文字，不需要形式化）；`items` 指向覆盖它的条目。
+
+schemaVersion: 2
+paper: Xiaoyu Chen, Hongsheng Hu, Boundedness of Lusztig's a-function for Coxeter groups of finite rank, arXiv:2503.06432v10
+repository: OmniCAS/lusztig-a-function
+# 本 Lean 工程在仓库里的目录；网站据此生成 GitHub 链接。
+path: lean
+toolchain: Lean v4.35.0, Mathlib v4.35.0
+groups:
+- id: statement
+  title: 主命题与可信定义
+  summary: Challenge 文件里的命题，以及它们依赖的定义。读这一组就知道证的是什么。
+- id: reduction
+  title: §1.2 约化：从 Hecke 乘法到删除路径
+  summary: 把结构常数的次数估计化成“删除路径的停留次数有一致上界”。
+- id: roots
+  title: §2.1 几何表示与根系
+  summary: Mathlib 里没有的经典基础：几何表示、Coxeter 关系、根的正负性、反演集。
+- id: appendix-b
+  title: 附录 B：支配序与 Theorem B.1
+  summary: Theorem 1.4 的根系形式及其证明。
+- id: tits
+  title: §2.1–2.2 Tits 锥、Lemma 2.5、Lemma 2.6
+  summary: 对偶空间里的几何：Tits 锥内部的初等刻画，以及两条关于 \(|B(\alpha,\beta)|<1\) 的引理。
+- id: main-proof
+  title: §2.3–§3：正文对 Theorem 1.4 的证明
+  summary: 论文正文的超平面证明：沿 chamber 路径归纳构造相交集 \(\mathfrak Q_n\)，保持性质 C、I、H、S、U（Theorem 3.1）。这是 Theorem 1.4 的第二个证明，与附录 B 的路线互相独立。
+- id: ramsey
+  title: §4 Ramsey–Gram 论证
+  summary: 有限色 + Ramsey + Gram 秩估计，给出 Theorem 1.5。
+- id: periphery
+  title: Conjecture 1.1、§5 与附录 A
+  summary: 主定理之外的内容：猜想的陈述与 \(N_L(W)\)，§5 的有限型情形和 Example 5.3，附录 A 的 Bruhat 图路径。
+- id: bounds
+  title: 界的取值：N′(W)·L_m、N_L(W)、有限群、Example 5.3
+  summary: 论文 §1.1、§1.2 与 §5 关于界的具体数值的论断：显式的界 \(N'_L(W)=N'(W)L_m\)，任何界都不小于 \(N_L(W)\)，有限群时 \(N_L(W)\) 是界，以及 Example 5.3 的 \(N(W)=6\)。
+- id: sharp
+  title: Conjecture 1.1 的证明（Tang，进行中）
+  summary: Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）声称证明了 Conjecture 1.1。这里是它的形式化：§2 与 §6 已证，§3–§5（Proposition 5.5）还没有做，所以猜想在 Lean 里还没有被证明。
+- id: open
+  title: 未形式化
+  summary: 论文里还没有写成 Lean 的部分，以及原因。
+items:
+- id: thm-1-3
+  title: Theorem 1.3：存在一致界
+  paper: Theorem 1.3
+  group: statement
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.theorem_1_3
+  lean:
+  - name: LusztigBound.theorem_1_3
+    file: Challenge.lean
+  - name: LusztigBound.exists_bound
+    file: LusztigBound/Main.lean
+  - name: LusztigBound.exists_path_bound
+    file: LusztigBound/Main.lean
+  concepts:
+  - chen-hu-main-theorem
+  - boundedness-property
+  - intersecting-invariant
+  uses:
+  - def-hecke-basis
+  - degree-bound
+  - thm-b1
+  - thm-1-5-roots
+  summary: 有限秩正权 Coxeter 群 \((W,S,L)\) 存在 \(N\)，使所有结构常数满足 \(v^{-N}f_{x,y,z}\in\mathbb Z[v^{-1}]\)。
+  notes: |
+    证明只有三步，对应论文 §1.2：
+
+    1. [次数估计](#/item/degree-bound)：\(f_{x,y,z}\) 里出现的单项 \(v^n\) 都满足 \(n\le p\,L_m\)，其中 \(p\) 是某条从 \(x\) 到 \(z\) 的[删除路径](#/item/deletion-paths)的停留次数，\(L_m=\max_s L(s)\)。
+    2. [Theorem B.1](#/item/thm-b1)：停留 \(p\) 次的删除路径给出大小为 \(p\) 的 2-spherical 集。
+    3. [Theorem 1.5](#/item/thm-1-5-roots)：2-spherical 集的大小有一致上界 \(K\)。
+
+    于是 \(N=K\cdot L_m\) 是界。Lean 里 \(N\) 在 \(H\) 之前取定，所以它只依赖 \((W,S,L)\)。
+- id: hecke-existence
+  title: Hecke 代数的存在性
+  paper: Lusztig, Hecke algebras with unequal parameters, Prop. 3.3；Humphreys §7.1–7.3
+  group: statement
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.exists_hecke_algebra
+  lean:
+  - name: LusztigBound.exists_hecke_algebra
+    file: Challenge.lean
+  - name: LusztigBound.exists_heckeBasis
+    file: LusztigBound/HeckeExistence.lean
+  - name: LusztigBound.exists_basis_of_parameters
+    file: LusztigBound/HeckeExistence.lean
+  - name: LusztigBound.Lop_mul_Rop
+    file: LusztigBound/HeckeExistence.lean
+  - name: LusztigBound.simple_mul_eq_mul_simple
+    file: LusztigBound/HeckeExistence.lean
+  - name: LusztigBound.rho_injective
+    file: LusztigBound/RootSystem.lean
+  concepts:
+  - hecke-algebra
+  - hecke-multiplication-rule
+  - weight-function
+  uses:
+  - def-hecke-basis
+  - positivity
+  - root-system
+  summary: 对任意加权 Coxeter 系统，存在带 `HeckeBasis` 的 \(\mathbb Z[v,v^{-1}]\)-代数。Theorem 1.3 是对所有这样的代数陈述的，这一条保证它不是空命题。
+  notes: |
+    经典构造。在以 \(W\) 为基的自由模 \(E\) 上定义左乘算子 \(\lambda_s\) 与右乘算子 \(\rho_t\)：
+
+    \[ \lambda_s(e_w)=e_{sw}+[sw<w]\,\xi_s e_w,\qquad \rho_t(e_w)=e_{wt}+[wt<w]\,\xi_t e_w . \]
+
+    - **交换性** `Lop_mul_Rop`：\(\lambda_s\rho_t=\rho_t\lambda_s\)。按四个比较（\(sw\) 与 \(w\)、\(wt\) 与 \(w\)、\(s(wt)\) 与 \(wt\)、\((sw)t\) 与 \(sw\)）分 \(2^4=16\) 种情形，只有两种不是恒等式，这两种都需要 Humphreys Lemma 7.2：\(\ell(sw)=\ell(wt)=\ell(w)+1\)、\(\ell(swt)=\ell(w)\) 时 \(sw=wt\)（`simple_mul_eq_mul_simple`）。
+    - Lemma 7.2 用根证明：\(w^{-1}\alpha_s\) 是正根且被 \(t\) 变负，所以等于 \(\alpha_t\)，于是 \(s=wtw^{-1}\)。这里用到几何表示忠实（`rho_injective`），它来自[正负性定理](#/item/positivity)。
+    - 取 \(H\) 为 \(\lambda_s\) 生成的子代数。\(H\) 的元素与所有 \(\rho_t\) 交换，所以“在 \(e_1\) 处取值” \(H\to E\) 是单射；它也是满射，于是 \(H\cong E\)，把 \(e_w\) 拉回就得到基 \(T_w\)。
+
+    实现上的坑：直接在 `W →₀ R` 上做，子代数元素类型的 `Ring` 实例推断会失败。现在对抽象自由模 `E` 加一组基来做，最后代入。
+- id: def-hecke-basis
+  title: 权函数、Hecke 代数、界的定义
+  paper: §1.1
+  group: statement
+  kind: definition
+  status: proved
+  lean:
+  - name: LusztigBound.WeightFunction
+    file: LusztigBound/Defs.lean
+  - name: LusztigBound.HeckeBasis
+    file: LusztigBound/Defs.lean
+  - name: LusztigBound.HeckeBasis.structConst
+    file: LusztigBound/Defs.lean
+  - name: LusztigBound.HeckeBasis.IsBound
+    file: LusztigBound/Defs.lean
+  concepts:
+  - weight-function
+  - hecke-algebra
+  - structure-constants-f
+  - boundedness-property
+  uses: []
+  summary: '`HeckeBasis cs L H`：代数 \(H\) 带一组以 \(W\) 为指标的基 \(T_w\)，满足论文的两条乘法规则。`IsBound N`：\(f_{x,y,z}\) 中系数非零的单项 \(v^n\) 都有 \(n\le N\)。'
+  notes: |
+    没有固定某个构造，而是对所有满足规则的带基代数陈述。两条规则决定了全部结构常数，所以这样陈述不丢信息；[存在性](#/item/hecke-existence)单独证明。
+
+    `IsBound` 写成“指数 \(\le N\)”，与 \(v^{-N}f_{x,y,z}\in\mathbb Z[v^{-1}]\) 等价。
+- id: thm-1-4
+  title: Theorem 1.4（正文形式）：删除序列给出相交集
+  paper: Theorem 1.4
+  group: statement
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.theorem_1_4
+  lean:
+  - name: LusztigBound.theorem_1_4
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.exists_isIntersecting_of_isDeletionSequence
+    file: LusztigBound/Intersecting.lean
+  - name: LusztigBound.exists_isIntersecting_of_path
+    file: LusztigBound/Intersecting.lean
+  - name: LusztigBound.path_of_isDeletionSequence
+    file: LusztigBound/Deletion.lean
+  - name: LusztigBound.eq_of_hyperplane_eq
+    file: LusztigBound/Intersecting.lean
+  - name: LusztigBound.exists_isIntersecting_of_isDeletionSequence'
+    file: LusztigBound/Theorem31.lean
+  concepts:
+  - chen-hu-thm-1-4
+  - deletion-sequence
+  - intersecting-set
+  uses:
+  - thm-b1
+  - lemma-2-5
+  - cor-2-4
+  - tits-defs
+  - deletion-paths
+  summary: 设 \(\omega\) 是约化字，\(I\) 是满足条件 (1.3) 的位置集合，则存在相交集 \(\mathfrak Q\)，\(|\mathfrak Q|=|I|\)。
+  notes: |
+    不是按正文 §2.3–§3 的超平面论证证的，而是：
+
+    1. 把删除序列翻译成[删除路径](#/item/deletion-paths)（`path_of_isDeletionSequence`，对字归纳）。
+    2. 用 [Theorem B.1](#/item/thm-b1) 得到 2-spherical 集 \(Q\)。
+    3. 取 \(\mathfrak Q=\{H_\alpha:\alpha\in Q\}\)。不同的两个超平面相交于 \(U^\circ\) 由 [Lemma 2.5](#/item/lemma-2-5) 给出，同一个超平面由 [Corollary 2.4](#/item/cor-2-4) 给出；\(|\mathfrak Q|=|Q|\) 因为不同正根的超平面不同（`eq_of_hyperplane_eq`）。
+
+    陈述里位置从 0 编号；\(us<u\)（Bruhat 序）写成 \(\ell(us)<\ell(u)\)。
+
+    **两个证明。** 认证用的证明走附录 B（上面的路线）。正文 §2.3–§3 的证明也已形式化：见 [Theorem 3.1](#/item/thm-3-1)，取 \(n=p\) 就得到同一个结论（`exists_isIntersecting_of_isDeletionSequence'`）。
+- id: thm-1-5
+  title: Theorem 1.5（正文形式）：相交集一致有界
+  paper: Theorem 1.5
+  group: statement
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.theorem_1_5
+  lean:
+  - name: LusztigBound.theorem_1_5
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.exists_encard_bound_of_isIntersecting
+    file: LusztigBound/Intersecting.lean
+  concepts:
+  - chen-hu-thm-1-5
+  - intersecting-set
+  - intersecting-invariant
+  uses:
+  - thm-1-5-roots
+  - lemma-2-5
+  - tits-defs
+  summary: 有限秩时存在 \(N\)，使任何相交集 \(\mathfrak Q\) 满足 \(|\mathfrak Q|\le N\)。
+  notes: |
+    从[根系形式](#/item/thm-1-5-roots)翻译过来：给相交集里每个超平面选一个正根，不同超平面的根不同，由 [Lemma 2.5](#/item/lemma-2-5) 它们两两 \(|B|<1\)，所以任何有限子集都是 2-spherical 集。基数用 `Set.encard`，结论同时说明相交集是有限集。
+- id: lemma-2-5
+  title: Lemma 2.5：两个超平面在 U° 中相交 ⟺ |B| < 1
+  paper: Lemma 2.5
+  group: statement
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_2_5
+  lean:
+  - name: LusztigBound.lemma_2_5
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.hyperplane_inter_nonempty_iff
+    file: LusztigBound/TitsCone.lean
+  - name: LusztigBound.exists_inD_of_abs_bil_lt_one
+    file: LusztigBound/Theorem15.lean
+  - name: LusztigBound.exists_inD_of_quadratic
+    file: LusztigBound/Theorem15.lean
+  concepts:
+  - dihedral-criterion
+  - pairwise-intersection
+  - root-hyperplanes
+  uses:
+  - tits-interior
+  - cheb
+  - root-system
+  - tits-defs
+  summary: 对不同的正根 \(\alpha,\beta\)：\(H_\alpha\cap H_\beta\cap U^\circ\ne\varnothing\) 当且仅当 \(|B(\alpha,\beta)|<1\)。
+  notes: |
+    论文引 Björner–Brenti 4.5.4（二面体子群有限 ⟺ \(|B|<1\)）再取平均。这里两个方向都不经过“群有限”。
+
+    **\(|B|<1\Rightarrow\) 相交。** 令 \(r=\sigma_\alpha\sigma_\beta\)。在 \(\alpha,\beta\) 上 \(r\) 满足
+
+    \[ r^2-T\,r+1=0,\qquad T=4B(\alpha,\beta)^2-2<2 . \]
+
+    若 \(T\le 0\)，取 \(f=f_0\circ(1-T\,r+r^2)=f_0+(-T)\,f_0\circ r+f_0\circ r^2\)，其中 \(f_0\) 是 chamber 里的点。它是 \(U^\circ\) 中的点的非负组合，所以在 \(U^\circ\) 里，并且在 \(\alpha,\beta\) 上为零。若 \(T>0\)，把 \(r\) 换成 \(r^2\)：它满足同样的方程，\(T\) 换成 \(T^2-2\)，而 \(2-(T^2-2)=(2-T)(2+T)>2(2-T)\)。间隙 \(2-T\) 每步至少翻倍，有限步后 \(T\le0\)。
+
+    **相交 \(\Rightarrow|B|<1\)。** 若 \(|B|\ge1\)，平面 \(\langle\alpha,\beta\rangle\) 里有无穷多个根 \((\sigma_\alpha\sigma_\beta)^n\alpha\)（系数由 [\(U_{k-1}\)](#/item/cheb) 给出，严格递增），它们都在 \(f\) 上为零，与 [\(U^\circ\) 的刻画](#/item/tits-interior)矛盾。
+- id: deletion-paths
+  title: 删除路径与删除序列
+  paper: §1.2，(1.2)，(1.3)
+  group: reduction
+  kind: definition
+  status: proved
+  lean:
+  - name: LusztigBound.Path
+    file: LusztigBound/Path.lean
+  - name: LusztigBound.IsDeletionSequence
+    file: LusztigBound/DeletionDefs.lean
+  - name: LusztigBound.deleteFrom
+    file: LusztigBound/DeletionDefs.lean
+  - name: LusztigBound.path_of_deleteFrom
+    file: LusztigBound/Deletion.lean
+  concepts:
+  - deletion-sequence
+  - deletion-expansion
+  uses: []
+  summary: '`Path cs x ω p z`：从 \(x\) 出发逐个读 \(\omega\) 的字母，每步要么移动到 \(us\)，要么在 \(us<u\) 时停留；停留 \(p\) 次后到达 \(z\)。停留的位置正是满足 (1.3) 的序列 \(I\)，终点是 \(z_I\)。'
+  notes: |
+    论文用下标序列 \(i_1<\dots<i_p\) 和条件 (1.3)。归纳证明里用“路径”更顺手：状态只有当前元素，条件 (1.3) 变成“只有下降时才能停留”。`IsDeletionSequence` 是论文原样的写法，`path_of_isDeletionSequence` 把它转成路径。
+- id: degree-bound
+  title: 次数估计
+  paper: §1.2
+  group: reduction
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.exists_path_of_coeff_ne_zero
+    file: LusztigBound/Hecke.lean
+  - name: LusztigBound.HeckeBasis.isBound_of_path_bound
+    file: LusztigBound/Hecke.lean
+  - name: LusztigBound.HeckeBasis.basis_mul_simple_of_isRightDescent
+    file: LusztigBound/Hecke.lean
+  - name: LusztigBound.HeckeBasis.basis_mul_simple_of_not_isRightDescent
+    file: LusztigBound/Hecke.lean
+  concepts:
+  - deletion-expansion
+  - naive-degree-bound
+  - hecke-multiplication-rule
+  uses:
+  - def-hecke-basis
+  - deletion-paths
+  summary: 若 \(v^n\) 出现在 \(T_xT_y\) 中 \(T_z\) 的系数里，则存在从 \(x\) 到 \(z\) 的删除路径，停留 \(p\) 次且 \(n\le p\,L_m\)。
+  notes: |
+    对约化字归纳，每步用 \(T_uT_s=T_{us}\)（\(us>u\)）或 \(T_{us}+\xi_sT_u\)（\(us<u\)）。它只是[展开式 (1.2)](#/item/eq-1-2) 的推论，但证明不依赖那条等式，所以主定理的依赖链更短。
+- id: eq-1-2
+  title: 展开式 (1.2)
+  paper: (1.2)，(1.3)
+  group: reduction
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.equation_1_2
+  lean:
+  - name: LusztigBound.equation_1_2
+    file: Challenge.lean
+  - name: LusztigBound.HeckeBasis.basis_mul_basis_wordProd
+    file: LusztigBound/Expansion.lean
+  - name: LusztigBound.deletionSequences
+    file: LusztigBound/DeletionDefs.lean
+  - name: LusztigBound.WeightFunction.xiProd
+    file: LusztigBound/DeletionDefs.lean
+  - name: LusztigBound.isDeletionSequence_insert_append_singleton_iff
+    file: LusztigBound/Expansion.lean
+  concepts:
+  - deletion-expansion
+  - deletion-sequence
+  - hecke-multiplication-rule
+  uses:
+  - def-hecke-basis
+  - deletion-paths
+  summary: 对约化字 \(\omega\)（乘积 \(y\)）：\(T_xT_y=\sum_I\xi_IT_{z_I}\)，\(I\) 取遍满足条件 (1.3) 的位置集合。
+  notes: |
+    对字从右边归纳：\(T_xT_{\omega s}=(T_xT_\omega)T_s\)，每一项 \(\xi_IT_{z_I}\) 乘上 \(T_s\) 得到 \(\xi_IT_{z_Is}\)，在 \(z_Is<z_I\) 时再多一项 \(\xi_I\xi_sT_{z_I}\)。对应到下标集合：\(\omega s\) 的删除序列要么是 \(\omega\) 的删除序列（不含最后一个位置），要么是 \(\omega\) 的删除序列加上最后一个位置，后者要求 \(z_Is<z_I\)，这正是条件 (1.3) 在最后一个位置的内容。
+
+    位置从 0 编号；\(\xi_I=\prod_{i\in I}(v^{L(s_i)}-v^{-L(s_i)})\)，\(z_I\) 是去掉 \(I\) 中位置后的乘积。
+- id: geom-rep
+  title: 几何表示与 Coxeter 关系
+  paper: §2.1，(2.1)
+  group: roots
+  kind: construction
+  status: proved
+  lean:
+  - name: LusztigBound.rho
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.bil
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.refl
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.isLiftable_refl
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.refl_mul_refl_pow_eq_one
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.bil_rho
+    file: LusztigBound/Roots.lean
+  concepts:
+  - geometric-representation
+  - bilinear-form
+  - linear-reflection
+  - coxeter-matrix
+  uses:
+  - cheb
+  summary: \(V=\bigoplus_s\mathbb R\alpha_s\)，\(B(\alpha_s,\alpha_t)=-\cos(\pi/m_{st})\)，\(s\mapsto\sigma_s\) 延拓成 \(W\to GL(V)\)，并保持 \(B\)。
+  notes: |
+    Mathlib 的 Coxeter 矩阵用 \(m=0\) 表示 \(\infty\)，这时 \(\pi/0=0\)、\(-\cos 0=-1\)，正好是论文的约定。
+
+    要验证 \((\sigma_s\sigma_t)^{m}=1\)：把 \(v\) 分解成 \(a\alpha_s+b\alpha_t+q\)，\(q\) 与两者 \(B\)-正交（Gram 行列式 \(1-\cos^2\ne0\)）；\(q\) 不动，\(\alpha_s,\alpha_t\) 上用 [\(U_{k-1}\) 公式](#/item/cheb)在 \(k=2m\pm1,2m\) 处的值。
+- id: cheb
+  title: 序列 U_{k-1}(t) 与两个反射乘积的幂
+  paper: （秩 2 计算）
+  group: roots
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.cheb
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.cheb_cos_mul_sin
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.refl_mul_refl_pow_left
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.rho_alternatingWord_simpleRoot
+    file: LusztigBound/Roots.lean
+  - name: LusztigBound.cheb_strictMono
+    file: LusztigBound/Dominance.lean
+  concepts:
+  - dihedral-group
+  - running-example-dihedral
+  - dihedral-coxeter-i2m
+  uses: []
+  summary: \(c_0=0,\ c_1=1,\ c_{k+2}=2t\,c_{k+1}-c_k\)。若 \(B(\gamma,\delta)=-t\)，则 \((\sigma_\gamma\sigma_\delta)^n\gamma=c_{2n+1}\gamma+c_{2n}\delta\)。
+  notes: |
+    全部秩 2 计算都归到这一个序列：
+
+    - \(t=\cos\theta\) 时 \(c_k\sin\theta=\sin k\theta\)：Coxeter 关系、正负性定理里系数非负、支配链最终变负。
+    - \(t\ge1\) 时 \(c_k\) 严格递增且 \(\ge k\)：\(|B|\ge1\) 时平面里有无穷多个根。
+- id: positivity
+  title: 根的正负性定理
+  paper: Lemma 2.2(3)；Humphreys Theorem 5.4
+  group: roots
+  kind: theorem
+  status: proved
+  lean:
+  - name: LusztigBound.nonneg_rho_simpleRoot
+    file: LusztigBound/Roots.lean
+  - name: LusztigBound.nonpos_rho_simpleRoot
+    file: LusztigBound/Roots.lean
+  - name: LusztigBound.nonneg_rho_simpleRoot_aux
+    file: LusztigBound/Roots.lean
+  - name: LusztigBound.isRightDescent_iff_nonpos
+    file: LusztigBound/RootSystem.lean
+  concepts:
+  - descent-root-criterion
+  - root-system
+  - length-reduced-word
+  uses:
+  - geom-rep
+  - cheb
+  summary: \(\ell(ws)>\ell(w)\) 则 \(w\alpha_s\) 的坐标全非负；\(\ell(ws)<\ell(w)\) 则全非正。
+  notes: |
+    整个形式化的地基，后面“根非正即负”“\(s\) 置换 \(\Phi^+\setminus\{\alpha_s\}\)”“反演集有限”“表示忠实”都从它来。
+
+    对 \(\ell(w)\) 归纳（Humphreys 的证法）。取 \(w\) 的一个右下降 \(t\ne s\)，考虑分解 \(w=u\cdot v\)，\(v\) 是 \(s,t\) 的交错字，\(\ell(u)+|v|=\ell(w)\)，并取 \(|v|\) 最大的。则：
+
+    - \(u\) 没有右下降 \(s\) 或 \(t\)（否则要么长度矛盾，要么 \(|v|\) 还能加长），所以归纳假设给出 \(u\alpha_s,u\alpha_t\ge0\)；
+    - \(v\) 以 \(t\) 结尾且 \(|v|<m_{st}\)（否则 \(\ell(ws)<\ell(w)\)）；
+    - 秩 2 计算：这样的 \(v\) 把 \(\alpha_s\) 变成 \(\alpha_s,\alpha_t\) 的非负组合（系数是 [\(c_k,c_{k+1}\)](#/item/cheb)，\(k<m\)）。
+
+    Lean 里“取 \(|v|\) 最大”用 `Nat.findGreatest`，避免了在子群上定义长度。
+- id: root-system
+  title: 根系：二分性、沿根的反射、单反射置换正根
+  paper: §2.1
+  group: roots
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.IsRoot.nonneg_or_nonpos
+    file: LusztigBound/RootSystem.lean
+  - name: LusztigBound.IsPosRoot.refl_simpleRoot
+    file: LusztigBound/RootSystem.lean
+  - name: LusztigBound.IsRoot.exists_rho_eq_refl
+    file: LusztigBound/RootSystem.lean
+  - name: LusztigBound.IsRoot
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.IsPosRoot
+    file: LusztigBound/GeomRep.lean
+  concepts:
+  - root-system
+  - reflections
+  - linear-reflection
+  uses:
+  - positivity
+  summary: 每个根非正即负；\(\sigma_\gamma\) 对根 \(\gamma=u\alpha_s\) 就是 \(usu^{-1}\) 的作用；\(s\) 置换 \(\Phi^+\setminus\{\alpha_s\}\)。
+  notes: |
+    正根定义成“是根且坐标全非负”，没有单独定义反射集合 \(T\)：需要“沿根 \(\gamma\) 反射”的地方直接用线性映射 `refl M γ`，它保持根集。
+- id: inversion-sets
+  title: 反演集 N(w)
+  paper: 附录 B；Lemma 2.2
+  group: roots
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.finite_setOf_isInversion
+    file: LusztigBound/RootSystem.lean
+  - name: LusztigBound.isInversion_simpleRoot_iff
+    file: LusztigBound/RootSystem.lean
+  - name: LusztigBound.eq_of_isInversion_iff
+    file: LusztigBound/TitsCone.lean
+  - name: LusztigBound.IsInversion
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.ncard_setOf_isInversion
+    file: LusztigBound/Chambers.lean
+  concepts:
+  - inversion-set
+  - chamber-distance
+  - descent-set
+  uses:
+  - root-system
+  summary: '\(N(w)=\{\gamma\in\Phi^+: w\gamma\in\Phi^-\}\) 有限，\(|N(w)|=\ell(w)\)；\(\alpha_s\in N(w)\) 当且仅当 \(ws<w\)；\(N(w)\) 决定 \(w\)。'
+  notes: |
+    有限性对 \(w\) 归纳：\(N(ws)\subseteq s\,N(w)\cup\{\alpha_s\}\)。\(ws>w\) 时等号成立且是无交并，于是 \(|N(w)|=\ell(w)\)。
+- id: lemma-2-2
+  title: Lemma 2.2：chamber 之间的超平面
+  paper: Lemma 2.2
+  group: tits
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_2_2_1
+  - LusztigBound.lemma_2_2_2
+  - LusztigBound.lemma_2_2_3
+  lean:
+  - name: LusztigBound.lemma_2_2_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.lemma_2_2_2
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.lemma_2_2_3
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.encard_separating_hyperplanes
+    file: LusztigBound/Chambers.lean
+  - name: LusztigBound.ncard_separating_hyperplanes
+    file: LusztigBound/Chambers.lean
+  - name: LusztigBound.separates_chamber_mul_simple_iff
+    file: LusztigBound/Chambers.lean
+  - name: LusztigBound.isRightDescent_tfae
+    file: LusztigBound/Chambers.lean
+  - name: LusztigBound.separates_chamber_iff
+    file: LusztigBound/Chambers.lean
+  concepts:
+  - chamber-distance
+  - chambers-tits-cone
+  - descent-root-criterion
+  - root-hyperplanes
+  uses:
+  - tits-defs
+  - inversion-sets
+  - positivity
+  - root-system
+  summary: (1) 分离 \(xC\) 与 \(yC\) 的超平面个数是 \(\ell(y^{-1}x)\)；(2) 分离 \(xC\) 与 \(xsC\) 的只有 \(xH_{\alpha_s}\)；(3) \(xs<x\)、\(x\alpha_s\in\Phi^-\)、\(xH_{\alpha_s}\) 分离 \(C\) 与 \(xC\) 三者等价。
+  notes: |
+    全部归到一条符号规则（`separates_chamber_iff`）：chamber \(wC\) 上的点在根 \(\gamma\) 处的符号就是根 \(w^{-1}\gamma\) 的正负，所以 \(H_\gamma\) 分离 \(xC\) 与 \(yC\) 当且仅当 \(x^{-1}\gamma\) 与 \(y^{-1}\gamma\) 异号。
+
+    - (1)：分离的正根与 \(N(y^{-1}x)\) 一一对应（\(\alpha\mapsto\pm x^{-1}\alpha\)），再用 \(|N(w)|=\ell(w)\)。
+    - (2)：\(s\) 只改变 \(\pm\alpha_s\) 的符号。
+    - (3)：\(xC\) 上 \(x\alpha_s\) 取正值，\(C\) 上的符号就是 \(x\alpha_s\) 的正负。
+
+    之后 §2.3、§3 里“chamber 在超平面哪一侧”的论证都可以用这条规则换成根的正负。
+
+    (1) 里的个数取在 \(\mathbb N\cup\{\infty\}\) 中（`Set.encard`），所以陈述本身包含“分离的超平面只有有限多个”。
+- id: dominance
+  title: 支配序
+  paper: 附录 B
+  group: appendix-b
+  kind: definition
+  status: proved
+  lean:
+  - name: LusztigBound.Dom
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.Dom.map_rho
+    file: LusztigBound/RootSystem.lean
+  - name: LusztigBound.Dom.of_neg
+    file: LusztigBound/RootSystem.lean
+  - name: LusztigBound.Dom.nonneg
+    file: LusztigBound/RootSystem.lean
+  concepts:
+  - dominance-order
+  uses:
+  - root-system
+  summary: \(\gamma\) 支配 \(\delta\)：对所有 \(w\)，\(w\gamma<0\) 推出 \(w\delta<0\)。
+- id: lemma-b3
+  title: Lemma B.3：同一反演集里的两个根 B > -1
+  paper: Lemma B.3
+  group: appendix-b
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.lemma_B_3
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.neg_one_lt_bil_of_isInversion
+    file: LusztigBound/Dominance.lean
+  - name: LusztigBound.neg_one_lt_bil_of_nonpos_of_nonneg
+    file: LusztigBound/Dominance.lean
+  - name: LusztigBound.cheb_combo_injective
+    file: LusztigBound/Dominance.lean
+  concepts:
+  - inversion-set-inner-products
+  - inversion-set
+  uses:
+  - cheb
+  - inversion-sets
+  summary: \(\alpha,\beta\in N(w)\) 则 \(B(\alpha,\beta)>-1\)。
+  notes: |
+    若 \(B(\alpha,\beta)\le-1\)，则 \((\sigma_\alpha\sigma_\beta)^n\alpha=c_{2n+1}\alpha+c_{2n}\beta\) 是无穷多个不同的正根，全在 \(N(w)\) 里。Lean 里把它和 [Lemma B.2 的前一半](#/item/lemma-b2-a)合成一条：两个根被 \(w_1\) 同时变负、被 \(w_2\) 同时变正，则 \(B>-1\)。
+  certified:
+  - LusztigBound.lemma_B_3
+- id: lemma-b2-a
+  title: Lemma B.2(2) 前一半：B ≥ 1 则一方支配另一方
+  paper: Lemma B.2(2)（论文引自 Brink–Howlett、Fu）
+  group: appendix-b
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.dom_or_dom_of_one_le_bil
+    file: LusztigBound/Dominance.lean
+  concepts:
+  - dominance-order
+  - dihedral-criterion
+  uses:
+  - dominance
+  - lemma-b3
+  summary: 根 \(\alpha,\beta\) 满足 \(B(\alpha,\beta)\ge1\)，则 \(\alpha\) 支配 \(\beta\) 或 \(\beta\) 支配 \(\alpha\)。
+  notes: |
+    这里给的是直接证明，不引文献。若两个方向都不支配，取 \(w_1\) 使 \(w_1\alpha<0<w_1\beta\)，取 \(w_2\) 使 \(w_2\beta<0<w_2\alpha\)。那么 \(\alpha,-\beta\) 被 \(w_1\) 同时变负、被 \(w_2\) 同时变正，由 [Lemma B.3 的推广](#/item/lemma-b3) \(B(\alpha,-\beta)>-1\)，即 \(B(\alpha,\beta)<1\)。
+- id: lemma-b2-b
+  title: Lemma B.2(2) 后一半：B < 1 则不支配
+  paper: Lemma B.2(2)（论文引自 Brink–Howlett、Fu）
+  group: appendix-b
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.not_dom_of_bil_lt_one
+    file: LusztigBound/Dominance.lean
+  - name: LusztigBound.dom_chain
+    file: LusztigBound/Dominance.lean
+  - name: LusztigBound.dom_step
+    file: LusztigBound/Dominance.lean
+  - name: LusztigBound.exists_cheb_succ_nonpos
+    file: LusztigBound/Dominance.lean
+  concepts:
+  - dominance-order
+  - dihedral-criterion
+  uses:
+  - dominance
+  - cheb
+  summary: \(\beta\) 是根，\(\delta\) 是正根，\(B(\beta,\delta)<1\)，则 \(\beta\) 不支配 \(\delta\)。
+  notes: |
+    同样是直接证明。设 \(c=B(\beta,\delta)\)，假设 \(\beta\) 支配 \(\delta\)。
+
+    - 一步：若 \(Q\) 支配正根 \(P\) 且 \(B(Q,P)=c\)，令 \(Q'=2cQ-P=-\sigma_Q(P)\)。用 \(\sigma_Q\) 作用再取负，得到 \(Q'\) 支配 \(Q\)，且 \(B(Q',Q)=c\)，\(Q\) 是正根。
+    - 迭代得到根列 \(P_k=c_{k+1}\beta-c_k\delta\)，每个都是正根。
+    - 但 \(c<1\) 时存在 \(k\) 使 \(c_{k+1}\le0\le c_k\)（\(c\le0\) 取 \(k=1\)；\(0<c<1\) 时 \(c=\cos\varphi\)，取 \(k=\lfloor\pi/\varphi\rfloor\)），这时 \(P_k\) 的坐标全非正，矛盾。
+- id: lemma-b2
+  title: Lemma B.2：支配序的三条性质
+  paper: Lemma B.2
+  group: appendix-b
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_B_2_1
+  - LusztigBound.lemma_B_2_2
+  - LusztigBound.lemma_B_2_3
+  lean:
+  - name: LusztigBound.lemma_B_2_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.lemma_B_2_2
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.lemma_B_2_3
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.one_le_bil_iff_dom
+    file: LusztigBound/Dominance.lean
+  - name: LusztigBound.dom_simpleRoot_iff
+    file: LusztigBound/Dominance.lean
+  concepts:
+  - dominance-order
+  - dihedral-criterion
+  uses:
+  - dominance
+  - lemma-b2-a
+  - lemma-b2-b
+  summary: (1) 支配序 \(W\)-不变；(2) \(B(\alpha,\beta)\ge1\) 当且仅当一方支配另一方；(3) 正根 \(\beta\) 支配 \(\alpha_s\) 当且仅当 \(B(\beta,\alpha_s)\ge1\)。
+  notes: |
+    (2) 由[前一半](#/item/lemma-b2-a)和[后一半](#/item/lemma-b2-b)拼成：后一半先对“被支配的是单根”的情形用，再用 \(W\)-不变性推到一般的根。(3) 是 (2) 的特例，另外用到 \(\alpha_s\) 不可能支配别的正根（\(s\) 把 \(\alpha_s\) 变负而保持其他正根为正）。
+- id: thm-b1
+  title: Theorem B.1：删除路径给出 2-spherical 集
+  paper: Theorem B.1（Theorem 1.4 的根系形式）
+  group: appendix-b
+  kind: theorem
+  status: proved
+  lean:
+  - name: LusztigBound.theorem_B_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.exists_twoSpherical_of_path
+    file: LusztigBound/TwoSpherical.lean
+  - name: LusztigBound.exists_twoSpherical_stay
+    file: LusztigBound/TwoSpherical.lean
+  - name: LusztigBound.exists_twoSpherical_move
+    file: LusztigBound/TwoSpherical.lean
+  - name: LusztigBound.Reach
+    file: LusztigBound/TwoSpherical.lean
+  - name: LusztigBound.StayInv
+    file: LusztigBound/TwoSpherical.lean
+  - name: LusztigBound.Reach.stayInv
+    file: LusztigBound/TwoSpherical.lean
+  - name: LusztigBound.TwoSpherical
+    file: LusztigBound/GeomRep.lean
+  - name: LusztigBound.exists_twoSpherical_of_isDeletionSequence
+    file: LusztigBound/Intersecting.lean
+  concepts:
+  - appendix-b-theorem
+  - two-spherical-set
+  - repair-construction
+  - induction-invariants
+  uses:
+  - deletion-paths
+  - lemma-b3
+  - lemma-b2-a
+  - lemma-b2-b
+  - inversion-sets
+  - eq-1-2
+  summary: 沿约化字 \(\omega\)（乘积 \(y\)）从 \(x\) 到 \(z\) 停留 \(p\) 次的删除路径，给出 2-spherical 集 \(Q\subseteq N(y)\cap N(z)\)，\(|Q|=p\)。
+  notes: |
+    沿路径归纳，保持 \(Q\subseteq N(y)\cap N(z)\)（\(y\) 是已读前缀的乘积，\(z\) 是当前元素）。
+
+    - **移动**（\(z\mapsto zs\)）：\(Q\mapsto sQ\)。
+    - **停留**（要求 \(zs<z\)）：\(Q\mapsto \mathcal A\cup s(Q\setminus\mathcal A)\cup\{\alpha_s\}\)。
+
+    \(\mathcal A\) 是论文的 \(\mathcal A_0\sqcup\mathcal A_1\sqcup\cdots\)。Lean 里把它定义成闭包 `Reach`：包含 \(\mathcal A_0=\{\alpha\in Q: s\alpha\notin N(z)\}\)，并且 \(\beta\in\mathcal A\)、\(\gamma\in Q\)、\(|B(s\gamma,\beta)|\ge1\) 时 \(\gamma\in\mathcal A\)。
+
+    论文对层数 \(i\) 归纳，按奇偶交替给出结论。这里换成一个不依赖层数的不变量 `StayInv`，\(\mathcal A\) 的每个元素 \(\delta\) 满足其一：
+
+    - \(B(\alpha_s,\delta)>0\)，并且 \(s\delta\notin N(z)\) 或存在 \(\beta'\in Q\) 使 \(\delta\) 支配 \(s\beta'\)；
+    - \(B(\alpha_s,\delta)<0\)，并且存在 \(\gamma_0\in Q\) 使 \(s\gamma_0\) 支配 \(\delta\)。
+
+    闭包每走一步，类型在两者之间交替。由不变量立刻得到 \(\mathcal A\subseteq N(ys)\)，这是论文 (iii) 里最长的一步。论文用“不同层所以 \(\beta\ne\delta\)”的地方，这里对 \(\gamma=\beta'\)（或 \(\gamma_0=\gamma\)）单独处理，这时要的支配关系直接成立。
+
+    其余部分（两两 \(|B|<1\)、基数加一）与论文的 (i)、(ii) 相同，其中 \(\mathcal A\cap s(Q\setminus\mathcal A)=\varnothing\) 直接由闭包性质得到。
+
+    认证的陈述用删除序列写：对每个删除序列 \(I\)，存在 2-spherical 集 \(Q\subseteq N(y)\cap N(z_I)\)，\(|Q|=|I|\)。论文说的是“每一项 \(f_zT_z\)”和 \(\deg f_z\)；由[展开式 (1.2)](#/item/eq-1-2)，项正好由删除序列给出，\(\xi_I\) 作为 \(\xi_s\) 的多项式次数是 \(|I|\)（作为 \(v\) 的 Laurent 多项式次数是 \(\sum_{i\in I}L(s_i)\)）。
+  certified:
+  - LusztigBound.theorem_B_1
+- id: tits-defs
+  title: 对偶空间、超平面、chamber、分离、Tits 锥、相交集
+  paper: §2.1–2.2，Definition 2.7，Definition 2.8
+  group: tits
+  kind: definition
+  status: proved
+  lean:
+  - name: LusztigBound.IsIntersecting
+    file: LusztigBound/TitsConeDefs.lean
+  - name: LusztigBound.titsConeInterior
+    file: LusztigBound/TitsConeDefs.lean
+  - name: LusztigBound.titsCone
+    file: LusztigBound/TitsConeDefs.lean
+  - name: LusztigBound.hyperplane
+    file: LusztigBound/TitsConeDefs.lean
+  - name: LusztigBound.dualAct
+    file: LusztigBound/TitsConeDefs.lean
+  - name: LusztigBound.dualTopology
+    file: LusztigBound/TitsConeDefs.lean
+  - name: LusztigBound.chamber
+    file: LusztigBound/TitsConeDefs.lean
+  - name: LusztigBound.Separates
+    file: LusztigBound/TitsConeDefs.lean
+  - name: LusztigBound.IntersectPairwise
+    file: LusztigBound/TitsConeDefs.lean
+  concepts:
+  - chambers-tits-cone
+  - root-hyperplanes
+  - intersecting-set
+  - pairwise-intersection
+  uses:
+  - geom-rep
+  summary: \(V^*\) 取线性泛函空间，拓扑由坐标 \(f\mapsto\langle f,\alpha_s\rangle\) 诱导；\(U=\bigcup_w w\overline C\)，\(U^\circ\) 是它的内部；相交集是两两在 \(U^\circ\) 中相交的根超平面集合。
+- id: tits-interior
+  title: Lemma 2.3：Tits 锥内部的刻画
+  paper: Lemma 2.3（论文引自 Krammer）
+  group: tits
+  kind: theorem
+  status: proved
+  lean:
+  - name: LusztigBound.lemma_2_3
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.mem_titsConeInterior_iff
+    file: LusztigBound/TitsCone.lean
+  - name: LusztigBound.InD
+    file: LusztigBound/Theorem15.lean
+  - name: LusztigBound.mem_titsCone_iff
+    file: LusztigBound/TitsCone.lean
+  - name: LusztigBound.exists_isOpen_subset_inD
+    file: LusztigBound/TitsCone.lean
+  - name: LusztigBound.finite_stabilizer_of_inD
+    file: LusztigBound/TitsCone.lean
+  - name: LusztigBound.exists_rho_nonneg_simpleRoot
+    file: LusztigBound/Theorem15.lean
+  - name: LusztigBound.closure_fundChamber
+    file: LusztigBound/TitsCone.lean
+  - name: LusztigBound.finite_stabilizer_iff_mem_titsConeInterior
+    file: LusztigBound/Chambers.lean
+  concepts:
+  - finite-stabilizer
+  - chambers-tits-cone
+  - convex-cone
+  uses:
+  - tits-defs
+  - inversion-sets
+  - root-system
+  summary: 设 \(f\in U\)。稳定子 \(\operatorname{Stab}_W(f)\) 有限当且仅当 \(f\in U^\circ\)。证明经过等价的刻画：只有有限多个正根 \(\gamma\) 使 \(\langle f,\gamma\rangle\le0\)（Lean 里的 `InD`）。
+  notes: |
+    论文的 Lemma 2.3 说 \(U\) 中的点在 \(U^\circ\) 里当且仅当稳定子有限。这里用的是等价的“有限多个正根非正”，它是凸锥、\(W\)-稳定，用起来不需要拓扑；Theorem 1.5 的证明只用到它。
+
+    **\(U^\circ\subseteq\) `InD`。** \(U\) 中的点只在有限多个正根上取负值（落在某个 \(N(w)\) 里）。\(f\in U^\circ\) 时，取小的 \(\varepsilon>0\) 使 \(f-\varepsilon f_0\in U\)（\(f_0\) 是坐标和，在正根上为正）；\(f\) 非正的正根都在 \(f-\varepsilon f_0\) 取负值的集合里。
+
+    **`InD` \(\subseteq U^\circ\)。** 先把 \(f\) 用单反射逐步移进 \(\overline C\)（对取负值的正根个数归纳），得到 \(g\)。令 \(J\) 是 \(g\) 的零点集，\(T\) 是 \(g\) 的稳定子。
+
+    - \(T\) 有限：\(u\in T\) 的反演集落在 \(J\) 上的根里（有限），而[反演集决定元素](#/item/inversion-sets)。
+    - 开集 \(N=\{h:\ h(u\alpha_i)>0,\ \forall u\in T,\ i\notin J\}\) 包含 \(g\)。
+    - \(N\) 中每个 \(h\) 都在 `InD` 里：用 \(J\) 里的单反射把 \(h\) 移到在 \(J\) 上非负（对 \(J\) 上取负值的正根个数归纳，\(N\) 在这些反射下稳定），这时 \(h\) 在 \(\overline C\) 里且只在 \(J\) 上的根为零。
+
+    有限秩只用在“\(N\) 是有限多个开半空间的交”这一处。
+
+    **稳定子的说法。** `finite_stabilizer_iff_mem_titsConeInterior` 是论文原样的 Lemma 2.3。稳定子有限时，在 \(f\) 上为零的每个正根 \(\gamma\) 给出稳定子里的反射 \(\sigma_\gamma\)，不同正根的反射不同（表示忠实），所以这样的根有限；再加上 \(U\) 中的点只在有限多个正根上取负值。反过来，把 \(f\) 移进闭 chamber 后稳定子有限，再共轭回来。
+  certified:
+  - LusztigBound.lemma_2_3
+- id: cor-2-4
+  title: Corollary 2.4：每个根超平面都与 U° 相交
+  paper: Corollary 2.4
+  group: tits
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.corollary_2_4
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.hyperplane_inter_titsConeInterior_nonempty
+    file: LusztigBound/TitsCone.lean
+  concepts:
+  - root-hyperplanes
+  - chambers-tits-cone
+  uses:
+  - tits-interior
+  summary: 对根 \(\alpha=w\alpha_s\)，点 \(w(f_0+sf_0)\) 在 \(H_\alpha\cap U^\circ\) 里，其中 \(f_0\in C\) 是坐标和（在每个单根上取值 1）。
+  certified:
+  - LusztigBound.corollary_2_4
+- id: remark-2-9
+  title: Remark 2.9：单个超平面相交；相交集在 W 作用下不变
+  paper: Remark 2.9
+  group: tits
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.remark_2_9_1
+  - LusztigBound.remark_2_9_2
+  lean:
+  - name: LusztigBound.remark_2_9_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.remark_2_9_2
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.IsIntersecting.image_dualAct
+    file: LusztigBound/Chambers.lean
+  - name: LusztigBound.isIntersecting_singleton
+    file: LusztigBound/Chambers.lean
+  - name: LusztigBound.dualAct_image_hyperplane
+    file: LusztigBound/Chambers.lean
+  concepts:
+  - intersecting-set
+  - root-hyperplanes
+  uses:
+  - tits-defs
+  - cor-2-4
+  - tits-interior
+  summary: (1) 单个根超平面是相交集；(2) \(\mathfrak Q\) 相交则 \(w(\mathfrak Q)\) 相交。
+- id: lemma-2-10
+  title: Lemma 2.10：凸集与超平面
+  paper: Lemma 2.10
+  group: tits
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_2_10
+  lean:
+  - name: LusztigBound.lemma_2_10
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.hyperplane_inter_nonempty_of_convex
+    file: LusztigBound/Separation.lean
+  concepts:
+  - separation-lemmas
+  - convex-cone
+  uses:
+  - tits-defs
+  summary: \(A\) 凸，\(f_1,f_2\in A\) 且 \(\langle f_1,\alpha\rangle\langle f_2,\alpha\rangle\le0\)，则 \(H_\alpha\cap A\ne\varnothing\)。
+  notes: |
+    显式取线段上的点：\(a f_1+b f_2\)，\(a=\frac{f_2(\alpha)}{f_2(\alpha)-f_1(\alpha)}\)，\(b=1-a\)。不用介值定理。
+- id: lemma-2-11
+  title: Lemma 2.11：一个点加一条被分离的线段
+  paper: Lemma 2.11
+  group: tits
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_2_11
+  lean:
+  - name: LusztigBound.lemma_2_11
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.hyperplane_inter_nonempty_of_separates
+    file: LusztigBound/Separation.lean
+  concepts:
+  - separation-lemmas
+  - convex-cone
+  uses:
+  - lemma-2-10
+  - tits-interior
+  summary: \(P'\) 分离 \(f_1,f_2\) 而 \(P\) 不分离，且有 \(g\in P'\cap U^\circ\) 被 \(P\) 与 \(f_1,f_2\) 分开，则 \(P\cap P'\cap U^\circ\ne\varnothing\)。
+- id: lemma-2-12
+  title: Lemma 2.12：四个象限里的四个点
+  paper: Lemma 2.12
+  group: tits
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_2_12
+  lean:
+  - name: LusztigBound.lemma_2_12
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.hyperplane_inter_nonempty_of_four_points
+    file: LusztigBound/Separation.lean
+  concepts:
+  - separation-lemmas
+  - convex-cone
+  uses:
+  - lemma-2-11
+  summary: \(f_1,f_2,g_1,g_2\in U^\circ\) 分别落在 \(P,P'\) 划出的四个象限里，则 \(P\cap P'\cap U^\circ\ne\varnothing\)。
+- id: lemma-2-13
+  title: Lemma 2.13：反射后的同侧判断
+  paper: Lemma 2.13
+  group: tits
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_2_13
+  lean:
+  - name: LusztigBound.lemma_2_13
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.sameSide_refl_of_separates
+    file: LusztigBound/Separation.lean
+  concepts:
+  - separation-lemmas
+  - convex-cone
+  uses:
+  - tits-defs
+  summary: \(f,g\) 在 \(H\) 同侧、在 \(P\) 异侧，且 \(f\) 与 \(\sigma_Hf\) 在 \(P\) 异侧，则 \(g\) 与 \(\sigma_Hg\) 在 \(P\) 同侧。
+  notes: |
+    纯粹的实数不等式：\(\langle\sigma_Hf,\alpha_P\rangle=\langle f,\alpha_P\rangle-2B(\alpha_P,\alpha_H)\langle f,\alpha_H\rangle\)。不需要 \(\alpha_P,\alpha_H\) 是根。
+- id: lemma-2-6
+  title: Lemma 2.6：(-1,1) 内的 B 值只有有限多个
+  paper: Lemma 2.6（论文引 Björner–Brenti 4.5.5）
+  group: tits
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.lemma_2_6
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.finite_colours
+    file: LusztigBound/Theorem15.lean
+  - name: LusztigBound.bil_mem_colours
+    file: LusztigBound/Theorem15.lean
+  - name: LusztigBound.colours
+    file: LusztigBound/Theorem15.lean
+  - name: LusztigBound.finite_rootsOn_of_inD
+    file: LusztigBound/Theorem15.lean
+  - name: LusztigBound.finite_setOf_abs_bil_lt_one
+    file: LusztigBound/Theorem15.lean
+  concepts:
+  - finite-cosine-set
+  - spherical-subset
+  - parabolic-subgroup
+  uses:
+  - lemma-2-5
+  - tits-interior
+  summary: '有限秩时，集合 \(\{B(\alpha,\beta): \alpha,\beta\in\Phi,\ |B(\alpha,\beta)|<1\}\) 有限。'
+  notes: |
+    论文的引用经过“有限子群共轭到有限抛物子群”。这里：\(|B(\alpha,\beta)|<1\) 时 [Lemma 2.5](#/item/lemma-2-5) 给出 `InD` 中在 \(\alpha,\beta\) 上为零的点 \(f\)；把 \(f\) 移进 \(\overline C\) 得 \(g\)，\(\alpha,\beta\) 变成支撑在 \(g\) 的零点集 \(J\) 上的根；这样的根只有有限多个。于是所有这样的 \(B\) 值落在有限多个 \(J\) 各自的有限集合的并里。
+  certified:
+  - LusztigBound.lemma_2_6
+- id: path-defs
+  title: §2.3 的记号：x_n、σ_n、H_n、e_n
+  paper: §2.3
+  group: main-proof
+  kind: definition
+  status: proved
+  lean:
+  - name: LusztigBound.pathElt
+    file: LusztigBound/ChamberPathDefs.lean
+  - name: LusztigBound.wallRoot
+    file: LusztigBound/ChamberPathDefs.lean
+  - name: LusztigBound.wallRefl
+    file: LusztigBound/ChamberPathDefs.lean
+  - name: LusztigBound.reflProd
+    file: LusztigBound/ChamberPathDefs.lean
+  concepts:
+  - chamber-path
+  - deletion-sequence
+  - root-hyperplanes
+  uses:
+  - tits-defs
+  - geom-rep
+  summary: 路径 \(xC,\,xs_1C,\,\dots,\,xyC\) 上的元素 \(\widetilde x_j\)、相邻 chamber 之间的墙及其反射，以及 \(e_n=\sigma_n\cdots\sigma_1\)。
+  notes: |
+    位置从 0 编号。对删除序列 \(I=\{i_1<\dots<i_p\}\)：
+
+    | 论文 | Lean |
+    | --- | --- |
+    | \(x_n\) | `pathElt cs x ω i_n` |
+    | \(x_ns_{i_n}\) | `pathElt cs x ω (i_n + 1)` |
+    | \(H_n\) | `hyperplane (wallRoot cs x ω i_n)` |
+    | \(\sigma_n\) | `wallRefl cs x ω i_n` |
+    | \(e_{n-1}\) | `reflProd cs x ω I i_n` |
+    | \(e_n\) | `reflProd cs x ω I (i_n + 1)` |
+
+    这个文件属于可信部分：Lemma 2.14、Lemma 2.15、Corollary 2.16 和 Theorem 3.1 的陈述靠它解释。
+- id: chamber-points
+  title: 每个 chamber 里取一个点
+  paper: §2.1（“separates”的定义）
+  group: main-proof
+  kind: construction
+  status: proved
+  lean:
+  - name: LusztigBound.pt
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.separates_chamber_iff_pt
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.sameSide_chamber_iff_pt
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.not_separates_chamber_iff_pt
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.pt_ne_zero
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.pt_mem_titsConeInterior
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.pt_mul_pt_eq_of_hyperplane_eq
+    file: LusztigBound/ChamberPath.lean
+  concepts:
+  - chambers-tits-cone
+  - root-hyperplanes
+  - convex-cone
+  uses:
+  - lemma-2-2
+  - tits-interior
+  summary: 取 \(c_0\in C\)（在每个单根上取值 1），令 \(p_w=wc_0\in wC\)。对根 \(\gamma\)：\(H_\gamma\) 分离 \(uC\) 与 \(wC\) 当且仅当 \(\langle p_u,\gamma\rangle\langle p_w,\gamma\rangle<0\)。
+  notes: |
+    于是 §2.3–§3 里“chamber 在超平面哪一侧”的话都变成实数的正负号，并且 Lemma 2.10–2.13 可以直接用在这些点上（它们都在 \(U^\circ\) 里，且不在任何根超平面上）。
+
+    反射 \(\sigma\) 作用后：\(\langle p_{\sigma w},\gamma\rangle=\langle p_w,\sigma\gamma\rangle\)。
+- id: path-walls
+  title: 约化路径每面墙只穿过一次
+  paper: §2.3（Lemma 2.14 之前的讨论）
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.pt_pathElt_wallRoot_pos
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.pt_pathElt_wallRoot_neg
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.exists_wall_of_pt_mul_neg
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.pt_mul_neg_of_le
+    file: LusztigBound/ChamberPath.lean
+  concepts:
+  - chamber-path
+  - chamber-distance
+  - length-reduced-word
+  uses:
+  - path-defs
+  - chamber-points
+  - positivity
+  - lemma-2-2
+  summary: 对约化字：\(\widetilde x_jC\)（\(j\le m\)）在第 \(m\) 面墙的一侧，\(\widetilde x_lC\)（\(l>m\)）在另一侧；分离 \(\widetilde x_jC\) 与 \(\widetilde x_kC\) 的根超平面必是中间穿过的某面墙。
+  notes: |
+    第一句化成根的正负：\(s_j\cdots s_{m-1}\alpha_{s_m}>0\)（因为 \(s_j\cdots s_m\) 约化），\(s_{l-1}\cdots s_{m+1}\alpha_{s_m}>0\)（约化字的反向也约化）。第二句对 \(k\) 归纳，每一步用 Lemma 2.2(2)。
+
+    推论（`pt_mul_neg_of_le`）：分离 \(\widetilde x_jC\) 与 \(\widetilde x_kC\) 的超平面也分离 \(\widetilde x_jC\) 与 \(\widetilde x_lC\)（\(j\le k\le l\)）。这就是 Lemma 3.3(3) 的依据。
+- id: lemma-2-14
+  title: Lemma 2.14
+  paper: Lemma 2.14
+  group: main-proof
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_2_14
+  lean:
+  - name: LusztigBound.lemma_2_14
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.sameSide_and_separates_wallRoot
+    file: LusztigBound/ChamberPath.lean
+  concepts:
+  - chamber-path
+  - separation-lemmas
+  uses:
+  - path-walls
+  - path-defs
+  summary: \(x_1C\) 与 \(x_nC\) 在 \(H_n\) 同侧，\(x_ns_{i_n}C\) 在另一侧。
+- id: lemma-2-15
+  title: Lemma 2.15
+  paper: Lemma 2.15
+  group: main-proof
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_2_15
+  lean:
+  - name: LusztigBound.lemma_2_15
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.separates_wallRoot_reflProd
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.reflProd_mul_deleted
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.pt_reflProd_wallRoot_neg
+    file: LusztigBound/ChamberPath.lean
+  concepts:
+  - chamber-path
+  - deletion-sequence
+  - descent-root-criterion
+  uses:
+  - path-walls
+  - path-defs
+  - deletion-paths
+  - positivity
+  summary: \(H_n\) 分离 \(x_1C\) 与 \(e_{n-1}C\)。这是条件 (1.3) 的几何翻译。
+  notes: |
+    关键等式 \(e_{n-1}x_n'=x_n\)（`reflProd_mul_deleted`），其中 \(x_n'\) 是从 \(x_n\) 里去掉 \(I\) 中位置的字母得到的元素；对位置归纳。条件 (1.3) 说 \(x_n'\alpha_{s_{i_n}}<0\)，也就是 \(e_{n-1}^{-1}\) 把 \(H_n\) 的根 \(x_n\alpha_{s_{i_n}}\) 变成负根，所以 \(e_{n-1}C\) 在 \(H_n\) 的负侧；\(x_1C\) 在正侧。
+- id: cor-2-16
+  title: Corollary 2.16
+  paper: Corollary 2.16
+  group: main-proof
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.corollary_2_16
+  lean:
+  - name: LusztigBound.corollary_2_16
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.sameSide_wallRoot_reflProd_succ
+    file: LusztigBound/ChamberPath.lean
+  - name: LusztigBound.pt_reflProd_succ_wallRoot_pos
+    file: LusztigBound/ChamberPath.lean
+  concepts:
+  - chamber-path
+  uses:
+  - lemma-2-15
+  summary: \(x_1C\) 与 \(e_nC\) 在 \(H_n\) 同侧。
+- id: step-setting
+  title: §3.1 的构造 (3.1)–(3.2)
+  paper: §3.1，(3.1)，(3.2)
+  group: main-proof
+  kind: definition
+  status: proved
+  lean:
+  - name: LusztigBound.Step
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.setA0
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.layer
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.setA
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.setB
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.setBσ
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.nextSet
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Chain
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - repair-construction
+  - induction-invariants
+  - pairwise-intersection
+  uses:
+  - chamber-points
+  - path-defs
+  - tits-defs
+  - lemma-2-14
+  - lemma-2-15
+  - lemma-2-2
+  summary: '\(\mathfrak A_0=\{P\in\mathfrak Q_{n-1}: P\) 分离 \(x_1C\) 与 \(e_nC\}\)，\(\mathfrak A_{i+1}\) 是剩下的超平面里与 \(\sigma_n\mathfrak A_i\) 不两两相交的那些，\(\mathfrak A=\bigsqcup\mathfrak A_i\)，\(\mathfrak B=\mathfrak Q_{n-1}\setminus\mathfrak A\)，\(\mathfrak Q_n=\sigma_n(\mathfrak A)\cup\mathfrak B\cup\{H_n\}\)。'
+  notes: |
+    `Step` 把归纳步需要的事实收在一起：\(x_1,x_n,e_{n-1},\sigma_n\)、\(H_n\) 的一个根 \(h\)、\(\mathfrak Q_{n-1}\)，以及 Lemma 2.14、Lemma 2.15、Lemma 2.2(2)、I(n-1)、U(n-1) 和 S(n-1) 的推论 Lemma 3.3(3)。后面的 Lemma 3.3–3.14，除 Lemma 3.13（一般的凸性引理，不在 `Step` 里）外，都是 `Step` 的引理，只用这些假设，不再用到具体的字。
+
+    **层的定义照论文写**（`layerAux` 同时记录 \(\mathfrak A_i\) 和 \(\mathfrak A_0\cup\dots\cup\mathfrak A_i\)）。Proposition 3.11 的证明里要用的序列 \(P_0,\dots,P_i\)（条件 (3.4)）写成归纳谓词 `Chain Q P`：存在 \(P_0\in\mathfrak A_0,\dots,P_{j-1}=Q,\ P_j=P\)，相邻两个满足 \(\sigma_nP_m\cap P_{m+1}\cap U^\circ=\varnothing\)。
+- id: lemma-3-3
+  title: Lemma 3.3
+  paper: Lemma 3.3
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_3_1
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.lemma_3_3_2
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.lemma_3_3_3
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - induction-invariants
+  - chamber-path
+  uses:
+  - step-setting
+  - lemma-2-15
+  - lemma-2-2
+  - path-walls
+  summary: (1) \(H_n\notin\mathfrak Q_{n-1}\)；(2) \(\mathfrak Q_{n-1}\) 中的超平面不分离 \(x_nC\) 与 \(x_ns_{i_n}C\)；(3) 它们都分离 \(x_1C\) 与 \(x_nC\)。
+  notes: |
+    (1)：\(H_n\) 分离 \(x_1C\) 与 \(e_{n-1}C\)（Lemma 2.15），与 U(n-1) 矛盾。(2)：唯一分离 \(x_nC\) 与 \(x_ns_{i_n}C\) 的超平面是 \(H_n\)。(3)：S(n-1) 加上“约化路径每面墙只穿过一次”；在 `Step` 里它是假设 `S`，在 [Theorem 3.1](#/item/thm-3-1) 的归纳里由 `pt_mul_neg_of_le` 给出。
+- id: lemma-3-4
+  title: Lemma 3.4
+  paper: Lemma 3.4
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_4
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - pairwise-intersection
+  - separation-lemmas
+  uses:
+  - lemma-3-3
+  - lemma-2-12
+  - lemma-2-15
+  summary: \(H_n\) 与 \(\mathfrak Q_{n-1}\) 两两相交。
+  notes: |
+    Lemma 2.12 用在四个点 \(x_1C,\ e_{n-1}C,\ x_nC,\ x_ns_{i_n}C\) 上。
+- id: lemma-3-5
+  title: Lemma 3.5
+  paper: Lemma 3.5
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_5_1
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.lemma_3_5_2
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - repair-construction
+  - separation-lemmas
+  uses:
+  - step-setting
+  - lemma-2-13
+  - cor-2-16
+  - lemma-3-3
+  summary: 对 \(P\in\mathfrak A_0\)：六个 chamber \(x_1C,\sigma_nx_1C,e_{n-1}C\mid x_nC,x_ns_{i_n}C,e_nC\) 相对 \(P\) 和 \(\sigma_nP\) 的位置。
+  notes: |
+    关键一步是 Lemma 2.13（取 \(f\in e_nC\)，\(g\in x_1C\)，\(H=H_n\)）：得到 \(x_1C\) 与 \(\sigma_nx_1C\) 在 \(P\) 同侧。其余是符号的传递。(2) 由 (1) 作用 \(\sigma_n\) 得到。
+- id: lemma-3-6
+  title: Lemma 3.6
+  paper: Lemma 3.6
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_6
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - repair-construction
+  uses:
+  - lemma-3-5
+  summary: \(\mathfrak A_0\cap\mathfrak B_\sigma=\varnothing\)，其中 \(\mathfrak B_\sigma=\{P\in\mathfrak Q_{n-1}:\sigma_nP\) 分离 \(x_1C\) 与 \(e_nC\}\)。
+- id: lemma-3-7
+  title: Lemma 3.7
+  paper: Lemma 3.7
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_7_1
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.lemma_3_7_2
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - repair-construction
+  uses:
+  - lemma-3-6
+  - lemma-3-3
+  summary: 对 \(P\in\mathfrak B_\sigma\)：六个 chamber 相对 \(P\) 和 \(\sigma_nP\) 的位置。
+- id: lemma-3-8
+  title: Lemma 3.8 与性质 C(n)
+  paper: Lemma 3.8，§3.3.1
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_8
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.hyperplane_notMem_image_setA
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.encard_nextSet
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - induction-invariants
+  - repair-construction
+  uses:
+  - lemma-3-5
+  - lemma-3-3
+  - step-setting
+  summary: \(\sigma_n(\mathfrak A_i)\cap\mathfrak Q_{n-1}=\varnothing\)。于是 \(\sigma_n(\mathfrak A)\cup\mathfrak B\cup\{H_n\}\) 是无交并，\(|\mathfrak Q_n|=|\mathfrak Q_{n-1}|+1\)。
+- id: lemma-3-9
+  title: Lemma 3.9
+  paper: Lemma 3.9
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_9
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - pairwise-intersection
+  - repair-construction
+  uses:
+  - step-setting
+  summary: \(\sigma_n(\mathfrak A)\) 与 \(\mathfrak B\) 两两相交：否则 \(\mathfrak B\) 里的那个超平面会进入下一层。
+- id: lemma-3-10
+  title: Lemma 3.10 与性质 I(n)
+  paper: Lemma 3.10，§3.3.2
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_10
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.isIntersecting_nextSet
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - induction-invariants
+  - intersecting-set
+  uses:
+  - lemma-3-4
+  - lemma-3-9
+  - remark-2-9
+  - cor-2-4
+  summary: \(H_n\) 与 \(\sigma_n(\mathfrak A)\cup\mathfrak B\) 两两相交。加上 Remark 2.9(2) 和 Lemma 3.9，\(\mathfrak Q_n\) 是相交集。
+- id: lemma-3-12
+  title: Lemma 3.12
+  paper: Lemma 3.12
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_12
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.mul_pos_of_not_meet
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - prop-3-11
+  - separation-lemmas
+  uses:
+  - lemma-2-10
+  - step-setting
+  - lemma-3-4
+  summary: 链上相邻三个超平面 \(P_{j-2},P_{j-1},P_j\)：\(P_{j-2}\cap H_n\cap U^\circ\) 与 \(P_j\cap H_n\cap U^\circ\) 在 \(\sigma_nP_{j-1}\) 同侧。
+  notes: |
+    反复用的一条（`mul_pos_of_not_meet`）：若 \(H_\zeta\cap H_\gamma\cap U^\circ=\varnothing\)，则 \(H_\gamma\cap U^\circ\) 的点都在 \(H_\zeta\) 同侧。这是 Lemma 2.10 用在凸集 \(H_\gamma\cap U^\circ\) 上。
+- id: lemma-3-13
+  title: Lemma 3.13
+  paper: Lemma 3.13
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.lemma_3_13
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.convex_halfSpace
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - prop-3-11
+  - convex-cone
+  uses:
+  - lemma-2-10
+  summary: 若 \(H_n^{x_1,-}\cap(\sigma_nP_j)^{x_1,-}\) 里有两点被 \(P_j\) 分离，则 \(P_j\cap H_n^{x_1,-}=P_j\cap(\sigma_nP_j)^{x_1,-}\)。
+  notes: |
+    论文用余维数的说法（\(P_j=(H_n\cap\sigma_nP_j)\oplus\mathbb Rg\)）。这里直接算：在 \(P_j\) 上 \(\langle f,\sigma_n\alpha_j\rangle=-2B(\alpha_j,\alpha_H)\langle f,\alpha_H\rangle\)，所以两个半空间条件在 \(P_j\) 上只差一个固定的非零倍数；连线上的点 \(g\in P_j\) 同时落在两个半空间里，说明这个倍数的符号是对的。
+- id: lemma-3-14
+  title: Lemma 3.14
+  paper: Lemma 3.14
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.lemma_3_14
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.exists_chain
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - prop-3-11
+  uses:
+  - lemma-3-12
+  - lemma-3-13
+  - lemma-3-5
+  - lemma-3-4
+  - lemma-2-10
+  - lemma-2-15
+  - lemma-2-14
+  summary: 链上相邻两个超平面满足 \(P_j\cap P_{j-1}\cap U^\circ\subseteq H_n^{x_1,-}\)。
+  notes: |
+    对链归纳（`Chain` 的两个构造子对应论文的 \(j=1\) 和 \(j\ge2\)）。\(j=1\)：先证 \(P_1\cap U^\circ\subseteq(\sigma_nP_0)^{x_1,-}\)，再用 Lemma 3.13（取 \(e_{n-1}C\) 与 \(x_ns_{i_n}C\) 里的点）换成 \(H_n^{x_1,-}\)。\(j\ge2\)：反证，用等式 (3.7) 和 Lemma 3.12 推出 \(P_{j-2}\) 与 \(\sigma_nP_{j-1}\) 在 \(U^\circ\) 内相交，与 (3.4) 矛盾。
+- id: prop-3-11
+  title: Proposition 3.11
+  paper: Proposition 3.11
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.proposition_3_11
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - prop-3-11
+  - repair-construction
+  uses:
+  - lemma-3-14
+  - lemma-3-13
+  - lemma-3-7
+  - lemma-3-6
+  - lemma-2-11
+  - lemma-3-3
+  summary: \(\mathfrak B_\sigma\subseteq\mathfrak B\)，即 \(\mathfrak A\cap\mathfrak B_\sigma=\varnothing\)。
+  notes: |
+    \(\mathfrak A_0\) 的情形是 Lemma 3.6。对 \(P_i\in\mathfrak A_i\)（\(i\ge1\)）取链上的前一个 \(P_{i-1}\)。若 \(P_i\in\mathfrak B_\sigma\)：Lemma 3.13（取 \(e_{n-1}C\) 与 \(\sigma_nx_1C\) 里的点）和 Lemma 3.14 给出 \(P_{i-1}\) 上一点被 \(\sigma_nP_i\) 与 \(x_1C\) 分开，再由 Lemma 2.11 得 \(P_{i-1}\cap\sigma_nP_i\cap U^\circ\ne\varnothing\)。链的条件是 \(\sigma_nP_{i-1}\cap P_i\cap U^\circ=\varnothing\)；两边作用 \(\sigma_n\)（\(U^\circ\) 在 \(W\) 作用下不变）就是 \(P_{i-1}\cap\sigma_nP_i\cap U^\circ=\varnothing\)，矛盾。
+- id: step-properties
+  title: 性质 S(n) 与 U(n)；归纳步
+  paper: §3.3.3
+  group: main-proof
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.Step.S_next
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.U_next
+    file: LusztigBound/InductionStep.lean
+  - name: LusztigBound.Step.exists_next
+    file: LusztigBound/InductionStep.lean
+  concepts:
+  - induction-invariants
+  uses:
+  - prop-3-11
+  - lemma-3-8
+  - lemma-3-10
+  - lemma-3-3
+  - step-setting
+  summary: \(\mathfrak Q_n\) 中的超平面都分离 \(x_1C\) 与 \(x_ns_{i_n}C\)，都不分离 \(x_1C\) 与 \(e_nC\)。合起来：从满足 I、S、U 的 \(\mathfrak Q_{n-1}\) 得到满足 C、I、H、S、U 的 \(\mathfrak Q_n\)。
+- id: thm-3-1
+  title: Theorem 3.1
+  paper: Theorem 3.1
+  group: main-proof
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.theorem_3_1
+  lean:
+  - name: LusztigBound.theorem_3_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.exists_intersecting_stage
+    file: LusztigBound/Theorem31.lean
+  - name: LusztigBound.exists_stage
+    file: LusztigBound/Theorem31.lean
+  - name: LusztigBound.Stage
+    file: LusztigBound/Theorem31.lean
+  concepts:
+  - induction-invariants
+  - chen-hu-thm-1-4
+  - repair-construction
+  uses:
+  - step-properties
+  - lemma-2-14
+  - lemma-2-15
+  - cor-2-16
+  - path-walls
+  - remark-2-9
+  - path-defs
+  summary: 对每个 \(n=1,\dots,p\) 存在 \(\mathfrak Q_n\subseteq\mathfrak P\)：C(n) \(|\mathfrak Q_n|=n\)；I(n) 相交；H(n) \(H_n\in\mathfrak Q_n\)；S(n) 每个 \(P\) 分离 \(x_1C\) 与 \(x_ns_{i_n}C\)；U(n) 每个 \(P\) 不分离 \(x_1C\) 与 \(e_nC\)。
+  notes: |
+    对删除位置做强归纳。第一个位置：\(\mathfrak Q_1=\{H_1\}\)，S(1)、U(1) 是 Lemma 2.14 和 Corollary 2.16。之后的位置 \(i\)：取 \(I\) 中 \(i\) 的前一个位置 \(i'\)，由归纳假设的 \(\mathfrak Q_{n-1}\) 搭出 `Step`（\(e_{n-1}\) 在 \(i'\) 与 \(i\) 之间不变），用[归纳步](#/item/step-properties)。
+
+    陈述里 \(n\) 写成 \(|\{j\in I: j\le i\}|\)。取 \(i\) 为 \(I\) 的最后一个位置就得到 [Theorem 1.4](#/item/thm-1-4)。
+- id: ramsey
+  title: Ramsey 定理（多色）
+  paper: Theorem 4.1
+  group: ramsey
+  kind: theorem
+  status: proved
+  lean:
+  - name: LusztigBound.theorem_4_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.exists_ramsey_bound
+    file: LusztigBound/Ramsey.lean
+  - name: LusztigBound.exists_monochromatic_of_ramseyAux_le
+    file: LusztigBound/Ramsey.lean
+  concepts:
+  - ramsey-theorem
+  uses: []
+  summary: 对任意 \(l,m\) 存在 \(R\)：点数 \(\ge R\) 的完全图用至多 \(m\) 种颜色染边，必有 \(l\) 个点两两同色。
+  notes: |
+    Mathlib 里没有图的 Ramsey 定理。证的是非对角形式（每种颜色各自的目标大小），对目标大小之和归纳。
+  certified:
+  - LusztigBound.theorem_4_1
+- id: gram
+  title: Gram 秩估计
+  paper: §4
+  group: ramsey
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.card_le_finrank_add_one_of_gram
+    file: LusztigBound/Gram.lean
+  concepts:
+  - ramsey-gram
+  - bilinear-form
+  uses: []
+  summary: 一组向量的 Gram 矩阵对角为 1、非对角恒为 \(a\ne1\)，则向量个数 \(\le\dim V+1\)。
+  notes: |
+    若 \(\sum c_vv=0\)，与每个 \(w\) 配对得 \((1-a)c_w+aS=0\)（\(S=\sum_vc_v\)），所以 \(c\) 是常数；去掉一个向量后线性无关。
+- id: thm-1-5-roots
+  title: Theorem 1.5（根系形式）：2-spherical 集一致有界
+  paper: Theorem 1.5，§4
+  group: ramsey
+  kind: theorem
+  status: proved
+  lean:
+  - name: LusztigBound.exists_card_bound_of_twoSpherical
+    file: LusztigBound/Theorem15.lean
+  concepts:
+  - chen-hu-thm-1-5
+  - ramsey-gram
+  - two-spherical-set
+  uses:
+  - lemma-2-6
+  - ramsey
+  - gram
+  summary: 有限秩时存在 \(K\)，使任何 2-spherical 集 \(Q\) 满足 \(|Q|\le K\)。
+  notes: |
+    与论文 §4 相同：用 \(B(\alpha,\beta)\) 给边染色，[颜色有限](#/item/lemma-2-6)；若 \(|Q|\ge R(\dim V+2;m)\)，[Ramsey](#/item/ramsey) 给出 \(\dim V+2\) 个根两两 \(B\) 值相同（且 \(\ne1\)），与 [Gram 估计](#/item/gram)矛盾。
+- id: conjecture-1-1
+  title: Conjecture 1.1 的陈述与 N_L(W)
+  paper: Conjecture 1.1，§1.1
+  group: periphery
+  kind: definition
+  status: proved
+  certified:
+  - LusztigBound.nL_isGreatest
+  lean:
+  - name: LusztigBound.Conjecture_1_1
+    file: LusztigBound/ConjectureDefs.lean
+  - name: LusztigBound.nL
+    file: LusztigBound/ConjectureDefs.lean
+  - name: LusztigBound.longestWeights
+    file: LusztigBound/ConjectureDefs.lean
+  - name: LusztigBound.IsLongest
+    file: LusztigBound/ConjectureDefs.lean
+  - name: LusztigBound.parabolic
+    file: LusztigBound/ConjectureDefs.lean
+  - name: LusztigBound.WeightFunction.ofLength
+    file: LusztigBound/ConjectureDefs.lean
+  - name: LusztigBound.nL_isGreatest
+    file: Challenge.lean
+  - name: LusztigBound.isGreatest_nL
+    file: LusztigBound/Conjecture.lean
+  concepts:
+  - lusztig-conjecture-13-4
+  - nlw-candidate
+  - spherical-subset
+  - parabolic-subgroup
+  uses:
+  - def-hecke-basis
+  summary: '\(N_L(W)=\max_I L(w_I)\)，\(I\) 取遍使 \(W_I\) 有限的子集。猜想：\(N_L(W)\) 是界。这里只有陈述（`Conjecture_1_1 : Prop`），猜想本身是开放问题。'
+  notes: |
+    “最长元”写成谓词 `IsLongest`：在 \(W_I\) 中且长度最大。这样定义 \(N_L(W)\) 不需要先证最长元唯一。
+
+    认证的命题 `nL_isGreatest`：有限秩时 \(N_L(W)\) 确实是这些 \(L(w_I)\) 中的最大值（集合非空：\(I=\varnothing\) 给出 0；集合有限：\(S\) 的子集有限，每个有限的 \(W_I\) 只有有限多个元素）。
+
+    另外已证：任何界都 \(\ge N_L(W)\)（[下界](#/item/lower-bound)），所以猜想等价于“最小的界等于 \(N_L(W)\)”；\(W\) 有限时猜想成立（[有限群](#/item/finite-case)）。一般情形见 [Tang 的证明](#/item/sharp-reduction)，还没有完成。仿射、秩 3 等已知情形没有做。
+- id: section-5-1
+  title: §5.1：有限型时 N′(W) ≤ N(W)
+  paper: §5.1
+  group: periphery
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.section_5_1
+  lean:
+  - name: LusztigBound.section_5_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.encard_le_nL_of_finite
+    file: LusztigBound/Conjecture.lean
+  - name: LusztigBound.isInversion_of_forall_length_le
+    file: LusztigBound/Conjecture.lean
+  concepts:
+  - chen-hu-special-cases
+  - finite-type-known
+  - intersecting-invariant
+  - nlw-candidate
+  uses:
+  - conjecture-1-1
+  - inversion-sets
+  - tits-defs
+  summary: \(W\) 有限时 \(|\mathfrak P|=|\Phi^+|=\ell(w_0)\le N(W)\)，所以任何相交集 \(|\mathfrak Q|\le N(W)\)。
+  notes: |
+    取长度最大的 \(w_0\)。它没有右升：\(w_0\alpha_s<0\) 对所有 \(s\)，于是 \(w_0\) 把每个正根变成负根，\(N(w_0)=\Phi^+\)，\(|\Phi^+|=\ell(w_0)\)（用 \(|N(w)|=\ell(w)\)）。又 \(\ell(w_0)\le N(W)\)（取 \(I=S\)）。
+- id: example-5-3
+  title: Example 5.3：七个两两相交的超平面
+  paper: Example 5.3
+  group: periphery
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.example_5_3
+  lean:
+  - name: LusztigBound.example_5_3
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.exists_isIntersecting_encard_seven
+    file: LusztigBound/Example53.lean
+  - name: LusztigBound.M53
+    file: LusztigBound/Example53Defs.lean
+  - name: LusztigBound.roots53
+    file: LusztigBound/Example53.lean
+  - name: LusztigBound.abs_bil_roots53_lt_one
+    file: LusztigBound/Example53.lean
+  - name: LusztigBound.isPosRoot_roots53
+    file: LusztigBound/Example53.lean
+  concepts:
+  - example-5-3
+  - example-5-3-certificate
+  - intersecting-invariant
+  - dihedral-criterion
+  uses:
+  - lemma-2-5
+  - cor-2-4
+  - tits-defs
+  - geom-rep
+  summary: Coxeter 图是以 \(s_2\) 为中心的星形，\(m(s_1,s_2)=6\)，\(m(s_2,s_3)=m(s_2,s_4)=3\)。\(\{H_{\alpha_1},H_{\beta_1},\dots,H_{\beta_6}\}\) 是 7 元相交集。
+  notes: |
+    \(\beta_i\) 是 \(A_3\) 型抛物子群 \(W_{\{s_2,s_3,s_4\}}\) 的六个正根。直接算 Gram 矩阵：\(B(\alpha_1,\beta_i)\in\{0,-\tfrac{\sqrt3}{2}\}\)，\(B(\beta_i,\beta_j)\in\{0,\pm\tfrac12\}\)，绝对值都小于 1，再用 Lemma 2.5。
+
+    论文的另一半（\(N(W)=6\)，从而 \(N'(W)>N(W)\)）见 [Example 5.3：N(W) = 6](#/item/example-5-3-nw)。
+- id: prop-5-7
+  title: 反射的降长判据
+  paper: 附录 A 证明中引用的 Humphreys Prop. 5.7
+  group: periphery
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.length_mul_refl_lt_iff
+    file: LusztigBound/Bruhat.lean
+  - name: LusztigBound.nonneg_rho_of_length_lt_mul
+    file: LusztigBound/Bruhat.lean
+  - name: LusztigBound.exists_isPosRoot_of_isReflection
+    file: LusztigBound/Bruhat.lean
+  - name: LusztigBound.rho_mul_refl_mul_rho_inv
+    file: LusztigBound/Bruhat.lean
+  concepts:
+  - descent-root-criterion
+  - reflections
+  - bruhat-order
+  uses:
+  - root-system
+  - positivity
+  summary: 对正根 \(\alpha\) 及其反射 \(t=\sigma_\alpha\)：\(\ell(wt)<\ell(w)\) 当且仅当 \(w\alpha\in\Phi^-\)。
+  notes: |
+    对 \(\ell(w)\) 归纳证“\(\ell(wt)>\ell(w)\Rightarrow w\alpha>0\)”：取左降 \(s\)，对 \(sw\) 用归纳假设；若 \(w\alpha<0\)，则 \(sw\alpha\) 是被 \(s\) 变负的正根，只能是 \(\alpha_s\)，于是 \((sw)t(sw)^{-1}=s\)，\(wt=sw\) 比 \(w\) 短，矛盾。另一半把它用到 \(wt\) 上。
+
+    这里不定义一般的 Bruhat 序：对相差一个反射的两个元素，Bruhat 序的比较就是长度的比较。
+- id: lemma-a-1
+  title: Lemma A.1
+  paper: Lemma A.1
+  group: periphery
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_A_1
+  lean:
+  - name: LusztigBound.lemma_A_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.length_mul_refl_mul_lt_iff
+    file: LusztigBound/Bruhat.lean
+  concepts:
+  - appendix-a-bruhat-paths
+  - bruhat-order
+  - reflections
+  uses:
+  - prop-5-7
+  summary: \(t\) 是反射且 \(tu>u\)。则 \(u't<u'\) 当且仅当 \(u'tu<u'u\)。
+  notes: |
+    \(tu>u\) 说明 \(u^{-1}\alpha_t\) 是正根，它的反射是 \(u^{-1}tu\)。两边都等价于 \(u'\alpha_t\in\Phi^-\)。
+- id: path-a-1
+  title: (A.1)：条件 (1.3) 就是 Bruhat 图中的上升路径
+  paper: 附录 A，(A.1)
+  group: periphery
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.equation_A_1
+  lean:
+  - name: LusztigBound.equation_A_1
+    file: ChallengeGeometry.lean
+  - name: LusztigBound.isDeletionSequence_iff_bruhat_path
+    file: LusztigBound/Bruhat.lean
+  - name: LusztigBound.deleted_split
+    file: LusztigBound/Bruhat.lean
+  - name: LusztigBound.mul_inv_reflProd_mul_wordProd
+    file: LusztigBound/Bruhat.lean
+  concepts:
+  - appendix-a-bruhat-paths
+  - bruhat-graph
+  - deletion-sequence
+  - deletion-expansion
+  uses:
+  - lemma-a-1
+  - deletion-paths
+  - path-defs
+  - lemma-2-15
+  summary: 对约化字和位置集合 \(I=\{i_1<\dots<i_p\}\)：(1.3) 对所有 \(n\) 成立，当且仅当 \(xy<xt_{i_1}y<xt_{i_1}t_{i_2}y<\dots<xt_{i_1}\cdots t_{i_p}y\)。
+  notes: |
+    第 \(n\) 步取 \(u'=xs_1\cdots\widehat{s_{i_1}}\cdots s_{i_n-1}\)，\(t=s_{i_n}\)，\(u=s_{i_n+1}\cdots s_k\)，用 Lemma A.1：\(u'tu\) 和 \(u'u\) 正是路径上相邻的两个元素。
+
+    路径上的元素写成“去掉 \(I\) 中不超过 \(i_n\) 的位置”的乘积。它等于 \(xt_{i_1}\cdots t_{i_n}y\)：`mul_inv_reflProd_mul_wordProd`（\(t_{i_p}\cdots t_{i_1}\) 是 §2.3 的 `reflProd` 取 \(x=e\)）。
+
+    由此 (1.2) 可以改写成对这种路径求和；系数 \(\zeta_P=\xi_I\)，因为 \(L'(t_i)=L(s_i)\)。\(L'\) 的良定义性（共轭的单反射权相同）在 Hecke 代数存在性的证明里已经用到（`WeightFunction.xi_eq_of_mul_eq`）。
+- id: n-prime
+  title: N′(W) 与显式的界 N′(W)·L_m
+  paper: §1.2，§5
+  group: bounds
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.theorem_1_3_explicit
+  - LusztigBound.nPrime_spec
+  lean:
+  - name: LusztigBound.theorem_1_3_explicit
+    file: ChallengeBounds.lean
+  - name: LusztigBound.nPrime_spec
+    file: ChallengeBounds.lean
+  - name: LusztigBound.nPrime
+    file: LusztigBound/BoundDefs.lean
+  - name: LusztigBound.intersectingCards
+    file: LusztigBound/BoundDefs.lean
+  - name: LusztigBound.isGreatest_nPrime
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.encard_le_nPrime
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.HeckeBasis.isBound_nPrime_mul
+    file: LusztigBound/Bounds.lean
+  concepts:
+  - chen-hu-main-theorem
+  - bound-hierarchy
+  - intersecting-invariant
+  - boundedness-property
+  uses:
+  - thm-1-4
+  - thm-1-5
+  - degree-bound
+  summary: \(N'(W)=\max\{|\mathfrak Q|:\mathfrak Q\text{ 是相交集}\}\) 是良定义的最大值，\(N'_L(W)=N'(W)\,L_m\) 是界（\(L_m=\max_sL(s)\)）。
+  notes: |
+    认证的 Theorem 1.3 只说“存在 \(N\)”；论文 §1.2 末给出的是这个具体的数。`nPrime_spec`：有一个相交集恰有 \(N'(W)\) 个元素，且每个相交集至多 \(N'(W)\) 个元素（基数取在 \(\mathbb N\cup\{\infty\}\) 里，所以也说明相交集都有限）。
+
+    `theorem_1_3_explicit` 对任何满足 \(L(s)\le m\)（所有 \(s\)）的 \(m\) 陈述，取 \(m=L_m\) 就是论文的常数。证明：停留 \(p\) 次的删除路径给出 \(p\) 元相交集（Theorem 1.4），所以 \(p\le N'(W)\)，再用[次数估计](#/item/degree-bound)。\(L=\ell\) 时 \(m=1\)，即 §5 开头的“\(N'(W)\) 是界”。
+- id: naive-degree
+  title: 平凡次数界：deg f_{x,y,z} ≤ L(y)
+  paper: §1.2（由 (1.2)）
+  group: bounds
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.degree_le_weight
+  lean:
+  - name: LusztigBound.degree_le_weight
+    file: ChallengeBounds.lean
+  - name: LusztigBound.HeckeBasis.le_weight_of_coeff_ne_zero
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.HeckeBasis.repr_basis_mul_basis_wordProd
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.WeightFunction.coeff_xiProd
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.WeightFunction.posWeight
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.WeightFunction.posWeight_range
+    file: LusztigBound/Bounds.lean
+  concepts:
+  - naive-degree-bound
+  - deletion-expansion
+  - structure-constants-f
+  uses:
+  - eq-1-2
+  summary: \(f_{x,y,z}\) 中出现的 \(v^n\) 都有 \(n\le L(y)\)。
+  notes: |
+    由[展开式 (1.2)](#/item/eq-1-2)，\(f_{x,y,z}=\sum_{I:\,z_I=z}\xi_I\)。\(\xi_I\) 是首一的，次数为 \(\sum_{i\in I}L(s_i)\)（`coeff_xiProd`），不超过全部位置的权之和，后者对约化字等于 \(L(y)\)（`posWeight_range`）。
+- id: parabolic-basics
+  title: 标准抛物子群：下降、约化字、反演与根
+  paper: 经典（Humphreys §1.10、§5.5；Björner–Brenti §2.4）
+  group: bounds
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.mem_of_mem_reduced_word
+    file: LusztigBound/Parabolic.lean
+  - name: LusztigBound.not_isRightDescent_of_mem_parabolic
+    file: LusztigBound/Parabolic.lean
+  - name: LusztigBound.rho_apply_of_mem_parabolic
+    file: LusztigBound/Parabolic.lean
+  - name: LusztigBound.IsLongest.isRightDescent
+    file: LusztigBound/Parabolic.lean
+  - name: LusztigBound.mem_parabolicRoots_of_isInversion
+    file: LusztigBound/Parabolic.lean
+  - name: LusztigBound.parabolicRoots_subset
+    file: LusztigBound/Parabolic.lean
+  - name: LusztigBound.length_le_of_parabolicRoots_subset
+    file: LusztigBound/Parabolic.lean
+  - name: LusztigBound.length_le_of_mem_parabolic_pair
+    file: LusztigBound/Parabolic.lean
+  - name: LusztigBound.exists_isLongest_of_finite
+    file: LusztigBound/Parabolic.lean
+  concepts:
+  - parabolic-subgroup
+  - spherical-subset
+  - descent-set
+  - inversion-set
+  - dihedral-coxeter-i2m
+  uses:
+  - inversion-sets
+  - positivity
+  - conjecture-1-1
+  summary: \(W_I\) 的元素不改变 \(I\) 之外的坐标；因此它的右下降都在 \(I\) 里，约化字的字母都在 \(I\) 里；它的反演都是 \(W_I\) 的根；\(m_{ij}<\infty\) 时，二面体子群 \(W_{\{i,j\}}\) 里长度 \(\le m_{ij}\)。
+  notes: |
+    关键是一句话：单反射 \(s_i\) 只改变第 \(i\) 个坐标，所以 \(y\in W_I\)、\(j\notin I\) 时 \((y\alpha_j)_j=1>0\)，\(j\) 不是 \(y\) 的右下降（`not_isRightDescent_of_mem_parabolic`）。由此从右往左读约化字，字母都在 \(I\) 里。
+
+    反演在 \(W_I\) 的根里（`mem_parabolicRoots_of_isInversion`）：对子群的生成过程归纳。若一个包含 \(\alpha_i\)（\(i\in I\)）的向量集在 \(I\) 的单反射下不变，它就包含 \(W_I\) 的全部根（`parabolicRoots_subset`）；于是正根至多 \(n\) 个时 \(W_I\) 中长度 \(\le n\)。
+
+    二面体的界用 Mathlib 的交错词：长度 \(\le m\) 的两族交错词的乘积在右乘 \(s_i,s_j\) 下封闭（越过 \(m\) 时用辫关系折回）。
+- id: lower-bound
+  title: f_{w_I,w_I,w_I} 的次数是 L(w_I)；任何界 ≥ N_L(W)
+  paper: §5 开头；Lusztig 书 13.3、13.8
+  group: bounds
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.bound_ge_nL
+  - LusztigBound.longest_coefficient
+  - LusztigBound.section_5_nL_le_nPrime
+  lean:
+  - name: LusztigBound.bound_ge_nL
+    file: ChallengeBounds.lean
+  - name: LusztigBound.longest_coefficient
+    file: ChallengeBounds.lean
+  - name: LusztigBound.section_5_nL_le_nPrime
+    file: ChallengeBounds.lean
+  - name: LusztigBound.HeckeBasis.coeff_structConst_longest
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.HeckeBasis.nL_le_of_isBound
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.nL_ofLength_le_nPrime
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.nL_le_nPrime_mul
+    file: LusztigBound/Bounds.lean
+  concepts:
+  - nlw-lower-bound
+  - longest-element-square
+  - nlw-candidate
+  - lusztig-conjecture-13-4
+  - bound-hierarchy
+  uses:
+  - naive-degree
+  - parabolic-basics
+  - conjecture-1-1
+  - n-prime
+  - hecke-existence
+  summary: 若 \(w\) 是标准抛物子群 \(W_I\) 的最长元，则 \(f_{w,w,w}\) 首一、次数恰为 \(L(w)\)。所以任何界 \(N\ge N_L(W)\)，从而 \(N(W)\le N'(W)\)。
+  notes: |
+    沿 \(w\) 的约化字展开 \(T_wT_w\)。字母都在 \(I\) 里，都是 \(w\) 的右下降，所以“每个字母都删掉”是合法的删除序列，对应的项是 \(\xi_IT_w\)，\(\xi_I\) 首一、次数 \(L(w)\)。其他删除序列少删至少一个字母，权严格更小（\(L(s)>0\)），而每一项的首项系数都是 \(+1\)，不会相消。
+
+    这说明 Conjecture 1.1 的界若成立就是最优的。论文 §5 开头由“a-函数的任何上界都 \(\ge N(W)\)”得到 \(N'(W)\ge N(W)\)；这里直接对标准基的结构常数证明，不经过 a-函数。`section_5_nL_le_nPrime` 用到 Hecke 代数的存在性（要有一个代数才能谈它的界）。
+- id: finite-case
+  title: 有限群：N_L(W) 是界（Lusztig 13.3），N′(W) = N(W)
+  paper: §1.1（引 Lusztig Lemma 13.3），§5.1
+  group: bounds
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.conjecture_1_1_finite
+  - LusztigBound.section_5_1_eq
+  lean:
+  - name: LusztigBound.conjecture_1_1_finite
+    file: ChallengeBounds.lean
+  - name: LusztigBound.section_5_1_eq
+    file: ChallengeBounds.lean
+  - name: LusztigBound.HeckeBasis.isBound_nL_of_finite
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.length_mul_inv_add_of_forall_length_le
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.WeightFunction.le_of_forall_length_le
+    file: LusztigBound/Bounds.lean
+  - name: LusztigBound.nPrime_eq_nL_of_finite
+    file: LusztigBound/Bounds.lean
+  concepts:
+  - finite-type-known
+  - lusztig-conjecture-13-4
+  - chen-hu-special-cases
+  - nlw-candidate
+  uses:
+  - naive-degree
+  - inversion-sets
+  - conjecture-1-1
+  - section-5-1
+  - lower-bound
+  summary: \(W\) 有限时 \(\deg f_{x,y,z}\le L(y)\le L(w_0)\le N_L(W)\)，即 Conjecture 1.1 成立；并且 \(N'(W)=N(W)\)。
+  notes: |
+    \(L(y)\le L(w_0)\)：\(N(w_0y^{-1})\) 是 \(N(y^{-1})\) 在 \(\Phi^+=N(w_0)\) 里的补集，所以 \(\ell(w_0y^{-1})+\ell(y)=\ell(w_0)\)，权在这个分解上可加。
+
+    \(N'(W)=N(W)\)：“\(\le\)”是认证过的 [§5.1](#/item/section-5-1)，“\(\ge\)”是[下界](#/item/lower-bound)。
+- id: weight-reflection
+  title: 附录 A：反射的权 L′ 良定义
+  paper: Appendix A 末
+  group: bounds
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.appendix_A_weight
+  lean:
+  - name: LusztigBound.appendix_A_weight
+    file: ChallengeBounds.lean
+  - name: LusztigBound.WeightFunction.simple_eq_of_conj
+    file: LusztigBound/Bounds.lean
+  concepts:
+  - appendix-a-bruhat-paths
+  - weight-function
+  - reflections
+  uses:
+  - def-hecke-basis
+  summary: 若 \(ws w^{-1}=s'\)（\(s,s'\in S\)），则 \(L(s)=L(s')\)。所以 \(L'(wsw^{-1}):=L(s)\) 在反射集上良定义。
+  notes: |
+    必要时把 \(w\) 换成 \(ws\)，可设 \(\ell(ws)=\ell(w)+1\)。此时 \(ws=s'w\) 的两个分解都是长度可加的，\(L(w)+L(s)=L(s')+L(w)\)。
+
+    论文据此把 (1.2) 改写成对 Bruhat 图中路径的求和 \(\sum_P\zeta_PT_{z_P}\)；路径与删除序列的对应是[（A.1）](#/item/path-a-1)，这个改写本身没有单独陈述。
+- id: sharp-positivity
+  title: 次数演算：首项系数为正的 Laurent 多项式（Tang Lemma 2.1）
+  paper: Tang, Lemma 2.1
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.PosLead
+    file: LusztigBound/Sharp/Positive.lean
+  - name: LusztigBound.Top
+    file: LusztigBound/Sharp/Positive.lean
+  - name: LusztigBound.DegLE
+    file: LusztigBound/Sharp/Positive.lean
+  - name: LusztigBound.MonicDeg
+    file: LusztigBound/Sharp/Positive.lean
+  - name: LusztigBound.PosLead.degLE_of_sum
+    file: LusztigBound/Sharp/Positive.lean
+  - name: LusztigBound.PosLead.exists_top_of_sum
+    file: LusztigBound/Sharp/Positive.lean
+  - name: LusztigBound.Top.mul
+    file: LusztigBound/Sharp/Positive.lean
+  - name: LusztigBound.HeckeBasis.posLead_structConst
+    file: LusztigBound/Sharp/Trace.lean
+  concepts:
+  - laurent-polynomial
+  - structure-constants-f
+  - deletion-expansion
+  uses:
+  - eq-1-2
+  summary: “零或首项系数为正”这个性质对和与积封闭，所以这类多项式相加时首项不会相消：和的次数是各项次数的最大值，积的次数是次数之和。结构常数 \(f_{x,y,z}\) 都有这个性质。
+  notes: |
+    论文用“\(\xi_s\) 的非负整系数多项式”（positive fold polynomial）来表述；次数论证只用到首项系数为正，这里就取这个较弱的性质（`PosLead`），不必把结构常数提升到多项式环里。`DegLE p n`：次数 \(\le n\)；`Top p d`：次数恰为 \(d\) 且首项系数为正；`MonicDeg`：首一。
+- id: sharp-trace
+  title: 迹与结构常数的对称性（Tang §2）
+  paper: Tang, (2.1)–(2.3)；Lusztig 书 Lemma 10.4
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.structConst_symm'
+    file: LusztigBound/Sharp/Trace.lean
+  - name: LusztigBound.HeckeBasis.structConst_cyclic
+    file: LusztigBound/Sharp/Trace.lean
+  - name: LusztigBound.HeckeBasis.tau_mul_comm
+    file: LusztigBound/Sharp/Trace.lean
+  - name: LusztigBound.HeckeBasis.repr_eq_tau'
+    file: LusztigBound/Sharp/Trace.lean
+  - name: LusztigBound.HeckeBasis.repr_simple_mul
+    file: LusztigBound/Sharp/Trace.lean
+  - name: LusztigBound.HeckeBasis.repr_mul_simple
+    file: LusztigBound/Sharp/Trace.lean
+  - name: LusztigBound.HeckeBasis.basis_one
+    file: LusztigBound/Sharp/Trace.lean
+  - name: LusztigBound.HeckeBasis.degCoeff_basis_pow
+    file: LusztigBound/Sharp/Trace.lean
+  concepts:
+  - hecke-algebra
+  - hecke-multiplication-rule
+  - structure-constants-f
+  uses:
+  - def-hecke-basis
+  - sharp-positivity
+  summary: \(\tau(X)=[T_e]X\)。\([T_x]Y=\tau(T_{x^{-1}}Y)\)，\(\tau(XY)=\tau(YX)\)，\(f_{x,y,z}=f_{x^{-1},z,y}=f_{y,z^{-1},x^{-1}}\)。对一个界 \(D\)，\(m\) 个 \(T_a\) 的乘积的系数次数 \(\le(m-1)D\)。
+  notes: |
+    先证左、右乘 \(T_s\) 的系数公式：\([T_w](T_sX)=[T_{sw}]X+\xi_s[T_w]X\)（\(sw<w\) 时才有第二项）。\([T_x]Y=\tau(T_{x^{-1}}Y)\) 和 (2.3) 都对 \(\ell(x)\) 归纳，每步剥掉一个左下降，只用这条公式，不需要构造反对合 \(T_w\mapsto T_{w^{-1}}\)。
+- id: sharp-longest
+  title: 最长元与 Lemma 6.1
+  paper: Tang, Lemma 6.1
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.monicDeg_structConst_longest_left
+    file: LusztigBound/Sharp/Longest.lean
+  - name: LusztigBound.HeckeBasis.monicDeg_structConst_longest_right
+    file: LusztigBound/Sharp/Longest.lean
+  - name: LusztigBound.IsLongest.eq
+    file: LusztigBound/Sharp/Longest.lean
+  - name: LusztigBound.IsLongest.inv_eq
+    file: LusztigBound/Sharp/Longest.lean
+  - name: LusztigBound.isLongest_of_forall_isRightDescent
+    file: LusztigBound/Sharp/Longest.lean
+  - name: LusztigBound.WeightFunction.map_inv
+    file: LusztigBound/Sharp/Longest.lean
+  concepts:
+  - longest-element-square
+  - parabolic-subgroup
+  - spherical-subset
+  uses:
+  - lower-bound
+  - parabolic-basics
+  - sharp-trace
+  summary: \(W_I\) 的最长元 \(w_I\) 唯一、是对合；对 \(b\in W_I\)，\(f_{b,w_I,w_I}\) 与 \(f_{w_I,w_I,b}\) 首一、次数 \(L(b)\)。
+  notes: |
+    唯一性：两个最长元 \(x,w\) 都反转 \(W_I\) 的全部正根，于是 \(w^{-1}x\) 没有反演。\(f_{w,b,w}\) 的次数同[下界](#/item/lower-bound)的证明；另外两个由迹的对称性转过去。
+- id: sharp-demazure
+  title: Demazure 规则与 Lemma 6.5
+  paper: Tang, Lemma 6.5
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.monicDeg_repr_basis_pow
+    file: LusztigBound/Sharp/Demazure.lean
+  - name: LusztigBound.HeckeBasis.coeff_wordBasis
+    file: LusztigBound/Sharp/Demazure.lean
+  - name: LusztigBound.dem
+    file: LusztigBound/Sharp/Demazure.lean
+  - name: LusztigBound.dem_repWord_eq_longest
+    file: LusztigBound/Sharp/Demazure.lean
+  concepts:
+  - hecke-multiplication-rule
+  - longest-element-square
+  - descent-set
+  uses:
+  - sharp-longest
+  - sharp-trace
+  summary: 若 \(h\in W_J\) 的约化字的字母恰好是 \(J\)，则 \(T_h^K\)（\(K=\ell(w_J)+1\)）中 \(T_{w_J}\) 的系数首一、次数 \(K\,L(h)-L(w_J)\)。
+  notes: |
+    对任意字 \(s_1\cdots s_n\)：\(T_{s_1}\cdots T_{s_n}\) 中 \(T_z\) 的系数次数 \(\le\sum L(s_i)-L(z)\)，且 \(v^{\sum L(s_i)-L(z)}\) 的系数在 \(z\) 是 Demazure 规则（升则走、降则留）的终点时为 1，否则为 0（`coeff_wordBasis`，对字归纳，不用显式的路径）。把 \(h\) 的约化字重复读：每读一遍长度都增加，除非当前元素以 \(J\) 的每个元素为右下降，那它就是 \(w_J\)。
+- id: sharp-compression
+  title: 抛物压缩：D ≤ L(w_J)（Tang §6）
+  paper: Tang, Lemma 6.2、Proposition 6.3、Lemma 6.4、Proposition 6.6、Lemma 6.7
+  group: sharp
+  kind: theorem
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.Compression.le
+    file: LusztigBound/Sharp/Compression.lean
+  - name: LusztigBound.HeckeBasis.Compression
+    file: LusztigBound/Sharp/Compression.lean
+  - name: LusztigBound.HeckeBasis.Compression.degLE_conj
+    file: LusztigBound/Sharp/Compression.lean
+  - name: LusztigBound.HeckeBasis.Compression.structConst_eq_sum
+    file: LusztigBound/Sharp/Compression.lean
+  - name: LusztigBound.HeckeBasis.Compression.exists_top_structConst
+    file: LusztigBound/Sharp/Compression.lean
+  - name: LusztigBound.HeckeBasis.Compression.mem_of_top_structConst
+    file: LusztigBound/Sharp/Compression.lean
+  - name: LusztigBound.HeckeBasis.Compression.posLead_sub
+    file: LusztigBound/Sharp/Compression.lean
+  - name: LusztigBound.HeckeBasis.Compression.repr_mul_basis_eq
+    file: LusztigBound/Sharp/Compression.lean
+  concepts:
+  - lusztig-conjecture-13-4
+  - parabolic-subgroup
+  - coset-representatives
+  - structure-constants-f
+  uses:
+  - sharp-longest
+  - sharp-demazure
+  - sharp-trace
+  - sharp-positivity
+  summary: 设 \(D\) 是界，\(f_{a,y,y}\) 的次数为 \(D\)，\(y=uw_J\) 是具有这种性质的最短元素，\(W_J\) 有限，\(u\) 在 \(W_J\) 上长度可加，\(uw_Ju^{-1}\) 约化。则 \(D\le L(w_J)\)。
+  notes: |
+    令 \(p_h=f_{a,u,uh}\)（\(h\in W_J\)），\(P=\sum_hp_hT_h\)。
+
+    - \(\deg p_h\le D-L(h)\)：展开 \(T_yT_{y^{-1}}=T_uT_{w_J}^2T_{u^{-1}}=\sum_hf_{w_J,w_J,h}\,T_uT_hT_{u^{-1}}\)，用 Lemma 6.1 和首项不相消。
+    - 压缩恒等式 \(f_{a,uk,uh}=\sum_{h'}p_{h'}f_{h',k,h}\)，即 \([T_{uh}](T_aT_{uk})=[T_h](PT_k)\)。
+    - 某个 \(p_h\) 的次数恰为 \(D-L(h)\)，并且这样的 \(h\) 的支集是整个 \(J\)：否则 \(h\in W_I\)，\(I\subsetneq J\)，\(f_{a,uw_I,uw_I}\) 的次数也是 \(D\)，而 \(uw_I\) 比 \(y\) 短。
+    - \([T_{w_J}]P^K\) 的次数 \(\ge KD-L(w_J)\)（[Lemma 6.5](#/item/sharp-demazure)），它被 \([T_{uw_J}](T_a^KT_u)=[T_{uw_Ju^{-1}}]T_a^K\) 控制（差是首项为正的多项式），后者次数 \(\le(K-1)D\)。
+
+    论文用以 \(W\) 为指标的矩阵 \(\lambda_W\)、\(V\)、\(V^*\) 表述压缩；这里直接对系数做归纳（`posLead_sub`），不引入无穷矩阵。
+- id: sharp-reduction
+  title: Proposition 5.5 的结构结论 ⟹ N_L(W) 是最小的界
+  paper: Tang, (2.4)、Lemma 2.2、Theorem 1.1 的证明
+  group: sharp
+  kind: theorem
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.isLeast_nL_of_minimalStructure
+    file: LusztigBound/Sharp/Reduction.lean
+  - name: LusztigBound.HeckeBasis.isBound_nL_of_minimalStructure
+    file: LusztigBound/Sharp/Reduction.lean
+  - name: LusztigBound.HeckeBasis.MinimalStructure
+    file: LusztigBound/Sharp/Reduction.lean
+  - name: LusztigBound.HeckeBasis.exists_top_of_isLeast
+    file: LusztigBound/Sharp/Reduction.lean
+  - name: LusztigBound.HeckeBasis.exists_top_diag
+    file: LusztigBound/Sharp/Reduction.lean
+  concepts:
+  - lusztig-conjecture-13-4
+  - bound-hierarchy
+  - nlw-candidate
+  uses:
+  - sharp-compression
+  - thm-1-3
+  - lower-bound
+  summary: 若最小的界 \(D\) 满足 Proposition 5.5 的结构结论（`MinimalStructure`），则 \(N_L(W)\) 是界，并且是最小的界。结构结论本身（§3–§5）还没有证明，所以这不是 Conjecture 1.1 的证明。
+  notes: |
+    \(D\) 存在是 Chen–Hu 的 Theorem 1.3。\(D\) 被某个 \(f_{x,y,z}\) 取到（否则 \(D-1\) 也是界）；取 \(T_{x^{-1}}(T_xT_y)=(T_{x^{-1}}T_x)T_y\) 中 \(T_y\) 的系数，得 \(\sum_zf_{x,y,z}^2=\sum_af_{x^{-1},x,a}f_{a,y,y}\)，左边次数 \(2D\)，所以某个 \(f_{a,y,y}\) 的次数是 \(D\)（Tang Lemma 2.2）。取最短的这样的 \(y\)，由结构结论和[抛物压缩](#/item/sharp-compression)得 \(D\le L(w_J)\le N_L(W)\)。
+- id: sharp-cone
+  title: 延拓锥与边界（Tang §3，Lemma 3.1）
+  paper: Tang, (3.1)–(3.4)、Lemma 3.1
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.length_mul_add_two_mul
+    file: LusztigBound/Sharp/Cone.lean
+  - name: LusztigBound.cone
+    file: LusztigBound/Sharp/Cone.lean
+  - name: LusztigBound.mem_cone_iff
+    file: LusztigBound/Sharp/Cone.lean
+  - name: LusztigBound.isInversion_simple_mul_iff
+    file: LusztigBound/Sharp/Cone.lean
+  - name: LusztigBound.boundary
+    file: LusztigBound/Sharp/Cone.lean
+  - name: LusztigBound.exists_witness_of_mem_boundary
+    file: LusztigBound/Sharp/Cone.lean
+  - name: LusztigBound.length_mul_refl_of_mem_boundary
+    file: LusztigBound/Sharp/Cone.lean
+  - name: LusztigBound.mem_cone_iff_boundary
+    file: LusztigBound/Sharp/Cone.lean
+  concepts:
+  - cone-types
+  - inversion-set
+  - reflections
+  uses:
+  - inversion-sets
+  - positivity
+  summary: \(\ell(wc)+2\,|N(w)\cap N(c^{-1})|=\ell(w)+\ell(c)\)。延拓锥 \(C(w)=\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\)，所以 \(c\in C(w)\) 当且仅当 \(N(w)\cap N(c^{-1})=\varnothing\)。边界根 \(\gamma\in\partial C(w)\) 都是 \(w\) 的反演，\(\ell(wr_\gamma)=\ell(w)-1\)，并且 \(c\in C(w)\) 当且仅当没有边界根是 \(c^{-1}\) 的反演。
+  notes: |
+    长度公式对 \(c\) 的约化字归纳，每步用“\(\beta\) 是 \(w\) 的反演当且仅当点 \(w^{-1}C\) 在 \(H_\beta\) 的负侧”。
+
+    边界按论文的定义：\(\gamma\) 是正根，存在 \(c\notin C\)、\(cs\in C\) 使 \(r_\gamma=csc^{-1}\)。Lemma 3.1(i)：这时 \(w\,cs\) 与 \(w\,c\) 只差反演 \(w\gamma\) 的那一步，由此得到 \(\gamma\in N(w)\) 和 \(\ell(wr_\gamma)=\ell(w)-1\)。(3.4) 的证明沿 \(c\) 的约化字找第一次离开锥的位置。
+- id: sharp-maximal
+  title: 最大次数的系数有相同的延拓锥（Tang Lemma 4.1、4.2）
+  paper: Tang, Lemma 4.1、Lemma 4.2
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.cone_eq_of_top
+    file: LusztigBound/Sharp/Maximal.lean
+  - name: LusztigBound.HeckeBasis.Cut.cone_eq
+    file: LusztigBound/Sharp/Maximal.lean
+  - name: LusztigBound.HeckeBasis.Cut
+    file: LusztigBound/Sharp/Maximal.lean
+  - name: LusztigBound.HeckeBasis.structConst_mul_simple
+    file: LusztigBound/Sharp/Maximal.lean
+  - name: LusztigBound.HeckeBasis.degree_add_le_of_top
+    file: LusztigBound/Sharp/Maximal.lean
+  - name: LusztigBound.HeckeBasis.top_mul_simple
+    file: LusztigBound/Sharp/Maximal.lean
+  concepts:
+  - cone-types
+  - structure-constants-f
+  - descent-set
+  uses:
+  - sharp-cone
+  - sharp-trace
+  - sharp-positivity
+  summary: 设 \(D\) 是界。若 \(f_{x,b,c}\) 的次数为 \(D\)，则 \(C(b)=C(c)\)（Lemma 4.1）。若 \(a=hk\) 长度可加，\(f_{k,b,d}\)、\(f_{h,d,c}\) 的次数之和为 \(D\)，则 \(C(b)=C(d)=C(c)\)（Lemma 4.2）。
+  notes: |
+    右乘一个单反射的公式：\(bs>b\) 时 \(f_{x,bs,z}=f_{x,b,zs}+\xi_sf_{x,b,z}\)（第二项只在 \(zs<z\) 时出现）。若 \(f_{x,b,c}\) 的次数为 \(D\)：\(bs>b\) 而 \(cs<c\) 会使 \(f_{x,bs,c}\) 的次数超过 \(D\)，所以 \(b\)、\(c\) 的右下降相同；\(bs>b\) 时 \(f_{x,bs,cs}\) 的次数仍是 \(D\)。沿约化字重复这一步，得 \(C(b)\subseteq C(c)\)；反向用对称性 \(f_{x,b,c}=f_{x^{-1},c,b}\)。
+
+    Lemma 4.2 把同样的论证用在一对系数上（`Cut`）：次数之和为 \(D\) 的一对在右乘单反射时保持这个性质。
+- id: sharp-paths
+  title: 左乘的路径：折叠与穿越（Tang §2、§4）
+  paper: Tang, Lemma 2.1、Lemma 4.2
+  group: sharp
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.IsLPath
+    file: LusztigBound/Sharp/Paths.lean
+  - name: LusztigBound.lweight
+    file: LusztigBound/Sharp/Paths.lean
+  - name: LusztigBound.HeckeBasis.exists_isLPath_of_top
+    file: LusztigBound/Sharp/Paths.lean
+  - name: LusztigBound.HeckeBasis.exists_top_of_isLPath
+    file: LusztigBound/Sharp/Paths.lean
+  - name: LusztigBound.HeckeBasis.cone_lend_eq
+    file: LusztigBound/Sharp/Paths.lean
+  - name: LusztigBound.IsLPath.mul_right
+    file: LusztigBound/Sharp/Paths.lean
+  concepts:
+  - deletion-expansion
+  - hecke-multiplication-rule
+  - cone-types
+  uses:
+  - sharp-maximal
+  - sharp-positivity
+  summary: 计算 \(T_aT_y\)（\(a=s_m\cdots s_1\) 约化）：从 \(y\) 出发依次左乘 \(s_1,\dots,s_m\)，每步或者穿越（状态 \(w\mapsto sw\)），或者在 \(sw<w\) 时折叠（状态不变，贡献 \(\xi_s\)）。\(T_z\) 的系数的次数等于从 \(y\) 到 \(z\) 的路径的最大折叠权。折叠权为 \(D\) 的路径的每个状态与起点有相同的延拓锥。
+  notes: |
+    路径是步骤 \((s,\text{是否折叠})\) 的表。两个方向分开证：一条折叠权为 \(n\) 的路径给出次数 \(\ge n\) 的项（首项不相消）；系数的次数为 \(n\) 时有一条折叠权恰为 \(n\) 的路径（对字归纳，每步看首项来自哪一支）。
+
+    把路径在任一位置切开，前后两段的次数之和是 \(D\)，于是[Lemma 4.2](#/item/sharp-maximal)给出中间状态的锥。`IsLPath.mul_right`：若每次折叠 \((w,s)\) 都有 \(swc<wc\)，把所有状态右乘 \(c\) 仍是路径；这是 Lemma 4.4 要用的变换。
+- id: sharp-prop-5-5
+  title: Proposition 5.5：最短的 y 形如 u·w_J（未形式化）
+  paper: Tang, §3–§5
+  group: sharp
+  kind: theorem
+  status: planned
+  lean: []
+  concepts:
+  - cone-types
+  - coset-representatives
+  - weak-order
+  - lusztig-conjecture-13-4
+  uses:
+  - sharp-paths
+  - sharp-cone
+  summary: 论证的几何一半里还没有写成 Lean 的部分：锥的每个边界根都出现在折叠处；边界根生成有限反射子群，落在一个有限抛物子群的共轭里；两条公共后缀引理给出 \(y=uw_J\)。
+  notes: |
+    已证的部分见[延拓锥与边界](#/item/sharp-cone)、[Lemma 4.1、4.2](#/item/sharp-maximal)、[路径](#/item/sharp-paths)。剩下：Lemma 4.3–4.5；Proposition 4.6（论文引 Dyer 的反射子群判据）；Proposition 5.1（有限子群含于有限抛物子群的共轭）；Lemma 5.2、5.3（Bruhat 子字性质、弱序中的并）；Theorem 5.4；Proposition 5.5。
+- id: a-function
+  title: a-函数有界（推论）
+  paper: 摘要；Lusztig 书 §13
+  group: open
+  kind: theorem
+  status: planned
+  lean: []
+  concepts:
+  - a-function
+  - kl-basis
+  - kl-structure-constants
+  - a-function-vs-degree
+  uses:
+  - thm-1-3
+  summary: 由界推出 a-函数有界。需要先有 Kazhdan–Lusztig 基 \(C_w\) 和结构常数 \(h_{x,y,z}\)；论文里这是引用的事实，不在证明之内。
+- id: section-5-2-3
+  title: §5.2–5.3：仿射型与秩 3 双曲型
+  paper: §5.2，§5.3
+  group: open
+  kind: theorem
+  status: planned
+  lean: []
+  concepts:
+  - chen-hu-special-cases
+  - lusztig-1985-affine
+  - zhou-2013-rank-three
+  - coxeter-types
+  uses:
+  - thm-1-5
+  - conjecture-1-1
+  summary: 论文自己说明这一节“略去了一些细节”。仿射型要用仿射 Weyl 群与仿射超平面的对应，秩 3 双曲型要用双曲平面的三角形内角和。这两块 Mathlib 里都没有现成的基础。
+- id: example-5-3-nw
+  title: Example 5.3：N(W) = 6，所以 N′(W) > N(W)
+  paper: Example 5.3
+  group: bounds
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.example_5_3_nL
+  - LusztigBound.example_5_3_strict
+  lean:
+  - name: LusztigBound.example_5_3_nL
+    file: ChallengeBounds.lean
+  - name: LusztigBound.example_5_3_strict
+    file: ChallengeBounds.lean
+  - name: LusztigBound.nL_M53
+    file: LusztigBound/Example53Longest.lean
+  - name: LusztigBound.nL_lt_nPrime_M53
+    file: LusztigBound/Example53Longest.lean
+  - name: LusztigBound.length_le_six_of_finite
+    file: LusztigBound/Example53Longest.lean
+  - name: LusztigBound.not_isLongest_of_mem
+    file: LusztigBound/Example53Longest.lean
+  - name: LusztigBound.length_le_six_of_mem_parabolic_A3
+    file: LusztigBound/Example53Longest.lean
+  - name: LusztigBound.IsA3Root
+    file: LusztigBound/Example53Longest.lean
+  concepts:
+  - example-5-3
+  - nlw-candidate
+  - finite-coxeter-classification
+  - spherical-subset
+  uses:
+  - example-5-3
+  - conjecture-1-1
+  - parabolic-basics
+  - n-prime
+  summary: 这个群里 \(N(W)=6\)（由 \(I=\{s_2,s_3,s_4\}\)，\(A_3\) 型取到），而有 7 元相交集，所以 \(N'(W)\ge7>N(W)\)。
+  notes: |
+    生成元记作 \(0,1,2,3\)（论文的 \(s_1,\dots,s_4\)），\(m(0,1)=6\)，\(m(1,2)=m(1,3)=3\)。
+
+    - 含 \(\{0,1,2\}\) 或 \(\{0,1,3\}\) 的 \(I\)：\(W_{\{0,1,k\}}\) 固定向量 \(\delta=\sqrt3\alpha_0+2\alpha_1+\alpha_k\)（它与三个单根都正交，这是仿射 \(\widetilde G_2\) 的虚根方向）。若 \(W_I\) 有限，子群 \(W_{\{0,1,k\}}\) 有最长元 \(w\)，它把三个单根都变负，于是 \(w\delta\) 的坐标都非正，但 \(w\delta=\delta\) 的坐标为正。矛盾。
+    - \(I\subseteq\{0,1\}\)：二面体，长度 \(\le m(0,1)=6\)。
+    - \(I\subseteq\{1,2,3\}\)（\(A_3\)）：用坐标写出 12 个根的表，它在三个单反射下封闭，所以 \(W_I\) 的正根至多 6 个，长度 \(\le6\)；最长元反转 \(\beta_1,\dots,\beta_6\) 这六个不同的正根，长度恰为 6。
+    - \(I\subseteq\{0,2,3\}\)（\(A_1^3\)）：同样的办法，长度 \(\le3\)。
+paperSections:
+- id: s1
+  title: §1 Introduction
+- id: s2
+  title: §2 Preliminaries
+- id: s3
+  title: §3 Proof of Theorem 1.4
+- id: s4
+  title: §4 Proof of Theorem 1.5
+- id: s5
+  title: §5 Special cases and examples
+- id: sA
+  title: Appendix A  Paths in Bruhat graph
+- id: sB
+  title: Appendix B  A reformulation of Theorem 1.4
+paperItems:
+- label: §1.1 定义
+  section: s1
+  title: 权函数、Hecke 代数、结构常数 (1.1)、界
+  status: definition
+  items:
+  - def-hecke-basis
+- label: Conjecture 1.1
+  section: s1
+  title: \(N_L(W)\) 是界
+  status: definition
+  items:
+  - conjecture-1-1
+  note: 猜想是开放问题；陈述已写成 Lean（`Conjecture_1_1`），并认证了 \(N_L(W)\) 是良定义的最大值。
+- label: Remark 1.2
+  section: s1
+  title: 关于猜想的说明
+  status: informal
+  items: []
+- label: §1.1 有限群的情形
+  section: s1
+  title: \(W\) 有限时 \(N_L(W)\) 是界（引 Lusztig Lemma 13.3）
+  status: certified
+  items:
+  - finite-case
+- label: Theorem 1.3
+  section: s1
+  title: 存在界 \(N'_L(W)\)
+  status: certified
+  items:
+  - thm-1-3
+- label: a-函数的推论
+  section: s1
+  title: 界给出 a-函数的上界（引用的事实）
+  status: not-formalized
+  items:
+  - a-function
+  note: 需要 Kazhdan–Lusztig 基；论文引用而不证明。
+- label: (1.2)，(1.3)
+  section: s1
+  title: 展开式与删除条件
+  status: certified
+  items:
+  - eq-1-2
+  - deletion-paths
+- label: Theorem 1.4
+  section: s1
+  title: 删除序列给出相交集
+  status: certified
+  items:
+  - thm-1-4
+- label: Theorem 1.5
+  section: s1
+  title: 相交集一致有界
+  status: certified
+  items:
+  - thm-1-5
+- label: §1.2 的常数
+  section: s1
+  title: \(N'_L(W)=N'(W)\,L_m\) 是界
+  status: certified
+  items:
+  - n-prime
+- label: (2.1)
+  section: s2
+  title: 几何表示
+  status: definition
+  items:
+  - geom-rep
+- label: Remark 2.1
+  section: s2
+  title: 画图的约定
+  status: informal
+  items: []
+- label: Lemma 2.2
+  section: s2
+  title: chamber 之间的超平面
+  status: certified
+  items:
+  - lemma-2-2
+- label: Lemma 2.3
+  section: s2
+  title: 稳定子有限 ⟺ 在 \(U^\circ\) 内
+  status: certified
+  items:
+  - tits-interior
+- label: Corollary 2.4
+  section: s2
+  title: 根超平面与 \(U^\circ\) 相交
+  status: certified
+  items:
+  - cor-2-4
+- label: Lemma 2.5
+  section: s2
+  title: \(P\cap Q\cap U^\circ\ne\varnothing\iff|B|<1\)
+  status: certified
+  items:
+  - lemma-2-5
+- label: Lemma 2.6
+  section: s2
+  title: \((-1,1)\) 内的 \(B\) 值有限
+  status: certified
+  items:
+  - lemma-2-6
+- label: Definition 2.7
+  section: s2
+  title: 两族超平面两两相交
+  status: definition
+  items:
+  - tits-defs
+- label: Definition 2.8
+  section: s2
+  title: 相交集
+  status: definition
+  items:
+  - tits-defs
+- label: Remark 2.9
+  section: s2
+  title: 单个超平面；\(W\)-不变
+  status: certified
+  items:
+  - remark-2-9
+- label: Lemma 2.10
+  section: s2
+  title: 凸集与超平面
+  status: certified
+  items:
+  - lemma-2-10
+- label: Lemma 2.11
+  section: s2
+  title: 点与被分离的线段
+  status: certified
+  items:
+  - lemma-2-11
+- label: Lemma 2.12
+  section: s2
+  title: 四个象限
+  status: certified
+  items:
+  - lemma-2-12
+- label: Lemma 2.13
+  section: s2
+  title: 反射后的同侧判断
+  status: certified
+  items:
+  - lemma-2-13
+- label: §2.3 的记号
+  section: s2
+  title: \(x_n,\sigma_n,H_n,e_n\) 与 chamber 路径
+  status: definition
+  items:
+  - path-defs
+  - path-walls
+- label: Lemma 2.14
+  section: s2
+  title: \(x_1C,x_nC\) 在 \(H_n\) 同侧
+  status: certified
+  items:
+  - lemma-2-14
+- label: Lemma 2.15
+  section: s2
+  title: \(H_n\) 分离 \(x_1C\) 与 \(e_{n-1}C\)
+  status: certified
+  items:
+  - lemma-2-15
+- label: Corollary 2.16
+  section: s2
+  title: \(x_1C,e_nC\) 在 \(H_n\) 同侧
+  status: certified
+  items:
+  - cor-2-16
+- label: Theorem 3.1
+  section: s3
+  title: 相交集 \(\mathfrak Q_n\) 与性质 C, I, H, S, U
+  status: certified
+  items:
+  - thm-3-1
+  - step-properties
+- label: Remark 3.2
+  section: s3
+  title: 字母的含义
+  status: informal
+  items: []
+- label: (3.1)，(3.2)
+  section: s3
+  title: \(\mathfrak A_i,\mathfrak A,\mathfrak B\) 与 \(\mathfrak Q_n\) 的构造
+  status: definition
+  items:
+  - step-setting
+- label: Lemma 3.3
+  section: s3
+  title: \(H_n\notin\mathfrak Q_{n-1}\) 等
+  status: proved
+  items:
+  - lemma-3-3
+- label: Lemma 3.4
+  section: s3
+  title: \(H_n\) 与 \(\mathfrak Q_{n-1}\) 两两相交
+  status: proved
+  items:
+  - lemma-3-4
+- label: Lemma 3.5
+  section: s3
+  title: \(\mathfrak A_0\) 中超平面的位置
+  status: proved
+  items:
+  - lemma-3-5
+- label: Lemma 3.6
+  section: s3
+  title: \(\mathfrak A_0\cap\mathfrak B_\sigma=\varnothing\)
+  status: proved
+  items:
+  - lemma-3-6
+- label: Lemma 3.7
+  section: s3
+  title: \(\mathfrak B_\sigma\) 中超平面的位置
+  status: proved
+  items:
+  - lemma-3-7
+- label: Lemma 3.8
+  section: s3
+  title: \(\sigma_n(\mathfrak A_i)\cap\mathfrak Q_{n-1}=\varnothing\)
+  status: proved
+  items:
+  - lemma-3-8
+- label: Lemma 3.9
+  section: s3
+  title: \(\sigma_n(\mathfrak A)\) 与 \(\mathfrak B\) 两两相交
+  status: proved
+  items:
+  - lemma-3-9
+- label: Lemma 3.10
+  section: s3
+  title: \(H_n\) 与 \(\sigma_n(\mathfrak A)\cup\mathfrak B\) 两两相交
+  status: proved
+  items:
+  - lemma-3-10
+- label: Proposition 3.11
+  section: s3
+  title: \(\mathfrak B_\sigma\subseteq\mathfrak B\)
+  status: proved
+  items:
+  - prop-3-11
+- label: Lemma 3.12
+  section: s3
+  title: 交点在 \(\sigma_nP_{j-1}\) 同侧
+  status: proved
+  items:
+  - lemma-3-12
+- label: Lemma 3.13
+  section: s3
+  title: \(P_j\cap H_n^{x_1,-}=P_j\cap(\sigma_nP_j)^{x_1,-}\)
+  status: proved
+  items:
+  - lemma-3-13
+- label: Lemma 3.14
+  section: s3
+  title: \(P_j\cap P_{j-1}\cap U^\circ\subseteq H_n^{x_1,-}\)
+  status: proved
+  items:
+  - lemma-3-14
+- label: Theorem 4.1
+  section: s4
+  title: Ramsey 定理
+  status: certified
+  items:
+  - ramsey
+- label: §4 的论证
+  section: s4
+  title: 染色、Ramsey、Gram 秩
+  status: proved
+  items:
+  - thm-1-5-roots
+  - gram
+  - lemma-2-6
+- label: §5 开头
+  section: s5
+  title: \(N'(W)\) 是界；任何界 \(\ge N(W)\)；\(N(W)\le N'(W)\)
+  status: certified
+  items:
+  - n-prime
+  - lower-bound
+  note: 论文经由 a-函数得到“任何界 \(\ge N(W)\)”；这里直接对标准基的结构常数证明。“\(N'(W)\) 是 a-函数的上界”属于未形式化的 a-函数部分。
+- label: §5.1
+  section: s5
+  title: 有限型：\(N'(W)\le N(W)\)
+  status: certified
+  items:
+  - section-5-1
+  - finite-case
+  note: 不等式和等式 \(N'(W)=N(W)\) 都已认证。
+- label: §5.2–5.3
+  section: s5
+  title: 仿射型、秩 3 双曲型
+  status: not-formalized
+  items:
+  - section-5-2-3
+  note: 论文自己说明省略了一些细节。
+- label: Remark 5.1
+  section: s5
+  title: 等号成立的情形
+  status: informal
+  items: []
+- label: Remark 5.2
+  section: s5
+  title: 一般权函数的说明
+  status: informal
+  items: []
+- label: Example 5.3
+  section: s5
+  title: \(N'(W)>N(W)\) 的例子
+  status: certified
+  items:
+  - example-5-3
+  - example-5-3-nw
+  note: 7 元相交集、\(N(W)=6\) 和 \(N'(W)>N(W)\) 都已认证。
+- label: Remark 5.4
+  section: s5
+  title: 例子的含义
+  status: informal
+  items: []
+- label: Lemma A.1
+  section: sA
+  title: Bruhat 序与反射
+  status: certified
+  items:
+  - lemma-a-1
+  - prop-5-7
+- label: (A.1)
+  section: sA
+  title: (1.3) 等价于 Bruhat 图中的路径
+  status: certified
+  items:
+  - path-a-1
+- label: 附录 A 的 L′
+  section: sA
+  title: 反射的权 \(L'\) 良定义
+  status: certified
+  items:
+  - weight-reflection
+  note: 认证的是 \(L'\) 良定义。论文据此把 (1.2) 写成对 Bruhat 路径的求和；这个改写由它和 (A.1) 得到，没有单独陈述。
+- label: Theorem B.1
+  section: sB
+  title: 2-spherical 集 \(Q_z\subseteq N(y)\cap N(z)\)
+  status: certified
+  items:
+  - thm-b1
+- label: Lemma B.2
+  section: sB
+  title: 支配序的三条性质
+  status: certified
+  items:
+  - lemma-b2
+- label: Lemma B.3
+  section: sB
+  title: \(\alpha,\beta\in N(w)\Rightarrow B(\alpha,\beta)>-1\)
+  status: certified
+  items:
+  - lemma-b3

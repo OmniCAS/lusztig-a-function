@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Third-party papers are not stored in Git; see README ("Papers").
+public/papers/*.pdf

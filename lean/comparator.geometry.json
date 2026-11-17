@@ -1,0 +1,41 @@
+{
+    "challenge_module": "ChallengeGeometry",
+    "solution_module": "SolutionGeometry",
+    "theorem_names": [
+        "LusztigBound.lemma_2_2_1",
+        "LusztigBound.lemma_2_2_2",
+        "LusztigBound.lemma_2_2_3",
+        "LusztigBound.lemma_2_3",
+        "LusztigBound.corollary_2_4",
+        "LusztigBound.lemma_2_5",
+        "LusztigBound.lemma_2_6",
+        "LusztigBound.remark_2_9_1",
+        "LusztigBound.remark_2_9_2",
+        "LusztigBound.lemma_2_10",
+        "LusztigBound.lemma_2_11",
+        "LusztigBound.lemma_2_12",
+        "LusztigBound.lemma_2_13",
+        "LusztigBound.lemma_2_14",
+        "LusztigBound.lemma_2_15",
+        "LusztigBound.corollary_2_16",
+        "LusztigBound.theorem_1_4",
+        "LusztigBound.theorem_1_5",
+        "LusztigBound.theorem_3_1",
+        "LusztigBound.section_5_1",
+        "LusztigBound.example_5_3",
+        "LusztigBound.lemma_A_1",
+        "LusztigBound.equation_A_1",
+        "LusztigBound.theorem_B_1",
+        "LusztigBound.lemma_B_2_1",
+        "LusztigBound.lemma_B_2_2",
+        "LusztigBound.lemma_B_2_3",
+        "LusztigBound.lemma_B_3",
+        "LusztigBound.theorem_4_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

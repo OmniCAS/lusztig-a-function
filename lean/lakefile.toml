@@ -1,0 +1,31 @@
+name = "LusztigBound"
+defaultTargets = ["LusztigBound", "Challenge", "Solution", "ChallengeGeometry", "SolutionGeometry", "ChallengeBounds", "SolutionBounds"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "LusztigBound"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "ChallengeGeometry"
+
+[[lean_lib]]
+name = "SolutionGeometry"
+
+[[lean_lib]]
+name = "ChallengeBounds"
+
+[[lean_lib]]
+name = "SolutionBounds"

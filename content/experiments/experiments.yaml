@@ -1,0 +1,1424 @@
+# 探索记录（exploration log）注册表草稿
+#
+# 路径约定（code / artifacts / reports 字段）：
+#   repo:<path>     研究仓库 research/
+#                   （Gitea OmniCAS/lusztig-a-function-boundedness，见 INVENTORY-NOTES.md）
+#   project:<path>  主项目控制面 project/
+#   env:<path>      环境项目 environment/
+#   archive:<label> 内部归档的描述，不是文件路径或下载链接
+# 数学公式使用 \( \) / \[ \]；concepts 只引用 repo/lusztig/content/registry.yaml 中已有的 id。
+# outcome 相对于本条目自身的 question 判定；一般 Lusztig 猜想与一般 sandwich 命题仍开放。
+
+schemaVersion: 1
+
+roots:
+  repo: research
+  project: project
+  env: environment
+
+categories:
+  - id: theory
+    title: "理论推导与证明"
+  - id: hecke-verification
+    title: "结构常数直接验证"
+  - id: example-5-3
+    title: "Chen–Hu Example 5.3"
+  - id: sandwich-scans
+    title: "Sandwich 定向扫描与证明引理检验"
+  - id: rank4-frontier
+    title: "秩 4 有限标号扫描"
+  - id: tail-reduction
+    title: "大标号尾部：约化与有限 M 证据"
+  - id: tail-certificate
+    title: "大标号尾部：符号证书工程（P0–P3）"
+  - id: tail-proof
+    title: "大标号尾部：证明草案与形式化"
+  - id: literature
+    title: "文献覆盖与核对"
+  - id: infrastructure
+    title: "环境、复现与工具"
+
+outcomes:
+  confirmed: "在所述范围内得到证明（含计算机辅助的全长度判定）"
+  refuted: "所检验的命题或做法被反例/审计否定"
+  evidence: "支持性证据，但不构成证明（截断搜索、有限 M 样本等）"
+  partial: "部分闭合，仍有明确缺口"
+  abandoned: "放弃的路线"
+  ongoing: "仍在进行或待续"
+  superseded: "被后续条目取代"
+
+experiments:
+  # ------------------------------------------------------------------ theory
+  - id: chen-hu-proof-reconstruction
+    title: "Chen–Hu 论文精读与证明主线重建"
+    category: theory
+    period: {start: 2026-08-30, end: 2026-08-30}
+    question: >-
+      Chen–Hu（arXiv:2503.06432 v9）到底证明了什么？主定理的假设、证明依赖与 Lusztig
+      Conjecture 13.4 的距离如何？
+    method: >-
+      逐节阅读 v9 PDF 与 arXiv 源码，整理定义、定理、证明主线（删除展开 → 相交超平面集 →
+      Ramsey–Gram），区分论文结论、旧有结果与 LeanProver 推导。
+    scale: >-
+      四份问答报告（Q1–Q4）与一份强猜想专题（Q5，2026-08-31）；7 份初始参考 PDF。
+    result: >-
+      确认主结论是存在某个界 \(N'_L(W)\)，不等于 Conjecture 13.4 的 \(N_L(W)\)；整理出
+      Theorem 1.3 = Theorem 1.4 + Theorem 1.5 的证明依赖与 Proposition 3.11 的位置，并提出
+      后续方向（可实现相交集、加权相交不变量等）。计划中的 Theorem 1.4 / Proposition 3.11
+      逐行独立复核未见完成记录。
+    outcome: partial
+    code: []
+    artifacts:
+      - repo:reference/2503.06432v9.pdf
+      - repo:reference/source-v9/
+    reports:
+      - repo:reports/paper-overview.md
+      - repo:reports/definitions-and-theorems.md
+      - repo:reports/proof-strategy.md
+      - repo:reports/conjectures-and-next-questions.md
+      - repo:reports/lusztig-strong-conjecture.md
+    concepts: [chen-hu-main-theorem, chen-hu-thm-1-4, chen-hu-thm-1-5, prop-3-11, ramsey-gram, intersecting-invariant, bound-hierarchy, lusztig-conjecture-13-4, open-directions]
+    reproduce: null
+
+  - id: sandwich-necessity-proof
+    title: "最大球形 sandwich 必要条件的证明"
+    category: theory
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      若 \(N(W)\) 是 bound，最大球形 longest-element sandwich 是否必须长度可加？
+    method: >-
+      用 \(T_{w_I}^2\) 中唯一的 \(\xi^N T_{w_I}\) 首项与标准基系数属于 \(\mathbb N[\xi]\)
+      的正性：若 \(x w_I y\) 不可加，\(T_{xw_I}T_{w_Iy}=T_xT_{w_I}^2T_y\) 中出现次数
+      \(\ge N+1\) 的系数。
+    scale: 纸笔证明（等参数陈述；加权版需同时记录权）。
+    result: >-
+      证明：若 \(\deg f_{x,y,z}\le N(W)\) 对所有 \(x,y,z\) 成立，则对每个
+      \(\ell(w_I)=N(W)\)、\(x\in W^I\)、\(y\in{}^IW\) 有
+      \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\)。该条件必要而非充分。
+    outcome: confirmed
+    code: []
+    artifacts: []
+    reports:
+      - repo:reports/maximal-spherical-sandwich.md
+      - repo:research/literature/boundedness-method-map.md
+    concepts: [sandwich-necessary, longest-element-square, nlw-lower-bound, coset-representatives, lusztig-conjecture-13-4]
+    reproduce: null
+
+  - id: sandwich-cone-type-equivalence
+    title: "Sandwich 的 cone-type / gate 唯一性等价表述"
+    category: theory
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      能否把固定 \((W,I)\) 上关于全部 \(x,y\) 的 sandwich 命题化成有限可判定的问题？
+    method: >-
+      利用 \({}^IW=\mathcal T(w_I)\)、\(\mathcal T(xw_I)\subseteq\mathcal T(w_I)\)、
+      \(\ell(w_I)=N(W)\Rightarrow D_R(xw_I)=I\)，以及每个 cone type 有唯一最短代表
+      （Parkinson–Yau 2022）。
+    scale: 纸笔证明；随后被所有 gate 扫描使用。
+    result: >-
+      对 \(\ell(w_I)=N(W)\)，sandwich 命题 \(\iff\) \(\mathcal T(xw_I)=\mathcal T(w_I)\)
+      对全部 \(x\in W^I\) \(\iff\) \(w_I\) 是右下降集恰为 \(I\) 的唯一最短 cone-type 代表。
+      在 Example 5.3 上，\(A_3\) core 的三个 elementary-inversion 状态在 100 状态最小 DFA 中
+      合并为同一 cone type。
+    outcome: confirmed
+    code: []
+    artifacts: []
+    reports:
+      - repo:reports/maximal-spherical-sandwich.md
+      - repo:research/sandwich/two-sided-exploration.md
+      - repo:library/parkinson-yau-2022-cone-types.md
+    concepts: [sandwich-cone-type, cone-types, cone-type-automaton, descent-set, spherical-subset, sandwich-necessary]
+    reproduce: null
+
+  # ------------------------------------------------------- hecke-verification
+  - id: hecke-finite-exhaustive
+    title: "有限型 A₂、A₃、B₃ 的结构常数穷尽验证"
+    category: hecke-verification
+    period: {start: 2026-08-31, end: 2026-08-31}
+    question: >-
+      在具体有限 Coxeter 群上，标准基结构常数的最大次数是否恰为 \(N_L(W)\)？验证器实现是否正确？
+    method: >-
+      独立 Sage 验证器逐字右乘展开 \(T_xT_y\)，动态规划追踪最高次数，再用完整 Laurent 多项式
+      复核极值见证；\(N_L(W)\) 由枚举有限抛物子群计算。
+    scale: >-
+      \(A_2\)（36 个乘积）、\(A_3\)（576）、\(B_3\) 且 \(L=(1,1,2)\)（2,304）；全部 \((x,y,z)\)。
+    result: >-
+      三例观测最大次数分别为 3、6、12，均等于 \(N_L(W)\)；非零结构常数 69、2,045、13,574 个。
+      \(A_2\) 极值见证 \(f_{w_0,w_0,w_0}=-v^{-3}+2v^{-1}-2v+v^3\)。
+    outcome: confirmed
+    code:
+      - repo:sagecode/lusztig_bound_verifier.py
+      - repo:sagecode/run_examples.py
+      - repo:tests/test_lusztig_bound_verifier.py
+    artifacts:
+      - repo:reports/verification-results.json
+    reports:
+      - repo:reports/computational-verification.md
+    concepts: [exact-verifier, finite-type-known, structure-constants-f, nlw-candidate, deletion-expansion, running-example-dihedral]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/run_examples.py
+
+  - id: hecke-universal-rank3-truncated
+    title: "Universal 秩 3 不等参数的截断结构常数搜索"
+    category: hecke-verification
+    period: {start: 2026-08-31, end: 2026-08-31}
+    question: >-
+      在无限群（三条 \(\infty\) 边、\(L=(1,2,3)\)）的有限长度盒内，是否出现次数大于 \(N_L(W)=3\) 的结构常数？
+    method: 同一验证器，显式长度截断 \(\ell(x),\ell(y)\le6\)，并机器标记该盒能否越过 \(N_L(W)\)。
+    scale: 36,100 个乘积，58,177 个非零结构常数；用时约 79 秒。
+    result: >-
+      观测最大次数 3 = \(N_L(W)\)，未发现反例；该盒的输入次数上限为 15，能够越过猜想界，属于
+      非平凡搜索。此情形已有理论证明，主要用于测试不等参数与截断实现。
+    outcome: evidence
+    code:
+      - repo:sagecode/lusztig_bound_verifier.py
+      - repo:sagecode/run_examples.py
+    artifacts:
+      - repo:reports/verification-results.json
+    reports:
+      - repo:reports/computational-verification.md
+    concepts: [exact-verifier, naive-degree-bound]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/lusztig_bound_verifier.py
+      --matrix-json '[[1,"inf","inf"],["inf",1,"inf"],["inf","inf",1]]'
+      --weights 1,2,3 --x-max-length 6 --y-max-length 6
+
+  # -------------------------------------------------------------- example-5-3
+  - id: example-5-3-truncated-hecke-box
+    title: "Example 5.3 截断盒结构常数搜索（后改判为回归测试）"
+    category: example-5-3
+    period: {start: 2026-08-31, end: 2026-09-01}
+    question: >-
+      Example 5.3（\(N(W)=6\)，\(N'(W)\ge7\)）中是否存在 7 次结构常数？
+    method: 验证器截断 \(\ell(x)\le6,\ \ell(y)\le8\)，枚举全部乘积。
+    scale: 96,492 个乘积、243,822 个非零结构常数；用时约 159 秒。
+    result: >-
+      观测最大次数 6。2026-09-01 纠正证据口径：一般不等式 \(\deg f\le\min\{L(x),L(y)\}\) 加上
+      \(\ell(x)\le6\) 已先验排除 7 次项，该盒不能检验猜想，只能作回归测试；验证器此后自动标记
+      `can_test_degree_above_bound`。
+    outcome: superseded
+    superseded_by: example-5-3-finite-state-certificate
+    code:
+      - repo:sagecode/lusztig_bound_verifier.py
+      - repo:sagecode/run_examples.py
+    artifacts:
+      - repo:reports/verification-results.json
+    reports:
+      - repo:reports/computational-verification.md
+    concepts: [exact-verifier, naive-degree-bound, example-5-3]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/run_examples.py
+
+  - id: example-5-3-sandwich-box-search
+    title: "Example 5.3 两个最大 core 的有限盒 sandwich 搜索"
+    category: example-5-3
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      在 \(\ell(x),\ell(y)\le8\) 内，\(I=\{1,2\}\cong I_2(6)\) 与 \(I=\{2,3,4\}\cong A_3\)
+      是否有 sandwich 反例？
+    method: >-
+      枚举长度 \(\le8\) 的元素，先过滤两侧分别可加的 \(x,y\)，再精确检查
+      \(\ell(xw_Iy)\)；失败时输出约化字与长度缺陷。
+    scale: >-
+      每侧 516 个元素；\(I_2(6)\) 侧 130×130 = 16,900 对，\(A_3\) 侧 71×71 = 5,041 对，共
+      21,941 对；用时约 348 秒（255 s + 93 s）。
+    result: >-
+      未发现反例。报告外推长度 12 约需 4.1 小时，结论是扩大方盒不是主要路线。
+    outcome: superseded
+    superseded_by: example-5-3-sandwich-automaton
+    code:
+      - repo:sagecode/sandwich_additivity_search.py
+      - repo:tests/test_sandwich_additivity_search.py
+    artifacts:
+      - repo:reports/sandwich-search-results.json
+    reports:
+      - repo:reports/computational-verification.md
+      - repo:reports/maximal-spherical-sandwich.md
+    concepts: [sandwich-necessary, example-5-3, coset-representatives]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/sandwich_additivity_search.py
+      --x-max-length 8 --y-max-length 8
+
+  - id: example-5-3-automaton-prototype
+    title: "Example 5.3 Brink–Howlett 自动机原型（仓库外）"
+    category: example-5-3
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      Brink–Howlett elementary-root 自动机能否把 Example 5.3 的 sandwich 问题化为有限计算？
+    method: >-
+      在 \(\mathbb Q(\sqrt3)\) 中精确生成 elementary roots 与 elementary-inversion 状态，最小化
+      约化字 DFA，用反向语言乘积可达性检查语言包含；另写无 Sage 的标准库 checker。
+    scale: >-
+      23 个 elementary roots、174 个状态（408 条 ascent 转移）、100 个 cone 状态；两个 core
+      各检查 3,453 个 pair 状态 / 8,276 条边，反向子集确定化只需 126/127 个积状态；
+      Sage 对词长 0–12 的 3,350 个元素、13,400 个右邻接转移交叉校验。
+    result: >-
+      两个 core 的反向语言乘积图均无非约化 sink；生成 1.3 MB 证书
+      `sandwich-certificate.json`（SHA-256 c620ec24…7a37），checker 通过；长度 8 内 coset
+      候选计数复现 130/71。随后正式迁入仓库。
+    outcome: superseded
+    superseded_by: example-5-3-sandwich-automaton
+    code:
+      - project:playground/sandwich-theory/sandwich_automaton_prototype.py
+      - project:playground/sandwich-theory/check_sandwich_certificate.py
+    artifacts:
+      - project:playground/sandwich-theory/sandwich-certificate.json
+    reports: []
+    concepts: [example-5-3, elementary-roots, cone-type-automaton, finite-automaton, sandwich-language-certificate]
+    reproduce: >-
+      cd project/playground/sandwich-theory &&
+      python3 check_sandwich_certificate.py
+
+  - id: example-5-3-finite-state-certificate
+    title: "Example 5.3 全权函数最优界的有限状态证书"
+    category: example-5-3
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      Example 5.3 对全部正权函数 \(L(s_1)=a,\ L(s_2)=L(s_3)=L(s_4)=b\) 是否满足
+      \(\deg f_{x,y,z}\le N_L(W)=\max\{3a+3b,6b\}\)？
+    method: >-
+      Hecke 删除路径的积自动机 \((P,Q)\)：\(P\) 识别 \(y\) 的约化前缀，\(Q\) 上近似当前分支；
+      两组整数 max-plus 势函数逐边验证 \(h(u)\ge\mathrm{weight}(u\to v)+h(v)\)；独立 checker
+      不导入 generator，重建全部数据。
+    scale: >-
+      23 roots、174 状态、408 转移；积自动机 30,276 个状态、112,744 条边；增广审计 64,259 个
+      \((P,Q,d)\) 状态。纯 Python 标准库，checker 运行约 0.2 秒。
+    result: >-
+      任意删除路径满足 \(A+B\le6\)、\(A\le3\)（\(A\) 为 \(s_1\)-stay 数），第七次 stay 不可达；
+      由此对全部正权 \(\deg f_{x,y,z}\le\max\{3a+3b,6b\}=N_L(W)\)，且该界被两个最长元平方达到。
+      证书 SHA-256 已校验。信任边界：Brink–Howlett 定理与 Hecke 路径模拟的正确性。
+    outcome: confirmed
+    code:
+      - repo:sagecode/finite_state_bound_certificate.py
+      - repo:sagecode/check_finite_state_certificate.py
+      - repo:tests/test_finite_state_certificate.py
+    artifacts:
+      - repo:certificates/example-5.3-finite-state.json
+      - repo:certificates/SHA256SUMS
+    reports:
+      - repo:reports/example-5.3-finite-state-proof.md
+      - repo:research/sandwich/two-sided-exploration.md
+      - repo:certificates/README.md
+    concepts: [example-5-3-certificate, example-5-3, elementary-roots, cone-type-automaton, deletion-expansion, weight-function, nlw-candidate, lusztig-conjecture-13-4]
+    reproduce: >-
+      cd research &&
+      (cd certificates && sha256sum -c SHA256SUMS) &&
+      python3 sagecode/check_finite_state_certificate.py
+
+  - id: example-5-3-sandwich-automaton
+    title: "Example 5.3 sandwich 的全长度正则语言证书"
+    category: example-5-3
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      Example 5.3 的两个最大 core 是否对所有词长满足 sandwich 可加性？
+    method: >-
+      把命题写成 \(\operatorname{Red}(W^I)\operatorname{Red}(w_I)\operatorname{Red}({}^IW)\subseteq
+      \operatorname{Red}(W)\)，用 Brink–Howlett 自动机及其反向 NFA 做乘积可达性。
+    scale: 两个 core 分别 126 / 127 个积状态；100 状态最小 cone DFA。
+    result: >-
+      非约化 sink 不可达，verdict 为 `proved_for_all_lengths`。\(I_2(6)\) 的 39 个 \(W^I\) 状态
+      乘 \(w_I\) 后压成 1 个；\(A_3\) 的 23 个压成 3 个，三者在最小 DFA 中是同一 cone type；
+      右下降集为 \(\{1,2\}\)、\(\{2,3,4\}\) 的最短 cone 代表唯一且正是 \(w_I\)。
+    outcome: confirmed
+    code:
+      - repo:sagecode/sandwich_automaton_certificate.py
+      - repo:tests/test_sandwich_automaton_certificate.py
+    artifacts:
+      - repo:certificates/example-5.3-sandwich-automaton.json
+    reports:
+      - repo:reports/example-5.3-finite-state-proof.md
+      - repo:reports/maximal-spherical-sandwich.md
+      - repo:research/sandwich/two-sided-exploration.md
+    concepts: [sandwich-language-certificate, sandwich-cone-type, cone-type-automaton, finite-automaton, example-5-3]
+    reproduce: >-
+      cd research &&
+      python3 sagecode/sandwich_automaton_certificate.py
+
+  - id: hecke-deletion-shortcuts-refuted
+    title: "被否定的 Hecke 删除捷径"
+    category: example-5-3
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      能否用更简单的组合性质（相交墙数、贪心路径、单一 spherical packet、最小 cone DFA）
+      证明 Example 5.3 的最优界？
+    method: 在 Example 5.3 与有限型例子上检验四条候选捷径。
+    scale: 具体规模未保留（仅有总结性记录）。
+    result: >-
+      四条均不成立：(1) 反演集中可出现 7、8 个两两相交墙，但未必能由一条删除路径实现；
+      (2) 有限型中已有贪心下降路径非最优的例子；(3) 已有四次 stay 的非球型局部形状，预算可跨
+      局部块重排；(4) 只用 100 状态最小 DFA 会产生伪七次 stay，语言等价不保留删除历史，
+      Hecke 证书必须用 174 状态自动机。
+    outcome: refuted
+    code: []
+    artifacts: []
+    reports:
+      - repo:research/sandwich/two-sided-exploration.md
+      - repo:certificates/README.md
+    concepts: [example-5-3-certificate, intersecting-invariant, deletion-sequence, cone-type-automaton, example-5-3]
+    reproduce: null
+
+  # ----------------------------------------------------------- sandwich-scans
+  - id: affine-c2-negative-control
+    title: "仿射 C̃₂ 负对照：“达到 N(W)” 不能删除"
+    category: sandwich-scans
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      把 “\(\ell(w_I)=N(W)\)” 放宽为 “\(I\) 按包含关系极大的球形子集”，sandwich 命题是否仍成立？
+    method: 在仿射 \(\widetilde C_2\)（矩阵 \((4,2;4)\)）中取 \(I=\{1,3\}\) 做精确长度计算。
+    scale: 单个显式例子，已写入回归测试。
+    result: >-
+      \(x=s_2s_1s_2,\ w_I=s_3s_1,\ y=s_2s_3s_2\)：\(\ell(xw_I)=5\)、\(\ell(w_Iy)=5\)，
+      但 \(\ell(xw_Iy)=6<8\)。放宽版本为假。
+    outcome: refuted
+    code:
+      - repo:tests/test_sandwich_family_scan.py
+    artifacts: []
+    reports:
+      - repo:reports/maximal-spherical-sandwich.md
+      - repo:research/sandwich/two-sided-exploration.md
+    concepts: [sandwich-necessary, coxeter-types, spherical-subset]
+    reproduce: >-
+      cd research &&
+      sage -python -m unittest tests.test_sandwich_family_scan -v
+
+  - id: a3-one-node-family-scan
+    title: "A₃ core 单外点扩张族的全长度扫描"
+    category: sandwich-scans
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      固定 \(A_3\) core \(\{2,3,4\}\)、添加一个外点，是否存在 sandwich 反例？
+    method: >-
+      \((m_{12},m_{13},m_{14})\in\{2,3,4,5,6,\infty\}^3\)，交换 3、4 去重；对 core 达到全局
+      \(N(W)=6\) 的 case 做全长度语言包含判定。
+    scale: 126 个矩阵，86 个合格（40 个 core 非最大被跳过）；最大自动机 174 状态、积状态 127。
+    result: >-
+      86 个全部通过，0 反例。只有 \((6,2,2)\)，即 Example 5.3，有多于一个 core-saturation
+      image（3 个），且它们仍是同一 cone type。
+    outcome: confirmed
+    code:
+      - repo:sagecode/sandwich_family_scan.py
+      - repo:tests/test_sandwich_family_scan.py
+    artifacts:
+      - repo:reports/sandwich-family-scan.json
+    reports:
+      - repo:research/sandwich/two-sided-exploration.md
+    concepts: [sandwich-language-certificate, sandwich-cone-type, example-5-3]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/sandwich_family_scan.py --labels 2,3,4,5,6,inf --keep-going
+
+  - id: i2-double-wing-family-scan
+    title: "I₂(m) 双翼族（6 ≤ m ≤ 12）的全长度扫描"
+    category: sandwich-scans
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: 把 Example 5.3 的二面体 core 换成 \(I_2(m)\)，是否出现 sandwich 反例？
+    method: >-
+      矩阵 \(M_m\)（\(m_{12}=m\)，两个共享中心的 \(A_2\) 翼），对 \(\{1,2\}\) 做全长度语言包含判定。
+    scale: 7 个 case（\(m=6,\dots,12\)）。
+    result: 7 个全部通过；每个 core 都压到唯一 saturation state。
+    outcome: confirmed
+    code:
+      - repo:sagecode/sandwich_i2_family_scan.py
+    artifacts:
+      - repo:reports/sandwich-i2-double-wing-scan.json
+    reports:
+      - repo:research/sandwich/two-sided-exploration.md
+    concepts: [sandwich-language-certificate, dihedral-coxeter-i2m]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/sandwich_i2_family_scan.py
+
+  - id: rank5-directed-scans
+    title: "秩 5 定向扫描：A₃ 双单翼与 Example 5.3 interface 分叉"
+    category: sandwich-scans
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: 增加第二个外部方向（秩 5）能否制造 sandwich 反例？
+    method: >-
+      两族 cone-gate 全长度判定：(a) \(A_3\) core 加两个单边外点，外点间任意
+      \(\{2,3,4,5,6,\infty\}\) 边；(b) 一个外点固定为 Example 5.3 interface \((6,2,2)\)，另一个任意。
+    scale: >-
+      (a) 1,350 个原始参数 → 395 个矩阵类 → 29 个合格；(b) 1,296 → 755 个连通类 → 367 个合格；
+      重叠 12 个，合计 384 个不同类。最大 elementary/cone 状态 386/202 与 534/294。
+    result: 384 个全部通过，0 反例，0 状态溢出。
+    outcome: confirmed
+    code:
+      - repo:sagecode/sandwich_rank5_two_wing_scan.py
+      - repo:sagecode/sandwich_rank5_branched_scan.py
+      - repo:sagecode/maximal_spherical_gate_scan.py
+    artifacts:
+      - repo:reports/sandwich-rank5-two-wing-scan.json
+      - repo:reports/sandwich-rank5-branched-scan.json
+    reports:
+      - repo:research/sandwich/two-sided-exploration.md
+      - repo:reports/maximal-spherical-sandwich.md
+    concepts: [sandwich-cone-type, cone-type-automaton]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/sandwich_rank5_two_wing_scan.py --keep-going &&
+      sage -python sagecode/sandwich_rank5_branched_scan.py --keep-going
+
+  - id: gate-prefix-lemma-refuted
+    title: "“坏 gate 含更长球形前缀” 引理的机器否定"
+    category: sandwich-scans
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: >-
+      若最短 cone 代表 \(g\ne w_I\) 且 \(D_R(g)=I\)（\(I\) 包含极大球形），\(g\) 是否必有长度
+      \(>\ell(w_I)\) 的球形支撑 weak-order 前缀？（若成立即可证明一般 sandwich 命题）
+    method: 对标号 \(\{2,3,4,\infty\}\) 的连通秩 4 矩阵类，枚举包含极大下降集上的非球型 gate 并检验该加强引理。
+    scale: 250 个矩阵类（246 个非平凡无限），94 个相关 gate。
+    result: >-
+      92 个满足、2 个不满足：均在仿射 \(\widetilde C_3\) 中，
+      \(g_1=s_1s_2s_3s_2s_3s_4s_1s_4\)、\(g_2=s_1s_2s_4s_1s_4s_3s_2s_3\)，下降 core 为
+      \(I_2(4)\times A_1\)（长度 5），而 \(N(W)=9\)，所以不是 sandwich 反例。加强引理为假，
+      一般证明需追踪跨多个 spherical 分支的依赖。
+    outcome: refuted
+    code:
+      - repo:sagecode/gate_obstruction_scan.py
+      - repo:tests/test_sandwich_family_scan.py
+    artifacts:
+      - repo:reports/gate-obstruction-scan.json
+    reports:
+      - repo:research/sandwich/two-sided-exploration.md
+      - repo:reports/example-5.3-finite-state-proof.md
+    concepts: [sandwich-cone-type, cone-types, weak-order, spherical-subset]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/gate_obstruction_scan.py --labels 2,3,4,inf --keep-going
+
+  # ----------------------------------------------------------- rank4-frontier
+  - id: rank4-gate-scan-through-label-7
+    title: "秩 4 cone-gate 穷尽扫描：标号 ≤ 7"
+    category: rank4-frontier
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: 非对角标号取自 \(\{2,\dots,7,\infty\}\) 的连通秩 4 Coxeter 群中，是否有 sandwich 反例？
+    method: >-
+      枚举连通秩 4 矩阵同构类，计算全部达到 \(N(W)\) 的真球形子集，最小化 Brink–Howlett 自动机，
+      检查 gate 唯一性（每个判定覆盖全部词长）。分两层：\(\{2,\dots,6,\infty\}\) 与新增含 7 边层。
+    scale: >-
+      2,380 类（2,375 判定 + 5 个有限群 \(A_4,B_4,D_4,F_4,H_4\)）+ 3,346 类含 7 边 = 5,726 类；
+      状态上限 root 10,000 / state 50,000；最大 elementary/cone 状态 687/578 与 344/304。
+    result: 5,721 个非平凡无限情形全部通过，0 反例，0 溢出。秩 4 反例若存在须含有限标号 \(\ge8\)。
+    outcome: confirmed
+    code:
+      - repo:sagecode/maximal_spherical_gate_scan.py
+    artifacts:
+      - repo:reports/maximal-spherical-gate-scan.json
+      - repo:reports/maximal-spherical-gate-scan-label-7.json
+    reports:
+      - repo:reports/maximal-spherical-sandwich.md
+      - repo:research/sandwich/two-sided-exploration.md
+    concepts: [rank4-frontier, sandwich-cone-type, cone-type-automaton, finite-coxeter-classification]
+    reproduce: >-
+      cd research &&
+      sage -python sagecode/maximal_spherical_gate_scan.py --labels 2,3,4,5,6,inf --keep-going &&
+      sage -python sagecode/maximal_spherical_gate_scan.py --labels 2,3,4,5,6,7,inf
+      --require-label 7 --keep-going --output reports/maximal-spherical-gate-scan-label-7.json
+
+  - id: rank4-label8-slice
+    title: "历史计算节点上的标号 8 小切片"
+    category: rank4-frontier
+    period: {start: null, end: 2026-09-06}
+    period_note: "日期未记录；只知道早于 2026-09-06 的完整 8 边层扫描。"
+    question: 标号 \(\{2,3,4,8,\infty\}\) 且含 8 边的秩 4 类中是否有反例？
+    method: 同一 cone-gate 判定，在 历史计算节点上运行。
+    scale: 605 个矩阵类。
+    result: 605/605 判定，0 反例。本机未找到该运行的产物。
+    outcome: superseded
+    superseded_by: rank4-frontier-labels-8-15
+    code:
+      - repo:sagecode/maximal_spherical_gate_scan.py
+    artifacts: []
+    reports:
+      - project:reports/rank4-finite-label-frontier-through-16.md
+    concepts: [rank4-frontier]
+    reproduce: null
+
+  - id: rank4-frontier-labels-8-15
+    title: "秩 4 有限标号前沿：完整 8–15 层"
+    category: rank4-frontier
+    period: {start: 2026-09-06, end: 2026-09-06}
+    question: 逐层加入最大有限标号 8, 9, …, 15，是否出现 sandwich 反例？
+    method: >-
+      分片封装 `rank4_label8_shard_scan.py`（每片枚举完整规范列表后按全局位置取子集）调用
+      `inspect_matrix`；`merge_rank4_label_layer.py` 断言无重复/缺失位置、无溢出、无反例。
+    scale: >-
+      8: 6,622；9: 12,102；10: 20,760；11: 33,825；12: 52,811；13: 79,547；14: 116,207；
+      15: 165,340（合计 487,214）。16–64 片；计算节点（374 CPU）上每层约 1–16 分钟，
+      01:09–02:34 CST。
+    result: >-
+      全部判定，0 反例，0 溢出；最大 elementary/cone 状态从 346/306 线性增至 360/320。15 是临界层
+      （\(I_2(15)\) 与 \(H_3\) 最长长度同为 15）。
+    outcome: confirmed
+    code:
+      - project:scripts/rank4_label8_shard_scan.py
+      - project:scripts/merge_rank4_label_layer.py
+      - repo:sagecode/maximal_spherical_gate_scan.py
+    artifacts:
+      - project:playground/rank4-label8-full/rank4-label8-full-combined.json
+      - project:playground/rank4-label9-full/
+      - project:playground/rank4-label10-full/
+      - project:playground/rank4-label11-full/
+      - project:playground/rank4-label12-full/
+      - project:playground/rank4-label13-full/
+      - project:playground/rank4-label14-full/
+      - project:playground/rank4-label15-full/
+    reports:
+      - project:reports/rank4-finite-label-frontier-through-11.md
+      - project:reports/rank4-finite-label-frontier-through-12.md
+      - project:reports/rank4-finite-label-frontier-through-15.md
+      - project:reports/rank4-finite-label-frontier-through-16.md
+      - repo:reports/rank-four-finite-label-frontier-through-22.md
+    concepts: [rank4-frontier, cone-type-automaton]
+    reproduce: >-
+      cd project &&
+      sage -python scripts/rank4_label8_shard_scan.py --help  # 每层按 --labels/--require-label/--shard-index/--shard-count 分片，再运行 scripts/merge_rank4_label_layer.py
+
+  - id: rank4-label9-require8-misscan
+    title: "标号 9 层误扫：runner 默认要求同时含 8"
+    category: rank4-frontier
+    period: {start: 2026-09-06, end: 2026-09-06}
+    question: 完整 9 边层扫描（实际执行情况）。
+    method: 首次 9 边分片沿用 runner 默认 `--require-label 8`，实际只扫描“同时含 8 和 9”的子层。
+    scale: 16 片，5,480 个矩阵类。
+    result: >-
+      5,480/5,480 判定、0 反例、0 溢出，但不代表完整 9 边层。修正默认值为空后以 32 片重跑完整
+      12,102 类；误扫目录保留为子层证据。
+    outcome: superseded
+    superseded_by: rank4-frontier-labels-8-15
+    code:
+      - project:scripts/rank4_label8_shard_scan.py
+    artifacts:
+      - project:playground/rank4-label9-require-8-and-9-20260906-011522/
+    reports: []
+    concepts: [rank4-frontier]
+    reproduce: null
+
+  - id: rank4-frontier-label-16-raw
+    title: "秩 4 临界层：标号 16 原始边空间分片扫描"
+    category: rank4-frontier
+    period: {start: 2026-09-06, end: 2026-09-06}
+    question: >-
+      标号 16 层（\(I_2(15)\times A_1\) 与 \(I_2(16)\) 长度打平）是否有反例？
+    method: >-
+      新 runner 按原始边赋值区间分片（所有分片合计只枚举一次 \(16^6\) 空间），合并器检查区间无缺口。
+    scale: \(16^6=16{,}777{,}216\) 个原始赋值，64 片，229,900 个连通规范类；02:55–05:10 CST。
+    result: 229,900/229,900 判定，0 反例，0 溢出；最大状态 362/322。前沿推进到 \(\ge17\)。
+    outcome: confirmed
+    code:
+      - project:scripts/rank4_label_raw_shard_scan.py
+      - project:scripts/merge_rank4_raw_label_layer.py
+      - repo:sagecode/maximal_spherical_gate_scan.py
+    artifacts:
+      - project:playground/rank4-label16-raw-full/rank4-label16-raw-combined.json
+    reports:
+      - project:reports/rank4-finite-label-frontier-through-16.md
+      - repo:reports/rank-four-finite-label-frontier-through-22.md
+    concepts: [rank4-frontier, large-label-tail]
+    reproduce: >-
+      cd project &&
+      sage -python scripts/rank4_label_raw_shard_scan.py --help  # 64 片后运行 scripts/merge_rank4_raw_label_layer.py
+
+  - id: rank4-frontier-labels-17-23-summary
+    title: "秩 4 有限标号前沿：标号 17–23 摘要式扫描"
+    category: rank4-frontier
+    period: {start: 2026-09-06, end: 2026-09-07}
+    question: 继续逐层到最大有限标号 23，是否出现 sandwich 反例？同时收集大标号尾部的结构统计。
+    method: >-
+      summary-only 原始边空间 runner（只存摘要、反例、溢出与结构样例），128 片；合并器校验区间无缺口、
+      attempted = decided；监控脚本只读聚合并在齐全时合并。
+    scale: >-
+      17: 313,276；18: 419,322；19: 552,387；20: 717,345；21: 919,625；22: 1,165,241；
+      23: 1,460,822（原始赋值 \(23^6=148{,}035{,}889\)）。标号 23 层 09:11–22:03 CST。
+    result: >-
+      全部判定，0 反例，0 溢出；最大状态从 364/324 增至 376/340。各层仍有不含指定最大边的
+      maximizer 实例（17 层 392 → 23 层 737），保留样例均为 \(A_1\times I_2(M-1)\) 并列型且 cone
+      代表唯一。连同前层累计 6,270,858 类；秩 4 反例若存在须含有限标号 \(\ge24\)。仓库报告只写到 22（4,810,036 类）。
+    outcome: confirmed
+    code:
+      - project:scripts/rank4_label_raw_summary_shard_scan.py
+      - project:scripts/merge_rank4_raw_summary_label_layer.py
+      - project:scripts/run_rank4_raw_summary_label_layer.py
+      - project:scripts/monitor_merge_summary_layer.py
+      - repo:sagecode/maximal_spherical_gate_scan.py
+    artifacts:
+      - project:playground/rank4-label17-summary-full/rank4-label17-raw-summary-combined.json
+      - project:playground/rank4-label18-summary-full/rank4-label18-raw-summary-combined.json
+      - project:playground/rank4-label19-summary-full/rank4-label19-raw-summary-combined.json
+      - project:playground/rank4-label20-summary-full/rank4-label20-raw-summary-combined.json
+      - project:playground/rank4-label21-summary-full/rank4-label21-raw-summary-combined.json
+      - project:playground/rank4-label22-summary-full/rank4-label22-raw-summary-combined.json
+      - project:playground/rank4-label22-summary-full/rank4-label22-combined-validation.json
+      - project:playground/rank4-label23-summary-full/rank4-label23-raw-summary-combined.json
+      - project:playground/smoke-label4-summary-2shards/
+      - project:playground/smoke-label4-summary-structural-20260906-093813/
+    reports:
+      - repo:reports/rank-four-finite-label-frontier-through-21.md
+      - repo:reports/rank-four-finite-label-frontier-through-22.md
+    concepts: [rank4-frontier, large-label-tail, rank4-class-counting]
+    reproduce: >-
+      cd project &&
+      sage -python scripts/run_rank4_raw_summary_label_layer.py --label 23
+      --outdir playground/rank4-label23-summary-full --shard-count 128 &&
+      python3 scripts/merge_rank4_raw_summary_label_layer.py --outdir playground/rank4-label23-summary-full
+      --expected-shards 128 --label 23
+
+  # ----------------------------------------------------------- tail-reduction
+  - id: tail-template-classification-m16
+    title: "大标号尾部接口模板分类（临界值 M = 16）"
+    category: tail-reduction
+    period: {start: 2026-09-06, end: 2026-09-06}
+    question: >-
+      固定最大边 \(M\)、其余标号取 \(\{2,\dots,15,\infty\}\) 时，哪些模板存在不含 \(M\) 的 maximizer？
+    method: >-
+      纯组合分类（秩 \(\le3\) 真抛物子群的有限性与最长长度由标号公式决定），模掉最大边端点交换与外点交换；
+      另有 Sage 版慢速分类器独立复算。
+    scale: >-
+      192,241 个连通接口模板；快速版输出于 02:46 CST，构造 Sage 反射群的慢速版输出于 06:03 CST，两者分类计数一致
+      （确切运行时长未记录）。
+    result: >-
+      \(M=16\) 时 315 个模板存在不含 \(M\) 的 maximizer（均 \(N=16\)，来自 \(I_2(15)\times A_1\)
+      等小标号 core 打平）。在“其余标号 \(\le15\)”前提下 \(M\ge17\) 时所有 maximizer 含最大边；
+      但这不能替代完整 17 层（其余边可取 16、17）。
+    outcome: superseded
+    superseded_by: tail-maximizer-reduction
+    code:
+      - project:scripts/classify_large_label_tail_fast.py
+      - project:scripts/classify_large_label_tail.py
+    artifacts:
+      - project:playground/large-label-tail-templates-fast.json
+      - project:playground/large-label-tail-templates.json
+    reports:
+      - project:reports/rank4-finite-label-frontier-through-16.md
+    concepts: [large-label-tail, dihedral-coxeter-i2m, finite-coxeter-classification]
+    reproduce: >-
+      cd project &&
+      python3 scripts/classify_large_label_tail_fast.py
+
+  - id: tail-max-edge-containment-refuted
+    title: "“maximizer 必含指定最大边” 归纳语句的否定"
+    category: tail-reduction
+    period: {start: 2026-09-06, end: 2026-09-06}
+    question: >-
+      对最大有限标号 \(M\ge17\)，能否以“每个 \(N(W)\)-maximizer 都含某条指定的最大边”作为尾部归纳语句？
+    method: 在完整 17、18 层摘要扫描中统计 maximizer 是否包含 required edge。
+    scale: 17 层 313,276 类；18 层 419,322 类。
+    result: >-
+      17 层有 392 个 maximizer 实例不含 required 17 边，18 层 442 个；后续层持续出现（23 层 737）。
+      语句为假；例外正是 \(A_1\times I_2(M-1)\) 并列族。
+    outcome: refuted
+    code:
+      - project:scripts/rank4_label_raw_summary_shard_scan.py
+    artifacts:
+      - project:playground/rank4-label17-summary-full/rank4-label17-raw-summary-combined.json
+      - project:playground/rank4-label18-summary-full/rank4-label18-raw-summary-combined.json
+    reports:
+      - repo:reports/rank-four-finite-label-frontier-through-22.md
+      - project:reports/large-label-tail-lemma-decomposition.md
+    concepts: [large-label-tail, rank4-frontier]
+    reproduce: null
+
+  - id: tail-maximizer-reduction
+    title: "大标号尾部 maximizer 形状约简"
+    category: tail-reduction
+    period: {start: 2026-09-06, end: 2026-09-06}
+    question: >-
+      对秩 4、最大有限标号 \(M\ge17\)，达到 \(N(W)\) 的真球形子集有哪些形状？
+    method: >-
+      有限型长度比较：不可约秩 3 有限型最长长度 \(\le15\)（\(H_3\)），故长度 \(\ge M\) 的秩 3 球形三元组
+      只有 \((2,2,M-1)\) 与 \((2,2,M)\)。脚本机器复核。
+    scale: 组合论证 + 枚举复核。
+    result: >-
+      若某条 \(M\) 边有外点与两端都交换，则 \(N(W)=M+1\)，maximizer 形如 \(A_1\times I_2(M)\)；否则
+      \(N(W)=M\)，maximizer 为 \(I_2(M)\) 边，可能与 \(A_1\times I_2(M-1)\) 打平。剩余目标化为三个
+      参数族的 cone-gate 唯一性。
+    outcome: confirmed
+    code:
+      - project:scripts/analyze_rank4_large_label_maximizers.py
+    artifacts:
+      - project:playground/large-label-tail-maximizer-reduction.json
+    reports:
+      - project:reports/large-label-tail-maximizer-reduction.md
+      - project:reports/large-label-tail-parameter-proof-draft.md
+    concepts: [large-label-tail, dihedral-coxeter-i2m, finite-coxeter-classification, nlw-candidate, spherical-subset]
+    reproduce: >-
+      cd project &&
+      python3 scripts/analyze_rank4_large_label_maximizers.py
+
+  - id: tail-family-smoke-and-sampling
+    title: "尾部三族代表矩阵的 cone-gate 抽样与 cone 代表字"
+    category: tail-reduction
+    period: {start: 2026-09-06, end: 2026-09-06}
+    question: >-
+      三个尾部形状在大 \(M\) 下是否保持 gate 唯一？状态数与 cone 代表字是否有可参数化的规律？
+    method: >-
+      对代表边签名 \((M,3,4,3,4,5)\)、\((M,2,3,2,4,5)\)、\((M-1,2,M,2,3,4)\) 跑 cone-gate checker 并
+      提取 cone 代表字；另在 \(M=20\) 按族抽样 attachment 模板。
+    scale: \(M\in\{17,18,19,20,25,30,40,60\}\)×3 族 = 24 个矩阵；\(M=20\) 抽样 10 个尾部 case（20 个非尾部跳过）。
+    result: >-
+      24 个全部判定，cone 代表数均为 1，0 反例；最大状态 414/412。状态数严格线性：\(I_2(M)\) 为
+      \(2M+37\)；\(A_1\times I_2(M)\) 为 \(4M+138\)/\(4M+136\)；并列族 \(6M+54\)/\(6M+52\)。唯一 cone
+      代表字都是预期的交错/乘积最长字。抽样 0 失败（首版把有限/无真 maximizer 情形误计为失败，已修正为跳过）。
+    outcome: evidence
+    code:
+      - project:scripts/smoke_large_label_cone_families.py
+      - project:scripts/extract_large_label_cone_words.py
+      - project:scripts/sample_large_label_attachment_templates.py
+    artifacts:
+      - project:playground/large-label-tail-cone-family-smoke.json
+      - project:playground/large-label-tail-cone-word-patterns.json
+      - project:playground/large-label-tail-attachment-sample-M20.json
+    reports:
+      - project:reports/large-label-tail-cone-word-patterns.md
+      - project:reports/large-label-tail-parameter-proof-draft.md
+    concepts: [large-label-tail, cone-type-automaton, dihedral-coxeter-i2m]
+    reproduce: >-
+      cd project &&
+      sage -python scripts/smoke_large_label_cone_families.py &&
+      sage -python scripts/extract_large_label_cone_words.py &&
+      sage -python scripts/sample_large_label_attachment_templates.py --M 20 --per-family-limit 10
+
+  - id: tail-structural-example-classification
+    title: "扫描保留结构样例的分类"
+    category: tail-reduction
+    period: {start: 2026-09-06, end: 2026-09-07}
+    question: 大标号层中“不含 required edge”与“秩 3 maximizer”样例是否都是预期的并列族？
+    method: 读取 19/20/21 层合并摘要中保留的样例，按 1-based 子集重新分类。
+    scale: 每层 16 个样例，共 48 个。
+    result: >-
+      48 个全部为 \(A_1\times I_2(M-1)\) 并列型，0 失败（首版子集索引错位，修正为 1-based 后通过）。
+    outcome: evidence
+    code:
+      - project:scripts/classify_tail_structural_examples.py
+    artifacts:
+      - project:playground/large-label-tail-structural-example-classification.json
+    reports:
+      - project:reports/large-label-tail-structural-example-classification.md
+    concepts: [large-label-tail, rank4-frontier]
+    reproduce: >-
+      cd project &&
+      python3 scripts/classify_tail_structural_examples.py --labels 19,20,21
+
+  - id: tail-signature-table-exports
+    title: "秩 4 cone 转移签名表导出与多 M 规律"
+    category: tail-reduction
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: >-
+      Lean 契约所需的 “block × 生成元” 转移签名表能否从 Sage 导出？其规模与结构是否对 \(M\) 仿射？
+    method: >-
+      对单个矩阵导出最小 cone 分块与四列转移表，验证分块稳定性与 elementary-inversion 语义
+      （转移无定义 \(\iff\) 右下降）；在 \([15,15,15,15,M,M-1]\) 上取 \(M=17,25,40\) 比较。
+    scale: >-
+      样例 \([3,3,3,3,6,6]\)：47 状态 / 136 转移行 / 188 次语义检查；尾部样例 \(M=17,25,40\)：
+      185/217/277 状态，550/646/826 转移，740/868/1,108 次检查。
+    result: >-
+      全部 0 失败；状态 = 块数 = \(4M+117\)、转移 \(12M+346\)、检查 \(16M+468\)、最大字长 \(M+1\)；
+      随 \(M\) 变化的只有两条交错字族（支撑 \((1,3)\) 计数 \(2M-3\)，\((2,3)\) 计数 \(2M-5\)）。
+    outcome: evidence
+    code:
+      - project:scripts/export_rank4_signature_table_sample.py
+      - project:scripts/build_rank4_signature_table_multiM_stability.py
+      - project:scripts/analyze_rank4_signature_table_symbolic_tail_patterns.py
+      - project:scripts/analyze_rank4_signature_table_alternating_tail_families.py
+    artifacts:
+      - project:playground/large-label-tail-rank4-signature-table-sample.json
+      - project:playground/large-label-tail-rank4-signature-table-sample-M17.json
+      - project:playground/large-label-tail-rank4-signature-table-sample-M25.json
+      - project:playground/large-label-tail-rank4-signature-table-sample-M40.json
+      - project:playground/large-label-tail-rank4-signature-table-multiM-stability.json
+      - project:playground/large-label-tail-rank4-signature-table-symbolic-tail-patterns.json
+      - project:playground/large-label-tail-rank4-signature-table-alternating-tail-families.json
+    reports:
+      - project:reports/large-label-tail-rank4-signature-table-sample.md
+      - project:reports/large-label-tail-rank4-signature-table-sample-M17.md
+      - project:reports/large-label-tail-rank4-signature-table-sample-M25.md
+      - project:reports/large-label-tail-rank4-signature-table-sample-M40.md
+      - project:reports/large-label-tail-rank4-signature-table-multiM-stability.md
+      - project:reports/large-label-tail-rank4-signature-table-symbolic-tail-patterns.md
+      - project:reports/large-label-tail-rank4-signature-table-alternating-tail-families.md
+    concepts: [lean-tail-skeleton, cone-type-automaton, elementary-roots, large-label-tail]
+    reproduce: >-
+      cd project &&
+      sage -python scripts/export_rank4_signature_table_sample.py --help
+
+  # --------------------------------------------------------- tail-certificate
+  - id: tail-symbolic-certificate-v1
+    title: "尾部符号证书第一版（单外点 guard 索引）"
+    category: tail-certificate
+    period: {start: 2026-09-06, end: 2026-09-07}
+    question: 能否把尾部 cone-gate 唯一性拆成有限个按外点挂接方式分类的证明义务，并逐条闭合？
+    method: >-
+      符号字母表 \(\{2,3,4,5,15,M-2,M-1,M,\infty\}\)（代表 \(M=25\)）枚举模板 → 挂接签名 →
+      transition guard 索引 → 证书骨架、6 类子句 schema（G0–G5）、闭合清单、候选闭合条目 →
+      部分证书 → 依赖图 D1–D5 → 各依赖的抽取器与校验器。
+    scale: >-
+      12,155 个规范模板（405 / 11,651 / 99 分属三族）；签名类 165/44/52；16 行 guard、16,428 个
+      maximizer-target incidence。
+    result: >-
+      只闭合 1 行（全交换外点，G0，2 个 incidence），15 行开放，压缩为 D1–D5。G5 目标索引规则闭合
+      2,795/2,950，77 个改归 D3，78 个残余；统一 gap 层 4,464 = 2,266 严格长度差 + 2,198 等界。
+      随后审计发现单外点签名有误，整条链被 v2 取代。
+    outcome: superseded
+    superseded_by: tail-symbolic-certificate-v2
+    code:
+      - project:scripts/enumerate_tail_attachment_obligations.py
+      - project:scripts/summarize_tail_attachment_signatures.py
+      - project:scripts/build_tail_transition_guard_index.py
+      - project:scripts/build_tail_symbolic_certificate_skeleton.py
+      - project:scripts/build_tail_guard_clause_schema.py
+      - project:scripts/build_tail_certificate_closure_checklist.py
+      - project:scripts/build_tail_candidate_closure_entries.py
+      - project:scripts/build_tail_partial_symbolic_certificate.py
+      - project:scripts/build_tail_open_dependency_graph.py
+      - project:scripts/build_tail_d3_tie_separation_draft.py
+      - project:scripts/extract_tail_d3_tie_target_incidences.py
+      - project:scripts/extract_tail_d5_multi_M_target_incidences.py
+      - project:scripts/refine_tail_incidence_level_clauses.py
+      - project:scripts/extract_tail_d4_strict_gap_incidences.py
+      - project:scripts/extract_tail_d1_bounded_noncommuting_incidences.py
+      - project:scripts/extract_tail_d2_infinite_attachment_incidences.py
+      - project:scripts/build_tail_certificate_status_report.py
+      - project:scripts/verify_tail_g5_target_indexed_decomposition.py
+      - project:scripts/extract_tail_g5_residual_strict_gap_incidences.py
+      - project:scripts/build_tail_unified_strict_gap_obligations.py
+      - project:scripts/build_tail_strict_gap_checker_spec.py
+      - project:scripts/build_tail_strict_gap_length_certificate.py
+      - project:scripts/extract_tail_equal_bound_non_tie_obligations.py
+    artifacts:
+      - project:playground/large-label-tail-attachment-obligations.json
+      - project:playground/large-label-tail-attachment-signatures.json
+      - project:playground/large-label-tail-transition-guard-index.json
+      - project:playground/large-label-tail-partial-symbolic-certificate.json
+      - project:playground/large-label-tail-open-dependency-graph.json
+      - project:playground/large-label-tail-g5-target-indexed-decomposition.json
+      - project:playground/large-label-tail-unified-strict-gap-obligations.json
+      - project:playground/large-label-tail-symbolic-certificate-status.json
+    reports:
+      - project:reports/large-label-tail-attachment-obligations.md
+      - project:reports/large-label-tail-attachment-signatures.md
+      - project:reports/large-label-tail-transition-guard-index.md
+      - project:reports/large-label-tail-symbolic-certificate-skeleton.md
+      - project:reports/large-label-tail-guard-clause-schema.md
+      - project:reports/large-label-tail-certificate-closure-checklist.md
+      - project:reports/large-label-tail-candidate-closure-entries.md
+      - project:reports/large-label-tail-partial-symbolic-certificate.md
+      - project:reports/large-label-tail-open-dependency-graph.md
+      - project:reports/large-label-tail-d3-tie-separation-draft.md
+      - project:reports/large-label-tail-d3-tie-target-incidences.md
+      - project:reports/large-label-tail-d5-multi-M-target-incidences.md
+      - project:reports/large-label-tail-incidence-level-clause-refinement.md
+      - project:reports/large-label-tail-d4-strict-gap-incidences.md
+      - project:reports/large-label-tail-d1-bounded-noncommuting-incidences.md
+      - project:reports/large-label-tail-d2-infinite-attachment-incidences.md
+      - project:reports/large-label-tail-g5-target-indexed-decomposition.md
+      - project:reports/large-label-tail-g5-residual-strict-gap-incidences.md
+      - project:reports/large-label-tail-unified-strict-gap-obligations.md
+      - project:reports/large-label-tail-strict-gap-checker-spec.md
+      - project:reports/large-label-tail-strict-gap-length-certificate.md
+      - project:reports/large-label-tail-equal-bound-non-tie-obligations.md
+      - project:reports/large-label-tail-symbolic-certificate-status.md
+    concepts: [tail-obligations, large-label-tail]
+    reproduce: null
+
+  - id: tail-guard-index-all-outside-audit
+    title: "单外点 guard 索引的全外点审计"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: 第一版 guard 索引只看一个外点；对秩 2 目标（有两个外点）是否丢信息？
+    method: 对每个 maximizer-target incidence 用所有外点重算 guard 归类，并与旧归类逐条比较。
+    scale: 16,428 个 incidence。
+    result: >-
+      8,388 个 incidence 的 guard 归类不一致，`downstream_rebuild_required=true`。第一版证书的
+      guard/子句/细化层不能再当作权威输入。
+    outcome: refuted
+    code:
+      - project:scripts/audit_tail_guard_index_all_outside_vertices.py
+    artifacts:
+      - project:playground/large-label-tail-guard-index-all-outside-audit.json
+    reports:
+      - project:reports/large-label-tail-guard-index-all-outside-audit.md
+    concepts: [tail-obligations]
+    reproduce: >-
+      cd project &&
+      python3 scripts/audit_tail_guard_index_all_outside_vertices.py
+
+  - id: tail-symbolic-certificate-v2
+    title: "尾部符号证书 all-outside v2 重建"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: 用全外点语义重建后，哪些尾部义务可由组合/索引规则闭合，哪些仍需 cone 语言引理？
+    method: >-
+      重建 guard 索引、骨架、子句 schema、incidence 层与状态报告；逐个重验 D0 交换吸收、D3 目标索引、
+      D5 目标索引分解与 gap 长度子引理。
+    scale: 12,155 个模板、16,428 个 incidence、16 行 guard。
+    result: >-
+      依赖计数改为 D0 2、D1 1,568、D2 1,622、D3 63、D4 等界 3,857、D4 近尾 gap 2,732、D5 6,584。
+      已闭合：D0 2/2；D5 目标索引 6,483/6,584（101 个残余转入 gap 层）；D3 索引 63/63（cone 唯一性仍开放）；
+      严格长度子引理 2,833/2,833。完整证书未闭合。
+    outcome: partial
+    code:
+      - project:scripts/build_tail_transition_guard_index_all_outside_v2.py
+      - project:scripts/build_tail_symbolic_certificate_skeleton_all_outside_v2.py
+      - project:scripts/build_tail_guard_clause_schema_all_outside_v2.py
+      - project:scripts/extract_tail_all_outside_target_incidences_v2.py
+      - project:scripts/build_tail_certificate_status_all_outside_v2.py
+      - project:scripts/verify_tail_g5_target_indexed_decomposition_all_outside_v2.py
+      - project:scripts/verify_tail_d0_commuting_absorption_all_outside_v2.py
+      - project:scripts/extract_tail_g5_residual_obligations_all_outside_v2.py
+      - project:scripts/build_tail_gap_obligations_all_outside_v2.py
+      - project:scripts/verify_tail_d3_tie_separation_all_outside_v2.py
+      - project:scripts/verify_tail_symbolic_certificate_artifacts.py
+    artifacts:
+      - project:playground/large-label-tail-transition-guard-index-all-outside-v2.json
+      - project:playground/large-label-tail-all-outside-target-incidences-v2.json
+      - project:playground/large-label-tail-symbolic-certificate-status-all-outside-v2.json
+      - project:playground/large-label-tail-g5-target-indexed-decomposition-all-outside-v2.json
+      - project:playground/large-label-tail-d0-commuting-absorption-all-outside-v2.json
+      - project:playground/large-label-tail-d3-tie-separation-all-outside-v2.json
+      - project:playground/large-label-tail-gap-obligations-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-transition-guard-index-all-outside-v2.md
+      - project:reports/large-label-tail-symbolic-certificate-skeleton-all-outside-v2.md
+      - project:reports/large-label-tail-guard-clause-schema-all-outside-v2.md
+      - project:reports/large-label-tail-all-outside-target-incidences-v2.md
+      - project:reports/large-label-tail-symbolic-certificate-status-all-outside-v2.md
+      - project:reports/large-label-tail-g5-target-indexed-decomposition-all-outside-v2.md
+      - project:reports/large-label-tail-d0-commuting-absorption-all-outside-v2.md
+      - project:reports/large-label-tail-g5-residual-obligations-all-outside-v2.md
+      - project:reports/large-label-tail-gap-obligations-all-outside-v2.md
+      - project:reports/large-label-tail-d3-tie-separation-all-outside-v2.md
+    concepts: [tail-obligations, large-label-tail]
+    reproduce: >-
+      cd project &&
+      python3 scripts/verify_tail_symbolic_certificate_artifacts.py
+
+  - id: tail-equal-bound-refinement
+    title: "等界非并列行的精细分类与 gap 层重算"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: v2 中 3,857 个“外部竞争者长度上界 = M”的行，是否真有等长竞争者？
+    method: 枚举同一模板中的有限球形外部抛物竞争者，区分保守上界与真实等长；据此重算 gap 层。
+    scale: 3,857 行；gap 层共 6,690 行。
+    result: >-
+      3,353 行只是保守上界，实际为严格长度差；504 行有真实等长 \(I_2(M)\) 竞争者；不存在真实的
+      \(A_1\times I_2(M-1)\) 竞争者。严格 gap 层变为 6,186 行（2,833 + 3,353），收紧后的长度子引理
+      6,186/6,186 成立；504 行（gap = 0）仍开放。初版错误要求全部 6,690 行严格，被 504 个失败拦下后修正。
+    outcome: partial
+    code:
+      - project:scripts/build_tail_equal_bound_non_tie_classifier_all_outside_v2.py
+      - project:scripts/build_tail_refined_gap_obligations_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-equal-bound-non-tie-classifier-all-outside-v2.json
+      - project:playground/large-label-tail-refined-gap-obligations-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-equal-bound-non-tie-classifier-all-outside-v2.md
+      - project:reports/large-label-tail-refined-gap-obligations-all-outside-v2.md
+    concepts: [tail-obligations]
+    reproduce: >-
+      cd project &&
+      python3 scripts/build_tail_equal_bound_non_tie_classifier_all_outside_v2.py &&
+      python3 scripts/build_tail_refined_gap_obligations_all_outside_v2.py
+
+  - id: tail-p0-residual-equal-i2m
+    title: "P0：504 个残余等长 I₂(M) 行的配对见证与有限 M 检验"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: 有真实等长 \(I_2(M)\) 竞争者的行，能否通过右下降集把两个目标的 cone 代表分开？
+    method: >-
+      组合配对见证（每行配一个等长 \(I_2(M)\) 目标），目标层右下降 schema 分离检查；再对全部模板在
+      有限 \(M\) 上跑 cone checker（可续跑 JSONL）。
+    scale: 504 行 / 252 个模板；有限检验 252 × \(M\in\{17,25,40\}\) = 756 个 case（先有 24 case 一次性试跑）。
+    result: >-
+      504/504 有唯一配对见证且目标顶点不重叠；504/504 目标层右下降分离；756/756 cone 检验 0 失败。
+      cone 语言层的分离（需 “同 cone ⇒ 同右下降集” 语义桥）未闭合。
+    outcome: partial
+    code:
+      - project:scripts/build_tail_residual_equal_I2M_pair_witnesses_all_outside_v2.py
+      - project:scripts/verify_tail_residual_equal_I2M_target_descent_separation_all_outside_v2.py
+      - project:scripts/smoke_tail_residual_equal_I2M_cones_all_outside_v2.py
+      - project:scripts/run_tail_residual_equal_I2M_cone_smoke_resumable_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-residual-equal-I2M-pair-witnesses-all-outside-v2.json
+      - project:playground/large-label-tail-residual-equal-I2M-target-descent-separation-all-outside-v2.json
+      - project:playground/large-label-tail-residual-equal-I2M-cone-smoke-resumable-all-outside-v2.jsonl
+      - project:playground/large-label-tail-residual-equal-I2M-cone-smoke-resumable-all-outside-v2-summary.json
+    reports:
+      - project:reports/large-label-tail-residual-equal-I2M-pair-witnesses-all-outside-v2.md
+      - project:reports/large-label-tail-residual-equal-I2M-target-descent-separation-all-outside-v2.md
+      - project:reports/large-label-tail-residual-equal-I2M-cone-smoke-all-outside-v2.md
+      - project:reports/large-label-tail-residual-equal-I2M-cone-smoke-resumable-all-outside-v2.md
+    concepts: [tail-obligations, descent-set, cone-types]
+    reproduce: >-
+      cd project &&
+      sage -python scripts/run_tail_residual_equal_I2M_cone_smoke_resumable_all_outside_v2.py --help
+
+  - id: tail-open-obligation-priority-index
+    title: "开放义务优先级索引 P0–P3"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: 尾部证明还剩哪些开放义务？按什么顺序攻克？
+    method: 汇总 v2 各层，扣除已重验的直接闭合部分，按依赖类型分级。
+    scale: 初版 9,943 行；排除 P1 中的不连通直积行后 9,924 行。
+    result: >-
+      P0 残余等长右下降分离 504；P1 严格 gap 的 cone 重复排除 6,167（5,998 个模板）；P2 挂接引理 3,190
+      （D1 1,568 + D2 1,622）；P3 并列 cone 唯一性 63；合计 9,924。complete_certificate = false。
+    outcome: ongoing
+    code:
+      - project:scripts/build_tail_open_obligation_priority_index_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-open-obligation-priority-index-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-open-obligation-priority-index-all-outside-v2.md
+    concepts: [tail-obligations]
+    reproduce: >-
+      cd project &&
+      python3 scripts/build_tail_open_obligation_priority_index_all_outside_v2.py
+
+  - id: tail-p1-strict-gap-smoke
+    title: "P1：严格 gap 行的覆盖索引与有限 M cone 检验"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: P1 严格长度差的全部模板在有限 \(M\) 上是否都 gate 唯一？
+    method: >-
+      建覆盖索引；对每个模板在 \(M=17,25,40\) 跑 cone checker（可续跑）；把不连通模板单独归为直积/空真情形。
+    scale: >-
+      6,186 行 / 6,015 个模板（gap = 1 的 6,115 行，gap = 2 的 71 行）；18,045 个 case；
+      不连通 17 个模板 / 19 行（另跑 51 case）。
+    result: >-
+      18,045/18,045 完成：18,039 decided、6 个无真 maximizer（均属不连通直积），0 个非空真失败；最大状态 469。
+      直积约化闭合，P1 连通硬核为 6,167 行 / 5,998 个模板。
+    outcome: evidence
+    code:
+      - project:scripts/build_tail_p1_strict_gap_coverage_index_all_outside_v2.py
+      - project:scripts/run_tail_p1_strict_gap_cone_smoke_resumable_all_outside_v2.py
+      - project:scripts/analyze_tail_p1_strict_gap_connectivity_all_outside_v2.py
+      - project:scripts/verify_tail_p1_disconnected_direct_product_vacuous_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-p1-strict-gap-coverage-index-all-outside-v2.json
+      - project:playground/large-label-tail-p1-strict-gap-cone-smoke-resumable-all-outside-v2.jsonl
+      - project:playground/large-label-tail-p1-strict-gap-cone-smoke-resumable-all-outside-v2-summary.json
+      - project:playground/large-label-tail-p1-disconnected-direct-product-vacuous-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-p1-strict-gap-coverage-index-all-outside-v2.md
+      - project:reports/large-label-tail-p1-strict-gap-cone-smoke-resumable-all-outside-v2.md
+      - project:reports/large-label-tail-p1-strict-gap-connectivity-all-outside-v2.md
+      - project:reports/large-label-tail-p1-disconnected-direct-product-vacuous-all-outside-v2.md
+    concepts: [tail-obligations, cone-type-automaton]
+    reproduce: >-
+      cd project &&
+      sage -python scripts/run_tail_p1_strict_gap_cone_smoke_resumable_all_outside_v2.py
+      --offset-templates 0 --limit-templates 40  # 分批续跑
+
+  - id: tail-p1-structure-audits
+    title: "P1 连通硬核的结构审计（代表字、线性增长、蓝图、接口商）"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: P1 有限 \(M\) 检验数据中有哪些可提升为对 \(M\) 一致的不变量？
+    method: >-
+      在 18,045 个检验结果上分析 cone 代表字模式、状态数对 \(M\) 的三点线性、目标最长字蓝图可行性，
+      并构造保留目标形状与标号类别的粗接口商。
+    scale: 6,167 行 / 5,998 个模板；18,546 个目标代表字；18,501 次目标检查。
+    result: >-
+      代表字 0 失败（17,763 个 \(I_2(M)\) 交错最长字、783 个 \(A_1\times I_2(M)\) 型）；线性增长 0 失败，
+      elementary/cone 公式 311/297 种，粗接口类内有 458 个公式不齐次组；蓝图 6,167 行 0 失败
+      （5,921 / 246）；接口商压到 329 类（类大小 1–256）。全部为有限 \(M\) 输入，未闭合。
+    outcome: evidence
+    code:
+      - project:scripts/analyze_tail_p1_cone_representative_patterns_all_outside_v2.py
+      - project:scripts/analyze_tail_p1_connected_interface_smoke_consistency_all_outside_v2.py
+      - project:scripts/analyze_tail_p1_cone_state_linear_growth_all_outside_v2.py
+      - project:scripts/analyze_tail_p1_blueprint_feasibility_all_outside_v2.py
+      - project:scripts/build_tail_p1_connected_interface_quotient_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-p1-cone-representative-patterns-all-outside-v2.json
+      - project:playground/large-label-tail-p1-connected-interface-smoke-consistency-all-outside-v2.json
+      - project:playground/large-label-tail-p1-cone-state-linear-growth-all-outside-v2.json
+      - project:playground/large-label-tail-p1-blueprint-feasibility-all-outside-v2.json
+      - project:playground/large-label-tail-p1-connected-interface-quotient-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-p1-cone-representative-patterns-all-outside-v2.md
+      - project:reports/large-label-tail-p1-connected-interface-smoke-consistency-all-outside-v2.md
+      - project:reports/large-label-tail-p1-cone-state-linear-growth-all-outside-v2.md
+      - project:reports/large-label-tail-p1-blueprint-feasibility-all-outside-v2.md
+      - project:reports/large-label-tail-p1-connected-interface-quotient-all-outside-v2.md
+    concepts: [tail-obligations]
+    reproduce: >-
+      cd project &&
+      python3 scripts/analyze_tail_p1_cone_state_linear_growth_all_outside_v2.py
+
+  - id: tail-p1-pattern-quotient
+    title: "P1 保目标的原始模式商（压缩失败）"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: 按具体边标号做保目标重标号商，能否把 P1 连通行压成少量证明入口？
+    method: 对 6,167 个连通行取保目标的规范原始模式。
+    scale: 6,167 行 / 5,998 个模板。
+    result: 只压到 6,103 个商模式，几乎没有压缩；改用粗接口商（329 类）。
+    outcome: abandoned
+    code:
+      - project:scripts/build_tail_p1_connected_pattern_quotient_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-p1-connected-pattern-quotient-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-p1-connected-pattern-quotient-all-outside-v2.md
+    concepts: [tail-obligations]
+    reproduce: >-
+      cd project &&
+      python3 scripts/build_tail_p1_connected_pattern_quotient_all_outside_v2.py
+
+  - id: tail-p1-transition-fingerprints
+    title: "P1 接口类的局部转移指纹与多 M 稳定性"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: 329 个连通接口类的局部 cone 转移形状有多少种？是否随 \(M\) 稳定？
+    method: >-
+      每类取一个代表，在有限 \(M\) 重建 Brink–Howlett 自动机与最小 cone 划分，检查目标右下降集的最短
+      cone 代表唯一、目标下降方向无转移、外部 ascent 离开目标 cone；比较 \(M=17,25,40\)。
+    scale: 329 类；\(M=25\) 单点审计 + \(M=17,25,40\) 稳定性审计。
+    result: >-
+      \(M=25\)：0 失败，27 种转移指纹（\(I_2(M)\) 286 类、\(A_1\times I_2(M)\) 43 类），最大状态 289/289。
+      三个 \(M\) 下 329/329 类稳定、0 失败；最大状态 193、289、469。仍是有限 \(M\) 证据。
+    outcome: evidence
+    code:
+      - project:scripts/audit_tail_p1_connected_transition_fingerprints_all_outside_v2.py
+      - project:scripts/audit_tail_p1_transition_fingerprint_stability_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-p1-connected-transition-fingerprints-all-outside-v2.json
+      - project:playground/large-label-tail-p1-transition-fingerprint-stability-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-p1-connected-transition-fingerprints-all-outside-v2.md
+      - project:reports/large-label-tail-p1-transition-fingerprint-stability-all-outside-v2.md
+      - project:reports/large-label-tail-p1-transition-fingerprint-case-proof.md
+    concepts: [tail-obligations, cone-type-automaton]
+    reproduce: >-
+      cd project &&
+      sage -python scripts/audit_tail_p1_connected_transition_fingerprints_all_outside_v2.py --M 25
+
+  - id: tail-p2-attachment-split
+    title: "P2：有界非交换与无限边挂接义务的拆分"
+    category: tail-certificate
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: P2 挂接义务能否按 guard 干净地拆成两个语义引理？
+    method: 抽取 v2 的 D1/D2 行，按 guard 与目标形状分类（同时兼容 `inf`/`∞` 两种写法）。
+    scale: 3,190 行。
+    result: >-
+      D1 恰为 `outside-small-finite-noncommuting`（1,568 行：\(I_2(M)\) 1,490、\(A_1\times I_2(M)\) 78），
+      D2 恰为 `outside-has-infinite-edge`（1,622 行：1,570 / 52）。拆分闭合，两个语义引理均未证明。
+    outcome: partial
+    code:
+      - project:scripts/build_tail_attachment_obligations_all_outside_v2.py
+      - project:scripts/build_tail_p2_attachment_proof_split_index_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-attachment-obligations-all-outside-v2.json
+      - project:playground/large-label-tail-p2-attachment-proof-split-index-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-attachment-obligations-all-outside-v2.md
+      - project:reports/large-label-tail-p2-attachment-proof-split-index-all-outside-v2.md
+    concepts: [tail-obligations]
+    reproduce: >-
+      cd project &&
+      python3 scripts/build_tail_p2_attachment_proof_split_index_all_outside_v2.py
+
+  # --------------------------------------------------------------- tail-proof
+  - id: tail-proof-drafts
+    title: "大标号尾部的自然语言证明草案"
+    category: tail-proof
+    period: {start: 2026-09-06, end: 2026-09-07}
+    question: 能否给出对所有 \(M\ge17\) 一致的尾部 cone-gate 唯一性证明？
+    method: >-
+      参数证明草稿 → 五段引理分解（cone-gate 等价、maximizer 分类、最长字代表、attachment 不变性、
+      符号证书充分性）→ P0/P3 与 P1 的专门策略 → “同 cone 保持右下降集” 的证明目标。曾派出三个并行
+      子代理分别攻 P1、P0+P3、P2，均在 600 秒超时且无输出。
+    scale: 十份草案/规格文档。
+    result: >-
+      问题被压缩为少数语义桥：P1 的 “坏重复代表 ⇒ 存在长度 \(\ge\ell(w_I)\) 的外部球形竞争者” 与 329 类 /
+      27 种指纹的全 \(M\) 稳定性；P0/P3 的 “同 cone ⇒ 同右下降集”（给出了一字母 cone 成员的自然语言论证，
+      待形式化）；P2 的 D1/D2 引理。没有完成的证明。
+    outcome: ongoing
+    code: []
+    artifacts: []
+    reports:
+      - project:reports/large-label-tail-parameter-proof-draft.md
+      - project:reports/large-label-tail-proof-obligations.md
+      - project:reports/large-label-tail-lemma-decomposition.md
+      - project:reports/large-label-tail-symbolic-certificate-input-spec.md
+      - project:reports/large-label-tail-next-verifier-input-spec.md
+      - project:reports/large-label-tail-natural-proof-and-lean-roadmap.md
+      - project:reports/large-label-tail-p0-p3-cone-separation-proof-strategy.md
+      - project:reports/large-label-tail-p1-connected-strict-gap-proof-strategy.md
+      - project:reports/large-label-tail-p1-transition-fingerprint-case-proof.md
+      - project:reports/large-label-tail-same-cone-preserves-right-descents-proof-target.md
+    concepts: [tail-obligations, large-label-tail, sandwich-cone-type, lean-tail-skeleton]
+    reproduce: null
+
+  - id: lean-tail-certificate-skeleton
+    title: "Lean 4 尾部证书骨架"
+    category: tail-proof
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: 能否把尾部证书的证明接口、有限证据与闭合条件写成可由 Lean 内核检查的形式？
+    method: >-
+      Lean 4.29.0 / Lake，无 mathlib；定义 cone machine、局部 cone 证书与 P0–P3 语义接口，证明“语义引理 ⇒
+      证书字段”的契约定理；把有限证据（27 种指纹、329 类、P0 计数、签名表多 \(M\) 计数）编码为 `rfl` 定理；
+      Python manifest 把 Lean 契约字段映射到现有产物。
+    scale: 35 个模块、约 2,900 行；manifest 跟踪 9,924 个开放行。
+    result: >-
+      `lake build` 通过（据项目记录），信任边界扫描无 sorry/admit/axiom/unsafe/native_decide（本次只读复查一致）。
+      manifest 8 个字段只有 `p2Coverage` 闭合，其余 7 个缺失或仅符号化；Sage 生成的稳定划分未作为 Lean 见证导入。
+      不是完整证明。
+    outcome: ongoing
+    code:
+      - project:formalization/lean-tail-certificate/LeanTailCertificate.lean
+      - project:formalization/lean-tail-certificate/LeanTailCertificate/
+      - project:scripts/build_tail_exportable_certificate_manifest_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-exportable-certificate-manifest-all-outside-v2.json
+    reports:
+      - project:formalization/lean-tail-certificate/README.md
+      - project:reports/large-label-tail-natural-proof-and-lean-roadmap.md
+      - project:reports/large-label-tail-exportable-certificate-manifest-all-outside-v2.md
+    concepts: [lean-tail-skeleton, tail-obligations]
+    reproduce: >-
+      cd project/formalization/lean-tail-certificate &&
+      lake build
+
+  # --------------------------------------------------------------- literature
+  - id: historical-methods-comparison
+    title: "五类历史最优界证明的可迁移性比较"
+    category: literature
+    period: {start: 2026-09-01, end: 2026-09-01}
+    question: 仿射、秩 3、完全图、加权完全图、无 3 边五类已知最优界证明为何不覆盖 Example 5.3？
+    method: 逐篇分析（论文库五维标签），比较共同骨架与失效假设，并计算 Example 5.3 的球形预算。
+    scale: 5 篇历史论文 + Chen–Hu；7 篇论文库条目。
+    result: >-
+      共同点是保留可实现路径并把贡献归入单个有限 spherical factor；Chen–Hu 放宽为两两相交墙，因而丢失最优性。
+      Example 5.3 同时有 \(I_2(6)\) 与含两条 3 边的 \(A_3\) core，避开全部五类假设；最接近的是 Li–Shi 方法，
+      缺口是把其局部目录扩到一个 \(A_3\) 分量。\(N_L(W)=\max\{3a+3b,6b\}\)。
+    outcome: partial
+    code: []
+    artifacts:
+      - repo:library/catalog.json
+    reports:
+      - repo:reports/historical-optimal-bounds.md
+      - repo:research/literature/boundedness-method-map.md
+      - repo:library/lusztig-1985-affine.md
+      - repo:library/zhou-2013-rank-three.md
+      - repo:library/xi-2012-complete-graph.md
+      - repo:library/shi-yang-2016-weighted-complete.md
+      - repo:library/li-shi-2019-no-three.md
+    concepts: [lusztig-1985-affine, zhou-2013-rank-three, xi-2012-complete-graph, shi-yang-2016-weighted-complete, li-shi-2019-no-three, example-5-3, chen-hu-special-cases]
+    reproduce: null
+
+  - id: tail-literature-coverage
+    title: "已发表最优界定理对尾部义务与秩 4 扫描的覆盖"
+    category: literature
+    period: {start: 2026-10-15, end: 2026-10-15}
+    question: 已有文献（Xi、Shi–Yang、Li–Shi、Zhou）能覆盖多少开放尾部义务与已扫描的秩 4 类？
+    method: >-
+      重读四篇论文，确认它们证明的都是 \(\deg f\le N(W)\)，经 \(T_{w_I}^2\) 论证直接推出 sandwich；按图类
+      （无 2 边 / 无 3 边 / 混合）给义务行与扫描类分桶；Burnside 计数复核各层总数；对混合行统计首步挂接模式。
+    scale: 9,924 个开放行、16,428 个 incidence、12,155 个模板；扫描层 \(\le7\) 至 23 共 6,270,858 类。
+    result: >-
+      7,984 行（80.5%）落在无 2 边或无 3 边图类，剩 1,940 个混合行 / 1,862 个模板；混合行中 1,356 行所有外点被
+      Xi 2.2 / Li–Shi 2.7 阻断首步，584 行含 \(\{2,3\}\) 或 \((2,2)\) 挂接。Burnside 计数逐层复现扫描总数；
+      已扫类中混合类 295,307 个（4.7%）。只是覆盖统计，不闭合 cone 引理；文献证明为引用而非复核。
+    outcome: partial
+    code:
+      - project:scripts/analyze_tail_literature_coverage_all_outside_v2.py
+    artifacts:
+      - project:playground/large-label-tail-literature-coverage-all-outside-v2.json
+    reports:
+      - project:reports/large-label-tail-literature-coverage-all-outside-v2.md
+    concepts: [literature-coverage, rank4-class-counting, burnside-lemma, forbidden-prefix-lemmas, a-function-vs-degree, xi-2012-complete-graph, shi-yang-2016-weighted-complete, li-shi-2019-no-three, zhou-2013-rank-three, tail-obligations]
+    reproduce: >-
+      cd project &&
+      python3 scripts/analyze_tail_literature_coverage_all_outside_v2.py
+
+  - id: chen-hu-v10-comparison
+    title: "主文献 v9 → v10 对比与正式发表版核对"
+    category: literature
+    period: {start: 2026-10-15, end: 2026-10-15}
+    question: 主文献 v10（Final version）相对 v9 改了什么？按 v9 编号写的报告是否仍有效？
+    method: 下载 v10 PDF 与源码，逐条比对编号条目与正文；核对 Crossref/Springer 元数据。
+    scale: §1–5 全部 40 个编号条目；主 .tex 101.6 KB → 120.8 KB。
+    result: >-
+      40 个条目编号与 label 不变，正文只有记号统一、图标签修正、变量改名与致谢更新；新增附录 A（Lemma A.1，
+      Bruhat 图路径）与附录 B（Theorem B.1，2-spherical 根集，主要由审稿人给出）。正式版 Inventiones
+      mathematicae（DOI 10.1007/s00222-026-01453-1）付费墙未取得全文，摘要与 27 条参考文献与 v10 一致。
+      仓库中 v10 文件尚未提交 git。
+    outcome: confirmed
+    code: []
+    artifacts:
+      - repo:reference/2503.06432v10.pdf
+      - repo:reference/source-v10/
+      - project:reference/2503.06432v10.pdf
+    reports: []
+    concepts: [appendix-a-bruhat-paths, appendix-b-theorem, chen-hu-main-theorem, example-5-3]
+    reproduce: null
+
+  - id: public-math-library-scan
+    title: "公开数学形式化库关联检索"
+    category: literature
+    period: {start: 2026-10-15, end: 2026-10-15}
+    question: 一个公开数学形式化库的题库中是否已有与 Lusztig a-函数有界性相关的结果或可复用的形式化？
+    method: 浅克隆仓库，对手稿 TeX、CONTENTS.md 与 Lean 库做大小写不敏感关键词检索并人工判定。
+    scale: 749 个手稿目录、131,918 个文本文件；HEAD 1581d4cb（2026-10-12）。
+    result: >-
+      无任何关于 a-函数、有界性、Conjecture 13.4、胞腔或不等参数的内容；相邻的只有 Family 168（等参数 KL
+      多项式组合不变性）与 Family 254（Artin 群）。可复用的是其 Lean 库（KL 目录 34 文件、42,948 行、0 sorry，
+      含 Tits 表示、正根、降长判据、最长元、单参数 Hecke 代数）。GitHub issues/PR 因 API 403 未检。
+    outcome: partial
+    code: []
+    artifacts:
+      - archive:数学形式化库检索记录（2026-10-15）
+    reports:
+      - archive:数学形式化库关联分析报告（2026-10-15）
+    concepts: [kl-polynomials, hecke-algebra, lean-tail-skeleton]
+    reproduce: null
+
+  # ----------------------------------------------------------- infrastructure
+  - id: reverification-and-migration
+    title: "跨机器复核与研究环境迁移"
+    category: infrastructure
+    period: {start: 2026-09-04, end: 2026-09-05}
+    question: 已有证书与测试在新环境中能否独立复现？
+    method: >-
+      2026-09-04 在原环境复查哈希、checker、语言包含与 19 项测试；2026-09-05 在新计算节点
+      （374 CPU、约 1.5 TiB 内存）源码构建 Sage 10.9 + Python 3.12.11，迁移项目后全量复核。
+    scale: 2 个证书、19 项 Sage 测试、网站检查与构建。
+    result: >-
+      两次复核均通过：证书 SHA-256 OK，checker 确认 23 / 174 / 408 / 30,276 / 112,744 且第七次删除不可达，
+      语言包含重生成无 diff（126/127），19 项测试通过。Sage 端点 `sage` 指向
+      `core/sage-10.9`。（2026-10-15 再次只读运行 checker，结果一致。）
+    outcome: confirmed
+    code:
+      - env:scripts/setup_sage_lusztig_env.sh
+      - repo:sagecode/check_finite_state_certificate.py
+      - repo:sagecode/sandwich_automaton_certificate.py
+      - repo:tests/
+    artifacts:
+      - env:playground/verification-20260905-120801.log
+      - env:playground/setup-sage-lusztig-20260905-113046.log
+    reports:
+      - archive:环境迁移报告（2026-09-05）
+    concepts: [example-5-3-certificate, sandwich-language-certificate, exact-verifier]
+    reproduce: >-
+      cd research &&
+      sage -python -m unittest discover -s tests -v
+
+  - id: agent-assistance-attempt
+    title: "Agent 辅助尾部证明的接入尝试"
+    category: infrastructure
+    period: {start: 2026-09-07, end: 2026-09-07}
+    question: 能否通过 Agent 辅助推进尾部证明？
+    method: 在两个工作环境尝试接入，核对连接与接口兼容情况。
+    scale: 6 次冒烟调用（历史日志）。
+    result: 接入未成功，连接与接口兼容问题尚未解决；停止这次尝试并回到原研究主线。该记录没有产生数学成果。
+    outcome: abandoned
+    code: []
+    artifacts: []
+    reports: []
+    concepts: []
+    reproduce: null

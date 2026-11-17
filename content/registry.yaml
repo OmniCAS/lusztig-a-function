@@ -1,0 +1,1106 @@
+schemaVersion: 1
+
+layers:
+  - id: L0
+    title: "前置基础"
+    summary: "群表示、群作用、双线性型、凸锥、Laurent 多项式、Ramsey 定理、有限自动机等后文反复使用的通用工具。"
+  - id: L1
+    title: "Coxeter 群"
+    summary: "Coxeter 系统的组合结构：长度、交换条件、Bruhat 序、抛物子群、最长元与分类。"
+  - id: L2
+    title: "几何表示与根系"
+    summary: "把 Coxeter 群实现为反射群：根、反演集、根超平面、chamber、Tits 锥，以及 dominance 与 cone type。"
+  - id: L3
+    title: "Hecke 代数"
+    summary: "带权 Iwahori–Hecke 代数、标准基结构常数、删除展开与 Kazhdan–Lusztig 基。"
+  - id: L4
+    title: "a-函数与有界性问题"
+    summary: "Lusztig a-函数、胞腔、P1–P15、有界性性质、候选最优界 N_L(W) 与 Conjecture 13.4。"
+  - id: L5
+    title: "Chen–Hu 的证明"
+    summary: "从 Hecke 乘法到相交超平面集，再用 Ramsey–Gram 论证得到一致有界；含 v10 附录 A、B。"
+  - id: L6
+    title: "历史结果与方法"
+    summary: "论文之前已达到最优界 N_L(W) 的各类情形，以及可迁移的局部引理。"
+  - id: L7
+    title: "LeanProver 研究前沿"
+    summary: "LeanProver 的必要条件、cone-type 等价、有限状态证书、秩 4 扫描、大标号尾部与形式化。"
+
+kinds:
+  background: 基础知识
+  definition: 定义
+  theorem: 定理
+  lemma: 引理
+  conjecture: 猜想
+  example: 例子
+  method: 方法
+  result: 结果
+  idea: 想法
+
+statuses:
+  classical: 经典结果
+  paper: Chen–Hu 证明
+  literature: 文献证明
+  conjecture: 开放猜想
+  project-proved: LeanProver 证明/证书
+  project-evidence: LeanProver 计算证据
+  idea: 未验证想法
+
+targets:
+  - id: lusztig-conjecture-13-4
+    title: "Lusztig 猜想：N_L(W) 是界"
+  - id: chen-hu-main-theorem
+    title: "Chen–Hu：存在一致界"
+  - id: bound-hierarchy
+    title: "有界性的三个层级"
+  - id: appendix-b-theorem
+    title: "v10 附录 B：2-spherical 重述"
+  - id: sandwich-open-question
+    title: "最佳界的必要条件：sandwich 是否成立"
+  - id: tail-obligations
+    title: "LeanProver：秩 4 大标号尾部"
+  - id: running-example-dihedral
+    title: "贯穿算例：A₂ 与 Ã₁"
+
+concepts:
+  # ---------------------------------------------------------------- L0
+  - id: group-presentation
+    title: "群的表示"
+    en: "Group presentation"
+    layer: L0
+    kind: background
+    summary: "用生成元与关系 ⟨S | R⟩ 定义群；Coxeter 群就是一类特殊的表示。"
+    deps: []
+    sources: [Humphreys 1990 §5.1, Björner–Brenti 2005 §1.1]
+
+  - id: group-action
+    title: "群作用、轨道与稳定子"
+    en: "Group action, orbit, stabilizer"
+    layer: L0
+    kind: background
+    summary: "群在集合或空间上的作用；轨道–稳定子关系是 Tits 锥与 Burnside 计数的基础。"
+    deps: []
+    sources: [标准代数教材]
+
+  - id: dihedral-group
+    title: "二面体群"
+    en: "Dihedral group"
+    layer: L0
+    kind: background
+    summary: "由两个反射生成的群，阶为 2m 或无限；Coxeter 群的秩 2 情形。"
+    deps: [group-presentation]
+    sources: [Humphreys 1990 §1.1]
+
+  - id: bilinear-form
+    title: "对称双线性型与 Gram 矩阵"
+    en: "Symmetric bilinear form, Gram matrix"
+    layer: L0
+    kind: background
+    summary: "内积型、正定/半正定、Gram 矩阵及其秩与特征值；几何表示与 Ramsey–Gram 论证都靠它。"
+    deps: []
+    sources: [标准线性代数教材]
+
+  - id: linear-reflection
+    title: "线性反射"
+    en: "Linear reflection"
+    layer: L0
+    kind: background
+    summary: "关于双线性型 B 的反射 v ↦ v − 2B(α,v)α，固定一个超平面、把 α 变为 −α。"
+    deps: [bilinear-form]
+    sources: [Humphreys 1990 §5.3]
+
+  - id: poset
+    title: "偏序集、链与反链"
+    en: "Poset, chain, antichain"
+    layer: L0
+    kind: background
+    summary: "偏序、覆盖关系、链与反链；Bruhat 序、dominance 序、胞腔预序都是偏序或预序。"
+    deps: []
+    sources: [标准组合教材]
+
+  - id: convex-cone
+    title: "凸锥、超平面与半空间"
+    en: "Convex cone, hyperplane, half-space"
+    layer: L0
+    kind: background
+    summary: "实向量空间中的线性超平面、它分出的两个开半空间、凸集与凸锥；“超平面分隔两点”的语言。"
+    deps: []
+    sources: [标准凸几何教材]
+
+  - id: laurent-polynomial
+    title: "Laurent 多项式与次数"
+    en: "Laurent polynomial, degree"
+    layer: L0
+    kind: background
+    summary: "环 Z[v, v^{-1}]，以及最高 v-次数 deg；有界性问题度量的就是结构常数的最高次数。"
+    deps: []
+    sources: ["Lusztig 2003 §3.1、§5.1、§13.2"]
+
+  - id: algebra-structure-constants
+    title: "结合代数与结构常数"
+    en: "Associative algebra, structure constants"
+    layer: L0
+    kind: background
+    summary: "有基 {b_i} 的代数中 b_i b_j = Σ c_{ij}^k b_k，系数 c_{ij}^k 叫结构常数。"
+    deps: [laurent-polynomial]
+    sources: [标准代数教材]
+
+  - id: ramsey-theorem
+    title: "Ramsey 定理"
+    en: "Ramsey's theorem"
+    layer: L0
+    kind: theorem
+    status: classical
+    summary: "顶点足够多的完全图任意 m-染色后必有大的单色完全子图；Chen–Hu 用它限制相交集大小。"
+    deps: []
+    sources: [Chen–Hu v10 Theorem 4.1, Graham–Rothschild–Spencer]
+
+  - id: finite-automaton
+    title: "有限自动机与正则语言"
+    en: "Finite automaton, regular language"
+    layer: L0
+    kind: background
+    summary: "有限状态机识别的字集合；乘积自动机、语言包含、DFA 最小化是 LeanProver 全长度证书的工具。"
+    deps: []
+    sources: [标准计算理论教材]
+
+  - id: burnside-lemma
+    title: "Burnside 引理"
+    en: "Burnside's lemma"
+    layer: L0
+    kind: theorem
+    status: classical
+    summary: "有限群作用的轨道数等于各元素不动点数的平均；用来按顶点置换计数秩 4 Coxeter 矩阵的同构类。"
+    deps: [group-action]
+    sources: [标准组合教材]
+
+  # ---------------------------------------------------------------- L1
+  - id: coxeter-matrix
+    title: "Coxeter 矩阵与 Coxeter 图"
+    en: "Coxeter matrix, Coxeter graph"
+    layer: L1
+    kind: definition
+    summary: "对称矩阵 (m_st)，m_ss = 1，m_st ∈ {2,3,…,∞}；图上 m_st ≥ 3 连边并标 m_st（3 常省略）。"
+    deps: []
+    sources: ["Humphreys 1990 §5.1", "Björner–Brenti 2005 §1.1", "Lusztig 2003 §1.1"]
+
+  - id: coxeter-system
+    title: "Coxeter 系统"
+    en: "Coxeter system"
+    layer: L1
+    kind: definition
+    summary: "群 W = ⟨S | (st)^{m_st} = e⟩ 与生成集 S；|S| 有限称有限秩，群本身可以无限。"
+    deps: [group-presentation, coxeter-matrix, dihedral-group]
+    sources: [Chen–Hu v10 §1.1, Björner–Brenti 2005 §1.1]
+
+  - id: length-reduced-word
+    title: "长度与约化表达式"
+    en: "Length function, reduced expression"
+    layer: L1
+    kind: definition
+    summary: "ℓ(w) 是把 w 写成生成元乘积的最短长度，达到它的写法叫约化表达式。"
+    deps: [coxeter-system]
+    sources: ["Lusztig 2003 §1.1、Lemma 1.2", "Björner–Brenti 2005 §1.4"]
+
+  - id: exchange-condition
+    title: "交换条件与删除条件"
+    en: "Exchange and deletion conditions"
+    layer: L1
+    kind: theorem
+    status: classical
+    summary: "若 ℓ(ws) < ℓ(w)，则对 w 的任意约化表达式 s_1⋯s_k，存在 i 使 ws = s_1⋯ŝ_i⋯s_k；它刻画了 Coxeter 系统。"
+    deps: [length-reduced-word]
+    sources: ["Lusztig 2003 Proposition 1.7、Lemma 2.2", "Björner–Brenti 2005 §1.5", "Humphreys 1990 §5.8"]
+
+  - id: matsumoto-theorem
+    title: "Matsumoto–Tits 定理"
+    en: "Matsumoto–Tits theorem (braid moves)"
+    layer: L1
+    kind: theorem
+    status: classical
+    summary: "同一元素的任意两个约化表达式可只用辫子关系互相转换；保证 T_w 与约化表达式选取无关。"
+    deps: [exchange-condition]
+    sources: ["Lusztig 2003 Theorem 1.9", "Björner–Brenti 2005 Theorem 3.3.1"]
+
+  - id: descent-set
+    title: "左、右下降集"
+    en: "Left and right descent sets"
+    layer: L1
+    kind: definition
+    summary: "D_R(w) = {s : ℓ(ws) < ℓ(w)}，D_L 类似；Hecke 乘法是否“降长”就看下降集。"
+    deps: [length-reduced-word]
+    sources: ["Lusztig 2003 §8.5", "Björner–Brenti 2005 §1.4"]
+
+  - id: reflections
+    title: "反射集"
+    en: "Set of reflections"
+    layer: L1
+    kind: definition
+    summary: "T = {w s w^{-1}}，S 的全部共轭；在几何表示中它们正好是关于根超平面的反射。"
+    deps: [coxeter-system]
+    sources: [Björner–Brenti 2005 §1.3]
+
+  - id: bruhat-order
+    title: "Bruhat 序"
+    en: "Bruhat order"
+    layer: L1
+    kind: definition
+    summary: "由 w < wt（t ∈ T，长度增加）生成的偏序；等价于子词性质，是 KL 多项式的指标序。"
+    deps: [reflections, length-reduced-word, poset]
+    sources: ["Lusztig 2003 §2.1、Proposition 2.4", "Björner–Brenti 2005 Ch. 2"]
+
+  - id: bruhat-graph
+    title: "Bruhat 图与上升路径"
+    en: "Bruhat graph, ascending paths"
+    layer: L1
+    kind: definition
+    summary: "顶点为 W、边为 u → tu（t ∈ T，ℓ(tu) > ℓ(u)）的有向图；v10 附录 A 用其中的路径重写 T_xT_y。"
+    deps: [bruhat-order]
+    sources: [Chen–Hu v10 Appendix A, Björner–Brenti 2005 §2.1]
+
+  - id: parabolic-subgroup
+    title: "标准抛物子群"
+    en: "Standard parabolic subgroup"
+    layer: L1
+    kind: definition
+    summary: "对 I ⊆ S，W_I = ⟨I⟩ 本身是以 I 为生成集的 Coxeter 群，长度与 W 中一致。"
+    deps: [coxeter-system]
+    sources: ["Lusztig 2003 §9.3–9.6", "Björner–Brenti 2005 §2.4", "Humphreys 1990 §5.5"]
+
+  - id: weak-order
+    title: "左、右弱序与长度可加性"
+    en: "Left and right weak orders"
+    layer: L1
+    kind: definition
+    summary: "u ≤_R w 指 ℓ(w) = ℓ(u) + ℓ(u⁻¹w)，即 u 是 w 某个约化字的前缀；比 Bruhat 序更严格。陪集分解、cone type 与 sandwich 命题用的都是这种长度可加性。"
+    deps: [length-reduced-word, descent-set, poset]
+    sources: [Björner–Brenti 2005 Ch. 3]
+
+  - id: coset-representatives
+    title: "最短陪集代表与长度可加分解"
+    en: "Minimal coset representatives"
+    layer: L1
+    kind: theorem
+    status: classical
+    summary: "每个 w 唯一写成 w = u·v，u ∈ W^I、v ∈ W_I 且 ℓ(w) = ℓ(u) + ℓ(v)；sandwich 命题的语言。"
+    deps: [parabolic-subgroup, length-reduced-word, descent-set, weak-order, spherical-subset]
+    sources: ["Lusztig 2003 Lemma 9.7", "Björner–Brenti 2005 Proposition 2.4.4"]
+
+  - id: spherical-subset
+    title: "球形子集与最长元"
+    en: "Spherical subset, longest element w_I"
+    layer: L1
+    kind: definition
+    summary: "W_I 有限时称 I 球形；W_I 有唯一最长元 w_I，其左右下降集都等于 I。"
+    deps: [parabolic-subgroup, descent-set]
+    sources: ["Lusztig 2003 Lemma 9.8、§11.1–11.2、§13.4", "Björner–Brenti 2005 §2.3"]
+
+  - id: finite-coxeter-classification
+    title: "有限 Coxeter 群的分类"
+    en: "Classification of finite Coxeter groups"
+    layer: L1
+    kind: theorem
+    status: classical
+    summary: "不可约有限 Coxeter 群为 A_n, B_n（= C_n）, D_n, E_6–E_8, F_4, H_3, H_4, I_2(m)（不重复时取 m = 5 或 m ≥ 7）；W 有限当且仅当余弦型 B 正定。"
+    deps: [coxeter-system, bilinear-form]
+    sources: [Humphreys 1990 Ch. 2 与 §6.4]
+
+  - id: dihedral-coxeter-i2m
+    title: "二面体型 I₂(m)"
+    en: "Dihedral type I2(m)"
+    layer: L1
+    kind: example
+    summary: "秩 2、m_st = m 的 Coxeter 群，阶 2m，最长元长度 m；m 为奇数时 s, t 共轭，必须 L(s) = L(t)。秩 4 大标号尾部的主角。"
+    deps: [coxeter-system, dihedral-group]
+    sources: [Humphreys 1990 §1.1]
+
+  - id: coxeter-types
+    title: "有限型、仿射型与双曲型"
+    en: "Finite, affine, hyperbolic types"
+    layer: L1
+    kind: definition
+    summary: "按余弦型 B 的符号区分：正定为有限型，（不可约时）半正定退化为仿射型；双曲型还要求去掉任一顶点后为有限型或仿射型。历史结果按类别推进。"
+    deps: [finite-coxeter-classification, bilinear-form]
+    sources: [Humphreys 1990 §6.5–6.8, Chen–Hu v10 §5]
+
+  # ---------------------------------------------------------------- L2
+  - id: geometric-representation
+    title: "几何表示"
+    en: "Geometric representation"
+    layer: L2
+    kind: definition
+    summary: "以 {α_s} 为基、B(α_s,α_t) = −cos(π/m_st)（m = ∞ 时为 −1），s 作为线性反射作用；它是忠实表示。"
+    deps: [coxeter-system, bilinear-form, linear-reflection]
+    sources: [Chen–Hu v10 §2.1, Humphreys 1990 §5.3–5.4]
+
+  - id: root-system
+    title: "根系与正负根"
+    en: "Root system, positive and negative roots"
+    layer: L2
+    kind: definition
+    summary: "Φ = {w α_s}，每个根都是单根的非负或非正组合，Φ = Φ⁺ ⊔ Φ⁻；正根与反射一一对应。"
+    deps: [geometric-representation]
+    sources: [Humphreys 1990 §5.4, Björner–Brenti 2005 §4.2]
+
+  - id: inversion-set
+    title: "反演集"
+    en: "Inversion set N(w)"
+    layer: L2
+    kind: definition
+    summary: "N(w) = {α ∈ Φ⁺ : wα ∈ Φ⁻}（Chen–Hu 附录 B 的约定），|N(w)| = ℓ(w)；附录 B 在 N(y) ∩ N(z) 中找 2-spherical 集。"
+    deps: [root-system, length-reduced-word, reflections]
+    sources: ["Humphreys 1990 §5.6", "Parkinson–Yau 2022 Proposition 1.2（其 Φ(w) = N(w⁻¹)）", "Chen–Hu v10 Appendix B"]
+
+  - id: descent-root-criterion
+    title: "降长的根判据"
+    en: "Descent criterion via roots"
+    layer: L2
+    kind: theorem
+    status: classical
+    summary: "ℓ(ws) < ℓ(w) 当且仅当 w α_s ∈ Φ⁻；把 Hecke 乘法里的“降长”翻译成根的符号。"
+    deps: [root-system, descent-set]
+    sources: ["Chen–Hu v10 Lemma 2.2(3)", "Humphreys 1990 §5.4", "Björner–Brenti 2005 Proposition 4.2.5"]
+
+  - id: root-hyperplanes
+    title: "根超平面"
+    en: "Root hyperplanes"
+    layer: L2
+    kind: definition
+    summary: "对偶空间 V* 中 H_α = {f : ⟨f,α⟩ = 0}；全体正根超平面记作 𝔓，与反射一一对应。"
+    deps: [root-system, convex-cone]
+    sources: [Chen–Hu v10 §2.1]
+
+  - id: chambers-tits-cone
+    title: "Chamber 与 Tits 锥"
+    en: "Chambers, Tits cone"
+    layer: L2
+    kind: definition
+    summary: "基本 chamber C = {f : ⟨f,α_s⟩ > 0}，W 在 chambers {wC} 上单可迁；U = ∪ w C̄ 是凸锥，U° 为其内部。"
+    deps: [root-hyperplanes, group-action]
+    sources: [Chen–Hu v10 §2.1, Humphreys 1990 §5.13]
+
+  - id: chamber-distance
+    title: "Chamber 距离等于长度"
+    en: "Chamber distance equals length"
+    layer: L2
+    kind: lemma
+    status: classical
+    summary: "分隔 xC 与 yC 的超平面个数等于 ℓ(y^{-1}x)；相邻 chamber xC 与 xsC 只被墙 xH_{α_s} 分隔。"
+    deps: [chambers-tits-cone, inversion-set, descent-root-criterion]
+    sources: [Chen–Hu v10 Lemma 2.2]
+
+  - id: finite-stabilizer
+    title: "Tits 锥内部的稳定子有限"
+    en: "Finite stabilizers in the Tits cone interior"
+    layer: L2
+    kind: lemma
+    status: classical
+    summary: "f ∈ U 的稳定子有限当且仅当 f ∈ U°；因此每个根超平面都与 U° 相交（Corollary 2.4）。"
+    deps: [chambers-tits-cone, spherical-subset]
+    sources: ["Chen–Hu v10 Lemma 2.3、Corollary 2.4", "Krammer Proposition 2.2.5"]
+
+  - id: dihedral-criterion
+    title: "二面体判据"
+    en: "Dihedral criterion"
+    layer: L2
+    kind: lemma
+    status: classical
+    summary: "两个不同根超平面 P, Q 满足 P ∩ Q ∩ U° ≠ ∅ 当且仅当 |B(α_P, α_Q)| < 1，即两反射生成有限二面体群。"
+    deps: [finite-stabilizer, root-hyperplanes, dihedral-group]
+    sources: ["Chen–Hu v10 Lemma 2.5", "Björner–Brenti 2005 Proposition 4.5.4"]
+
+  - id: finite-cosine-set
+    title: "有限余弦集"
+    en: "Finiteness of root inner products below 1"
+    layer: L2
+    kind: lemma
+    status: classical
+    summary: "有限秩时 {B(α,β) : |B(α,β)| < 1, α,β ∈ Φ⁺} 是有限集；为 Ramsey 论证提供有限颜色数。"
+    deps: [root-system, coxeter-matrix]
+    sources: ["Chen–Hu v10 Lemma 2.6", "Björner–Brenti 2005 Proposition 4.5.5"]
+
+  - id: dominance-order
+    title: "Dominance 序"
+    en: "Dominance order on roots"
+    layer: L2
+    kind: definition
+    summary: "α dom β 指对所有 w ∈ W，只要 wα ∈ Φ⁻ 就有 wβ ∈ Φ⁻；Brink–Howlett 引入的 W-不变偏序。"
+    deps: [root-system, poset]
+    sources: ["Brink–Howlett 1993", "Fu 2012", "Chen–Hu v10 附录 B（Lemma B.2 之前的定义）", "Parkinson–Yau 2022 §1.3"]
+
+  - id: elementary-roots
+    title: "Elementary roots 与 Brink–Howlett 有限性"
+    en: "Elementary (small) roots"
+    layer: L2
+    kind: theorem
+    status: classical
+    summary: "不支配除自身外任何正根的正根称 elementary；有限秩时只有有限多个（Brink–Howlett），推出 Coxeter 群是自动群。"
+    deps: [dominance-order, inversion-set]
+    sources: ["Brink–Howlett 1993 Theorem 2.8", "Parkinson–Yau 2022 §1.3"]
+
+  - id: cone-types
+    title: "Cone type"
+    en: "Cone type"
+    layer: L2
+    kind: definition
+    summary: "𝒯(w) = {v : ℓ(wv) = ℓ(w) + ℓ(v)}；只由 w 的反演集中的 elementary roots 决定，因此只有有限多种。"
+    deps: [inversion-set, elementary-roots, weak-order]
+    sources: ["Parkinson–Yau 2022 §1.7、Proposition 1.14、Theorem 1.16", "Brink–Howlett 1993 §3"]
+
+  - id: cone-type-automaton
+    title: "Cone-type 自动机"
+    en: "Cone-type automaton"
+    layer: L2
+    kind: method
+    status: classical
+    summary: "以 cone type（或 elementary 反演集）为状态、读入生成元的有限自动机，识别全部约化字。elementary-inversion 自动机与最小化后的 cone DFA 不是一回事，Example 5.3 证书用前者。"
+    deps: [cone-types, finite-automaton]
+    sources: ["Brink–Howlett 1993 §3", "Parkinson–Yau 2022 Theorem 1.23、1.25、Corollary 1.26"]
+
+  # ---------------------------------------------------------------- L3
+  - id: weight-function
+    title: "正权函数"
+    en: "Positive weight function"
+    layer: L3
+    kind: definition
+    summary: "L : W → Z，L(s) > 0，长度可加时 L 可加；共轭生成元取同值。等参数即 L = ℓ。"
+    deps: [length-reduced-word]
+    sources: [Lusztig 2003 §3.1, Chen–Hu v10 §1.1]
+
+  - id: hecke-algebra
+    title: "带权 Iwahori–Hecke 代数"
+    en: "Iwahori–Hecke algebra with unequal parameters"
+    layer: L3
+    kind: definition
+    summary: "Z[v,v^{-1}] 上以 {T_w} 为基，长度可加时 T_wT_{w'} = T_{ww'}，且 (T_s − v^{L(s)})(T_s + v^{−L(s)}) = 0。"
+    deps: [weight-function, laurent-polynomial, algebra-structure-constants, matsumoto-theorem]
+    sources: [Lusztig 2003 Ch. 3–4, Chen–Hu v10 §1.1]
+
+  - id: hecke-multiplication-rule
+    title: "T_w T_s 的乘法规则"
+    en: "Multiplication rule T_w T_s"
+    layer: L3
+    kind: theorem
+    status: classical
+    summary: "ws > w 时 T_wT_s = T_{ws}；ws < w 时 T_wT_s = T_{ws} + (v^{L(s)} − v^{−L(s)}) T_w。"
+    deps: [hecke-algebra, descent-set]
+    sources: ["Lusztig 2003 §3.2", "Lusztig 2003 Proposition 3.3 的证明"]
+
+  - id: structure-constants-f
+    title: "标准基结构常数"
+    en: "Structure constants f_{x,y,z}"
+    layer: L3
+    kind: definition
+    summary: "T_xT_y = Σ_z f_{x,y,z} T_z，f_{x,y,z} ∈ Z[v,v^{-1}]；有界性问题研究它们的最高次数。"
+    deps: [hecke-algebra, algebra-structure-constants]
+    sources: [Lusztig 2003 §13.1, Chen–Hu v10 §1.1]
+
+  - id: deletion-expansion
+    title: "删除展开"
+    en: "Deletion expansion of T_x T_y"
+    layer: L3
+    kind: method
+    status: classical
+    summary: "把 y 写成约化字逐个右乘；每次降长可选择“删除”字母并得到因子 v^{L(s)} − v^{−L(s)}，次数由删除字母决定。"
+    deps: [hecke-multiplication-rule, structure-constants-f, exchange-condition]
+    sources: [Chen–Hu v10 §1.2, 项目报告 proof-strategy.md]
+
+  - id: naive-degree-bound
+    title: "平凡次数界"
+    en: "Naive degree bound"
+    layer: L3
+    kind: theorem
+    status: classical
+    summary: "deg f_{x,y,z} ≤ min{L(x), L(y), L(z)}（Lusztig Lemma 10.4(c)）；它随元素长度增长，不是一致界，但决定了哪些计算盒能检验猜想。"
+    deps: [deletion-expansion]
+    sources: ["Lusztig 2003 §3.4、Lemma 10.4(c)、Lemma 13.3", "项目报告 computational-verification.md §7"]
+
+  - id: longest-element-square
+    title: "T_{w_I}² 的展开"
+    en: "Square of T_{w_I}"
+    layer: L3
+    kind: theorem
+    status: classical
+    summary: "对球形 I，T_{w_I}² 的所有系数都是 ξ_s = v^{L(s)} − v^{−L(s)} 的非负整系数多项式；T_{w_I} 的系数含唯一的 ξ_{s_1}⋯ξ_{s_N} 项，次数恰为 L(w_I)。最优界下界与 sandwich 必要性都用它。"
+    deps: [hecke-multiplication-rule, spherical-subset, structure-constants-f, deletion-expansion, weight-function]
+    sources: ["项目报告 lusztig-strong-conjecture.md §4", "项目报告 maximal-spherical-sandwich.md"]
+
+  - id: bar-involution
+    title: "Bar 对合"
+    en: "Bar involution"
+    layer: L3
+    kind: definition
+    summary: "A-半线性环同态 v ↦ v^{-1}、T_s ↦ T_s^{-1}（从而 T_w ↦ T_{w^{-1}}^{-1}）；它是对合，KL 基由它刻画。"
+    deps: [hecke-algebra]
+    sources: ["Lusztig 2003 §4、Lemma 4.2"]
+
+  - id: r-polynomials
+    title: "R-多项式"
+    en: "R-polynomials"
+    layer: L3
+    kind: definition
+    status: classical
+    summary: "由 T̄_w = Σ_y r̄_{y,w} T_y 定义（共轭在系数上，r_{e,s} = ξ_s）：只在 y ≤ w 时非零，r_{w,w} = 1，可沿 sw < w 递推；KL 基的存在性构造以它为输入。"
+    deps: [bar-involution, bruhat-order]
+    sources: [Lusztig 2003 §4, Kazhdan–Lusztig 1979, Björner–Brenti 2005 Ch. 5]
+
+  - id: kl-basis
+    title: "Kazhdan–Lusztig 基"
+    en: "Kazhdan–Lusztig basis"
+    layer: L3
+    kind: theorem
+    status: classical
+    summary: "唯一的 bar 不变元 c_w 满足 c_w ≡ T_w mod v^{-1} Σ Z[v^{-1}] T_y；系数 p_{y,w} 只在 y ≤ w 时非零，等参数时 p_{y,w} = v^{ℓ(y)−ℓ(w)} P_{y,w}(v²)。"
+    deps: [bar-involution, bruhat-order, r-polynomials]
+    sources: [Kazhdan–Lusztig 1979, Lusztig 2003 Theorem 5.2]
+
+  - id: kl-polynomials
+    title: "Kazhdan–Lusztig 多项式"
+    en: "Kazhdan–Lusztig polynomials P_{y,w}"
+    layer: L3
+    kind: definition
+    status: classical
+    summary: "等参数时 P_{y,w}(q) ∈ Z[q]，P_{w,w} = 1，y < w 时 deg P_{y,w} ≤ (ℓ(w) − ℓ(y) − 1)/2；与 Lusztig 归一化 p_{y,w} = v^{ℓ(y)−ℓ(w)} P_{y,w}(v²) 互换；系数非负（Weyl 群：Kazhdan–Lusztig 1980；一般 Coxeter 群：Elias–Williamson 2014）；不等参数时 p_{y,w} 可有负系数（Lusztig 2003 §7）。"
+    deps: [kl-basis, r-polynomials]
+    sources: [Kazhdan–Lusztig 1979, Kazhdan–Lusztig 1980, Elias–Williamson 2014, "Lusztig 2003 §5–7", Björner–Brenti 2005 Ch. 5]
+
+  - id: kl-structure-constants
+    title: "KL 结构常数"
+    en: "KL structure constants h_{x,y,z}"
+    layer: L3
+    kind: definition
+    summary: "c_xc_y = Σ_z h_{x,y,z} c_z；a-函数、胞腔与 J 环都由它们定义。"
+    deps: [kl-basis, algebra-structure-constants]
+    sources: ["Lusztig 2003 §13.1、Lemma 13.5"]
+
+  # ---------------------------------------------------------------- L4
+  - id: boundedness-property
+    title: "有界性性质"
+    en: "Boundedness property"
+    layer: L4
+    kind: definition
+    summary: "N 是 bound 指对所有 x, y, z 有 v^{−N} f_{x,y,z} ∈ Z[v^{-1}]；(W,S,L) 有界指存在这样的 N。"
+    deps: [structure-constants-f]
+    sources: [Lusztig 2003 §13.2, Chen–Hu v10 §1.1]
+
+  - id: a-function
+    title: "Lusztig a-函数"
+    en: "Lusztig's a-function"
+    layer: L4
+    kind: definition
+    summary: "a(z) 是使 h_{x,y,z} ∈ v^{a(z)} Z[v^{-1}] 对所有 x, y 成立的最小整数（Lusztig §13.6）；有界性保证它良定义且有限。"
+    deps: [kl-structure-constants, boundedness-property]
+    sources: [Lusztig 2003 §13.6]
+
+  - id: a-function-vs-degree
+    title: "a-函数界与次数界的关系"
+    en: "a-function bound vs structure-constant degree bound"
+    layer: L4
+    kind: theorem
+    status: classical
+    summary: "“a(z) ≤ N 对所有 z 成立”与“N 是标准基结构常数的 bound”等价，常数相同（B ⇒ A 见 Lusztig Lemma 13.5）；Xi、Zhou 据此在标准基上证明最优界。"
+    deps: [a-function, boundedness-property, kl-basis]
+    sources: ["Lusztig 2003 §13.1、Lemma 13.5", "Xi 2012 §1.4", "Zhou 2013 §1.2", "Shi–Yang 2016 式 (3.2.1)"]
+
+  - id: cells
+    title: "左、右、双边胞腔"
+    en: "Left, right, two-sided cells"
+    layer: L4
+    kind: definition
+    summary: "由 KL 基乘法中“出现”关系生成的预序的等价类；胞腔给出 Hecke 代数的胞腔表示。"
+    deps: [kl-structure-constants, poset]
+    sources: [Kazhdan–Lusztig 1979, Lusztig 2003 Ch. 8]
+
+  - id: lusztig-p1-p15
+    title: "Lusztig 猜想 P1–P15"
+    en: "Lusztig's conjectures P1–P15"
+    layer: L4
+    kind: conjecture
+    status: conjecture
+    summary: "以有界性为前提的 15 条关于 a-函数与胞腔的性质；等参数（及 quasisplit 情形）在有界假设下借助 KL 正性已验证，一般不等参数开放。"
+    deps: [a-function, cells]
+    sources: ["Lusztig 2003 Ch. 14–16", "Chen–Hu v10 §1.1"]
+
+  - id: asymptotic-ring-j
+    title: "渐近 Hecke 代数 J"
+    en: "Asymptotic Hecke algebra J"
+    layer: L4
+    kind: definition
+    summary: "用 h_{x,y,z} 中 v^{a(z)} 项的系数 γ_{x,y,z^{-1}} 定义的环；需要 a-函数有界与 P1–P15。"
+    deps: [lusztig-p1-p15]
+    sources: [Lusztig 2003 Ch. 18]
+
+  - id: nlw-candidate
+    title: "候选最优界 N_L(W)"
+    en: "Candidate optimal bound N_L(W)"
+    layer: L4
+    kind: definition
+    summary: "N_L(W) = max{L(w_I) : I ⊆ S 球形}；等参数时记 N(W) = max ℓ(w_I)。"
+    deps: [spherical-subset, weight-function]
+    sources: [Lusztig 2003 §13.4, Chen–Hu v10 §1.1]
+
+  - id: nlw-lower-bound
+    title: "N_L(W) 不能再小"
+    en: "Optimality of N_L(W)"
+    layer: L4
+    kind: theorem
+    status: classical
+    summary: "T_{w_I}T_{w_I} 的 T_{w_I} 系数次数是 L(w_I)，所以任何 bound 都 ≥ N_L(W)；猜想说的是它恰好足够。"
+    deps: [nlw-candidate, longest-element-square, boundedness-property]
+    sources: ["项目报告 lusztig-strong-conjecture.md §4", "Lusztig 2003 §13.4（猜想陈述）"]
+
+  - id: lowest-two-sided-cell
+    title: "最低双边胞腔"
+    en: "Lowest two-sided cell"
+    layer: L4
+    kind: theorem
+    status: literature
+    summary: "等参数仿射 Weyl 群中，a 取最大值 ν 的元素恰为长度可加的 x·w_J·y（ℓ(w_J) = ν）形状（Shi）；与 LeanProver sandwich 命题同形。"
+    deps: [cells, a-function, nlw-candidate, coset-representatives]
+    sources: ["Shi 1987–1988（经 Xi 2012 转引）", "Xi 2012 Theorem 1.5、§1.8", "Hu arXiv:2309.00593 Corollary 2.14", "Chen–Hu v10 §1.1", "项目报告 conjectures-and-next-questions.md"]
+
+  - id: lusztig-conjecture-13-4
+    title: "Lusztig Conjecture 13.4"
+    en: "Lusztig's Conjecture 13.4 (strong boundedness)"
+    layer: L4
+    kind: conjecture
+    status: conjecture
+    summary: "对任意有限秩正权 Coxeter 群，N_L(W) 是一个 bound；一般情形仍开放。"
+    deps: [nlw-lower-bound, boundedness-property]
+    sources: [Lusztig 2003 Conjecture 13.4, Chen–Hu v10 Conjecture 1.1]
+
+  - id: lusztig-problem-existence
+    title: "有界性存在问题"
+    en: "Existence of a bound (Lusztig 2020, Problem (b))"
+    layer: L4
+    kind: conjecture
+    status: paper
+    summary: "Lusztig 2020 提出只问“是否存在某个 bound”；Chen–Hu Theorem 1.3 给出肯定回答。"
+    deps: [boundedness-property, a-function]
+    sources: [Lusztig 2020 Problem (b), Chen–Hu v10 Remark 1.2]
+
+  - id: bound-hierarchy
+    title: "三个层级的有界性"
+    en: "Hierarchy of boundedness statements"
+    layer: L4
+    kind: definition
+    summary: "层级 A（a-函数有界）与层级 B（f_{x,y,z} 有某个统一界）等价且常数相同；层级 C（N_L(W) 本身是界）更强，一般开放。Chen–Hu 达到 A/B。"
+    deps: [a-function-vs-degree, lusztig-conjecture-13-4, lusztig-problem-existence]
+    sources: ["Lusztig 2003 §13.1、Lemma 13.5", "项目报告 lusztig-strong-conjecture.md"]
+
+  - id: running-example-dihedral
+    title: "贯穿算例：A₂ 与无限二面体群"
+    en: "Running example: A2 and the infinite dihedral group"
+    layer: L4
+    kind: example
+    summary: "在 A₂ 与 Ã₁ 上逐一算出长度、两种序、Hecke 乘法、删除展开、f_{x,y,z}、KL 基、a-值与 N_L(W)；A₂ 穷尽验证 max deg f = 3 = N(W)，Ã₁ 中每个乘积至多删除一次，故 deg f ≤ max{L(s),L(t)} = N_L(W)。"
+    deps: [bound-hierarchy, deletion-expansion, kl-polynomials, dihedral-coxeter-i2m, weak-order]
+    sources: [Lusztig 2003 Proposition 7.3, "Lusztig 2003 §13.4、§13.10", Chen–Hu v10 §1.2, 概念站 scripts/verify_running_example.py]
+
+  # ---------------------------------------------------------------- L5
+  - id: pairwise-intersection
+    title: "两两相交"
+    en: "Pairwise intersection in the Tits cone"
+    layer: L5
+    kind: definition
+    summary: "P ⋒ Q := P ∩ Q ∩ U°；两个超平面集“两两相交”指跨集的每一对都满足 P ⋒ Q ≠ ∅。"
+    deps: [dihedral-criterion, chambers-tits-cone]
+    sources: [Chen–Hu v10 Definition 2.7]
+
+  - id: intersecting-set
+    title: "相交集"
+    en: "Intersecting set"
+    layer: L5
+    kind: definition
+    summary: "𝔔 ⊆ 𝔓 与自身两两相交；只要求每对在 U° 内相交，不要求有公共交点。"
+    deps: [pairwise-intersection]
+    sources: [Chen–Hu v10 Definition 2.8, Remark 2.9]
+
+  - id: separation-lemmas
+    title: "分隔与相交的几何引理"
+    en: "Separation and intersection lemmas"
+    layer: L5
+    kind: lemma
+    status: paper
+    summary: "凸集与超平面的零点引理、两条推出相交的判据（Lemmas 2.11–2.12）以及反射后点落在哪一侧（Lemma 2.13），是归纳构造的几何零件。"
+    deps: [pairwise-intersection, convex-cone, linear-reflection]
+    sources: [Chen–Hu v10 Lemmas 2.10–2.13]
+
+  - id: deletion-sequence
+    title: "删除序列与降长条件"
+    en: "Deletion indices and descent condition"
+    layer: L5
+    kind: definition
+    summary: "y = s_1⋯s_k 约化，下标 i_1 < ⋯ < i_p 满足每次删除时长度下降（v10 式 (1.3)）；删除个数 p 控制 f_{x,y,z} 的次数。"
+    deps: [deletion-expansion, length-reduced-word]
+    sources: ["Chen–Hu v10 §1.2 式 (1.2)–(1.3)"]
+
+  - id: chamber-path
+    title: "从 xC 出发的 chamber 路径"
+    en: "Chamber path from xC"
+    layer: L5
+    kind: method
+    status: paper
+    summary: "沿删除序列得到 chambers x_nC、e_nC 和墙 H_n；降长条件变成“H_n 分隔哪些 chamber”。"
+    deps: [deletion-sequence, chamber-distance, descent-root-criterion]
+    sources: [Chen–Hu v10 §2.3, Lemmas 2.14–2.15, Corollary 2.16]
+
+  - id: induction-invariants
+    title: "五个归纳不变量 C, I, H, S, U"
+    en: "Inductive invariants C(n), I(n), H(n), S(n), U(n)"
+    layer: L5
+    kind: theorem
+    status: paper
+    summary: "逐步构造 𝔔_1, …, 𝔔_p，保持大小 n、两两相交、含 H_n、分隔性与单侧性；真正要的是 C 与 I。"
+    deps: [chamber-path, intersecting-set]
+    sources: [Chen–Hu v10 Theorem 3.1]
+
+  - id: repair-construction
+    title: "𝔔_n 的修复构造"
+    en: "Repair construction of Q_n"
+    layer: L5
+    kind: method
+    status: paper
+    summary: "论文指出只翻 𝔄₀ 不够；用反射 σ_n 把传播闭包 𝔄 换成 σ_n(𝔄)，与保留部分 𝔅 拼成 𝔔_n（式 (3.1)–(3.2)）。"
+    deps: [induction-invariants, separation-lemmas, linear-reflection]
+    sources: ["Chen–Hu v10 §3.1 式 (3.1)–(3.2)", "Chen–Hu v10 Lemmas 3.3–3.10", "Chen–Hu v10 Remark 3.2（字母记忆说明）"]
+
+  - id: prop-3-11
+    title: "Proposition 3.11"
+    en: "Proposition 3.11 (B_σ ⊆ B)"
+    layer: L5
+    kind: theorem
+    status: paper
+    summary: "𝔅_σ ⊆ 𝔅：一旦被 σ_n 翻转就会破坏 U(n) 的墙，不会被传播闭包 𝔄 卷入；保证 S(n) 与 U(n)，是证明中最长的几何论证。"
+    deps: [repair-construction]
+    sources: [Chen–Hu v10 Proposition 3.11, Lemmas 3.12–3.14]
+
+  - id: chen-hu-thm-1-4
+    title: "Theorem 1.4：代数项产生相交集"
+    en: "Theorem 1.4 (deletions give intersecting sets)"
+    layer: L5
+    kind: theorem
+    status: paper
+    summary: "满足降长条件的 p 个删除给出一个大小为 p 的相交集；完全不涉及权函数 L。"
+    deps: [deletion-sequence, induction-invariants, prop-3-11]
+    sources: [Chen–Hu v10 Theorem 1.4]
+
+  - id: ramsey-gram
+    title: "Ramsey–Gram 论证"
+    en: "Ramsey–Gram argument"
+    layer: L5
+    kind: method
+    status: paper
+    summary: "若 |𝔔| ≥ R(r+2; m)，按 B(α_P,α_Q) 给相交集的边染色，Ramsey 给出 r+2 个两两内积相同的根，其 Gram 矩阵秩 ≥ r+1，超出 dim V = r，矛盾。"
+    deps: [ramsey-theorem, finite-cosine-set, bilinear-form, intersecting-set]
+    sources: [Chen–Hu v10 §4]
+
+  - id: chen-hu-thm-1-5
+    title: "Theorem 1.5：相交集一致有限"
+    en: "Theorem 1.5 (intersecting sets are bounded)"
+    layer: L5
+    kind: theorem
+    status: paper
+    summary: "固定有限秩 (W,S)，存在 M 使任意相交集 |𝔔| ≤ M；论文给出 |𝔔| < R(r+2; m)。"
+    deps: [ramsey-gram]
+    sources: [Chen–Hu v10 Theorem 1.5]
+
+  - id: intersecting-invariant
+    title: "不变量 N'(W) 与 N'_L(W)"
+    en: "Invariants N'(W) and N'_L(W)"
+    layer: L5
+    kind: definition
+    summary: "N'(W) 为相交集的最大大小，N'_L(W) = N'(W)·max_s L(s)；N'(W) ≥ N(W)，可以严格大于。"
+    deps: [intersecting-set, chen-hu-thm-1-5, weight-function]
+    sources: [Chen–Hu v10 §1.2, §5]
+
+  - id: chen-hu-main-theorem
+    title: "Theorem 1.3：一致有界"
+    en: "Theorem 1.3 (Chen–Hu boundedness)"
+    layer: L5
+    kind: theorem
+    status: paper
+    summary: "任意有限秩正权 Coxeter 群存在 bound N'_L(W)；特别地 a-函数有界。证明 = Theorem 1.4 + Theorem 1.5。"
+    deps: [chen-hu-thm-1-4, intersecting-invariant, boundedness-property, lusztig-problem-existence]
+    sources: [Chen–Hu v10 Theorem 1.3]
+
+  - id: chen-hu-special-cases
+    title: "有限型、仿射型与秩 3 双曲型"
+    en: "Special cases in Chen–Hu §5"
+    layer: L5
+    kind: result
+    status: paper
+    summary: "等参数下，这些（不可约）情形中相交集大小不超过 N(W)，论文说明经更细的验证可重获最优界（部分细节省略）；秩 3 双曲型用 mingap 估计。"
+    deps: [intersecting-invariant, coxeter-types, nlw-candidate]
+    sources: ["Chen–Hu v10 §5.1–5.3", "Chen–Hu v10 Remarks 5.1–5.2"]
+
+  - id: example-5-3
+    title: "Example 5.3：N'(W) > N(W)"
+    en: "Example 5.3 (N'(W) > N(W))"
+    layer: L5
+    kind: example
+    status: paper
+    summary: "一个秩 4（非紧双曲）Coxeter 群有大小 7 的相交集而 N(W) = 6（最大 core 为 I₂(6) 与 A₃），说明 Chen–Hu 的界不是最优界；LeanProver 证书进一步表明它不是猜想的反例。"
+    deps: [intersecting-invariant, nlw-candidate, coxeter-matrix]
+    sources: [Chen–Hu v10 Example 5.3, Remark 5.4]
+
+  - id: appendix-a-bruhat-paths
+    title: "附录 A：Bruhat 图路径"
+    en: "Appendix A (paths in the Bruhat graph)"
+    layer: L5
+    kind: lemma
+    status: paper
+    summary: "Lemma A.1：tu > u 时，u't < u' 当且仅当 u'tu < u'u；把 T_xT_y 的展开写成 Bruhat 图中上升路径之和。由匿名审稿人提供。"
+    deps: [bruhat-graph, deletion-expansion]
+    sources: [Chen–Hu v10 Appendix A, Lemma A.1]
+
+  - id: two-spherical-set
+    title: "2-spherical 根集"
+    en: "2-spherical set of roots"
+    layer: L5
+    kind: definition
+    summary: "正根集合中任意两个不同的根满足 |B(α,β)| < 1（两两生成有限二面体群）；按二面体判据就是相交集的根版本。"
+    deps: [dihedral-criterion, root-system]
+    sources: [Chen–Hu v10 Appendix B]
+
+  - id: inversion-set-inner-products
+    title: "反演集中根的内积"
+    en: "Inner products of roots in an inversion set"
+    layer: L5
+    kind: lemma
+    status: paper
+    summary: "同一 N(w) 中两根有 B(α,β) > −1（Lemma B.3，论文证明）；B ≥ 1 当且仅当二者 dominance 可比（Lemma B.2，引自文献）。直接推出：2-spherical ⇔ dominance 反链。"
+    deps: [dominance-order, inversion-set]
+    sources: [Chen–Hu v10 Lemmas B.2–B.3, Fu 2012 Lemma 3.2, Björner–Brenti 2005 Lemma 4.7.4]
+
+  - id: appendix-b-theorem
+    title: "Theorem B.1：2-spherical 重述"
+    en: "Theorem B.1 (2-spherical reformulation)"
+    layer: L5
+    kind: theorem
+    status: paper
+    summary: "T_xT_y 展开中每一项 f_zT_z 都对应 2-spherical 集 𝒬_z ⊆ N(y) ∩ N(z)，|𝒬_z| = deg f_z（把各 ξ_s 记作一次）。审稿人提供。"
+    deps: [two-spherical-set, inversion-set-inner-products, deletion-expansion, chen-hu-thm-1-4, descent-root-criterion]
+    sources: [Chen–Hu v10 Theorem B.1]
+
+  # ---------------------------------------------------------------- L6
+  - id: finite-type-known
+    title: "有限型的最优界"
+    en: "Optimal bound for finite type"
+    layer: L6
+    kind: result
+    status: literature
+    summary: "有限 W 中 N_L(W) = L(w_0)，由平凡次数界 deg f ≤ L(y) ≤ L(w_0) 立得最优界；有限型是所有推广的起点。"
+    deps: [lusztig-conjecture-13-4, finite-coxeter-classification, naive-degree-bound]
+    sources: ["Lusztig 2003 Lemma 13.3、Lemma 10.4(c)", "Chen–Hu v10 §5.1"]
+
+  - id: lusztig-1985-affine
+    title: "仿射 Weyl 群（Lusztig 1985）"
+    en: "Affine Weyl groups (Lusztig 1985)"
+    layer: L6
+    kind: result
+    status: literature
+    summary: "仿射 Weyl 群中结构常数次数不超过 ν = ℓ(w_0)，即等参数最优界；证明依赖 alcove 几何。"
+    deps: [lusztig-conjecture-13-4, coxeter-types]
+    sources: ["Lusztig 1985 Cells in affine Weyl groups §7（Theorem 7.2、Corollary 7.3）", "library lusztig-1985-affine"]
+
+  - id: zhou-2013-rank-three
+    title: "秩 3（Zhou 2013）"
+    en: "Rank three (Zhou 2013)"
+    layer: L6
+    kind: result
+    status: literature
+    summary: "秩 3 Coxeter 群满足最优界；按 m_st 分情形。Lemma 3.1、Corollaries 3.2–3.3、Lemma 3.4 是可局部迁移的禁止后缀引理，Lemma 3.5 依赖秩 3。"
+    deps: [lusztig-conjecture-13-4, a-function-vs-degree, forbidden-prefix-lemmas]
+    sources: [Zhou 2013, library zhou-2013-rank-three]
+
+  - id: xi-2012-complete-graph
+    title: "完全图（Xi 2012）"
+    en: "Complete Coxeter graphs (Xi 2012)"
+    layer: L6
+    kind: result
+    status: literature
+    summary: "Coxeter 图完全（任意两点 m_st ≥ 3）时等参数最优界成立；关键是 Lemma 2.2 式的局部禁止前缀。"
+    deps: [lusztig-conjecture-13-4, a-function-vs-degree, forbidden-prefix-lemmas]
+    sources: [Xi 2012, library xi-2012-complete-graph]
+
+  - id: shi-yang-2016-weighted-complete
+    title: "加权完全图（Shi–Yang 2016）"
+    en: "Weighted complete graphs (Shi–Yang 2016)"
+    layer: L6
+    kind: result
+    status: literature
+    summary: "把 Xi 的完全图结果推广到任意正权函数。"
+    deps: [xi-2012-complete-graph, weight-function]
+    sources: [Shi–Yang 2016, library shi-yang-2016-weighted-complete]
+
+  - id: li-shi-2019-no-three
+    title: "无 3 边（Li–Shi 2019）"
+    en: "No label 3 (Li–Shi 2019)"
+    layer: L6
+    kind: result
+    status: literature
+    summary: "Coxeter 矩阵不含 3 时加权最优界成立；Theorem 3.5 列出失效形状 (a)–(j)，Lemmas 2.7–2.9 为局部禁止前缀引理。"
+    deps: [lusztig-conjecture-13-4, weight-function, forbidden-prefix-lemmas]
+    sources: [Li–Shi 2019, library li-shi-2019-no-three]
+
+  - id: forbidden-prefix-lemmas
+    title: "局部禁止前缀引理"
+    en: "Local forbidden-prefix lemmas"
+    layer: L6
+    kind: lemma
+    status: literature
+    summary: "只依赖三、四个生成元间标号的引理（如 r,s,t 两两标号 > 2 时不存在同时以 r 与 st 为约化后缀的元）；对任意 Coxeter 群成立。"
+    deps: [exchange-condition, descent-set, coxeter-matrix, spherical-subset]
+    sources: ["Xi 2012 Lemma 2.2", "Li–Shi 2019 Lemmas 2.7–2.9", "Zhou 2013 Lemma 3.1、Corollaries 3.2–3.3、Lemma 3.4"]
+
+  # ---------------------------------------------------------------- L7
+  - id: exact-verifier
+    title: "精确结构常数计算与验证口径"
+    en: "Exact structure-constant verifier"
+    layer: L7
+    kind: method
+    status: project-evidence
+    summary: "Sage 程序精确展开 T_xT_y 并比较 deg f 与 N_L(W)；区分有限群穷尽、无限群截断与无效的回归盒。"
+    deps: [structure-constants-f, naive-degree-bound, nlw-candidate]
+    sources: [项目报告 computational-verification.md, sagecode/lusztig_bound_verifier.py]
+
+  - id: sandwich-necessary
+    title: "最大球形 sandwich 必要条件"
+    en: "Maximal-spherical sandwich (necessary condition)"
+    layer: L7
+    kind: theorem
+    status: project-proved
+    summary: "若 N(W) 是 bound，则对 ℓ(w_I) = N(W)、x ∈ W^I、y ∈ ^IW 必有 ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)；必要不充分。"
+    deps: [lusztig-conjecture-13-4, longest-element-square, coset-representatives]
+    sources: [项目报告 maximal-spherical-sandwich.md]
+
+  - id: sandwich-open-question
+    title: "Sandwich 命题是否普遍成立"
+    en: "Is the maximal-spherical sandwich always length-additive?"
+    layer: L7
+    kind: conjecture
+    status: conjecture
+    summary: "问：对 ℓ(w_I) = N(W)、x ∈ W^I、y ∈ ^IW，是否总有 ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)？它是最佳界猜想的必要条件，反例即否定 Conjecture 13.4；已证图类、Example 5.3 与秩 4 有限标号 ≤ 23 内均无反例，一般情形未知。"
+    deps: [sandwich-necessary, sandwich-cone-type, parabolic-heredity, rank4-frontier, sandwich-language-certificate, literature-coverage]
+    sources: [项目报告 maximal-spherical-sandwich.md, 项目报告 rank-four-finite-label-frontier-through-22.md, 主项目 progress.md 2026-10-15, "Lusztig 1985 §7", "Zhou 2013", "Xi 2012", "Li–Shi 2019"]
+
+  - id: sandwich-cone-type
+    title: "Sandwich 的 cone-type 等价表述"
+    en: "Cone-type reformulation of the sandwich"
+    layer: L7
+    kind: theorem
+    status: project-proved
+    summary: "Sandwich 命题等价于 𝒯(x w_I) = 𝒯(w_I)，又等价于 w_I 是右下降集恰为 I 的唯一最短 cone-type 代表。"
+    deps: [sandwich-necessary, cone-types]
+    sources: [项目报告 maximal-spherical-sandwich.md, 项目 memory.md]
+
+  - id: example-5-3-certificate
+    title: "Example 5.3 的全长度有限状态证书"
+    en: "Finite-state certificate for Example 5.3"
+    layer: L7
+    kind: result
+    status: project-proved
+    summary: "174 状态的 elementary-inversion 自动机证明任意删除路径满足 A + B ≤ 6、A ≤ 3，从而 Example 5.3 对全部正权函数满足 deg f ≤ N_L(W) = max{3a+3b, 6b}。"
+    deps: [example-5-3, cone-type-automaton, deletion-expansion, elementary-roots, weight-function, nlw-candidate]
+    sources: [项目报告 example-5.3-finite-state-proof.md, certificates/example-5.3-finite-state.json]
+
+  - id: sandwich-language-certificate
+    title: "Sandwich 的正则语言证书"
+    en: "Regular-language certificate for the sandwich"
+    layer: L7
+    kind: method
+    status: project-proved
+    summary: "用乘积自动机验证语言包含，全长度证明 Example 5.3 两个最大 core（I₂(6) 与 A₃）的 sandwich 可加。"
+    deps: [sandwich-cone-type, cone-type-automaton, example-5-3]
+    sources: [项目报告 example-5.3-finite-state-proof.md, sagecode/sandwich_automaton_certificate.py]
+
+  - id: parabolic-heredity
+    title: "抛物遗传与极小反例"
+    en: "Parabolic heredity and minimal counterexamples"
+    layer: L7
+    kind: lemma
+    status: project-proved
+    summary: "Sandwich 反例可限制到 W_J，J = I ∪ supp x ∪ supp y 且 I 仍最大；极小反例需连通、满支撑；结合 Xi、Li–Shi 的结果需同时有 2 边与 3 边，结合 Zhou 需秩 ≥ 4。"
+    deps: [sandwich-necessary, parabolic-subgroup, matsumoto-theorem, xi-2012-complete-graph, li-shi-2019-no-three, zhou-2013-rank-three]
+    sources: ["LeanProver 2026-10-15 讨论（未写入报告）"]
+
+  - id: rank4-class-counting
+    title: "秩 4 Coxeter 矩阵的同构类计数"
+    en: "Counting rank-4 Coxeter matrices up to symmetry"
+    layer: L7
+    kind: method
+    status: project-evidence
+    summary: "用 Burnside 引理按 S₄ 作用计数按标号分桶的连通秩 4 Coxeter 矩阵，事后复核扫描总数（扫描本身直接枚举规范形）。"
+    deps: [burnside-lemma, coxeter-matrix]
+    sources: ["主项目 scripts/analyze_tail_literature_coverage_all_outside_v2.py", "主项目 reports/large-label-tail-literature-coverage-all-outside-v2.md"]
+
+  - id: rank4-frontier
+    title: "秩 4 有限标号扫描前沿"
+    en: "Rank-4 finite-label frontier"
+    layer: L7
+    kind: result
+    status: project-evidence
+    summary: "有限标号 ≤ 23 的 6,270,858 个连通秩 4 类（允许 ∞）全部用 gate 唯一性判定，0 个 sandwich 反例；秩 4 若有反例，其最大有限标号至少 24。标号 23 层只记在 progress.md，仓库报告到 22。"
+    deps: [sandwich-cone-type, cone-type-automaton, rank4-class-counting]
+    sources: [项目报告 rank-four-finite-label-frontier-through-22.md, 主项目 progress.md 2026-10-15]
+
+  - id: large-label-tail
+    title: "大标号尾部与目标形状"
+    en: "Large-label tail and target shapes"
+    layer: L7
+    kind: method
+    status: project-evidence
+    summary: "最大有限标号 M ≥ 17 时，达到 N(W)（= M 或 M+1）的 core 只能是 I₂(M)、A₁×I₂(M)，或 I₂(M) 与 A₁×I₂(M−1) 并列；目标是把无限族化为对 M 一致的有限义务。"
+    deps: [rank4-frontier, dihedral-coxeter-i2m]
+    sources: [主项目 reports/large-label-tail-*.md]
+
+  - id: tail-obligations
+    title: "尾部义务 P0–P3"
+    en: "All-outside tail obligations P0–P3"
+    layer: L7
+    kind: result
+    status: project-evidence
+    summary: "all-outside v2 把尾部证明拆成 P0–P3 四类义务，现余 9,924 个开放行；需对 M 一致的 cone-machine 语义桥。"
+    deps: [large-label-tail, cone-type-automaton]
+    sources: [主项目 reports/large-label-tail-*-all-outside-v2.md]
+
+  - id: lean-tail-skeleton
+    title: "Lean 尾部证书骨架"
+    en: "Lean tail-certificate skeleton"
+    layer: L7
+    kind: method
+    status: project-evidence
+    summary: "Lean 4（无 mathlib）中写出尾部义务的接口、契约定理与内核检查的有限证据（35 个文件）；manifest 8 个字段只有 1 个闭合，尚无完整证明。"
+    deps: [tail-obligations]
+    sources: [主项目 formalization/lean-tail-certificate]
+
+  - id: literature-coverage
+    title: "文献覆盖与混合图"
+    en: "Literature coverage and mixed graphs"
+    layer: L7
+    kind: result
+    status: project-evidence
+    summary: "9,924 个开放行中 80.5% 落在无 2 边或无 3 边图类，文献已覆盖；剩余 1,940 个混合行是真正的缺口。"
+    deps: [tail-obligations, xi-2012-complete-graph, li-shi-2019-no-three, zhou-2013-rank-three, rank4-class-counting, sandwich-necessary, forbidden-prefix-lemmas, shi-yang-2016-weighted-complete]
+    sources: [主项目 reports/large-label-tail-literature-coverage-all-outside-v2.md]
+
+  - id: dominance-antichain-filter
+    title: "Dominance 反链筛选"
+    en: "Dominance-antichain filter"
+    layer: L7
+    kind: idea
+    status: idea
+    summary: "由 Theorem B.1，sandwich 反例需要 T_{xw_I}T_{w_Iy} 的某项使 N(w_Iy) ∩ N(z) 含大小 ≥ N(W)+1 的 dominance 反链；可作混合情形的必要条件筛选。"
+    deps: [appendix-b-theorem, sandwich-necessary, inversion-set-inner-products, example-5-3]
+    sources: [LeanProver 2026-10-15 讨论]
+
+  - id: open-directions
+    title: "后续研究方向"
+    en: "Open research directions"
+    layer: L7
+    kind: idea
+    status: idea
+    summary: "只研究可实现的相交集、建立加权相交不变量、替换 Ramsey 粗界、分类 N'(W) > N(W) 的最小现象。"
+    deps: [chen-hu-main-theorem, example-5-3, lusztig-conjecture-13-4, example-5-3-certificate]
+    sources: ["项目报告 conjectures-and-next-questions.md", "项目报告 lusztig-strong-conjecture.md §8", "项目报告 computational-verification.md §12"]

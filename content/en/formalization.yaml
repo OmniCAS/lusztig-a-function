@@ -1,0 +1,882 @@
+# English texts of the formalization registry (lean/docs/formalization.yaml, Chinese). See
+# formalization/english.js for the format. Every field is optional; missing ones fall back to
+# Chinese. Formulas use \( \) as in the registry; `code` spans and [[concept-id]] links stay.
+
+groups:
+  statement:
+    title: "Main statements and trusted definitions"
+    summary: "The statements in the Challenge files and the definitions they depend on. Read this group to know what is proved."
+  reduction:
+    title: "§1.2 Reduction: from Hecke multiplication to deletion paths"
+    summary: "Turns the degree estimate for the structure constants into a uniform bound on the number of stays of deletion paths."
+  roots:
+    title: "§2.1 Geometric representation and roots"
+    summary: "Classical foundations missing from Mathlib: the geometric representation, the Coxeter relations, the sign of roots, inversion sets."
+  appendix-b:
+    title: "Appendix B: the dominance order and Theorem B.1"
+    summary: "The root-system form of Theorem 1.4 and its proof."
+  tits:
+    title: "§2.1–2.2 The Tits cone, Lemma 2.5, Lemma 2.6"
+    summary: "Geometry in the dual space: an elementary description of the interior of the Tits cone, and two lemmas about \\(|B(\\alpha,\\beta)|<1\\)."
+  main-proof:
+    title: "§2.3–§3: the main-text proof of Theorem 1.4"
+    summary: "The paper's hyperplane proof: along the chamber path, build intersecting sets \\(\\mathfrak Q_n\\) by induction, keeping the properties C, I, H, S, U (Theorem 3.1). This is a second proof of Theorem 1.4, independent of the route through Appendix B."
+  ramsey:
+    title: "§4 The Ramsey–Gram argument"
+    summary: "Finitely many colours, Ramsey's theorem and the Gram rank estimate give Theorem 1.5."
+  periphery:
+    title: "Conjecture 1.1, §5 and Appendix A"
+    summary: "What lies beyond the main theorem: the statement of the conjecture and \\(N_L(W)\\), the finite case of §5 and Example 5.3, and the Bruhat-graph paths of Appendix A."
+  bounds:
+    title: "The value of the bound: N′(W)·L_m, N_L(W), finite groups, Example 5.3"
+    summary: "The claims of §1.1, §1.2 and §5 of the paper about the concrete value of the bound: the explicit bound \\(N'_L(W)=N'(W)L_m\\), every bound is at least \\(N_L(W)\\), \\(N_L(W)\\) is a bound when the group is finite, and \\(N(W)=6\\) in Example 5.3."
+  sharp:
+    title: "The proof of Conjecture 1.1 (Tang, in progress)"
+    summary: "Qiyue Tang, “Lusztig's sharp bound for Hecke algebras” (hexagon:2611.00210), claims a proof of Conjecture 1.1. This is its formalization: §2 and §6 are proved, §3–§5 (Proposition 5.5) have not been done yet, so the conjecture has not yet been proved in Lean."
+  open:
+    title: "Not formalized"
+    summary: "The parts of the paper not yet written in Lean, and why."
+
+sections:
+  s1: { title: "§1 Introduction" }
+  s2: { title: "§2 Preliminaries" }
+  s3: { title: "§3 Proof of Theorem 1.4" }
+  s4: { title: "§4 Proof of Theorem 1.5" }
+  s5: { title: "§5 Special cases and examples" }
+  sA: { title: "Appendix A  Paths in the Bruhat graph" }
+  sB: { title: "Appendix B  A reformulation of Theorem 1.4" }
+
+items:
+  thm-1-3:
+    title: "Theorem 1.3: a uniform bound exists"
+    summary: |-
+      For a positively weighted Coxeter group \((W,S,L)\) of finite rank there is \(N\) such that all structure constants satisfy \(v^{-N}f_{x,y,z}\in\mathbb Z[v^{-1}]\).
+    notes: |-
+      The proof has only three steps, corresponding to §1.2 of the paper:
+
+      1. [Degree estimate](#/item/degree-bound): every monomial \(v^n\) occurring in \(f_{x,y,z}\) satisfies \(n\le p\,L_m\), where \(p\) is the number of stays of some [deletion path](#/item/deletion-paths) from \(x\) to \(z\), and \(L_m=\max_s L(s)\).
+      2. [Theorem B.1](#/item/thm-b1): a deletion path with \(p\) stays yields a 2-spherical set of size \(p\).
+      3. [Theorem 1.5](#/item/thm-1-5-roots): the size of a 2-spherical set has a uniform upper bound \(K\).
+
+      Hence \(N=K\cdot L_m\) is a bound. In Lean, \(N\) is chosen before \(H\), so it depends only on \((W,S,L)\).
+
+  hecke-existence:
+    title: "Existence of the Hecke algebra"
+    summary: |-
+      For every weighted Coxeter system there exists a \(\mathbb Z[v,v^{-1}]\)-algebra with a `HeckeBasis`. Theorem 1.3 is stated for all such algebras; this item guarantees that it is not a vacuous statement.
+    notes: |-
+      The classical construction. On the free module \(E\) with basis indexed by \(W\), define the left multiplication operators \(\lambda_s\) and the right multiplication operators \(\rho_t\):
+
+      \[ \lambda_s(e_w)=e_{sw}+[sw<w]\,\xi_s e_w,\qquad \rho_t(e_w)=e_{wt}+[wt<w]\,\xi_t e_w . \]
+
+      - **Commutation** `Lop_mul_Rop`: \(\lambda_s\rho_t=\rho_t\lambda_s\). Splitting into \(2^4=16\) cases according to four comparisons (\(sw\) with \(w\), \(wt\) with \(w\), \(s(wt)\) with \(wt\), \((sw)t\) with \(sw\)), only two are not identities, and both need Humphreys Lemma 7.2: if \(\ell(sw)=\ell(wt)=\ell(w)+1\) and \(\ell(swt)=\ell(w)\), then \(sw=wt\) (`simple_mul_eq_mul_simple`).
+      - Lemma 7.2 is proved with roots: \(w^{-1}\alpha_s\) is a positive root made negative by \(t\), so it equals \(\alpha_t\), whence \(s=wtw^{-1}\). This uses that the geometric representation is faithful (`rho_injective`), which comes from the [sign theorem](#/item/positivity).
+      - Take \(H\) to be the subalgebra generated by the \(\lambda_s\). The elements of \(H\) commute with all \(\rho_t\), so “evaluation at \(e_1\)”, \(H\to E\), is injective; it is also surjective, so \(H\cong E\), and pulling back the \(e_w\) gives the basis \(T_w\).
+
+      A pitfall in the implementation: working directly on `W →₀ R`, inference of the `Ring` instance on the element type of the subalgebra fails. The construction is now carried out on an abstract free module `E` equipped with a basis, and the substitution is made at the end.
+
+  def-hecke-basis:
+    title: "Definitions: weight function, Hecke algebra, bound"
+    summary: |-
+      `HeckeBasis cs L H`: the algebra \(H\) carries a basis \(T_w\) indexed by \(W\) that satisfies the paper's two multiplication rules. `IsBound N`: every monomial \(v^n\) with nonzero coefficient in \(f_{x,y,z}\) has \(n\le N\).
+    notes: |-
+      No particular construction is fixed; instead, the statements are made for all algebras with a basis satisfying the rules. The two rules determine all structure constants, so nothing is lost by stating things this way; [existence](#/item/hecke-existence) is proved separately.
+
+      `IsBound` is written as “exponent \(\le N\)”, which is equivalent to \(v^{-N}f_{x,y,z}\in\mathbb Z[v^{-1}]\).
+
+  thm-1-4:
+    title: "Theorem 1.4 (main-text form): deletion sequences give intersecting sets"
+    summary: |-
+      Let \(\omega\) be a reduced word and \(I\) a set of positions satisfying condition (1.3). Then there is an intersecting set \(\mathfrak Q\) with \(|\mathfrak Q|=|I|\).
+    notes: |-
+      It is not proved by the hyperplane argument of §2.3–§3 of the main text, but as follows:
+
+      1. Translate the deletion sequence into a [deletion path](#/item/deletion-paths) (`path_of_isDeletionSequence`, by induction on the word).
+      2. Use [Theorem B.1](#/item/thm-b1) to obtain a 2-spherical set \(Q\).
+      3. Take \(\mathfrak Q=\{H_\alpha:\alpha\in Q\}\). That two distinct hyperplanes intersect in \(U^\circ\) is given by [Lemma 2.5](#/item/lemma-2-5), and for a hyperplane with itself by [Corollary 2.4](#/item/cor-2-4); \(|\mathfrak Q|=|Q|\) because distinct positive roots have distinct hyperplanes (`eq_of_hyperplane_eq`).
+
+      In the statement, positions are numbered from 0; \(us<u\) (Bruhat order) is written as \(\ell(us)<\ell(u)\).
+
+      **Two proofs.** The certified proof goes through Appendix B (the route above). The proof of §2.3–§3 of the main text is formalized as well: see [Theorem 3.1](#/item/thm-3-1); taking \(n=p\) gives the same conclusion (`exists_isIntersecting_of_isDeletionSequence'`).
+
+  thm-1-5:
+    title: "Theorem 1.5 (main-text form): intersecting sets are uniformly bounded"
+    summary: |-
+      In finite rank there is \(N\) such that every intersecting set \(\mathfrak Q\) satisfies \(|\mathfrak Q|\le N\).
+    notes: |-
+      Translated from the [root-system form](#/item/thm-1-5-roots): choose a positive root for each hyperplane of the intersecting set; the roots of distinct hyperplanes are distinct, and by [Lemma 2.5](#/item/lemma-2-5) they pairwise satisfy \(|B|<1\), so every finite subset is a 2-spherical set. The cardinality is `Set.encard`, so the conclusion also says that an intersecting set is finite.
+
+  lemma-2-5:
+    title: "Lemma 2.5: two hyperplanes intersect in U° ⟺ |B| < 1"
+    summary: |-
+      For distinct positive roots \(\alpha,\beta\): \(H_\alpha\cap H_\beta\cap U^\circ\ne\varnothing\) if and only if \(|B(\alpha,\beta)|<1\).
+    notes: |-
+      The paper cites Björner–Brenti 4.5.4 (the dihedral subgroup is finite ⟺ \(|B|<1\)) and then takes an average. Here neither direction goes through “the group is finite”.
+
+      **\(|B|<1\Rightarrow\) intersection.** Let \(r=\sigma_\alpha\sigma_\beta\). On \(\alpha,\beta\), \(r\) satisfies
+
+      \[ r^2-T\,r+1=0,\qquad T=4B(\alpha,\beta)^2-2<2 . \]
+
+      If \(T\le 0\), take \(f=f_0\circ(1-T\,r+r^2)=f_0+(-T)\,f_0\circ r+f_0\circ r^2\), where \(f_0\) is a point of the chamber. It is a nonnegative combination of points of \(U^\circ\), so it lies in \(U^\circ\), and it vanishes on \(\alpha,\beta\). If \(T>0\), replace \(r\) by \(r^2\): it satisfies the same equation with \(T\) replaced by \(T^2-2\), and \(2-(T^2-2)=(2-T)(2+T)>2(2-T)\). The gap \(2-T\) at least doubles at each step, so after finitely many steps \(T\le0\).
+
+      **Intersection \(\Rightarrow|B|<1\).** If \(|B|\ge1\), the plane \(\langle\alpha,\beta\rangle\) contains infinitely many roots \((\sigma_\alpha\sigma_\beta)^n\alpha\) (their coefficients are given by [\(U_{k-1}\)](#/item/cheb) and are strictly increasing), and \(f\) vanishes on all of them, contradicting the [characterization of \(U^\circ\)](#/item/tits-interior).
+
+  deletion-paths:
+    title: "Deletion paths and deletion sequences"
+    summary: |-
+      `Path cs x ω p z`: starting from \(x\), read the letters of \(\omega\) one by one; at each step either move to \(us\), or stay, which is allowed when \(us<u\); after \(p\) stays one arrives at \(z\). The positions of the stays form exactly a sequence \(I\) satisfying (1.3), and the endpoint is \(z_I\).
+    notes: |-
+      The paper uses index sequences \(i_1<\dots<i_p\) and condition (1.3). In inductive proofs, “paths” are more convenient: the state consists only of the current element, and condition (1.3) becomes “one may stay only at a descent”. `IsDeletionSequence` is the paper's formulation verbatim, and `path_of_isDeletionSequence` converts it into a path.
+
+  degree-bound:
+    title: "Degree estimate"
+    summary: |-
+      If \(v^n\) occurs in the coefficient of \(T_z\) in \(T_xT_y\), then there is a deletion path from \(x\) to \(z\) with \(p\) stays and \(n\le p\,L_m\).
+    notes: |-
+      Induction on the reduced word, using at each step \(T_uT_s=T_{us}\) (\(us>u\)) or \(T_{us}+\xi_sT_u\) (\(us<u\)). It is merely a consequence of the [expansion (1.2)](#/item/eq-1-2), but its proof does not depend on that identity, so the dependency chain of the main theorem is shorter.
+
+  eq-1-2:
+    title: "The expansion (1.2)"
+    summary: |-
+      For a reduced word \(\omega\) (with product \(y\)): \(T_xT_y=\sum_I\xi_IT_{z_I}\), where \(I\) ranges over the sets of positions satisfying condition (1.3).
+    notes: |-
+      Induction on the word from the right: \(T_xT_{\omega s}=(T_xT_\omega)T_s\); each term \(\xi_IT_{z_I}\) multiplied by \(T_s\) gives \(\xi_IT_{z_Is}\), plus an extra term \(\xi_I\xi_sT_{z_I}\) when \(z_Is<z_I\). In terms of index sets: a deletion sequence of \(\omega s\) is either a deletion sequence of \(\omega\) (not containing the last position), or a deletion sequence of \(\omega\) together with the last position; the latter requires \(z_Is<z_I\), which is exactly what condition (1.3) says at the last position.
+
+      Positions are numbered from 0; \(\xi_I=\prod_{i\in I}(v^{L(s_i)}-v^{-L(s_i)})\), and \(z_I\) is the product with the positions in \(I\) removed.
+
+  geom-rep:
+    title: "Geometric representation and Coxeter relations"
+    summary: |-
+      \(V=\bigoplus_s\mathbb R\alpha_s\), \(B(\alpha_s,\alpha_t)=-\cos(\pi/m_{st})\); \(s\mapsto\sigma_s\) extends to \(W\to GL(V)\), which preserves \(B\).
+    notes: |-
+      Mathlib's Coxeter matrices use \(m=0\) for \(\infty\); then \(\pi/0=0\) and \(-\cos 0=-1\), which is exactly the paper's convention.
+
+      To verify \((\sigma_s\sigma_t)^{m}=1\): decompose \(v\) as \(a\alpha_s+b\alpha_t+q\) with \(q\) \(B\)-orthogonal to both (the Gram determinant satisfies \(1-\cos^2\ne0\)); \(q\) is fixed, and on \(\alpha_s,\alpha_t\) one uses the values of the [\(U_{k-1}\) formula](#/item/cheb) at \(k=2m\pm1,2m\).
+
+  cheb:
+    paper: "(rank-2 computation)"
+    title: "The sequence U_{k-1}(t) and powers of a product of two reflections"
+    summary: |-
+      \(c_0=0,\ c_1=1,\ c_{k+2}=2t\,c_{k+1}-c_k\). If \(B(\gamma,\delta)=-t\), then \((\sigma_\gamma\sigma_\delta)^n\gamma=c_{2n+1}\gamma+c_{2n}\delta\).
+    notes: |-
+      All rank-2 computations reduce to this one sequence:
+
+      - for \(t=\cos\theta\), \(c_k\sin\theta=\sin k\theta\): the Coxeter relations, the nonnegativity of the coefficients in the sign theorem, and the dominance chain eventually becoming negative;
+      - for \(t\ge1\), \(c_k\) is strictly increasing and \(\ge k\): when \(|B|\ge1\) the plane contains infinitely many roots.
+
+  positivity:
+    title: "The sign theorem for roots"
+    summary: |-
+      If \(\ell(ws)>\ell(w)\), then all coordinates of \(w\alpha_s\) are nonnegative; if \(\ell(ws)<\ell(w)\), they are all nonpositive.
+    notes: |-
+      The foundation of the whole formalization: “every root is positive or negative”, “\(s\) permutes \(\Phi^+\setminus\{\alpha_s\}\)”, “inversion sets are finite”, and “the representation is faithful” all come from it.
+
+      Induction on \(\ell(w)\) (Humphreys' proof). Take a right descent \(t\ne s\) of \(w\), consider the decompositions \(w=u\cdot v\) in which \(v\) is an alternating word in \(s,t\) and \(\ell(u)+|v|=\ell(w)\), and take one with \(|v|\) maximal. Then:
+
+      - \(u\) has neither \(s\) nor \(t\) as a right descent (otherwise either the lengths contradict each other or \(|v|\) could be made longer), so the induction hypothesis gives \(u\alpha_s,u\alpha_t\ge0\);
+      - \(v\) ends with \(t\) and \(|v|<m_{st}\) (otherwise \(\ell(ws)<\ell(w)\));
+      - rank-2 computation: such a \(v\) maps \(\alpha_s\) to a nonnegative combination of \(\alpha_s,\alpha_t\) (the coefficients are [\(c_k,c_{k+1}\)](#/item/cheb), \(k<m\)).
+
+      In Lean, “take \(|v|\) maximal” is done with `Nat.findGreatest`, which avoids defining a length on the subgroup.
+
+  root-system:
+    title: "Root system: dichotomy, reflection along a root, simple reflections permute the positive roots"
+    summary: |-
+      Every root is positive or negative; for a root \(\gamma=u\alpha_s\), \(\sigma_\gamma\) is the action of \(usu^{-1}\); \(s\) permutes \(\Phi^+\setminus\{\alpha_s\}\).
+    notes: |-
+      Positive roots are defined as “roots all of whose coordinates are nonnegative”. The set \(T\) of reflections is not defined separately: wherever “the reflection along a root \(\gamma\)” is needed, the linear map `refl M γ` is used directly, and it preserves the set of roots.
+
+  inversion-sets:
+    paper: "Appendix B; Lemma 2.2"
+    title: "Inversion sets N(w)"
+    summary: |-
+      \(N(w)=\{\gamma\in\Phi^+: w\gamma\in\Phi^-\}\) is finite, and \(|N(w)|=\ell(w)\); \(\alpha_s\in N(w)\) if and only if \(ws<w\); \(N(w)\) determines \(w\).
+    notes: |-
+      Finiteness by induction on \(w\): \(N(ws)\subseteq s\,N(w)\cup\{\alpha_s\}\). When \(ws>w\) equality holds and the union is disjoint, whence \(|N(w)|=\ell(w)\).
+
+  lemma-2-2:
+    title: "Lemma 2.2: hyperplanes between chambers"
+    summary: |-
+      (1) The number of hyperplanes separating \(xC\) and \(yC\) is \(\ell(y^{-1}x)\); (2) the only hyperplane separating \(xC\) and \(xsC\) is \(xH_{\alpha_s}\); (3) the three conditions \(xs<x\), \(x\alpha_s\in\Phi^-\), and “\(xH_{\alpha_s}\) separates \(C\) and \(xC\)” are equivalent.
+    notes: |-
+      Everything reduces to one sign rule (`separates_chamber_iff`): the sign of a point of the chamber \(wC\) at a root \(\gamma\) is the sign of the root \(w^{-1}\gamma\); hence \(H_\gamma\) separates \(xC\) and \(yC\) if and only if \(x^{-1}\gamma\) and \(y^{-1}\gamma\) have opposite signs.
+
+      - (1): the separating positive roots are in bijection with \(N(y^{-1}x)\) (\(\alpha\mapsto\pm x^{-1}\alpha\)); then use \(|N(w)|=\ell(w)\).
+      - (2): \(s\) changes the sign of \(\pm\alpha_s\) only.
+      - (3): on \(xC\), \(x\alpha_s\) takes positive values, and the sign on \(C\) is the sign of \(x\alpha_s\).
+
+      Afterwards, every argument in §2.3 and §3 about “which side of a hyperplane a chamber lies on” can be replaced, by this rule, with the sign of a root.
+
+      The number in (1) is taken in \(\mathbb N\cup\{\infty\}\) (`Set.encard`), so the statement itself includes “there are only finitely many separating hyperplanes”.
+
+  dominance:
+    paper: "Appendix B"
+    title: "The dominance order"
+    summary: |-
+      \(\gamma\) dominates \(\delta\): for all \(w\), \(w\gamma<0\) implies \(w\delta<0\).
+
+  lemma-b3:
+    title: "Lemma B.3: two roots in the same inversion set have B > -1"
+    summary: |-
+      If \(\alpha,\beta\in N(w)\), then \(B(\alpha,\beta)>-1\).
+    notes: |-
+      If \(B(\alpha,\beta)\le-1\), then the roots \((\sigma_\alpha\sigma_\beta)^n\alpha=c_{2n+1}\alpha+c_{2n}\beta\) are infinitely many distinct positive roots, all lying in \(N(w)\). In Lean this is merged with [the first half of Lemma B.2](#/item/lemma-b2-a) into a single statement: if two roots are both made negative by \(w_1\) and both made positive by \(w_2\), then \(B>-1\).
+
+  lemma-b2-a:
+    paper: "Lemma B.2(2) (cited in the paper from Brink–Howlett and Fu)"
+    title: "Lemma B.2(2), first half: B ≥ 1 implies that one root dominates the other"
+    summary: |-
+      If roots \(\alpha,\beta\) satisfy \(B(\alpha,\beta)\ge1\), then \(\alpha\) dominates \(\beta\) or \(\beta\) dominates \(\alpha\).
+    notes: |-
+      A direct proof is given here, without citing the literature. If neither root dominates the other, take \(w_1\) with \(w_1\alpha<0<w_1\beta\) and \(w_2\) with \(w_2\beta<0<w_2\alpha\). Then \(\alpha,-\beta\) are both made negative by \(w_1\) and both made positive by \(w_2\), so by [the generalization of Lemma B.3](#/item/lemma-b3), \(B(\alpha,-\beta)>-1\), i.e. \(B(\alpha,\beta)<1\).
+
+  lemma-b2-b:
+    paper: "Lemma B.2(2) (cited in the paper from Brink–Howlett and Fu)"
+    title: "Lemma B.2(2), second half: B < 1 implies no dominance"
+    summary: |-
+      If \(\beta\) is a root, \(\delta\) is a positive root, and \(B(\beta,\delta)<1\), then \(\beta\) does not dominate \(\delta\).
+    notes: |-
+      Again a direct proof. Let \(c=B(\beta,\delta)\) and suppose that \(\beta\) dominates \(\delta\).
+
+      - One step: if \(Q\) dominates a positive root \(P\) and \(B(Q,P)=c\), let \(Q'=2cQ-P=-\sigma_Q(P)\). Applying \(\sigma_Q\) and then negating shows that \(Q'\) dominates \(Q\), with \(B(Q',Q)=c\), and that \(Q\) is a positive root.
+      - Iterating gives a sequence of roots \(P_k=c_{k+1}\beta-c_k\delta\), each of which is a positive root.
+      - But for \(c<1\) there is \(k\) with \(c_{k+1}\le0\le c_k\) (for \(c\le0\) take \(k=1\); for \(0<c<1\) write \(c=\cos\varphi\) and take \(k=\lfloor\pi/\varphi\rfloor\)); then all coordinates of \(P_k\) are nonpositive, a contradiction.
+
+  lemma-b2:
+    title: "Lemma B.2: three properties of the dominance order"
+    summary: |-
+      (1) The dominance order is \(W\)-invariant; (2) \(B(\alpha,\beta)\ge1\) if and only if one of the two roots dominates the other; (3) a positive root \(\beta\) dominates \(\alpha_s\) if and only if \(B(\beta,\alpha_s)\ge1\).
+    notes: |-
+      (2) is assembled from the [first half](#/item/lemma-b2-a) and the [second half](#/item/lemma-b2-b): the second half is first applied in the case where the dominated root is simple, and then extended to arbitrary roots by \(W\)-invariance. (3) is a special case of (2), using in addition that \(\alpha_s\) cannot dominate any other positive root (\(s\) makes \(\alpha_s\) negative and keeps the other positive roots positive).
+
+  thm-b1:
+    paper: "Theorem B.1 (root-system form of Theorem 1.4)"
+    title: "Theorem B.1: deletion paths give 2-spherical sets"
+    summary: |-
+      A deletion path along a reduced word \(\omega\) (with product \(y\)) from \(x\) to \(z\) with \(p\) stays yields a 2-spherical set \(Q\subseteq N(y)\cap N(z)\) with \(|Q|=p\).
+    notes: |-
+      Induction along the path, maintaining \(Q\subseteq N(y)\cap N(z)\) (\(y\) is the product of the prefix read so far, \(z\) is the current element).
+
+      - **Move** (\(z\mapsto zs\)): \(Q\mapsto sQ\).
+      - **Stay** (requires \(zs<z\)): \(Q\mapsto \mathcal A\cup s(Q\setminus\mathcal A)\cup\{\alpha_s\}\).
+
+      \(\mathcal A\) is the paper's \(\mathcal A_0\sqcup\mathcal A_1\sqcup\cdots\). In Lean it is defined as the closure `Reach`: it contains \(\mathcal A_0=\{\alpha\in Q: s\alpha\notin N(z)\}\), and \(\gamma\in\mathcal A\) whenever \(\beta\in\mathcal A\), \(\gamma\in Q\) and \(|B(s\gamma,\beta)|\ge1\).
+
+      The paper inducts on the layer index \(i\), with conclusions that alternate according to parity. Here this is replaced by an invariant `StayInv` that does not depend on the layer: every element \(\delta\) of \(\mathcal A\) satisfies one of the following:
+
+      - \(B(\alpha_s,\delta)>0\), and either \(s\delta\notin N(z)\) or there is \(\beta'\in Q\) such that \(\delta\) dominates \(s\beta'\);
+      - \(B(\alpha_s,\delta)<0\), and there is \(\gamma_0\in Q\) such that \(s\gamma_0\) dominates \(\delta\).
+
+      Each step of the closure alternates between the two types. The invariant immediately gives \(\mathcal A\subseteq N(ys)\), which is the longest step of (iii) in the paper. Where the paper uses “different layers, hence \(\beta\ne\delta\)”, the case \(\gamma=\beta'\) (or \(\gamma_0=\gamma\)) is treated separately here; in that case the required dominance holds directly.
+
+      The rest (pairwise \(|B|<1\), the cardinality increasing by one) is the same as (i), (ii) of the paper, where \(\mathcal A\cap s(Q\setminus\mathcal A)=\varnothing\) follows directly from the closure property.
+
+      The certified statement is written with deletion sequences: for every deletion sequence \(I\) there is a 2-spherical set \(Q\subseteq N(y)\cap N(z_I)\) with \(|Q|=|I|\). The paper speaks of “each term \(f_zT_z\)” and of \(\deg f_z\); by the [expansion (1.2)](#/item/eq-1-2), the terms are given exactly by the deletion sequences, and the degree of \(\xi_I\) as a polynomial in the \(\xi_s\) is \(|I|\) (as a Laurent polynomial in \(v\), its degree is \(\sum_{i\in I}L(s_i)\)).
+
+  tits-defs:
+    title: "Dual space, hyperplanes, chambers, separation, Tits cone, intersecting sets"
+    summary: |-
+      \(V^*\) is taken to be the space of linear functionals, with the topology induced by the coordinates \(f\mapsto\langle f,\alpha_s\rangle\); \(U=\bigcup_w w\overline C\), and \(U^\circ\) is its interior; an intersecting set is a set of root hyperplanes that pairwise intersect in \(U^\circ\).
+
+  tits-interior:
+    paper: "Lemma 2.3 (cited in the paper from Krammer)"
+    title: "Lemma 2.3: characterization of the interior of the Tits cone"
+    summary: |-
+      Let \(f\in U\). The stabilizer \(\operatorname{Stab}_W(f)\) is finite if and only if \(f\in U^\circ\). The proof goes through an equivalent characterization: there are only finitely many positive roots \(\gamma\) with \(\langle f,\gamma\rangle\le0\) (`InD` in Lean).
+    notes: |-
+      The paper's Lemma 2.3 says that a point of \(U\) lies in \(U^\circ\) if and only if its stabilizer is finite. What is used here is the equivalent condition “only finitely many positive roots are nonpositive”: it defines a convex cone, it is \(W\)-stable, and using it requires no topology; the proof of Theorem 1.5 uses only this.
+
+      **\(U^\circ\subseteq\) `InD`.** A point of \(U\) takes negative values on only finitely many positive roots (they lie in some \(N(w)\)). For \(f\in U^\circ\), take \(\varepsilon>0\) small with \(f-\varepsilon f_0\in U\) (\(f_0\) is the sum of the coordinates, positive on positive roots); the positive roots on which \(f\) is nonpositive all lie in the set of those on which \(f-\varepsilon f_0\) is negative.
+
+      **`InD` \(\subseteq U^\circ\).** First move \(f\) into \(\overline C\) step by step with simple reflections (by induction on the number of positive roots on which it is negative), obtaining \(g\). Let \(J\) be the zero set of \(g\), and \(T\) the stabilizer of \(g\).
+
+      - \(T\) is finite: the inversion set of each \(u\in T\) consists of roots supported on \(J\) (of which there are finitely many), and [the inversion set determines the element](#/item/inversion-sets).
+      - The open set \(N=\{h:\ h(u\alpha_i)>0,\ \forall u\in T,\ i\notin J\}\) contains \(g\).
+      - Every \(h\in N\) lies in `InD`: with the simple reflections in \(J\), move \(h\) to a point that is nonnegative on \(J\) (by induction on the number of positive roots supported on \(J\) on which it is negative; \(N\) is stable under these reflections); then \(h\) lies in \(\overline C\) and vanishes only on roots supported on \(J\).
+
+      Finite rank is used in exactly one place: “\(N\) is an intersection of finitely many open half-spaces”.
+
+      **The stabilizer formulation.** `finite_stabilizer_iff_mem_titsConeInterior` is the paper's Lemma 2.3 verbatim. If the stabilizer is finite, every positive root \(\gamma\) vanishing at \(f\) gives a reflection \(\sigma_\gamma\) in the stabilizer, and distinct positive roots give distinct reflections (the representation is faithful), so there are only finitely many such roots; add to this that a point of \(U\) takes negative values on only finitely many positive roots. Conversely, after \(f\) is moved into the closed chamber its stabilizer is finite, and one conjugates back.
+
+  cor-2-4:
+    title: "Corollary 2.4: every root hyperplane meets U°"
+    summary: |-
+      For a root \(\alpha=w\alpha_s\), the point \(w(f_0+sf_0)\) lies in \(H_\alpha\cap U^\circ\), where \(f_0\in C\) is the sum of the coordinates (it takes the value 1 on every simple root).
+
+  remark-2-9:
+    title: "Remark 2.9: a single hyperplane is intersecting; intersecting sets are invariant under W"
+    summary: |-
+      (1) A single root hyperplane is an intersecting set; (2) if \(\mathfrak Q\) is intersecting, then so is \(w(\mathfrak Q)\).
+
+  lemma-2-10:
+    title: "Lemma 2.10: convex sets and hyperplanes"
+    summary: |-
+      If \(A\) is convex, \(f_1,f_2\in A\), and \(\langle f_1,\alpha\rangle\langle f_2,\alpha\rangle\le0\), then \(H_\alpha\cap A\ne\varnothing\).
+    notes: |-
+      The point on the segment is taken explicitly: \(a f_1+b f_2\) with \(a=\frac{f_2(\alpha)}{f_2(\alpha)-f_1(\alpha)}\) and \(b=1-a\). The intermediate value theorem is not used.
+
+  lemma-2-11:
+    title: "Lemma 2.11: a point and a separated segment"
+    summary: |-
+      If \(P'\) separates \(f_1,f_2\) but \(P\) does not, and some \(g\in P'\cap U^\circ\) is separated by \(P\) from \(f_1,f_2\), then \(P\cap P'\cap U^\circ\ne\varnothing\).
+
+  lemma-2-12:
+    title: "Lemma 2.12: four points in four quadrants"
+    summary: |-
+      If \(f_1,f_2,g_1,g_2\in U^\circ\) lie respectively in the four quadrants cut out by \(P,P'\), then \(P\cap P'\cap U^\circ\ne\varnothing\).
+
+  lemma-2-13:
+    title: "Lemma 2.13: deciding the same side after a reflection"
+    summary: |-
+      If \(f,g\) lie on the same side of \(H\) and on opposite sides of \(P\), and \(f\) and \(\sigma_Hf\) lie on opposite sides of \(P\), then \(g\) and \(\sigma_Hg\) lie on the same side of \(P\).
+    notes: |-
+      A pure inequality of real numbers: \(\langle\sigma_Hf,\alpha_P\rangle=\langle f,\alpha_P\rangle-2B(\alpha_P,\alpha_H)\langle f,\alpha_H\rangle\). It does not need \(\alpha_P,\alpha_H\) to be roots.
+
+  lemma-2-6:
+    paper: "Lemma 2.6 (the paper cites Björner–Brenti 4.5.5)"
+    title: "Lemma 2.6: only finitely many values of B in (-1,1)"
+    summary: |-
+      In finite rank, the set \(\{B(\alpha,\beta): \alpha,\beta\in\Phi,\ |B(\alpha,\beta)|<1\}\) is finite.
+    notes: |-
+      The paper's citation goes through “a finite subgroup is conjugate into a finite parabolic subgroup”. Here: when \(|B(\alpha,\beta)|<1\), [Lemma 2.5](#/item/lemma-2-5) gives a point \(f\) of `InD` vanishing on \(\alpha,\beta\); moving \(f\) into \(\overline C\) gives \(g\), and \(\alpha,\beta\) become roots supported on the zero set \(J\) of \(g\); there are only finitely many such roots. Hence all such values of \(B\) lie in the union of the finite sets belonging to the finitely many possible \(J\).
+
+  path-defs:
+    title: "§2.3 notation: x_n, σ_n, H_n, e_n"
+    summary: |-
+      The elements \(\widetilde x_j\) along the path \(xC,\,xs_1C,\,\dots,\,xyC\), the walls between adjacent chambers and their reflections, and \(e_n=\sigma_n\cdots\sigma_1\).
+    notes: |-
+      Positions are numbered from 0. For a deletion sequence \(I=\{i_1<\dots<i_p\}\):
+
+      | Paper | Lean |
+      | --- | --- |
+      | \(x_n\) | `pathElt cs x ω i_n` |
+      | \(x_ns_{i_n}\) | `pathElt cs x ω (i_n + 1)` |
+      | \(H_n\) | `hyperplane (wallRoot cs x ω i_n)` |
+      | \(\sigma_n\) | `wallRefl cs x ω i_n` |
+      | \(e_{n-1}\) | `reflProd cs x ω I i_n` |
+      | \(e_n\) | `reflProd cs x ω I (i_n + 1)` |
+
+      This file belongs to the trusted part: the statements of Lemma 2.14, Lemma 2.15, Corollary 2.16 and Theorem 3.1 are interpreted through it.
+
+  chamber-points:
+    paper: "§2.1 (definition of “separates”)"
+    title: "One point in each chamber"
+    summary: |-
+      Take \(c_0\in C\) (with value 1 on every simple root) and set \(p_w=wc_0\in wC\). For a root \(\gamma\): \(H_\gamma\) separates \(uC\) and \(wC\) if and only if \(\langle p_u,\gamma\rangle\langle p_w,\gamma\rangle<0\).
+    notes: |-
+      Hence every statement in §2.3–§3 about “which side of a hyperplane a chamber lies on” becomes a statement about signs of real numbers, and Lemmas 2.10–2.13 apply directly to these points (they all lie in \(U^\circ\) and on no root hyperplane).
+
+      Under the action of a reflection \(\sigma\): \(\langle p_{\sigma w},\gamma\rangle=\langle p_w,\sigma\gamma\rangle\).
+
+  path-walls:
+    paper: "§2.3 (the discussion before Lemma 2.14)"
+    title: "A reduced path crosses each wall only once"
+    summary: |-
+      For a reduced word: \(\widetilde x_jC\) (\(j\le m\)) lies on one side of the \(m\)-th wall and \(\widetilde x_lC\) (\(l>m\)) on the other; a root hyperplane separating \(\widetilde x_jC\) and \(\widetilde x_kC\) must be one of the walls crossed in between.
+    notes: |-
+      The first statement reduces to signs of roots: \(s_j\cdots s_{m-1}\alpha_{s_m}>0\) (because \(s_j\cdots s_m\) is reduced) and \(s_{l-1}\cdots s_{m+1}\alpha_{s_m}>0\) (the reverse of a reduced word is reduced). The second is proved by induction on \(k\), using Lemma 2.2(2) at each step.
+
+      Corollary (`pt_mul_neg_of_le`): a hyperplane separating \(\widetilde x_jC\) and \(\widetilde x_kC\) also separates \(\widetilde x_jC\) and \(\widetilde x_lC\) (\(j\le k\le l\)). This is what Lemma 3.3(3) rests on.
+
+  lemma-2-14:
+    title: "Lemma 2.14"
+    summary: |-
+      \(x_1C\) and \(x_nC\) lie on the same side of \(H_n\), and \(x_ns_{i_n}C\) on the other side.
+
+  lemma-2-15:
+    title: "Lemma 2.15"
+    summary: |-
+      \(H_n\) separates \(x_1C\) and \(e_{n-1}C\). This is the geometric translation of condition (1.3).
+    notes: |-
+      The key identity is \(e_{n-1}x_n'=x_n\) (`reflProd_mul_deleted`), where \(x_n'\) is the element obtained from \(x_n\) by removing the letters at the positions in \(I\); it is proved by induction on the position. Condition (1.3) says \(x_n'\alpha_{s_{i_n}}<0\), that is, \(e_{n-1}^{-1}\) maps the root \(x_n\alpha_{s_{i_n}}\) of \(H_n\) to a negative root; so \(e_{n-1}C\) lies on the negative side of \(H_n\), while \(x_1C\) lies on the positive side.
+
+  cor-2-16:
+    title: "Corollary 2.16"
+    summary: |-
+      \(x_1C\) and \(e_nC\) lie on the same side of \(H_n\).
+
+  step-setting:
+    title: "The construction (3.1)–(3.2) of §3.1"
+    summary: |-
+      \(\mathfrak A_0=\{P\in\mathfrak Q_{n-1}: P\) separates \(x_1C\) and \(e_nC\}\); \(\mathfrak A_{i+1}\) consists of those remaining hyperplanes that do not pairwise intersect \(\sigma_n\mathfrak A_i\); \(\mathfrak A=\bigsqcup\mathfrak A_i\), \(\mathfrak B=\mathfrak Q_{n-1}\setminus\mathfrak A\), \(\mathfrak Q_n=\sigma_n(\mathfrak A)\cup\mathfrak B\cup\{H_n\}\).
+    notes: |-
+      `Step` collects the facts needed for the induction step: \(x_1,x_n,e_{n-1},\sigma_n\), a root \(h\) of \(H_n\), \(\mathfrak Q_{n-1}\), together with Lemma 2.14, Lemma 2.15, Lemma 2.2(2), I(n-1), U(n-1), and Lemma 3.3(3), the consequence of S(n-1). The subsequent Lemmas 3.3–3.14, except Lemma 3.13 (a general convexity lemma, not in `Step`), are all lemmas about `Step`; they use only these hypotheses and no longer refer to the specific word.
+
+      **The layers are defined as in the paper** (`layerAux` records both \(\mathfrak A_i\) and \(\mathfrak A_0\cup\dots\cup\mathfrak A_i\)). The sequence \(P_0,\dots,P_i\) needed in the proof of Proposition 3.11 (condition (3.4)) is written as an inductive predicate `Chain Q P`: there are \(P_0\in\mathfrak A_0,\dots,P_{j-1}=Q,\ P_j=P\) such that any two consecutive members satisfy \(\sigma_nP_m\cap P_{m+1}\cap U^\circ=\varnothing\).
+
+  lemma-3-3:
+    title: "Lemma 3.3"
+    summary: |-
+      (1) \(H_n\notin\mathfrak Q_{n-1}\); (2) the hyperplanes in \(\mathfrak Q_{n-1}\) do not separate \(x_nC\) and \(x_ns_{i_n}C\); (3) they all separate \(x_1C\) and \(x_nC\).
+    notes: |-
+      (1): \(H_n\) separates \(x_1C\) and \(e_{n-1}C\) (Lemma 2.15), which contradicts U(n-1). (2): the only hyperplane separating \(x_nC\) and \(x_ns_{i_n}C\) is \(H_n\). (3): S(n-1) together with “a reduced path crosses each wall only once”; in `Step` this is the hypothesis `S`, and in the induction of [Theorem 3.1](#/item/thm-3-1) it is supplied by `pt_mul_neg_of_le`.
+
+  lemma-3-4:
+    title: "Lemma 3.4"
+    summary: |-
+      \(H_n\) and \(\mathfrak Q_{n-1}\) pairwise intersect.
+    notes: |-
+      Lemma 2.12 applied to four points, in \(x_1C,\ e_{n-1}C,\ x_nC,\ x_ns_{i_n}C\).
+
+  lemma-3-5:
+    title: "Lemma 3.5"
+    summary: |-
+      For \(P\in\mathfrak A_0\): the positions of the six chambers \(x_1C,\sigma_nx_1C,e_{n-1}C\mid x_nC,x_ns_{i_n}C,e_nC\) relative to \(P\) and \(\sigma_nP\).
+    notes: |-
+      The key step is Lemma 2.13 (with \(f\in e_nC\), \(g\in x_1C\), \(H=H_n\)): it gives that \(x_1C\) and \(\sigma_nx_1C\) lie on the same side of \(P\). The rest is propagation of signs. (2) is obtained from (1) by applying \(\sigma_n\).
+
+  lemma-3-6:
+    title: "Lemma 3.6"
+    summary: |-
+      \(\mathfrak A_0\cap\mathfrak B_\sigma=\varnothing\), where \(\mathfrak B_\sigma=\{P\in\mathfrak Q_{n-1}:\sigma_nP\) separates \(x_1C\) and \(e_nC\}\).
+
+  lemma-3-7:
+    title: "Lemma 3.7"
+    summary: |-
+      For \(P\in\mathfrak B_\sigma\): the positions of the six chambers relative to \(P\) and \(\sigma_nP\).
+
+  lemma-3-8:
+    title: "Lemma 3.8 and property C(n)"
+    summary: |-
+      \(\sigma_n(\mathfrak A_i)\cap\mathfrak Q_{n-1}=\varnothing\). Hence \(\sigma_n(\mathfrak A)\cup\mathfrak B\cup\{H_n\}\) is a disjoint union, and \(|\mathfrak Q_n|=|\mathfrak Q_{n-1}|+1\).
+
+  lemma-3-9:
+    title: "Lemma 3.9"
+    summary: |-
+      \(\sigma_n(\mathfrak A)\) and \(\mathfrak B\) pairwise intersect: otherwise the hyperplane of \(\mathfrak B\) in question would enter the next layer.
+
+  lemma-3-10:
+    title: "Lemma 3.10 and property I(n)"
+    summary: |-
+      \(H_n\) and \(\sigma_n(\mathfrak A)\cup\mathfrak B\) pairwise intersect. Together with Remark 2.9(2) and Lemma 3.9, \(\mathfrak Q_n\) is an intersecting set.
+
+  lemma-3-12:
+    title: "Lemma 3.12"
+    summary: |-
+      For three consecutive hyperplanes \(P_{j-2},P_{j-1},P_j\) of the chain: \(P_{j-2}\cap H_n\cap U^\circ\) and \(P_j\cap H_n\cap U^\circ\) lie on the same side of \(\sigma_nP_{j-1}\).
+    notes: |-
+      A fact used repeatedly (`mul_pos_of_not_meet`): if \(H_\zeta\cap H_\gamma\cap U^\circ=\varnothing\), then the points of \(H_\gamma\cap U^\circ\) all lie on the same side of \(H_\zeta\). This is Lemma 2.10 applied to the convex set \(H_\gamma\cap U^\circ\).
+
+  lemma-3-13:
+    title: "Lemma 3.13"
+    summary: |-
+      If \(H_n^{x_1,-}\cap(\sigma_nP_j)^{x_1,-}\) contains two points separated by \(P_j\), then \(P_j\cap H_n^{x_1,-}=P_j\cap(\sigma_nP_j)^{x_1,-}\).
+    notes: |-
+      The paper argues with codimension (\(P_j=(H_n\cap\sigma_nP_j)\oplus\mathbb Rg\)). Here the computation is direct: on \(P_j\), \(\langle f,\sigma_n\alpha_j\rangle=-2B(\alpha_j,\alpha_H)\langle f,\alpha_H\rangle\), so on \(P_j\) the two half-space conditions differ only by a fixed nonzero factor; the point \(g\in P_j\) on the segment joining the two points lies in both half-spaces, which shows that this factor has the right sign.
+
+  lemma-3-14:
+    title: "Lemma 3.14"
+    summary: |-
+      Any two consecutive hyperplanes of the chain satisfy \(P_j\cap P_{j-1}\cap U^\circ\subseteq H_n^{x_1,-}\).
+    notes: |-
+      Induction on the chain (the two constructors of `Chain` correspond to the paper's cases \(j=1\) and \(j\ge2\)). \(j=1\): first prove \(P_1\cap U^\circ\subseteq(\sigma_nP_0)^{x_1,-}\), then use Lemma 3.13 (with points of \(e_{n-1}C\) and \(x_ns_{i_n}C\)) to replace it with \(H_n^{x_1,-}\). \(j\ge2\): by contradiction; identity (3.7) and Lemma 3.12 show that \(P_{j-2}\) and \(\sigma_nP_{j-1}\) intersect in \(U^\circ\), contradicting (3.4).
+
+  prop-3-11:
+    title: "Proposition 3.11"
+    summary: |-
+      \(\mathfrak B_\sigma\subseteq\mathfrak B\), i.e. \(\mathfrak A\cap\mathfrak B_\sigma=\varnothing\).
+    notes: |-
+      The case of \(\mathfrak A_0\) is Lemma 3.6. For \(P_i\in\mathfrak A_i\) (\(i\ge1\)), take the preceding member \(P_{i-1}\) of the chain. If \(P_i\in\mathfrak B_\sigma\): Lemma 3.13 (with points of \(e_{n-1}C\) and \(\sigma_nx_1C\)) and Lemma 3.14 give a point of \(P_{i-1}\) that is separated by \(\sigma_nP_i\) from \(x_1C\); then Lemma 2.11 gives \(P_{i-1}\cap\sigma_nP_i\cap U^\circ\ne\varnothing\). The chain condition is \(\sigma_nP_{i-1}\cap P_i\cap U^\circ=\varnothing\); applying \(\sigma_n\) to both sides (\(U^\circ\) is invariant under the action of \(W\)) gives \(P_{i-1}\cap\sigma_nP_i\cap U^\circ=\varnothing\), a contradiction.
+
+  step-properties:
+    title: "Properties S(n) and U(n); the induction step"
+    summary: |-
+      Every hyperplane in \(\mathfrak Q_n\) separates \(x_1C\) and \(x_ns_{i_n}C\), and none separates \(x_1C\) and \(e_nC\). Altogether: from \(\mathfrak Q_{n-1}\) satisfying I, S, U one obtains \(\mathfrak Q_n\) satisfying C, I, H, S, U.
+
+  thm-3-1:
+    title: "Theorem 3.1"
+    summary: |-
+      For each \(n=1,\dots,p\) there is \(\mathfrak Q_n\subseteq\mathfrak P\) with: C(n) \(|\mathfrak Q_n|=n\); I(n) it is intersecting; H(n) \(H_n\in\mathfrak Q_n\); S(n) every \(P\) separates \(x_1C\) and \(x_ns_{i_n}C\); U(n) no \(P\) separates \(x_1C\) and \(e_nC\).
+    notes: |-
+      Strong induction on the deletion positions. The first position: \(\mathfrak Q_1=\{H_1\}\), and S(1), U(1) are Lemma 2.14 and Corollary 2.16. A later position \(i\): take the position \(i'\) of \(I\) preceding \(i\), build a `Step` from the \(\mathfrak Q_{n-1}\) given by the induction hypothesis (\(e_{n-1}\) does not change between \(i'\) and \(i\)), and apply the [induction step](#/item/step-properties).
+
+      In the statement, \(n\) is written as \(|\{j\in I: j\le i\}|\). Taking \(i\) to be the last position of \(I\) gives [Theorem 1.4](#/item/thm-1-4).
+
+  ramsey:
+    title: "Ramsey's theorem (many colours)"
+    summary: |-
+      For all \(l,m\) there is \(R\) such that, whenever the edges of a complete graph with \(\ge R\) vertices are coloured with at most \(m\) colours, there are \(l\) vertices all of whose pairwise edges have the same colour.
+    notes: |-
+      Mathlib has no Ramsey theorem for graphs. What is proved is the off-diagonal form (a separate target size for each colour), by induction on the sum of the target sizes.
+
+  gram:
+    title: "Gram rank estimate"
+    summary: |-
+      If the Gram matrix of a family of vectors has 1 on the diagonal and a constant value \(a\ne1\) off the diagonal, then the number of vectors is \(\le\dim V+1\).
+    notes: |-
+      If \(\sum c_vv=0\), pairing with each \(w\) gives \((1-a)c_w+aS=0\) (\(S=\sum_vc_v\)), so \(c\) is constant; after one vector is removed, the remaining ones are linearly independent.
+
+  thm-1-5-roots:
+    title: "Theorem 1.5 (root-system form): 2-spherical sets are uniformly bounded"
+    summary: |-
+      In finite rank there is \(K\) such that every 2-spherical set \(Q\) satisfies \(|Q|\le K\).
+    notes: |-
+      As in §4 of the paper: colour the edges by \(B(\alpha,\beta)\); [there are finitely many colours](#/item/lemma-2-6); if \(|Q|\ge R(\dim V+2;m)\), [Ramsey](#/item/ramsey) gives \(\dim V+2\) roots with pairwise equal values of \(B\) (and \(\ne1\)), contradicting the [Gram estimate](#/item/gram).
+
+  conjecture-1-1:
+    title: "The statement of Conjecture 1.1 and N_L(W)"
+    summary: |-
+      \(N_L(W)=\max_I L(w_I)\), where \(I\) ranges over the subsets for which \(W_I\) is finite. The conjecture: \(N_L(W)\) is a bound. Only the statement is here (`Conjecture_1_1 : Prop`); the conjecture itself is an open problem.
+    notes: |-
+      “Longest element” is expressed by the predicate `IsLongest`: lying in \(W_I\) and having maximal length. Defined this way, \(N_L(W)\) does not require first proving that the longest element is unique.
+
+      The certified statement `nL_isGreatest`: in finite rank, \(N_L(W)\) is indeed the maximum of these \(L(w_I)\) (the set is nonempty: \(I=\varnothing\) gives 0; the set is finite: \(S\) has finitely many subsets, and each finite \(W_I\) has only finitely many elements).
+
+      Also proved: every bound is \(\ge N_L(W)\) ([lower bound](#/item/lower-bound)), so the conjecture is equivalent to “the least bound equals \(N_L(W)\)”; when \(W\) is finite, the conjecture holds ([finite groups](#/item/finite-case)). For the general case see [Tang's proof](#/item/sharp-reduction), whose formalization is not finished. The known cases such as affine type and rank 3 have not been done.
+
+  section-5-1:
+    title: "§5.1: N′(W) ≤ N(W) in finite type"
+    summary: |-
+      When \(W\) is finite, \(|\mathfrak P|=|\Phi^+|=\ell(w_0)\le N(W)\), so every intersecting set satisfies \(|\mathfrak Q|\le N(W)\).
+    notes: |-
+      Take \(w_0\) of maximal length. It has no right ascent: \(w_0\alpha_s<0\) for all \(s\); hence \(w_0\) maps every positive root to a negative root, \(N(w_0)=\Phi^+\), and \(|\Phi^+|=\ell(w_0)\) (using \(|N(w)|=\ell(w)\)). Moreover \(\ell(w_0)\le N(W)\) (take \(I=S\)).
+
+  example-5-3:
+    title: "Example 5.3: seven pairwise intersecting hyperplanes"
+    summary: |-
+      The Coxeter graph is a star centred at \(s_2\), with \(m(s_1,s_2)=6\) and \(m(s_2,s_3)=m(s_2,s_4)=3\). \(\{H_{\alpha_1},H_{\beta_1},\dots,H_{\beta_6}\}\) is an intersecting set with 7 elements.
+    notes: |-
+      The \(\beta_i\) are the six positive roots of the parabolic subgroup \(W_{\{s_2,s_3,s_4\}}\) of type \(A_3\). Direct computation of the Gram matrix: \(B(\alpha_1,\beta_i)\in\{0,-\tfrac{\sqrt3}{2}\}\) and \(B(\beta_i,\beta_j)\in\{0,\pm\tfrac12\}\), all of absolute value less than 1; then apply Lemma 2.5.
+
+      For the other half of the paper's example (\(N(W)=6\), hence \(N'(W)>N(W)\)), see [Example 5.3: N(W) = 6](#/item/example-5-3-nw).
+
+  prop-5-7:
+    paper: "Humphreys Prop. 5.7, cited in the proof in Appendix A"
+    title: "Length-decrease criterion for reflections"
+    summary: |-
+      For a positive root \(\alpha\) and its reflection \(t=\sigma_\alpha\): \(\ell(wt)<\ell(w)\) if and only if \(w\alpha\in\Phi^-\).
+    notes: |-
+      Prove “\(\ell(wt)>\ell(w)\Rightarrow w\alpha>0\)” by induction on \(\ell(w)\): take a left descent \(s\) and apply the induction hypothesis to \(sw\); if \(w\alpha<0\), then \(sw\alpha\) is a positive root made negative by \(s\), so it can only be \(\alpha_s\); hence \((sw)t(sw)^{-1}=s\), and \(wt=sw\) is shorter than \(w\), a contradiction. The other half applies this to \(wt\).
+
+      No general Bruhat order is defined here: for two elements that differ by a reflection, comparison in the Bruhat order is just comparison of lengths.
+
+  lemma-a-1:
+    title: "Lemma A.1"
+    summary: |-
+      Let \(t\) be a reflection with \(tu>u\). Then \(u't<u'\) if and only if \(u'tu<u'u\).
+    notes: |-
+      \(tu>u\) means that \(u^{-1}\alpha_t\) is a positive root; its reflection is \(u^{-1}tu\). Both sides are equivalent to \(u'\alpha_t\in\Phi^-\).
+
+  path-a-1:
+    paper: "Appendix A, (A.1)"
+    title: "(A.1): condition (1.3) is an ascending path in the Bruhat graph"
+    summary: |-
+      For a reduced word and a set of positions \(I=\{i_1<\dots<i_p\}\): (1.3) holds for all \(n\) if and only if \(xy<xt_{i_1}y<xt_{i_1}t_{i_2}y<\dots<xt_{i_1}\cdots t_{i_p}y\).
+    notes: |-
+      At step \(n\), take \(u'=xs_1\cdots\widehat{s_{i_1}}\cdots s_{i_n-1}\), \(t=s_{i_n}\), \(u=s_{i_n+1}\cdots s_k\), and apply Lemma A.1: \(u'tu\) and \(u'u\) are exactly two consecutive elements of the path.
+
+      The elements of the path are written as products “with the positions of \(I\) up to \(i_n\) removed”. Such a product equals \(xt_{i_1}\cdots t_{i_n}y\): `mul_inv_reflProd_mul_wordProd` (\(t_{i_p}\cdots t_{i_1}\) is the `reflProd` of §2.3 with \(x=e\)).
+
+      Hence (1.2) can be rewritten as a sum over such paths, with coefficient \(\zeta_P=\xi_I\), because \(L'(t_i)=L(s_i)\). The well-definedness of \(L'\) (conjugate simple reflections have the same weight) is already used in the proof of the existence of the Hecke algebra (`WeightFunction.xi_eq_of_mul_eq`).
+
+  n-prime:
+    title: "N′(W) and the explicit bound N′(W)·L_m"
+    summary: |-
+      \(N'(W)=\max\{|\mathfrak Q|:\mathfrak Q\text{ is intersecting}\}\) is a well-defined maximum, and \(N'_L(W)=N'(W)\,L_m\) is a bound (\(L_m=\max_sL(s)\)).
+    notes: |-
+      The certified Theorem 1.3 only says “there exists \(N\)”; what the end of §1.2 of the paper gives is this specific number. `nPrime_spec`: some intersecting set has exactly \(N'(W)\) elements, and every intersecting set has at most \(N'(W)\) elements (the cardinality is taken in \(\mathbb N\cup\{\infty\}\), so this also says that intersecting sets are all finite).
+
+      `theorem_1_3_explicit` is stated for every \(m\) with \(L(s)\le m\) (for all \(s\)); taking \(m=L_m\) gives the paper's constant. Proof: a deletion path with \(p\) stays gives an intersecting set with \(p\) elements (Theorem 1.4), so \(p\le N'(W)\); then use the [degree estimate](#/item/degree-bound). When \(L=\ell\), \(m=1\), which is the statement “\(N'(W)\) is a bound” at the beginning of §5.
+
+  naive-degree:
+    paper: "§1.2 (from (1.2))"
+    title: "Trivial degree bound: deg f_{x,y,z} ≤ L(y)"
+    summary: |-
+      Every \(v^n\) occurring in \(f_{x,y,z}\) has \(n\le L(y)\).
+    notes: |-
+      By the [expansion (1.2)](#/item/eq-1-2), \(f_{x,y,z}=\sum_{I:\,z_I=z}\xi_I\). Each \(\xi_I\) is monic of degree \(\sum_{i\in I}L(s_i)\) (`coeff_xiProd`), which does not exceed the sum of the weights of all positions; for a reduced word the latter equals \(L(y)\) (`posWeight_range`).
+
+  parabolic-basics:
+    paper: "Classical (Humphreys §1.10, §5.5; Björner–Brenti §2.4)"
+    title: "Standard parabolic subgroups: descents, reduced words, inversions and roots"
+    summary: |-
+      The elements of \(W_I\) do not change the coordinates outside \(I\); hence their right descents all lie in \(I\), and the letters of their reduced words all lie in \(I\); their inversions are all roots of \(W_I\); when \(m_{ij}<\infty\), lengths in the dihedral subgroup \(W_{\{i,j\}}\) are \(\le m_{ij}\).
+    notes: |-
+      The key is a single observation: the simple reflection \(s_i\) changes only the \(i\)-th coordinate, so for \(y\in W_I\) and \(j\notin I\) one has \((y\alpha_j)_j=1>0\), and \(j\) is not a right descent of \(y\) (`not_isRightDescent_of_mem_parabolic`). Hence, reading a reduced word from right to left, its letters all lie in \(I\).
+
+      The inversions lie among the roots of \(W_I\) (`mem_parabolicRoots_of_isInversion`): by induction on the generation of the subgroup. If a set of vectors containing the \(\alpha_i\) (\(i\in I\)) is invariant under the simple reflections of \(I\), it contains all roots of \(W_I\) (`parabolicRoots_subset`); hence, when there are at most \(n\) positive roots, lengths in \(W_I\) are \(\le n\).
+
+      The dihedral bound uses Mathlib's alternating words: the products of the two families of alternating words of length \(\le m\) are closed under right multiplication by \(s_i,s_j\) (when the length would exceed \(m\), the braid relation folds the word back).
+
+  lower-bound:
+    paper: "Beginning of §5; Lusztig's book 13.3, 13.8"
+    title: "f_{w_I,w_I,w_I} has degree L(w_I); every bound is ≥ N_L(W)"
+    summary: |-
+      If \(w\) is the longest element of a standard parabolic subgroup \(W_I\), then \(f_{w,w,w}\) is monic of degree exactly \(L(w)\). Hence every bound satisfies \(N\ge N_L(W)\), and consequently \(N(W)\le N'(W)\).
+    notes: |-
+      Expand \(T_wT_w\) along a reduced word of \(w\). Its letters all lie in \(I\) and are all right descents of \(w\), so “delete every letter” is a valid deletion sequence; the corresponding term is \(\xi_IT_w\), with \(\xi_I\) monic of degree \(L(w)\). Every other deletion sequence deletes at least one letter fewer, so its weight is strictly smaller (\(L(s)>0\)); and the leading coefficient of every term is \(+1\), so there is no cancellation.
+
+      This shows that the bound of Conjecture 1.1, if it holds, is optimal. At the beginning of §5 the paper obtains \(N'(W)\ge N(W)\) from “every upper bound for the a-function is \(\ge N(W)\)”; here it is proved directly for the structure constants of the standard basis, without going through the a-function. `section_5_nL_le_nPrime` uses the existence of the Hecke algebra (one needs an algebra in order to speak of its bounds).
+
+  finite-case:
+    paper: "§1.1 (citing Lusztig Lemma 13.3), §5.1"
+    title: "Finite groups: N_L(W) is a bound (Lusztig 13.3), N′(W) = N(W)"
+    summary: |-
+      When \(W\) is finite, \(\deg f_{x,y,z}\le L(y)\le L(w_0)\le N_L(W)\), i.e. Conjecture 1.1 holds for finite \(W\); moreover \(N'(W)=N(W)\).
+    notes: |-
+      \(L(y)\le L(w_0)\): \(N(w_0y^{-1})\) is the complement of \(N(y^{-1})\) in \(\Phi^+=N(w_0)\), so \(\ell(w_0y^{-1})+\ell(y)=\ell(w_0)\), and the weight is additive on this factorization.
+
+      \(N'(W)=N(W)\): “\(\le\)” is the certified [§5.1](#/item/section-5-1), and “\(\ge\)” is the [lower bound](#/item/lower-bound).
+
+  weight-reflection:
+    paper: "End of Appendix A"
+    title: "Appendix A: the weight L′ of a reflection is well defined"
+    summary: |-
+      If \(ws w^{-1}=s'\) (\(s,s'\in S\)), then \(L(s)=L(s')\). Hence \(L'(wsw^{-1}):=L(s)\) is well defined on the set of reflections.
+    notes: |-
+      Replacing \(w\) by \(ws\) if necessary, one may assume \(\ell(ws)=\ell(w)+1\). Then both factorizations in \(ws=s'w\) are length-additive, and \(L(w)+L(s)=L(s')+L(w)\).
+
+      On this basis the paper rewrites (1.2) as a sum \(\sum_P\zeta_PT_{z_P}\) over paths in the Bruhat graph; the correspondence between paths and deletion sequences is [(A.1)](#/item/path-a-1), and the rewriting itself is not stated separately.
+
+  sharp-positivity:
+    title: "Degree calculus: Laurent polynomials with positive leading coefficient (Tang, Lemma 2.1)"
+    summary: |-
+      The property “zero or with positive leading coefficient” is closed under sums and products, so when such polynomials are added their leading terms do not cancel: the degree of a sum is the maximum of the degrees of the summands, and the degree of a product is the sum of the degrees. The structure constants \(f_{x,y,z}\) all have this property.
+    notes: |-
+      The paper states this for “polynomials in the \(\xi_s\) with nonnegative integer coefficients” (positive fold polynomials); the degree argument only uses that the leading coefficient is positive, so the weaker property (`PosLead`) is used here, and there is no need to lift the structure constants to a polynomial ring. `DegLE p n`: degree \(\le n\); `Top p d`: degree exactly \(d\) with positive leading coefficient; `MonicDeg`: monic.
+
+  sharp-trace:
+    paper: "Tang, (2.1)–(2.3); Lusztig's book Lemma 10.4"
+    title: "The trace and the symmetries of the structure constants (Tang, §2)"
+    summary: |-
+      \(\tau(X)=[T_e]X\). \([T_x]Y=\tau(T_{x^{-1}}Y)\), \(\tau(XY)=\tau(YX)\), \(f_{x,y,z}=f_{x^{-1},z,y}=f_{y,z^{-1},x^{-1}}\). For a bound \(D\), the coefficients of a product of \(m\) factors \(T_a\) have degree \(\le(m-1)D\).
+    notes: |-
+      First, the coefficient formulas for left and right multiplication by \(T_s\) are proved: \([T_w](T_sX)=[T_{sw}]X+\xi_s[T_w]X\) (the second term is present only when \(sw<w\)). \([T_x]Y=\tau(T_{x^{-1}}Y)\) and (2.3) are both proved by induction on \(\ell(x)\), peeling off one left descent at each step and using only this formula; there is no need to construct the anti-involution \(T_w\mapsto T_{w^{-1}}\).
+
+  sharp-longest:
+    title: "Longest elements and Lemma 6.1"
+    summary: |-
+      The longest element \(w_I\) of \(W_I\) is unique and is an involution; for \(b\in W_I\), \(f_{b,w_I,w_I}\) and \(f_{w_I,w_I,b}\) are monic of degree \(L(b)\).
+    notes: |-
+      Uniqueness: two longest elements \(x,w\) both invert all the positive roots of \(W_I\), so \(w^{-1}x\) has no inversions. The degree of \(f_{w,b,w}\) is obtained as in the proof of the [lower bound](#/item/lower-bound); the other two are transferred from it by the symmetries of the trace.
+
+  sharp-demazure:
+    title: "The Demazure rule and Lemma 6.5"
+    summary: |-
+      If the letters of a reduced word of \(h\in W_J\) are exactly the elements of \(J\), then the coefficient of \(T_{w_J}\) in \(T_h^K\) (\(K=\ell(w_J)+1\)) is monic of degree \(K\,L(h)-L(w_J)\).
+    notes: |-
+      For an arbitrary word \(s_1\cdots s_n\): the coefficient of \(T_z\) in \(T_{s_1}\cdots T_{s_n}\) has degree \(\le\sum L(s_i)-L(z)\), and the coefficient of \(v^{\sum L(s_i)-L(z)}\) in it is 1 if \(z\) is the endpoint of the Demazure rule (move on an ascent, stay on a descent), and 0 otherwise (`coeff_wordBasis`, by induction on the word, without explicit paths). Read the reduced word of \(h\) over and over: each pass increases the length, unless the current element has every element of \(J\) as a right descent, in which case it is \(w_J\).
+
+  sharp-cone:
+    paper: "Tang, (3.1)–(3.4), Lemma 3.1"
+    title: "Continuation cones and their boundaries (Tang §3, Lemma 3.1)"
+    summary: |-
+      \(\ell(wc)+2\,|N(w)\cap N(c^{-1})|=\ell(w)+\ell(c)\). The continuation cone is \(C(w)=\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\), so \(c\in C(w)\) if and only if \(N(w)\cap N(c^{-1})=\varnothing\). Every boundary root \(\gamma\in\partial C(w)\) is an inversion of \(w\), \(\ell(wr_\gamma)=\ell(w)-1\), and \(c\in C(w)\) if and only if no boundary root is an inversion of \(c^{-1}\).
+    notes: |-
+      The length formula is proved by induction on a reduced word of \(c\), using at each step that \(\beta\) is an inversion of \(w\) if and only if the point \(w^{-1}C\) lies on the negative side of \(H_\beta\).
+
+      The boundary is as defined in the paper: \(\gamma\) is a positive root for which there are \(c\notin C\), \(cs\in C\) with \(r_\gamma=csc^{-1}\). Lemma 3.1(i): then \(w\,cs\) and \(w\,c\) differ only by the step that inverts \(w\gamma\), which gives \(\gamma\in N(w)\) and \(\ell(wr_\gamma)=\ell(w)-1\). The proof of (3.4) looks along a reduced word of \(c\) for the first place where it leaves the cone.
+
+  sharp-maximal:
+    paper: "Tang, Lemma 4.1, Lemma 4.2"
+    title: "Coefficients of maximal degree have the same continuation cone (Tang Lemmas 4.1, 4.2)"
+    summary: |-
+      Let \(D\) be a bound. If \(f_{x,b,c}\) has degree \(D\), then \(C(b)=C(c)\) (Lemma 4.1). If \(a=hk\) with lengths adding, and the degrees of \(f_{k,b,d}\) and \(f_{h,d,c}\) add up to \(D\), then \(C(b)=C(d)=C(c)\) (Lemma 4.2).
+    notes: |-
+      The formula for right multiplication by a simple reflection: for \(bs>b\), \(f_{x,bs,z}=f_{x,b,zs}+\xi_sf_{x,b,z}\) (the second term only when \(zs<z\)). If \(f_{x,b,c}\) has degree \(D\): \(bs>b\) together with \(cs<c\) would give \(f_{x,bs,c}\) a degree above \(D\), so \(b\) and \(c\) have the same right descents; for \(bs>b\), \(f_{x,bs,cs}\) again has degree \(D\). Repeating this step along a reduced word gives \(C(b)\subseteq C(c)\); the other inclusion uses the symmetry \(f_{x,b,c}=f_{x^{-1},c,b}\).
+
+      Lemma 4.2 applies the same argument to a pair of coefficients (`Cut`): a pair whose degrees add up to \(D\) keeps this property under right multiplication by a simple reflection.
+
+  sharp-paths:
+    paper: "Tang, Lemma 2.1, Lemma 4.2"
+    title: "Paths of left multiplication: folds and crossings (Tang §2, §4)"
+    summary: |-
+      To compute \(T_aT_y\) (\(a=s_m\cdots s_1\) reduced), start from \(y\) and multiply on the left by \(s_1,\dots,s_m\) in turn; each step either crosses (the state goes \(w\mapsto sw\)) or, when \(sw<w\), folds (the state stays and contributes \(\xi_s\)). The degree of the coefficient of \(T_z\) is the largest fold weight of a path from \(y\) to \(z\). Every state of a path of fold weight \(D\) has the same continuation cone as its start.
+    notes: |-
+      A path is a list of steps \((s,\text{fold or not})\). The two directions are proved separately: a path of fold weight \(n\) gives a term of degree \(\ge n\) (leading terms do not cancel); if the coefficient has degree \(n\), there is a path of fold weight exactly \(n\) (induction on the word, looking at each step at which branch the leading term comes from).
+
+      Cutting a path at any position, the degrees of the two parts add up to \(D\), so [Lemma 4.2](#/item/sharp-maximal) gives the cone of the intermediate state. `IsLPath.mul_right`: if every fold \((w,s)\) satisfies \(swc<wc\), multiplying all states on the right by \(c\) is again a path; this is the transformation that Lemma 4.4 uses.
+
+  sharp-compression:
+    title: "Parabolic compression: D ≤ L(w_J) (Tang, §6)"
+    summary: |-
+      Let \(D\) be a bound, let \(f_{a,y,y}\) have degree \(D\), and let \(y=uw_J\) be a shortest element with this property, where \(W_J\) is finite, \(u\) is length-additive on \(W_J\), and \(uw_Ju^{-1}\) is reduced. Then \(D\le L(w_J)\).
+    notes: |-
+      Let \(p_h=f_{a,u,uh}\) (\(h\in W_J\)) and \(P=\sum_hp_hT_h\).
+
+      - \(\deg p_h\le D-L(h)\): expand \(T_yT_{y^{-1}}=T_uT_{w_J}^2T_{u^{-1}}=\sum_hf_{w_J,w_J,h}\,T_uT_hT_{u^{-1}}\), and use Lemma 6.1 and the fact that leading terms do not cancel.
+      - The compression identity \(f_{a,uk,uh}=\sum_{h'}p_{h'}f_{h',k,h}\), i.e. \([T_{uh}](T_aT_{uk})=[T_h](PT_k)\).
+      - Some \(p_h\) has degree exactly \(D-L(h)\), and the support of such an \(h\) is all of \(J\): otherwise \(h\in W_I\) with \(I\subsetneq J\), \(f_{a,uw_I,uw_I}\) also has degree \(D\), and \(uw_I\) is shorter than \(y\).
+      - \([T_{w_J}]P^K\) has degree \(\ge KD-L(w_J)\) ([Lemma 6.5](#/item/sharp-demazure)); it is controlled by \([T_{uw_J}](T_a^KT_u)=[T_{uw_Ju^{-1}}]T_a^K\) (the difference is a polynomial with positive leading coefficient), and the latter has degree \(\le(K-1)D\).
+
+      The paper formulates the compression with matrices \(\lambda_W\), \(V\), \(V^*\) indexed by \(W\); here the induction is done directly on the coefficients (`posLead_sub`), without introducing infinite matrices.
+
+  sharp-reduction:
+    paper: "Tang, (2.4), Lemma 2.2, proof of Theorem 1.1"
+    title: "The structural statement of Proposition 5.5 ⟹ N_L(W) is the least bound"
+    summary: |-
+      If the least bound \(D\) satisfies the structural statement of Proposition 5.5 (`MinimalStructure`), then \(N_L(W)\) is a bound, and it is the least bound. The structural statement itself (§3–§5) has not been proved yet, so this is not a proof of Conjecture 1.1.
+    notes: |-
+      The existence of \(D\) is Theorem 1.3 of Chen–Hu. \(D\) is attained by some \(f_{x,y,z}\) (otherwise \(D-1\) would also be a bound); taking the coefficient of \(T_y\) in \(T_{x^{-1}}(T_xT_y)=(T_{x^{-1}}T_x)T_y\) gives \(\sum_zf_{x,y,z}^2=\sum_af_{x^{-1},x,a}f_{a,y,y}\); the left-hand side has degree \(2D\), so some \(f_{a,y,y}\) has degree \(D\) (Tang Lemma 2.2). Take the shortest such \(y\); the structural statement and [parabolic compression](#/item/sharp-compression) give \(D\le L(w_J)\le N_L(W)\).
+
+  sharp-prop-5-5:
+    title: "Proposition 5.5: the shortest y has the form u·w_J (not formalized)"
+    summary: |-
+      The part of the geometric half of the argument that is not yet written in Lean: every boundary root of the cone occurs at a fold; the boundary roots generate a finite reflection subgroup, which lies in a conjugate of a finite parabolic subgroup; two common-suffix lemmas give \(y=uw_J\).
+    notes: |-
+      For what is proved, see [continuation cones and their boundaries](#/item/sharp-cone), [Lemmas 4.1, 4.2](#/item/sharp-maximal) and [paths](#/item/sharp-paths). What remains: Lemmas 4.3–4.5; Proposition 4.6 (the paper cites Dyer's criterion for reflection subgroups); Proposition 5.1 (a finite subgroup lies in a conjugate of a finite parabolic subgroup); Lemmas 5.2, 5.3 (the Bruhat subword property, unions in the weak order); Theorem 5.4; Proposition 5.5.
+
+  a-function:
+    paper: "Abstract; Lusztig's book §13"
+    title: "Boundedness of the a-function (corollary)"
+    summary: |-
+      Deduce from the bound that the a-function is bounded. This first requires the Kazhdan–Lusztig basis \(C_w\) and the structure constants \(h_{x,y,z}\); in the paper this is a cited fact and not part of the proof.
+
+  section-5-2-3:
+    title: "§5.2–5.3: affine type and hyperbolic type of rank 3"
+    summary: |-
+      The paper itself states that this section “omits some details”. The affine type requires the correspondence between the affine Weyl group and affine hyperplanes; the hyperbolic type of rank 3 requires the angle sum of triangles in the hyperbolic plane. Mathlib has no ready-made foundations for either.
+
+  example-5-3-nw:
+    title: "Example 5.3: N(W) = 6, hence N′(W) > N(W)"
+    summary: |-
+      In this group \(N(W)=6\) (attained by \(I=\{s_2,s_3,s_4\}\), of type \(A_3\)), while there is an intersecting set with 7 elements, so \(N'(W)\ge7>N(W)\).
+    notes: |-
+      The generators are written \(0,1,2,3\) (the paper's \(s_1,\dots,s_4\)), with \(m(0,1)=6\) and \(m(1,2)=m(1,3)=3\).
+
+      - \(I\) containing \(\{0,1,2\}\) or \(\{0,1,3\}\): \(W_{\{0,1,k\}}\) fixes the vector \(\delta=\sqrt3\alpha_0+2\alpha_1+\alpha_k\) (it is orthogonal to all three simple roots; this is the direction of the imaginary root of the affine \(\widetilde G_2\)). If \(W_I\) is finite, the subgroup \(W_{\{0,1,k\}}\) has a longest element \(w\), which makes all three simple roots negative, so all coordinates of \(w\delta\) are nonpositive; but \(w\delta=\delta\) has positive coordinates. A contradiction.
+      - \(I\subseteq\{0,1\}\): dihedral, lengths \(\le m(0,1)=6\).
+      - \(I\subseteq\{1,2,3\}\) (\(A_3\)): write out the table of the 12 roots in coordinates; it is closed under the three simple reflections, so \(W_I\) has at most 6 positive roots and lengths are \(\le6\); the longest element inverts the six distinct positive roots \(\beta_1,\dots,\beta_6\), so its length is exactly 6.
+      - \(I\subseteq\{0,2,3\}\) (\(A_1^3\)): by the same method, lengths are \(\le3\).
+
+paperItems:
+  "§1.1 定义":
+    label: "§1.1 Definitions"
+    title: "Weight functions, Hecke algebras, structure constants (1.1), bounds"
+  "Conjecture 1.1":
+    title: '\(N_L(W)\) is a bound'
+    note: |-
+      The conjecture is an open problem; its statement is written in Lean (`Conjecture_1_1`), and it is certified that \(N_L(W)\) is a well-defined maximum.
+  "Remark 1.2":
+    title: "Comments on the conjecture"
+  "§1.1 有限群的情形":
+    label: "§1.1 The finite case"
+    title: '\(N_L(W)\) is a bound when \(W\) is finite (citing Lusztig, Lemma 13.3)'
+  "Theorem 1.3":
+    title: 'There is a bound \(N''_L(W)\)'
+  "a-函数的推论":
+    label: "Corollary on the a-function"
+    title: "The bound gives an upper bound for the a-function (a cited fact)"
+    note: |-
+      Requires the Kazhdan–Lusztig basis; the paper cites it without proof.
+  "(1.2)，(1.3)":
+    label: "(1.2), (1.3)"
+    title: "The expansion and the deletion condition"
+  "Theorem 1.4":
+    title: "Deletion sequences give intersecting sets"
+  "Theorem 1.5":
+    title: "Intersecting sets are uniformly bounded"
+  "§1.2 的常数":
+    label: "§1.2 The constant"
+    title: '\(N''_L(W)=N''(W)\,L_m\) is a bound'
+  "(2.1)":
+    title: "The geometric representation"
+  "Remark 2.1":
+    title: "Conventions for the figures"
+  "Lemma 2.2":
+    title: "Hyperplanes between chambers"
+  "Lemma 2.3":
+    title: 'Finite stabilizer ⟺ lies in \(U^\circ\)'
+  "Corollary 2.4":
+    title: 'Root hyperplanes meet \(U^\circ\)'
+  "Lemma 2.5":
+    title: '\(P\cap Q\cap U^\circ\ne\varnothing\iff|B|<1\)'
+  "Lemma 2.6":
+    title: 'Finitely many values of \(B\) in \((-1,1)\)'
+  "Definition 2.7":
+    title: "Two families of hyperplanes intersecting pairwise"
+  "Definition 2.8":
+    title: "Intersecting sets"
+  "Remark 2.9":
+    title: 'A single hyperplane; \(W\)-invariance'
+  "Lemma 2.10":
+    title: "Convex sets and hyperplanes"
+  "Lemma 2.11":
+    title: "A point and a separated segment"
+  "Lemma 2.12":
+    title: "Four quadrants"
+  "Lemma 2.13":
+    title: "Deciding the same side after a reflection"
+  "§2.3 的记号":
+    label: "§2.3 Notation"
+    title: '\(x_n,\sigma_n,H_n,e_n\) and the chamber path'
+  "Lemma 2.14":
+    title: '\(x_1C,x_nC\) on the same side of \(H_n\)'
+  "Lemma 2.15":
+    title: '\(H_n\) separates \(x_1C\) and \(e_{n-1}C\)'
+  "Corollary 2.16":
+    title: '\(x_1C,e_nC\) on the same side of \(H_n\)'
+  "Theorem 3.1":
+    title: 'The intersecting sets \(\mathfrak Q_n\) and the properties C, I, H, S, U'
+  "Remark 3.2":
+    title: "Meaning of the letters"
+  "(3.1)，(3.2)":
+    label: "(3.1), (3.2)"
+    title: 'Construction of \(\mathfrak A_i,\mathfrak A,\mathfrak B\) and \(\mathfrak Q_n\)'
+  "Lemma 3.3":
+    title: '\(H_n\notin\mathfrak Q_{n-1}\), etc.'
+  "Lemma 3.4":
+    title: '\(H_n\) and \(\mathfrak Q_{n-1}\) pairwise intersect'
+  "Lemma 3.5":
+    title: 'Positions of the hyperplanes in \(\mathfrak A_0\)'
+  "Lemma 3.6":
+    title: '\(\mathfrak A_0\cap\mathfrak B_\sigma=\varnothing\)'
+  "Lemma 3.7":
+    title: 'Positions of the hyperplanes in \(\mathfrak B_\sigma\)'
+  "Lemma 3.8":
+    title: '\(\sigma_n(\mathfrak A_i)\cap\mathfrak Q_{n-1}=\varnothing\)'
+  "Lemma 3.9":
+    title: '\(\sigma_n(\mathfrak A)\) and \(\mathfrak B\) pairwise intersect'
+  "Lemma 3.10":
+    title: '\(H_n\) and \(\sigma_n(\mathfrak A)\cup\mathfrak B\) pairwise intersect'
+  "Proposition 3.11":
+    title: '\(\mathfrak B_\sigma\subseteq\mathfrak B\)'
+  "Lemma 3.12":
+    title: 'The intersections lie on the same side of \(\sigma_nP_{j-1}\)'
+  "Lemma 3.13":
+    title: '\(P_j\cap H_n^{x_1,-}=P_j\cap(\sigma_nP_j)^{x_1,-}\)'
+  "Lemma 3.14":
+    title: '\(P_j\cap P_{j-1}\cap U^\circ\subseteq H_n^{x_1,-}\)'
+  "Theorem 4.1":
+    title: "Ramsey's theorem"
+  "§4 的论证":
+    label: "§4 argument"
+    title: "Colouring, Ramsey, Gram rank"
+  "§5 开头":
+    label: "Beginning of §5"
+    title: '\(N''(W)\) is a bound; every bound is \(\ge N(W)\); \(N(W)\le N''(W)\)'
+    note: |-
+      The paper obtains “every bound is \(\ge N(W)\)” via the a-function; here it is proved directly for the structure constants of the standard basis. “\(N'(W)\) is an upper bound for the a-function” belongs to the a-function part, which is not formalized.
+  "§5.1":
+    title: 'Finite type: \(N''(W)\le N(W)\)'
+    note: |-
+      Both the inequality and the equality \(N'(W)=N(W)\) are certified.
+  "§5.2–5.3":
+    title: "Affine type, hyperbolic type of rank 3"
+    note: |-
+      The paper itself states that some details are omitted.
+  "Remark 5.1":
+    title: "When equality holds"
+  "Remark 5.2":
+    title: "Comments on general weight functions"
+  "Example 5.3":
+    title: 'An example with \(N''(W)>N(W)\)'
+    note: |-
+      The intersecting set with 7 elements, \(N(W)=6\), and \(N'(W)>N(W)\) are all certified.
+  "Remark 5.4":
+    title: "What the example means"
+  "Lemma A.1":
+    title: "Bruhat order and reflections"
+  "(A.1)":
+    title: "(1.3) is equivalent to a path in the Bruhat graph"
+  "附录 A 的 L′":
+    label: "Appendix A: L′"
+    title: 'The weight \(L''\) of a reflection is well defined'
+    note: |-
+      What is certified is that \(L'\) is well defined. From it the paper writes (1.2) as a sum over paths in the Bruhat graph; that rewriting follows from it and (A.1) and is not stated separately.
+  "Theorem B.1":
+    title: '2-spherical sets \(Q_z\subseteq N(y)\cap N(z)\)'
+  "Lemma B.2":
+    title: "Three properties of the dominance order"
+  "Lemma B.3":
+    title: '\(\alpha,\beta\in N(w)\Rightarrow B(\alpha,\beta)>-1\)'

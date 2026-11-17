@@ -1,0 +1,23 @@
+{
+    "challenge_module": "ChallengeBounds",
+    "solution_module": "SolutionBounds",
+    "theorem_names": [
+        "LusztigBound.nPrime_spec",
+        "LusztigBound.theorem_1_3_explicit",
+        "LusztigBound.degree_le_weight",
+        "LusztigBound.longest_coefficient",
+        "LusztigBound.bound_ge_nL",
+        "LusztigBound.section_5_nL_le_nPrime",
+        "LusztigBound.conjecture_1_1_finite",
+        "LusztigBound.section_5_1_eq",
+        "LusztigBound.example_5_3_nL",
+        "LusztigBound.example_5_3_strict",
+        "LusztigBound.appendix_A_weight"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

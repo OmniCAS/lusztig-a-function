@@ -1,0 +1,185 @@
+# 参考文献。cite 是注册表 sources 中的前缀写法（最长匹配优先）；
+# file 是 public/papers/ 下的本地 PDF（不进 git，见 README），null 表示只有书目信息；sha256 是该 PDF 的哈希，
+# npm run papers 与内容检查据此核对文件。
+papers:
+  - id: chen-hu-v10
+    cite: ["Chen–Hu v10", "Chen–Hu"]
+    role: main
+    authors: "Xiaoyu Chen, Hongsheng Hu"
+    title: "Boundedness of Lusztig's a-function for Coxeter groups of finite rank"
+    venue: "arXiv:2503.06432v10（终版；正式发表版付费）"
+    year: 2025
+    url: "https://arxiv.org/abs/2503.06432v10"
+    file: chen-hu-2503.06432v10.pdf
+    sha256: b44ef4cbe29970ebf894cf8fea3e029144bce7996b3ffaace640511fdc4ad796
+
+  - id: lusztig-2003
+    cite: ["Lusztig 2003"]
+    authors: "G. Lusztig"
+    title: "Hecke algebras with unequal parameters"
+    venue: "CRM Monograph Series 18, AMS, 2003；本地为 arXiv:math/0208154v2（2014 修订版）"
+    year: 2003
+    url: "https://arxiv.org/abs/math/0208154"
+    file: lusztig-2003-math-0208154v2.pdf
+    sha256: 6329366ceac9317cb3883c4cc8a807ff1e974fb96135e2bb5653677f1702fc1e
+
+  - id: lusztig-1985
+    cite: ["Lusztig 1985"]
+    authors: "G. Lusztig"
+    title: "Cells in affine Weyl groups"
+    venue: "Adv. Stud. Pure Math. 6 (1985), 255–287（扫描件）"
+    year: 1985
+    url: null
+    file: lusztig-1985-cells-affine-weyl.pdf
+    sha256: f19603c556beac740d1406af7011ec6f00af426f8153cd2272dd9e896b847d7c
+
+  - id: xi-2012
+    cite: ["Xi 2012"]
+    authors: "Nanhua Xi"
+    title: "Lusztig's a-function for Coxeter groups with complete graphs"
+    venue: "Bull. Inst. Math. Acad. Sin. (N.S.) 7 (2012), 71–90；本地为 arXiv:1106.2424v1"
+    year: 2012
+    url: "https://arxiv.org/abs/1106.2424"
+    file: xi-2012-arxiv-1106.2424v1.pdf
+    sha256: 8aea7349afc05ad1b17d89b69b9ab699a17e232e105c1ab1d78aaa71e778f1f0
+
+  - id: zhou-2013
+    cite: ["Zhou 2013"]
+    authors: "Peipei Zhou"
+    title: "Lusztig's a-function for Coxeter groups of rank 3"
+    venue: "J. Algebra 384 (2013), 169–193"
+    year: 2013
+    url: "https://doi.org/10.1016/j.jalgebra.2013.02.029"
+    file: zhou-2013-rank-three.pdf
+    sha256: 40704bc64b017df2ec3ea93a2c89670c86408d3f2cdca7151af23f70d43b9750
+
+  - id: shi-yang-2016
+    cite: ["Shi–Yang 2016"]
+    authors: "Jian-Yi Shi, Gao Yang"
+    title: "The boundedness of the weighted Coxeter group with complete graph"
+    venue: "Proc. Amer. Math. Soc. 144 (2016), 4573–4581"
+    year: 2016
+    url: "https://doi.org/10.1090/proc/13154"
+    file: shi-yang-2016-weighted-complete.pdf
+    sha256: 8445508790e95c947b919b8a00fa3ee0e5ea6903d21bc36eaddb05b226d88992
+
+  - id: li-shi-2019
+    cite: ["Li–Shi 2019"]
+    authors: "Yan Li, Jian-Yi Shi"
+    title: "The boundedness of a weighted Coxeter group with non-3-edge-labeling graph"
+    venue: "J. Algebra Appl. 18 (2019), 1950085"
+    year: 2019
+    url: "https://doi.org/10.1142/S0219498819500853"
+    file: li-shi-2019-non-3-edge.pdf
+    sha256: 9770694bbc716262695531f2a143aea5f98ca6be82925c331fb0b1b54f3058aa
+
+  - id: parkinson-yau-2022
+    cite: ["Parkinson–Yau 2022", "Parkinson–Yau"]
+    authors: "James Parkinson, Yeeka Yau"
+    title: "Cone types, automata, and regular partitions in Coxeter groups"
+    venue: "Adv. Math. 398 (2022)；本地为 arXiv:2107.09962"
+    year: 2022
+    url: "https://arxiv.org/abs/2107.09962"
+    file: parkinson-yau-2022-arxiv-2107.09962.pdf
+    sha256: 76c8ca8cea2ff7ddec018403ca5e65f06ae7703ef099e1e8925495a05c8c8d9b
+
+  - id: hu-2023
+    cite: ["Hu arXiv:2309.00593"]
+    authors: "Hongsheng Hu"
+    title: "Representations of Coxeter groups of Lusztig's a-function value 1"
+    venue: "arXiv:2309.00593"
+    year: 2023
+    url: "https://arxiv.org/abs/2309.00593"
+    file: hu-2023-arxiv-2309.00593.pdf
+    sha256: 98bb36eecc9f10802698f810ab17c825d32e75470f33b15d65bb59a1c42072c7
+
+  - id: lusztig-2020
+    cite: ["Lusztig 2020"]
+    authors: "G. Lusztig"
+    title: "Open problems on Iwahori–Hecke algebras"
+    venue: "arXiv:2006.08535"
+    year: 2020
+    url: "https://arxiv.org/abs/2006.08535"
+    file: lusztig-2020-arxiv-2006.08535.pdf
+    sha256: 8cb213add0a8a2d1de1e6b6c702e276f6615ec16c049990bdc3cc9a6c2ab6a4c
+
+  - id: bjorner-brenti-2005
+    cite: ["Björner–Brenti 2005"]
+    authors: "A. Björner, F. Brenti"
+    title: "Combinatorics of Coxeter Groups"
+    venue: "Graduate Texts in Mathematics 231, Springer, 2005"
+    year: 2005
+    url: "https://doi.org/10.1007/3-540-27596-7"
+    file: null
+
+  - id: humphreys-1990
+    cite: ["Humphreys 1990"]
+    authors: "J. E. Humphreys"
+    title: "Reflection Groups and Coxeter Groups"
+    venue: "Cambridge Studies in Advanced Mathematics 29, CUP, 1990"
+    year: 1990
+    url: "https://doi.org/10.1017/CBO9780511623646"
+    file: null
+
+  - id: kazhdan-lusztig-1979
+    cite: ["Kazhdan–Lusztig 1979"]
+    authors: "D. Kazhdan, G. Lusztig"
+    title: "Representations of Coxeter groups and Hecke algebras"
+    venue: "Invent. Math. 53 (1979), 165–184"
+    year: 1979
+    url: "https://doi.org/10.1007/BF01390031"
+    file: null
+
+  - id: kazhdan-lusztig-1980
+    cite: ["Kazhdan–Lusztig 1980"]
+    authors: "D. Kazhdan, G. Lusztig"
+    title: "Schubert varieties and Poincaré duality"
+    venue: "Proc. Sympos. Pure Math. 36 (1980), 185–203"
+    year: 1980
+    url: null
+    file: null
+
+  - id: brink-howlett-1993
+    cite: ["Brink–Howlett 1993"]
+    authors: "B. Brink, R. B. Howlett"
+    title: "A finiteness property and an automatic structure for Coxeter groups"
+    venue: "Math. Ann. 296 (1993), 179–190"
+    year: 1993
+    url: "https://doi.org/10.1007/BF01445101"
+    file: null
+
+  - id: fu-2012
+    cite: ["Fu 2012"]
+    authors: "Xiang Fu"
+    title: "The dominance hierarchy in root systems of Coxeter groups"
+    venue: "J. Algebra 366 (2012)"
+    year: 2012
+    url: null
+    file: null
+
+  - id: elias-williamson-2014
+    cite: ["Elias–Williamson 2014"]
+    authors: "B. Elias, G. Williamson"
+    title: "The Hodge theory of Soergel bimodules"
+    venue: "Ann. of Math. 180 (2014), 1089–1136；arXiv:1212.0791"
+    year: 2014
+    url: "https://arxiv.org/abs/1212.0791"
+    file: null
+
+  - id: krammer
+    cite: ["Krammer"]
+    authors: "D. Krammer"
+    title: "The conjugacy problem for Coxeter groups"
+    venue: "Groups Geom. Dyn. 3 (2009), 71–171（1994 年博士论文）"
+    year: 2009
+    url: null
+    file: null
+
+  - id: graham-rothschild-spencer
+    cite: ["Graham–Rothschild–Spencer"]
+    authors: "R. L. Graham, B. L. Rothschild, J. H. Spencer"
+    title: "Ramsey Theory"
+    venue: "Wiley"
+    year: 1990
+    url: null
+    file: null
