@@ -39,7 +39,7 @@ x\in W^I=\{x\in W:\ell(xw_I)=\ell(x)+\ell(w_I)\},\qquad y\in{}^IW=\{y\in W:\ell(
 
 **限定不能放宽。** 只要求 \(I\) 按包含关系极大是不够的。仿射 \(\widetilde C_2\) 中 \(I=\{1,3\}\) 是极大球形子集，但 \(\ell(w_I)=2<N(W)=4\)；取 \(x=s_2s_1s_2\)、\(y=s_2s_3s_2\) 时长度不可加（[[sandwich-necessary]]）。寻找反例时，\(I\) 必须真正达到 \(N(W)\)。
 
-目前既没有已知反例，也没有一般证明。
+写作时（2026-10）既没有已知反例，也没有一般证明；一般证明后来由 Conjecture 13.4 的证明得到，见上面的现状。
 
 ## 直观理解
 
@@ -60,7 +60,7 @@ x\in W^I=\{x\in W:\ell(xw_I)=\ell(x)+\ell(w_I)\},\qquad y\in{}^IW=\{y\in W:\ell(
 
 ## 出处
 
-- 主项目报告 `reports/maximal-spherical-sandwich.md`（命题、必要性证明、\(\widetilde C_2\) 边界例）。
-- 主项目报告 `reports/rank-four-finite-label-frontier-through-22.md`；标号 23 层见主项目 `progress.md` 的 label 23 补记。
-- 主项目报告 `reports/example-5.3-finite-state-proof.md`、`reports/large-label-tail-literature-coverage-all-outside-v2.md`。
+- 研究仓库报告 `reports/maximal-spherical-sandwich.md`（命题、必要性证明、\(\widetilde C_2\) 边界例）。
+- 研究仓库报告 `reports/rank-four-finite-label-frontier-through-22.md`；标号 23 层见主项目 `progress.md` 的 label 23 补记。
+- 研究仓库报告 `reports/example-5.3-finite-state-proof.md`、`reports/large-label-tail-literature-coverage-all-outside-v2.md`。
 - 已证类：Lusztig 1985 §7，Zhou 2013，Xi 2012，Shi–Yang 2016，Li–Shi 2019（见各概念页）。

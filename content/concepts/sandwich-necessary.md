@@ -72,4 +72,4 @@ T_{ts}T_{st}=T_tT_s^2T_t=T_tT_t+\xi\,T_{ts}T_t=1+\xi T_t+\xi T_{tst},
 - 研究仓库报告 `reports/maximal-spherical-sandwich.md`（Q8：候选命题、必要性证明、两个限定、\(\widetilde C_2\) 边界例）
 - 研究仓库报告 `reports/lusztig-strong-conjecture.md` §4（\(T_{w_I}\) 首项不被抵消的论证）
 - 主项目 `memory.md`，“Current direction”一节
-- Lusztig 2003 §13.4（候选界 \(N_L(W)\) 的下界论证）
+- Lusztig 2003 §13.4（候选界 \(N_L(W)\)）与 Proposition 13.8（有限群中 \(a(w_0)=L(w_0)\)，即下界的来源）

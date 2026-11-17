@@ -13,7 +13,7 @@ w=w_1r=w_2st,\qquad \ell(w)=\ell(w_1)+1=\ell(w_2)+2,
 同类结果：
 
 - Li–Shi Lemma 2.8：\(m_{st},m_{ut}\ge 4\) 时 \(st\cdot x\ne ut\cdot y\)。Lemma 2.9：\(s,t,u,v\) 两两不同，\(m_{st},m_{tu}\ge 4\)，且 \(\max\{m_{sv},m_{tv},m_{uv}\}\ge 4\) 时 \(st\cdot x\ne uv\cdot y\)。
-- Zhou 2013（arXiv v1）在 \(m_{rt}=2\)、\(m_{st}=3\)、\(m_{sr}\ge 7\) 下：Lemma 3.1 不存在 \(w=(w_1)(st)=(w_2)(sr)\)；Corollaries 3.2、3.3 与 Lemma 3.4 由它导出。在 \(m_{rt}=2\)、\(m_{sr},m_{st}\ge 4\) 下有 Lemmas 4.1、4.3、4.4。
+- Zhou 2013 在 \(m_{rt}=2\)、\(m_{st}=3\)、\(m_{sr}\ge 7\) 下：Lemma 3.1 不存在 \(w=(w_1)(st)=(w_2)(sr)\)；Corollaries 3.2、3.3 与 Lemma 3.4 由它导出。在 \(m_{rt}=2\)、\(m_{sr},m_{st}\ge 4\) 下有 Lemmas 4.1–4.3。
 
 这些引理都对**任意** Coxeter 群成立，只要其中存在满足标号条件的生成元。
 
@@ -21,7 +21,7 @@ w=w_1r=w_2st,\qquad \ell(w)=\ell(w_1)+1=\ell(w_2)+2,
 
 **Xi Lemma 2.2 的证明（对 \(\ell(w)\) 归纳）。** \(r,t\) 都是 \(w\) 的右下降，所以 \(W_{\{r,t\}}\) 有限，且 \(w=w_3\cdot w_{rt}\)（Xi Lemmas 1.2–1.3）。因为 \(m_{rt}\ge 3\)，\(w_{rt}\) 以 \(trt\) 为约化后缀，故 \(w=w_4\cdot trt\)。与 \(w=w_2\cdot st\) 比较得 \(w_2s=w_4tr\)。这个元素长度为 \(\ell(w)-1\)，同时有约化后缀 \(s\) 与 \(tr\)，是同一构型把字母轮换 \((r,s,t)\to(s,t,r)\) 的结果。假设关于三对标号对称，归纳即得矛盾。
 
-**Li–Shi Lemma 2.7 的证明。** 取 \(\ell(y)\) 最小的反例 \(st\cdot x=u\cdot y\)。由 §1.6(5)（两个长度可加分解若支撑不交，则跨支撑的标号有限）得 \(m_{su},m_{tu}<\infty\)；由 §1.6(4)（即 Xi 2.2）得 \(m_{tu}=2\)。再两次用 §1.6(3)（下降集为 \(I\) 时可整块抽出 \(w_I\)），并利用 \(4\le m_{st}<\infty\)，得到新的 \(st\cdot x_0=u\cdot x_3\)，其中 \(\ell(x_3)<\ell(y)\)，矛盾。
+**Li–Shi Lemma 2.7 的证明。** 取 \(\ell(y)\) 最小的反例 \(st\cdot x=u\cdot y\)。由 §1.6(4)–(5)（(4) 即 Xi 2.2；(5)：两个长度可加分解若支撑不交，则跨支撑的标号有限）得 \(m_{tu}=2\)、\(m_{su}<\infty\)。再反复用 §1.6(3)（下降集为 \(I\) 时可整块抽出 \(w_I\)；共四次，其间由 §1.6(5) 得 \(m_{st}<\infty\)），并利用 \(4\le m_{st}<\infty\)，得到新的 \(st\cdot x_0=u\cdot x_3\)，其中 \(\ell(x_3)<\ell(y)\)，矛盾。
 
 **为什么只依赖局部标号。** 两个证明只用到三类事实：(i) 两个下降生成元生成有限抛物子群，并能抽出其最长元；(ii) 二面体中的 braid 关系；(iii) 所涉三、四个生成元之间的标号。归纳始终停留在同一个 \(W\) 中，不涉及其他生成元，也不涉及秩。论文陈述时带有全局假设（Xi §2 假设图完全，Li–Shi 从 §2 起假设无 3 边，Zhou §3 假设秩 3），但这些引理的证明没有用到。这是主项目 2026-10-15 重读的结论；本页逐行复核了 Xi 2.2 与 Li–Shi 2.7 的证明，并核对了 Zhou 3.1 的证明只用到 \(W_{\{r,t\}}=\{e,r,t,rt\}\)、\(w_{sr}\)、\(w_{st}\) 与 \(m_{sr}\ge 7\)。
 
@@ -40,5 +40,5 @@ w=w_1r=w_2st,\qquad \ell(w)=\ell(w_1)+1=\ell(w_2)+2,
 
 - Xi 2012（arXiv:1106.2424v1）Lemmas 1.2–1.3，Lemma 2.2（及 Lemma 2.3 后的 Remark）。
 - Li–Shi 2019 §1.5–1.6（特别是 §1.6(3)–(6)），Lemmas 2.7–2.10。
-- Zhou 2013（arXiv:1107.1995v1）§1.1(c)(d)，Lemma 3.1，Corollaries 3.2–3.3，Lemma 3.4，Lemmas 4.1、4.3、4.4。
+- Zhou 2013（J. Algebra 384）§1.1(c)(d)，Lemma 3.1，Corollaries 3.2–3.3，Lemma 3.4，Lemmas 4.1–4.3。
 - 主项目 `progress.md` 2026-10-15 条目。

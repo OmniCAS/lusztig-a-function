@@ -38,6 +38,6 @@ Theorem B.1 说，每一次删除都在 \(N(y)\cap N(z)\) 里留下一个“足�
 
 ## 出处
 
-- Chen–Hu v10 Theorem B.1，Lemma B.2（引自 Fu 2012 Lemma 3.2 与 Björner–Brenti 2005 Lemma 4.7.4），Lemma B.3，Example 5.3
+- Chen–Hu v10 Theorem B.1，Lemma B.2（(1)(2) 引自 Fu 2012 Lemma 3.2(ii)(v)，(3) 引自 Björner–Brenti 2005 Lemma 4.7.4），Lemma B.3，Example 5.3
 - 研究仓库报告 `reports/maximal-spherical-sandwich.md`（必要性证明中“\(N(W)+1\) 次项”的来源）
 - LeanProver 2026-10-15 讨论（读 v10 附录 B 时提出，尚未写入任何报告）

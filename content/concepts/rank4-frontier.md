@@ -1,5 +1,7 @@
 ## 内容
 
+**现状（2026-11）。** 最大球形 sandwich 命题现已对一切有限秩 Coxeter 群成立：它由 Conjecture 13.4 推出，而后者由 Tang 的预印本证明、并由本站的 Lean 形式化验证（[[sandwich-open-question]]）。本页记录的是此前（截至 2026-10-15）为秩 4 寻找反例或组合证明的工作；其中的“开放”只指尚无独立的组合证明。
+
 **结果（LeanProver 计算证据）。** 所有有限标号都不超过 23（允许 \(\infty\)）的连通秩 4 Coxeter 矩阵，模去顶点重编号共 6,270,858 类。每一类都被一个覆盖全部词长的 cone-gate 判定程序判定完毕：0 个最大球形 sandwich 反例，0 次超出状态上限。因此，如果秩 4 存在 sandwich 反例，它的 Coxeter 矩阵必有一个有限标号 \(\ge24\)。
 
 **扫描判定的是什么。** 对每个矩阵，程序（研究仓库 `sagecode/maximal_spherical_gate_scan.py` 及其分片封装）依次：

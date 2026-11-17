@@ -13,7 +13,7 @@
 核心思想：一切正次数贡献都能归入**一个**有限二面体块。
 
 1. **Lemma 2.2（禁止后缀）**：若 \(r,s,t\) 两两标号 \(>2\)，则不存在同时以 \(r\) 和 \(st\) 为约化后缀的元素。见[[forbidden-prefix-lemmas]]。
-2. **Lemma 2.3**：完全图中，设 \(t_1\cdots t_m\) 约化，右乘 \(t_1\) 使 \(x\) 降长，中间 \(t_2,\dots,t_{m-1}\) 都升长，乘 \(t_m\) 时再次降长。则在一个对约化表达式选取的最小性条件下，\(t_1\cdots t_m\) 落在某个由两个生成元生成的有限抛物子群中。
+2. **Lemma 2.3**：完全图中，设 \(t_1\cdots t_m\) 约化，右乘 \(t_1\) 使 \(x\) 降长，中间 \(t_2,\dots,t_{m-1}\) 都升长，乘 \(t_m\) 时再次降长。若对 \(t_1\cdots t_m\) 的每个满足 \(xs_1<x\) 的约化表达式 \(s_1\cdots s_m\) 都有 \(\ell(xs_2\cdots s_{m-1})=\ell(x)+m-2\)，则 \(t_1\cdots t_m\) 落在某个由两个生成元生成的有限抛物子群中。
 3. **Lemma 2.5（二面体 sandwich）**：若 \(w\in W_{\{r,s\}}\)，\(\ell(w)\ge 3\)，且 \(r,s\notin R(x)\cup L(y)\)，则 \(\ell(xwy)=\ell(x)+\ell(w)+\ell(y)\)。
 4. **Lemma 2.7**：\(w,u\) 在有限二面体 \(P\) 中时 \(\deg f_{w,u,v}\le\ell(v)\)；Corollary 2.6 与 Lemma 2.8 处理 \(\ell(v)=2\) 时剩余部分次数 \(\le 1\)。
 5. **§2.9 的归纳**：把 \(x=x_1w\)、\(y=uy_1\) 写成最短陪集代表与 \(P\) 中元素之积，得 \(\tilde T_x\tilde T_y=\sum_{v\in P}f_{w,u,v}\tilde T_{x_1v}\tilde T_{y_1}\)。若 \(\ell(v)\ge 3\)，Lemma 2.5 使 \(\tilde T_{x_1v}\tilde T_{y_1}\) 长度可加，总次数 \(\le\ell(v)\le a_0\)；若 \(\ell(v)=2\)，总次数 \(\le 2+1\le a_0\)；若 \(\ell(v)\le 1\)，用归纳假设。
@@ -22,7 +22,7 @@
 
 ### 适用范围与推广
 
-完全图、等参数、有限抛物子群一致有界（\(S\) 可以无限）。加权推广见 [[shi-yang-2016-weighted-complete]]。同文的 Theorem 1.5 在任意 Coxeter 群中给出最低双边胞腔（见[[lowest-two-sided-cell]]）；Prop. 3.1 在完全图情形证明最低双边胞腔恰为 \(\{x\cdot u\cdot y\}\)；Prop. 4.1 说明当所有 \(m_{st}\in\{m,\infty\}\) 时只有三个双边胞腔。
+完全图、等参数、有限抛物子群一致有界（\(S\) 可以无限）。加权推广见 [[shi-yang-2016-weighted-complete]]。同文的 Theorem 1.5 说：在任意 Coxeter 群中，若 \(a\) 以某个有限抛物子群最长元 \(w_0\) 的长度为界，则含 \(w_0\) 的双边胞腔是最低双边胞腔（见[[lowest-two-sided-cell]]）；Prop. 3.1 在完全图情形证明最低双边胞腔恰为 \(\{x\cdot u\cdot y\}\)；Prop. 4.1 说明当所有 \(m_{st}\in\{m,\infty\}\) 时只有三个双边胞腔。
 
 ### 为什么不能直接推广到 Example 5.3
 

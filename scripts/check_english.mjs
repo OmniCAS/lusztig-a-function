@@ -16,13 +16,15 @@ const errors = [];
 const fail = message => errors.push(message);
 
 const formulas = text => [...String(text ?? "").matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)].map(m => m[1] ?? m[2]);
-const checkText = (where, text) => {
+// Wiki links resolve to concepts; the experiment pages may also link to other experiments
+// (`linkIds`, as content/experiments/*.md do, see check_experiments.mjs).
+const checkText = (where, text, linkIds = null) => {
   for (const tex of formulas(text)) {
     try { katex.renderToString(tex, { throwOnError: true, strict: "ignore" }); }
     catch (error) { fail(`${where}: formula does not render: ${tex.trim().slice(0, 60)}`); }
   }
   for (const [, id] of String(text ?? "").matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g))
-    if (!conceptIds.has(id.trim())) fail(`${where}: [[${id}]] is not a concept`);
+    if (!conceptIds.has(id.trim()) && !linkIds?.has(id.trim())) fail(`${where}: [[${id}]] is not a concept${linkIds ? " or an experiment" : ""}`);
 };
 
 const conceptIds = new Set(registry.concepts.map(concept => concept.id));
@@ -85,14 +87,14 @@ for (const id of Object.keys(englishExperiments.outcomes ?? {}))
   if (!(id in experimentsRegistry.outcomes)) fail(`experiments outcomes.${id}: no such outcome`);
 for (const [id, entry] of Object.entries(englishExperiments.experiments ?? {})) {
   if (!experimentIds.has(id)) fail(`experiments.${id}: no such experiment`);
-  for (const key of ["title", "question", "method", "scale", "result"]) checkText(`experiments.${id}.${key}`, entry?.[key]);
+  for (const key of ["title", "question", "method", "scale", "result"]) checkText(`experiments.${id}.${key}`, entry?.[key], experimentIds);
 }
 const experimentDir = path.join(root, "content/en/experiments");
 const experimentPages = existsSync(experimentDir) ? readdirSync(experimentDir).filter(name => name.endsWith(".md")) : [];
 for (const name of experimentPages) {
   const id = name.replace(/\.md$/, "");
   if (!experimentIds.has(id) && !["overview", "timeline"].includes(id)) fail(`content/en/experiments/${name}: no such experiment`);
-  checkText(`content/en/experiments/${name}`, readFileSync(path.join(experimentDir, name), "utf8"));
+  checkText(`content/en/experiments/${name}`, readFileSync(path.join(experimentDir, name), "utf8"), experimentIds);
 }
 const caseIds = new Set(JSON.parse(readFileSync(path.join(root, "content/cases/index.json"), "utf8")).map(item => item.id));
 const englishCases = yaml.load(readFileSync(path.join(root, "content/en/cases.yaml"), "utf8")) ?? {};
