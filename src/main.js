@@ -1239,7 +1239,7 @@ function viewPaper(id, params) {
   const lean = formalizationReaderPanel(paper);
   const side = params.get("side") ?? (params.has("at") || params.has("sec") ? "lean" : null);
   const aside = `
-    <aside class="reader-side">
+    <aside class="reader-side" data-paper="${paper.id}">
       <div class="crumbs"><a href="#/papers">${tr("文献", "Papers")}</a> › ${paperCite(paper)}</div>
       <h1 class="reader-title">${escapeHTML(paper.title)}</h1>
       <p class="muted-text">${escapeHTML(paper.authors)} · ${escapeHTML(paper.venueText ?? paper.venue)}</p>
@@ -1270,6 +1270,7 @@ function viewPaper(id, params) {
           : `<p class="muted-text">${tr("暂无概念引用。", "No concept cites it yet.")}</p>`
       }
       ${lean ? "</div>" : ""}
+      <div class="reader-concept" data-reader-concept hidden></div>
     </aside>`;
   app.innerHTML = paper.file
     ? `<div class="reader"><section class="reader-main">${readerContent(paper, page, params.get("source"))}</section>${aside}</div>`
@@ -1277,6 +1278,8 @@ function viewPaper(id, params) {
   for (const chip of app.querySelectorAll("[data-pdf-jump]")) chip.classList.toggle("active", params.get("source")
     ? chip.dataset.source === params.get("source") && (!page || Number(chip.dataset.page) === page)
     : !!page && Number(chip.dataset.page) === page);
+  readerTrail = [];
+  if (byId.has(params.get("c") ?? "")) openReaderConcept(params.get("c"));
   if (lean && side === "lean") {
     const at = params.get("at");
     const hit = at !== null ? app.querySelector(`#lean-entry-${CSS.escape(at)}`)
@@ -1286,6 +1289,76 @@ function viewPaper(id, params) {
       requestAnimationFrame(() => hit.scrollIntoView({ block: at !== null ? "center" : "start" }));
     }
   }
+}
+
+// Concepts opened from the reader's side panel stay in that panel, next to the PDF: the concept's
+// summary and text, and its citations of this paper as page chips that turn the PDF on the left.
+// The trail of concepts opened one from another gives the "back" button; `c` in the URL keeps the
+// last one across reloads.
+let readerTrail = [];
+
+function readerConceptHTML(concept, paper, previous) {
+  const { html } = rendered(concept);
+  const refs = (citations.get(paper.id) ?? []).find(entry => entry.concept.id === concept.id)?.refs ?? [];
+  const first = refs[0];
+  const full = `#/c/${concept.id}?paper=${paper.id}${first?.page ? `&p=${first.page}` : ""}${first?.sourceId ? `&source=${encodeURIComponent(first.sourceId)}` : ""}`;
+  return `
+    <div class="reader-concept-bar">
+      <button type="button" class="button-link" data-reader-back>${previous ? `← ${escapeHTML(previous.title)}` : tr("← 返回列表", "← Back to the list")}</button>
+      <a class="button-link" data-reader-full href="${full}" title="${tr("打开概念的完整页面（原文在右侧）", "Open the concept's full page (with the paper on the right)")}">${tr("完整页面 →", "Full page →")}</a>
+    </div>
+    <header class="concept-head" style="--c:${layerColor(concept.layer)}">
+      <h2 class="reader-concept-title">${escapeHTML(concept.title)}</h2>
+      <div class="concept-en">${escapeHTML(concept.alt)} <code>${concept.id}</code></div>
+      <div class="badges">${layerBadge(concept.layer)}${kindBadge(concept.kind)}${statusBadge(concept)}</div>
+      <p class="lead">${summaryHTML(concept)}</p>
+      ${concept.translated ? "" : '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>'}
+    </header>
+    ${refs.length ? `<section class="reader-concept-refs"><h4>${tr("在本文中", "In this paper")} <small>${tr("点击翻到原文页", "click to turn the PDF to the page")}</small></h4><div class="cite-refs">${refs.map(ref => refChip(paper, ref)).join("")}</div></section>` : ""}
+    <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>`;
+}
+
+function setReaderConceptParam(id) {
+  const route = parseRoute();
+  if (route.name !== "paper") return;
+  const params = new URLSearchParams(route.params);
+  if (id) params.set("c", id);
+  else params.delete("c");
+  history.replaceState(null, "", `#/${route.name}/${route.arg}${params.size ? `?${params}` : ""}`);
+}
+
+function openReaderConcept(id, push = true) {
+  const side = app.querySelector(".reader-side");
+  const box = side?.querySelector("[data-reader-concept]");
+  const concept = byId.get(id);
+  const paper = paperById.get(side?.dataset.paper ?? "");
+  if (!box || !concept || !paper) return false;
+  if (push && readerTrail.at(-1) !== id) readerTrail.push(id);
+  box.innerHTML = readerConceptHTML(concept, paper, readerTrail.length > 1 ? byId.get(readerTrail.at(-2)) : null);
+  box.hidden = false;
+  side.classList.add("showing-concept");
+  side.closest(".reader")?.classList.add("wide-side");
+  side.scrollTop = 0;
+  setReaderConceptParam(id);
+  return true;
+}
+
+function closeReaderConcept() {
+  const side = app.querySelector(".reader-side");
+  const box = side?.querySelector("[data-reader-concept]");
+  readerTrail = [];
+  if (!box) return;
+  box.hidden = true;
+  box.replaceChildren();
+  side.classList.remove("showing-concept");
+  side.closest(".reader")?.classList.remove("wide-side");
+  setReaderConceptParam(null);
+}
+
+function readerBack() {
+  readerTrail.pop();
+  if (readerTrail.length) openReaderConcept(readerTrail.at(-1), false);
+  else closeReaderConcept();
 }
 
 async function viewGraph(params) {
@@ -1562,6 +1635,20 @@ function render() {
 }
 
 app.addEventListener("click", (event) => {
+  if (event.target.closest(".reader-side")) {
+    if (event.target.closest("[data-reader-back]")) {
+      readerBack();
+      return;
+    }
+    const link = event.target.closest('a[href^="#/c/"]');
+    if (link && !link.hasAttribute("data-reader-full") && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      const id = decodeURIComponent(link.getAttribute("href").slice(4).split("?")[0]);
+      if (openReaderConcept(id)) {
+        event.preventDefault();
+        return;
+      }
+    }
+  }
   const leanFilter = event.target.closest("[data-lean-filter]");
   if (leanFilter) {
     const status = leanFilter.dataset.leanFilter;

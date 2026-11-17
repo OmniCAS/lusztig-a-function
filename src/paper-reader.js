@@ -1,7 +1,9 @@
 // Continuous PDF reader for the papers stored with the site (public/papers/): all pages in one
 // scrolling column, drawn with pdf.js as they come into view, with a selectable text layer (so
-// the browser's find works on drawn pages). It reports the page in view (`onPage`), which the
-// reader page uses to show what is on that page: the concepts citing it and the Lean items.
+// the browser's find works on drawn pages) and a layer with the PDF's own links: links inside the
+// document scroll the reader to their target (a "back" button returns), links to web pages open in
+// a new tab. It reports the page in view (`onPage`), which the reader page uses to show what is on
+// that page: the concepts citing it and the Lean items.
 //
 // mountPaperReader(host, { url, initialPage, onPage, onOriginal }) → { goTo(page), destroy() }
 import { AnnotationMode, getDocument, PDFWorker, TextLayer } from "pdfjs-dist";
@@ -33,6 +35,7 @@ export function mountPaperReader(host, { url, initialPage = 1, onPage, onOrigina
   let disposed = false, pdf = null, task = null, worker = null, port = null;
   let zoom = 1, current = 0, observedWidth = 0, scrollFrame = 0, programmatic = 0;
   const sizes = [];           // unscaled viewport size of each page
+  const returns = [];         // positions before following links inside the document: { top, page }
   const drawn = new Map();    // page → { width, render task, text layer }
   host.classList.add("paper-reader");
   host.innerHTML = `
@@ -41,6 +44,7 @@ export function mountPaperReader(host, { url, initialPage = 1, onPage, onOrigina
       <label>${tr("第", "Page")} <input data-page type="number" min="1" value="${initialPage}" aria-label="${tr("页码", "Page number")}"> / <span data-count>…</span>${tr(" 页", "")}</label>
       <button type="button" data-next aria-label="${tr("下一页", "Next page")}">›</button>
       <select data-zoom aria-label="${tr("缩放", "Zoom")}">${ZOOMS.map(([value, label]) => `<option value="${value}">${label()}</option>`).join("")}</select>
+      <button type="button" data-back hidden title="${tr("回到点链接之前的位置", "Return to where you were before following the link")}"></button>
       <span class="paper-toolbar-gap"></span>
       <button type="button" data-original title="${tr("用浏览器自带的 PDF 阅读器打开（可全文搜索、看缩略图）", "Open in the browser's own PDF viewer (full-text search, thumbnails)")}">${tr("浏览器阅读器", "Browser viewer")}</button>
     </div>
@@ -89,13 +93,91 @@ export function mountPaperReader(host, { url, initialPage = 1, onPage, onOrigina
       entry.render = page.render({ canvas, viewport: pixels, annotationMode: AnnotationMode.DISABLE });
       await entry.render.promise;
       if (disposed || drawn.get(number) !== entry) return;
-      element.replaceChildren(canvas, text);
+      const links = document.createElement("div");
+      links.className = "paper-links";
+      element.replaceChildren(canvas, text, links);
       element.classList.add("drawn");
+      void addLinks(number, page, viewport, links, entry);
       entry.text = new TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport });
       await entry.text.render();
     } catch (error) {
       if (error?.name !== "RenderingCancelledException" && drawn.get(number) === entry) drawn.delete(number);
     }
+  }
+
+  /** The PDF's link annotations of a drawn page, as positioned links over the canvas. */
+  async function addLinks(number, page, viewport, layer, entry) {
+    let annotations;
+    try { annotations = await page.getAnnotations({ intent: "display" }); } catch { return; }
+    if (disposed || drawn.get(number) !== entry) return;
+    for (const annotation of annotations) {
+      if (annotation.subtype !== "Link" || !annotation.rect) continue;
+      const url = typeof annotation.url === "string" && /^(https?:|mailto:)/i.test(annotation.url) ? annotation.url : null;
+      const dest = annotation.dest ?? null;
+      if (!url && dest == null) continue;
+      const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(annotation.rect);
+      const link = document.createElement("a");
+      link.className = "paper-link";
+      link.style.left = `${Math.min(x1, x2)}px`;
+      link.style.top = `${Math.min(y1, y2)}px`;
+      link.style.width = `${Math.abs(x2 - x1)}px`;
+      link.style.height = `${Math.abs(y2 - y1)}px`;
+      if (url) {
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = url;
+      } else {
+        link.href = "#";
+        link.classList.add("internal");
+        listen(link, "click", event => { event.preventDefault(); void follow(dest); });
+        listen(link, "mouseenter", async () => {
+          const target = await resolve(dest);
+          if (target) link.title = tr(`跳到第 ${target.page} 页`, `Go to page ${target.page}`);
+        }, { once: true });
+      }
+      layer.append(link);
+    }
+  }
+
+  /** Page and height (PDF units, from the bottom) of a destination inside the document. */
+  async function resolve(dest) {
+    try {
+      const explicit = typeof dest === "string" ? await pdf.getDestination(dest) : dest;
+      if (!Array.isArray(explicit)) return null;
+      const [ref, mode, ...args] = explicit;
+      const index = ref && typeof ref === "object" ? await pdf.getPageIndex(ref) : Number.isInteger(ref) ? ref : null;
+      if (index == null || index < 0 || index >= sizes.length) return null;
+      const name = mode?.name;
+      const top = name === "XYZ" ? args[1] : name === "FitH" || name === "FitBH" ? args[0] : name === "FitR" ? args[3] : null;
+      return { page: index + 1, top: typeof top === "number" ? top : null };
+    } catch {
+      return null;
+    }
+  }
+
+  function showReturn() {
+    const button = q("[data-back]");
+    const last = returns.at(-1);
+    button.hidden = !last;
+    if (last) button.textContent = tr(`← 回到第 ${last.page} 页`, `← Back to p. ${last.page}`);
+  }
+
+  async function follow(dest) {
+    const target = await resolve(dest);
+    if (!target || disposed) return;
+    let offset = 0;
+    if (target.top != null) {
+      const page = await pdf.getPage(target.page);
+      const viewport = page.getViewport({ scale: pageWidth() / sizes[target.page - 1].width });
+      offset = Math.max(0, viewport.convertToViewportPoint(0, target.top)[1]);
+    }
+    if (disposed) return;
+    returns.push({ top: scroller.scrollTop, page: current });
+    showReturn();
+    programmatic = Date.now();
+    scroller.scrollTo({ top: pageElement(target.page).offsetTop + offset - 24, behavior: "smooth" });
+    setCurrent(target.page);
   }
 
   // Pages are drawn when they come near the visible part of the column.
@@ -149,6 +231,14 @@ export function mountPaperReader(host, { url, initialPage = 1, onPage, onOrigina
     for (const element of column.children) if (element.classList.contains("drawn")) void draw(Number(element.dataset.page));
   });
   listen(q("[data-original]"), "click", () => onOriginal?.(current || 1));
+  listen(q("[data-back]"), "click", () => {
+    const last = returns.pop();
+    showReturn();
+    if (!last) return;
+    programmatic = Date.now();
+    scroller.scrollTo({ top: last.top, behavior: "smooth" });
+    setCurrent(last.page);
+  });
   const resize = new ResizeObserver(() => {
     if (!pdf || scroller.clientWidth === observedWidth) return;
     observedWidth = scroller.clientWidth;

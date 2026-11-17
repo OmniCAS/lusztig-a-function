@@ -1428,6 +1428,66 @@ body[data-route="paper"] .app {
   gap: 5px;
 }
 
+/* A concept opened in the reader's side panel (the PDF stays on the left). */
+@media (min-width: 1001px) {
+  .reader.wide-side {
+    grid-template-columns: minmax(0, 1fr) min(540px, 44%);
+  }
+}
+
+.reader-side.showing-concept > :not([data-reader-concept]) {
+  display: none;
+}
+
+.reader-concept-bar {
+  position: sticky;
+  top: -16px;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -16px -18px 12px;
+  padding: 10px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.reader-concept-bar button {
+  overflow: hidden;
+  max-width: 70%;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.reader-concept-title {
+  margin: 4px 0 2px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.reader-concept-refs {
+  margin: 14px 0 6px;
+}
+
+.reader-concept .prose {
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.reader-concept .prose table {
+  display: block;
+  overflow-x: auto;
+}
+
+.reader-concept .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 /* The paper reader of a formalized paper: tabs "引用本文的概念" / "Lean 形式化". */
 .reader-tabs {
   display: flex;
@@ -2389,6 +2449,30 @@ a.card:hover {
 
 .paper-page canvas {
   display: block;
+}
+
+/* The PDF's own links over the drawn page (see paper-reader.js). */
+.paper-links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.paper-link {
+  position: absolute;
+  border-radius: 2px;
+  pointer-events: auto;
+}
+
+.paper-link:hover,
+.paper-link:focus-visible {
+  background: rgba(37, 99, 235, 0.14);
+  outline: 1px solid rgba(37, 99, 235, 0.45);
+}
+
+.paper-toolbar [data-back] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .paper-page-number {
