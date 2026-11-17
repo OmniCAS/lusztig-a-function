@@ -115,7 +115,9 @@ export function mountPaperReader(host, { url, initialPage = 1, onPage, onOrigina
       const url = typeof annotation.url === "string" && /^(https?:|mailto:)/i.test(annotation.url) ? annotation.url : null;
       const dest = annotation.dest ?? null;
       if (!url && dest == null) continue;
-      const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(annotation.rect);
+      // pdf.js 6 has no convertToViewportRectangle: convert the two corners.
+      const [x1, y1] = viewport.convertToViewportPoint(annotation.rect[0], annotation.rect[1]);
+      const [x2, y2] = viewport.convertToViewportPoint(annotation.rect[2], annotation.rect[3]);
       const link = document.createElement("a");
       link.className = "paper-link";
       link.style.left = `${Math.min(x1, x2)}px`;

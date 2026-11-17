@@ -2428,6 +2428,8 @@ a.card:hover {
 }
 
 .paper-scroll {
+  /* The offset parent of the pages, so that their offsetTop is a scroll position. */
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow: auto;
