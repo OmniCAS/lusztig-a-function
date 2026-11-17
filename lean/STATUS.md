@@ -1,10 +1,10 @@
 # Status
 
-Last updated: 2026-11-16 (Conjecture 1.1 proved).
+Last updated: 2026-11-16 (Conjecture 1.1 proved; Kazhdan–Lusztig basis and the **a**-function).
 
 ## Proved and accepted by comparator
 
-`scripts/comparator/run-all.sh` ends, for each of the four configurations, with
+`scripts/comparator/run-all.sh` ends, for each of the five configurations, with
 
 ```
 Running Lean default kernel on solution.
@@ -18,12 +18,13 @@ Your solution is okay!
 | `comparator.geometry.json` (`ChallengeGeometry.lean`), 29 targets | `lemma_2_2_1`, `lemma_2_2_2`, `lemma_2_2_3`, `lemma_2_3`, `corollary_2_4`, `lemma_2_5`, `lemma_2_6`, `remark_2_9_1`, `remark_2_9_2`, `lemma_2_10`, `lemma_2_11`, `lemma_2_12`, `lemma_2_13`, `lemma_2_14`, `lemma_2_15`, `corollary_2_16`, `theorem_1_4`, `theorem_1_5`, `theorem_3_1`, `section_5_1`, `example_5_3`, `lemma_A_1`, `equation_A_1`, `theorem_B_1`, `lemma_B_2_1`, `lemma_B_2_2`, `lemma_B_2_3`, `lemma_B_3`, `theorem_4_1` |
 
 | `comparator.sharp.json` (`ChallengeSharp.lean`), 4 targets | `conjecture_1_1` (Conjecture 1.1 = Lusztig's Conjecture 13.4: `N_L(W)` is a bound), `sharp_bound` (the same, written out: if `v^n` occurs in `f_{x,y,z}` then `n ≤ N_L(W)`), `sharp_bound_attained` (some `f_{x,x,x}` has the term `v^{N_L(W)}` with coefficient `1`), `sharp_bound_isLeast` (`N_L(W)` is the least bound, i.e. `max deg f_{x,y,z} = N_L(W)`) |
+| `comparator.kl.json` (`ChallengeKL.lean`), 9 targets | `bar_involution` (the bar involution exists and is unique), `bar_involution_involutive`, `kl_basis` (Lusztig's Theorem 5.2: the Kazhdan–Lusztig basis exists and is unique), `kl_basis_triangular`, `kl_basis_is_basis`, `lemma_13_5` (a bound for the `f_{x,y,z}` is a bound for the `h_{x,y,z}`), `bound_iff_kl_bound` (and conversely), `a_function_bound` (`deg h_{x,y,z} ≤ N_L(W)`), `a_function` (Lusztig's **a**-function exists, `a(z) ≤ N_L(W)`, and `a(z) = N_L(W)` for some `z`) |
 | `comparator.bounds.json` (`ChallengeBounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
 `Classical.choice`, and they replay in the Lean kernel. `lake build` has no `sorry` outside the
-four challenge files.
+five challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
@@ -39,7 +40,10 @@ What one has to read to know what is claimed (the trusted files):
   `LusztigBound/BoundDefs.lean` (the number `N'(W)`), `LusztigBound/TitsConeDefs.lean` with the
   definitions in `LusztigBound/GeomRep.lean`, and `LusztigBound/Example53Defs.lean`;
 - for `ChallengeSharp.lean`: `LusztigBound/Defs.lean` and `LusztigBound/ConjectureDefs.lean`
-  only.
+  only;
+- for `ChallengeKL.lean`: `LusztigBound/Defs.lean`, `LusztigBound/KLDefs.lean` (the coefficient
+  of `T_y` in an element of `H`, the involution of `𝒜`, `𝒜_{<0}`, bar involutions,
+  Kazhdan–Lusztig bases) and `LusztigBound/ConjectureDefs.lean` (for `N_L(W)`).
 
 ## Lusztig's sharp bound (Conjecture 1.1)
 
@@ -92,6 +96,34 @@ Other differences from Tang's paper: "positive fold polynomials" are replaced by
 property "zero or with positive leading coefficient" (`PosLead`); the compression of §6 is done
 on coefficients, without the matrices `λ_W`, `V`, `V*` indexed by `W`.
 
+## The Kazhdan–Lusztig basis and the **a**-function
+
+The abstract of the paper says that Lusztig's **a**-function is bounded; the paper quotes this
+from Lusztig's book (it follows from a bound by Lemma 13.5). This is formalized in
+`LusztigBound/KL/`, after G. Lusztig, *Hecke algebras with unequal parameters*, and the nine
+statements of `ChallengeKL.lean` are accepted by comparator.
+
+| Lusztig's book | Here |
+| --- | --- |
+| 3.2, 4.1: `T_w` is invertible; the bar involution `¯ : H → H` (semilinear, `T̄_s = T_s⁻¹`) exists, is unique and is an involution | `KL/Bar.lean` (`HeckeBasis.bar`, `isBar_bar`, `eq_bar_of_isBar`, `bar_bar`) |
+| Theorem 5.2: for each `w` there is a unique `c_w` with `c̄_w = c_w`, `c_w ≡ T_w` mod `H_{<0}`; `c_w = T_w + ∑_{ℓ(y)<ℓ(w)} p_{y,w} T_y` | `KL/Basis.lean` (`kl`, `isKL_kl`, `eq_kl_of_isKL`) |
+| the `c_w` form a basis; `h_{x,y,z}` | `KL/AFunction.lean` (`klBasis`, `klStructConst`) |
+| Lemma 13.5(b): a bound `N` gives `deg h_{x,y,z} ≤ N`; and conversely | `degLE_klStructConst`, `isBound_of_degLE_klStructConst` |
+| 13.6: the **a**-function; `a(z) ≤ N` | `aFun`, `aFun_le` |
+| with Conjecture 1.1: `a(z) ≤ N_L(W)`, and `max_z a(z) = N_L(W)` | `aFun_le_nL`, `exists_aFun_eq_nL` |
+
+Differences from the book: the Bruhat order is not used. Triangularity is expressed with the
+filtration `H_{<n}` (the span of the `T_y` with `ℓ(y) < n`), so Theorem 5.2(a) is stated with
+`ℓ(y) < ℓ(w)` instead of `y < w`. The existence of `c_w` does not go through the elements
+`r_{y,w}`: if `x ∈ H_{<n}` and `x̄ = -x`, then `x = y - ȳ` with `y ∈ H_{<n} ∩ H_{<0}` (peel off the
+terms of greatest length), and `c_w = T_w + y` for `x = T̄_w - T_w`. The bound `a(z) ≤ N_L(W)` is,
+for `L = ℓ`, the one asked for by Xi; it uses the proof of Conjecture 1.1 above.
+
+A remark on the statements: comparator compares the elaborated statements of the challenge and
+the solution, and an application `hb.basis.repr h y` elaborates with a different `EquivLike`
+instance when more of Mathlib is imported. So the coefficient of `T_y` in `h` is a definition of
+the trusted file (`HeckeBasis.stdCoeff`), elaborated once.
+
 ## Coverage of the paper
 
 `docs/formalization.yaml` lists every numbered item of the paper with its status
@@ -113,7 +145,7 @@ on coefficients, without the matrices `λ_W`, `V`, `V*` indexed by `W`.
 | §5.2, §5.3 (affine type, hyperbolic type of rank 3) | not formalized |
 | Appendix A: Lemma A.1, the path (A.1), `L'` is well defined on reflections | certified |
 | Appendix B: Theorem B.1, Lemma B.2, Lemma B.3 | certified |
-| The **a**-function (title; a consequence quoted in the paper) | not formalized |
+| The **a**-function (title; a consequence quoted in the paper) | certified: the Kazhdan–Lusztig basis, Lusztig's Lemma 13.5, `a(z) ≤ N_L(W)` and `max_z a(z) = N_L(W)`; see “The Kazhdan–Lusztig basis and the **a**-function” above |
 
 Theorem 1.4 has two independent proofs here: through Appendix B (the one used for the certified
 `theorem_1_4`) and through §2.3–§3 of the main text
@@ -141,6 +173,7 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
 | standard parabolic subgroups | `Parabolic.lean` |
 | Tang's paper (Conjecture 1.1): §2, §3, Lemmas 4.1–4.4, Proposition 5.5, §6 | `Sharp/` |
 | minimal coset representatives, lengths with `w_I`, opposition | `Sharp/ParabolicLength.lean` |
+| bar involution, Kazhdan–Lusztig basis, Lusztig's Lemma 13.5, **a**-function | `KLDefs.lean`, `KL/` |
 | Appendix A | `Bruhat.lean` |
 | Appendix B: Lemmas B.2, B.3, Theorem B.1 | `Dominance.lean`, `TwoSpherical.lean` |
 | Theorem 1.4 (via Appendix B), Theorem 1.3 | `Intersecting.lean`, `Main.lean` |
@@ -178,7 +211,6 @@ Theorem 1.4 has two independent proofs here: through Appendix B (the one used fo
 
 - §5.2 and §5.3 (affine type; hyperbolic type of rank 3). The paper itself omits details there;
   the arguments need affine Weyl groups and plane hyperbolic geometry.
-- The corollary that Lusztig's **a**-function is bounded: it needs the Kazhdan–Lusztig basis
-  (existence and uniqueness, Lusztig's Theorem 5.2) and Lusztig's Lemma 13.5.
-- Statements of related conjectures (Xi's question on the **a**-function, Lusztig's P1–P15):
-  not stated; they need the Kazhdan–Lusztig basis as well.
+- Lusztig's conjectures P1–P15 (Lusztig's book, §14): not stated. Their statements need, beyond
+  the Kazhdan–Lusztig basis and the **a**-function (which are here), the elements `γ_{x,y,z}`,
+  the function `Δ`, the set `𝒟`, and the preorders `≤_L`, `≤_R`, `≤_{LR}` with their cells.

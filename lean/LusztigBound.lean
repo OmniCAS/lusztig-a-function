@@ -45,3 +45,7 @@ import LusztigBound.Sharp.FoldRoots
 import LusztigBound.Sharp.ParabolicLength
 import LusztigBound.Sharp.Simple
 import LusztigBound.Sharp.Main
+import LusztigBound.KLDefs
+import LusztigBound.KL.Bar
+import LusztigBound.KL.Basis
+import LusztigBound.KL.AFunction

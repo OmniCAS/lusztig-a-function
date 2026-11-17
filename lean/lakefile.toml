@@ -1,5 +1,5 @@
 name = "LusztigBound"
-defaultTargets = ["LusztigBound", "Challenge", "Solution", "ChallengeGeometry", "SolutionGeometry", "ChallengeBounds", "SolutionBounds", "ChallengeSharp", "SolutionSharp"]
+defaultTargets = ["LusztigBound", "Challenge", "Solution", "ChallengeGeometry", "SolutionGeometry", "ChallengeBounds", "SolutionBounds", "ChallengeSharp", "SolutionSharp", "ChallengeKL", "SolutionKL"]
 
 [leanOptions]
 autoImplicit = false
@@ -35,3 +35,9 @@ name = "ChallengeSharp"
 
 [[lean_lib]]
 name = "SolutionSharp"
+
+[[lean_lib]]
+name = "ChallengeKL"
+
+[[lean_lib]]
+name = "SolutionKL"

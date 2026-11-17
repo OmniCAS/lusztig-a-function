@@ -54,6 +54,9 @@ groups:
 - id: sharp
   title: Conjecture 1.1 的证明：Lusztig 的最优界
   summary: Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\(N_L(W)\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。
+- id: kl
+  title: Kazhdan–Lusztig 基与 a-函数
+  summary: Lusztig《Hecke algebras with unequal parameters》§4、§5、§13 的内容：bar 对合、Kazhdan–Lusztig 基 \(c_w\) 的存在唯一性（Theorem 5.2）、结构常数 \(h_{x,y,z}\) 与界的关系（Lemma 13.5）、a-函数。结合[最优界](#/item/sharp-bound)得到 \(a(z)\le N_L(W)\)，并且 \(\max_z a(z)=N_L(W)\)。
 - id: open
   title: 未形式化
   summary: 论文里还没有写成 Lean 的部分，以及原因。
@@ -2358,21 +2361,191 @@ items:
     证明的骨架（Tang）：设 \(D\) 是最小的界（存在性是 Chen–Hu 的 [Theorem 1.3](#/item/thm-1-3)）。某个 \(f_{a,y,y}\) 的次数是 \(D\)，取最短的这样的 \(y\)（[约化](#/item/sharp-reduction)）。[Proposition 5.5](#/item/sharp-prop-5-5) 给出 \(y=uw_J\)，[抛物压缩](#/item/sharp-compression)给出 \(D\le L(w_J)\le N_L(W)\)。反向不等式是[下界](#/item/lower-bound)。
 
     与论文不同的一段是 Proposition 5.5 的证明，见[边界根都是单根](#/item/sharp-simple)。
-- id: a-function
-  title: a-函数有界（推论）
-  paper: 摘要；Lusztig 书 §13
-  group: open
+- id: kl-bar
+  title: bar 对合（Lusztig 4.1）
+  paper: Lusztig 书 §3.2、§4.1
+  group: kl
   kind: theorem
-  status: planned
-  lean: []
+  status: proved
+  certified:
+  - LusztigBound.bar_involution
+  - LusztigBound.bar_involution_involutive
+  lean:
+  - name: LusztigBound.bar_involution
+    file: ChallengeKL.lean
+  - name: LusztigBound.bar_involution_involutive
+    file: ChallengeKL.lean
+  - name: LusztigBound.HeckeBasis.IsBar
+    file: LusztigBound/KLDefs.lean
+  - name: LusztigBound.barRing
+    file: LusztigBound/KLDefs.lean
+  - name: LusztigBound.HeckeBasis.bar
+    file: LusztigBound/KL/Bar.lean
+  - name: LusztigBound.HeckeBasis.isBar_bar
+    file: LusztigBound/KL/Bar.lean
+  - name: LusztigBound.HeckeBasis.eq_bar_of_isBar
+    file: LusztigBound/KL/Bar.lean
+  - name: LusztigBound.HeckeBasis.bar_bar
+    file: LusztigBound/KL/Bar.lean
+  - name: LusztigBound.HeckeBasis.bar_basis
+    file: LusztigBound/KL/Bar.lean
+  - name: LusztigBound.HeckeBasis.isUnit_basis
+    file: LusztigBound/KL/Bar.lean
+  - name: LusztigBound.HeckeBasis.binv_simple
+    file: LusztigBound/KL/Bar.lean
+  - name: LusztigBound.HeckeBasis.barₗ_simple_mul_basis
+    file: LusztigBound/KL/Bar.lean
+  concepts:
+  - bar-involution
+  - hecke-algebra
+  - laurent-polynomial
+  uses:
+  - def-hecke-basis
+  - sharp-trace
+  summary: 每个 \(T_w\) 在 \(H\) 中可逆，\(T_s^{-1}=T_s-\xi_s\)。恰有一个环同态 \(\bar{\ }:H\to H\)，关于 \(\mathcal A\) 上的对合 \(v\mapsto v^{-1}\) 半线性，并把 \(T_s\) 映到 \(T_s^{-1}\)。它是对合，\(\overline{T_w}=T_{w^{-1}}^{-1}\)。
+  notes: |
+    定义：\(\sum a_wT_w\mapsto\sum\bar a_wT_{w^{-1}}^{-1}\)（`barₗ`，半线性映射）。乘性归结为 \(\theta(T_sT_w)=\theta(T_s)\theta(T_w)\)：\(sw>w\) 时是 \(T_{(sw)^{-1}}^{-1}=T_s^{-1}T_{w^{-1}}^{-1}\)；\(sw<w\) 时用 \(T_sT_w=T_{sw}+\xi_sT_w\)、\(\bar\xi_s=-\xi_s\) 和 \((T_s^{-1})^2=1-\xi_sT_s^{-1}\)。再对 \(\ell(x)\) 归纳得 \(\theta(T_xh)=\theta(T_x)\theta(h)\)。
+
+    唯一性：两个这样的同态在 \(T_s\) 上都取 \(T_s\) 的逆，于是在所有 \(T_w\) 上一致。可信定义 `IsBar` 把 “\(\theta(T_s)=T_s^{-1}\)” 写成 \(\theta(T_s)T_s=1\)。
+- id: kl-basis-thm
+  title: Kazhdan–Lusztig 基的存在唯一性（Lusztig Theorem 5.2）
+  paper: Lusztig 书 Theorem 5.2
+  group: kl
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.kl_basis
+  - LusztigBound.kl_basis_triangular
+  - LusztigBound.kl_basis_is_basis
+  lean:
+  - name: LusztigBound.kl_basis
+    file: ChallengeKL.lean
+  - name: LusztigBound.kl_basis_triangular
+    file: ChallengeKL.lean
+  - name: LusztigBound.kl_basis_is_basis
+    file: ChallengeKL.lean
+  - name: LusztigBound.HeckeBasis.IsKL
+    file: LusztigBound/KLDefs.lean
+  - name: LusztigBound.IsNegative
+    file: LusztigBound/KLDefs.lean
+  - name: LusztigBound.HeckeBasis.stdCoeff
+    file: LusztigBound/KLDefs.lean
+  - name: LusztigBound.HeckeBasis.kl
+    file: LusztigBound/KL/Basis.lean
+  - name: LusztigBound.HeckeBasis.isKL_kl
+    file: LusztigBound/KL/Basis.lean
+  - name: LusztigBound.HeckeBasis.eq_kl_of_isKL
+    file: LusztigBound/KL/Basis.lean
+  - name: LusztigBound.HeckeBasis.exists_sub_bar_eq
+    file: LusztigBound/KL/Basis.lean
+  - name: LusztigBound.HeckeBasis.repr_map_of_mem_low
+    file: LusztigBound/KL/Basis.lean
+  - name: LusztigBound.HeckeBasis.bar_basis_sub_mem_low
+    file: LusztigBound/KL/Basis.lean
+  - name: LusztigBound.HeckeBasis.low
+    file: LusztigBound/KL/Basis.lean
+  - name: LusztigBound.negPart_sub_barRing
+    file: LusztigBound/KL/Basis.lean
+  - name: LusztigBound.HeckeBasis.klBasis
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.klMap_injective
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.klMap_surjective
+    file: LusztigBound/KL/AFunction.lean
+  concepts:
+  - kl-basis
+  - bar-involution
+  - hecke-algebra
+  uses:
+  - kl-bar
+  summary: 对每个 \(w\in W\)，恰有一个 \(c_w\in H\) 满足 \(\bar c_w=c_w\) 且 \(c_w\equiv T_w\) 模 \(H_{<0}=\bigoplus_y\mathcal A_{<0}T_y\)（\(\mathcal A_{<0}=v^{-1}\mathbb Z[v^{-1}]\)）。\(c_w\) 中 \(T_w\) 的系数是 1，其余出现的 \(T_y\) 都有 \(\ell(y)<\ell(w)\)；\((c_w)\) 是 \(H\) 的一组 \(\mathcal A\)-基。
+  notes: |
+    不用 Bruhat 序，用长度滤过 \(H_{<n}\)（\(\ell(y)<n\) 的 \(T_y\) 张成的子模）。
+
+    - \(\overline{T_w}\equiv T_w\) 模 \(H_{<\ell(w)}\)（对 \(\ell(w)\) 归纳，\(\overline{T_w}=(T_s-\xi_s)\overline{T_{sw}}\)）。
+    - 对满足 \(F(T_k)\equiv T_k\) 模 \(H_{<\ell(k)}\) 的半线性映射 \(F\) 和 \(x\in H_{<n+1}\)：\(F(x)\) 在长度为 \(n\) 的 \(T_z\) 处的系数是 \(x\) 的相应系数的像（`repr_map_of_mem_low`）。这条引理用了三次：bar 对合、映射 \(T_w\mapsto c_w\)、以及唯一性。
+    - 若 \(x\in H_{<n}\) 且 \(\bar x=-x\)，则 \(x=y-\bar y\)，\(y\in H_{<n}\) 的系数在 \(\mathcal A_{<0}\) 里（`exists_sub_bar_eq`）：从最长的项剥起，用到 \(\bar b=-b\) 的 \(b\in\mathcal A\) 等于 \(d-\bar d\)，\(d\) 是 \(b\) 的负指数部分。
+    - 存在性：\(c_w=T_w+y\)，其中 \(\overline{T_w}-T_w=y-\bar y\)。唯一性：系数在 \(\mathcal A_{<0}\) 里且被 bar 固定的元素是 0（看一个最长的项）。
+    - 基：\(T_w\mapsto c_w\) 对长度滤过是幂幺三角的，所以是双射。
+- id: kl-lemma-13-5
+  title: Lusztig Lemma 13.5：界对 h_{x,y,z} 同样成立，反之亦然
+  paper: Lusztig 书 Lemma 13.5
+  group: kl
+  kind: lemma
+  status: proved
+  certified:
+  - LusztigBound.lemma_13_5
+  - LusztigBound.bound_iff_kl_bound
+  lean:
+  - name: LusztigBound.lemma_13_5
+    file: ChallengeKL.lean
+  - name: LusztigBound.bound_iff_kl_bound
+    file: ChallengeKL.lean
+  - name: LusztigBound.HeckeBasis.degLE_klStructConst
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.isBound_of_degLE_klStructConst
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.klStructConst
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.degLE_repr_of_degLE_repr_klMap
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.degCoeff_kl
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.klBasis_repr_mul
+    file: LusztigBound/KL/AFunction.lean
+  concepts:
+  - kl-structure-constants
+  - a-function-vs-degree
+  - structure-constants-f
+  uses:
+  - kl-basis-thm
+  - sharp-trace
+  summary: 设 \(c_xc_y=\sum_zh_{x,y,z}c_z\)。\(N\) 是 \((W,S,L)\) 的界（对标准基的 \(f_{x,y,z}\)）当且仅当所有 \(h_{x,y,z}\) 的次数 \(\le N\)。
+  notes: |
+    \(c_w\) 是 \(T_y\) 的 \(\mathcal A_{\le0}\)-组合（Theorem 5.2），反过来 \(T_w\) 也是 \(c_y\) 的 \(\mathcal A_{\le0}\)-组合：若 \(\sum_wg_wc_w\) 在标准基下的系数次数都 \(\le n\)，则各 \(g_w\) 的次数 \(\le n\)（`degLE_repr_of_degLE_repr_klMap`，每次去掉一个最长的项）。所以一个元素在两组基下“系数次数 \(\le n\)”是同一件事，而 \(c_xc_y\) 与 \(T_xT_y\) 的展开互相用 \(\mathcal A_{\le0}\) 系数表示。
+
+    Lusztig 的 Lemma 13.5 只陈述“界 ⟹ \(h\) 的次数 \(\le N\)”这一个方向；反方向同理，这里一并证了（`bound_iff_kl_bound`）。
+- id: a-function
+  title: a-函数：a(z) ≤ N_L(W)，且最大值就是 N_L(W)
+  paper: 摘要；Lusztig 书 13.6；Xi 的问题
+  group: kl
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.a_function_bound
+  - LusztigBound.a_function
+  lean:
+  - name: LusztigBound.a_function
+    file: ChallengeKL.lean
+  - name: LusztigBound.a_function_bound
+    file: ChallengeKL.lean
+  - name: LusztigBound.HeckeBasis.aFun
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.aFun_le_nL
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.exists_aFun_eq_nL
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.aFun_le
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.le_aFun
+    file: LusztigBound/KL/AFunction.lean
+  - name: LusztigBound.HeckeBasis.exists_coeff_aFun_ne_zero
+    file: LusztigBound/KL/AFunction.lean
   concepts:
   - a-function
   - kl-basis
   - kl-structure-constants
   - a-function-vs-degree
+  - lusztig-conjecture-13-4
   uses:
+  - kl-lemma-13-5
+  - sharp-bound
   - thm-1-3
-  summary: 由界推出 a-函数有界。需要先有 Kazhdan–Lusztig 基 \(C_w\) 和结构常数 \(h_{x,y,z}\)；论文里这是引用的事实，不在证明之内。
+  summary: 有限秩时存在函数 \(a:W\to\mathbb N\)：对每个 \(z\)，所有 \(h_{x,y,z}\) 的次数 \(\le a(z)\)，并且某个 \(h_{x,y,z}\) 含 \(v^{a(z)}\)（这两条决定 \(a\)，即 Lusztig 的 a-函数）；\(a(z)\le N_L(W)\)；并且有 \(z\) 使 \(a(z)=N_L(W)\)。
+  notes: |
+    论文摘要里的“a-函数有界”是 [Theorem 1.3](#/item/thm-1-3) 加 [Lemma 13.5](#/item/kl-lemma-13-5)。有了[最优界](#/item/sharp-bound)，上界可取 \(N_L(W)\)；\(L=\ell\) 时这正是 Xi 的问题里要的界 \(N(W)\)。
+
+    \(a(z)\) 定义为 \(\{n\ge0\mid v^n\text{ 出现在某个 }h_{x,y,z}\text{ 里}\}\) 的上确界（`aFun`）。这个集合含 0，因为 \(c_e=1\)、\(h_{e,z,z}=1\)；有界由 Lemma 13.5。最大值取到 \(N_L(W)\)：否则 \(N_L(W)-1\) 界住所有 \(h\)，由 Lemma 13.5 的反方向它是界，与 \(N_L(W)\) 是最小的界矛盾。
 - id: section-5-2-3
   title: §5.2–5.3：仿射型与秩 3 双曲型
   paper: §5.2，§5.3
@@ -2483,10 +2656,12 @@ paperItems:
 - label: a-函数的推论
   section: s1
   title: 界给出 a-函数的上界（引用的事实）
-  status: not-formalized
+  status: certified
   items:
   - a-function
-  note: 需要 Kazhdan–Lusztig 基；论文引用而不证明。
+  - kl-lemma-13-5
+  - kl-basis-thm
+  note: 论文引用而不证明。这里按 Lusztig 的书做了 bar 对合、Kazhdan–Lusztig 基（Theorem 5.2）和 Lemma 13.5，并认证 \(a(z)\le N_L(W)\)。
 - label: (1.2)，(1.3)
   section: s1
   title: 展开式与删除条件
@@ -2731,7 +2906,7 @@ paperItems:
   items:
   - n-prime
   - lower-bound
-  note: 论文经由 a-函数得到“任何界 \(\ge N(W)\)”；这里直接对标准基的结构常数证明。“\(N'(W)\) 是 a-函数的上界”属于未形式化的 a-函数部分。
+  note: 论文经由 a-函数得到“任何界 \(\ge N(W)\)”；这里直接对标准基的结构常数证明。“\(N'(W)\) 是 a-函数的上界”由 [Lemma 13.5](#/item/kl-lemma-13-5) 得到。
 - label: §5.1
   section: s5
   title: 有限型：\(N'(W)\le N(W)\)
