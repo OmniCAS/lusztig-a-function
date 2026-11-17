@@ -19,6 +19,16 @@ export const STATUS_LABEL = labelMap({
   "not-planned": ["不按此路线", "Not on this route"],
 });
 
+/**
+ * The status label of an item. A `stated` item of kind theorem is a theorem of Lusztig's book (a fact
+ * or one of the deductions 14.4–14.14) whose statement is in Lean and whose Lean proof is still to do;
+ * it must not read like the `stated` conjectures P1–P15.
+ */
+export function statusLabel(item) {
+  if (item.status === "stated" && item.kind === "theorem") return tr("书中已证，Lean 证明待做", "Proved in the book; Lean proof to do");
+  return STATUS_LABEL[item.status] ?? item.status;
+}
+
 export const KIND_LABEL = labelMap({
   theorem: ["定理", "Theorem"],
   lemma: ["引理", "Lemma"],
@@ -149,6 +159,7 @@ export function conceptIndex(data, english = {}) {
       title: item.title,
       ...withEnglish("title", english.items?.[item.id]?.title),
       group: item.group,
+      kind: item.kind,
       status: item.status,
       certified: certifiedTargets(item).length > 0,
     });

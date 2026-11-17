@@ -6,7 +6,7 @@ import yaml from "js-yaml";
 
 import {
   PAPER_ID, PAPER_STATUS, siteIndex, certifiedTargets, challengeConfig, closure, conceptIndex, coverage,
-  matchesQuery, paperPage, paperRefKey, sourceURL,
+  matchesQuery, paperPage, paperRefKey, sourceURL, statusLabel,
 } from "../formalization/model.js";
 import { checkAgainstCheckout, checkFormalization, checkLeanConcepts, leanCheckout } from "./check_formalization.mjs";
 
@@ -155,4 +155,15 @@ test("the concept-section checks report unknown names and missing notes", () => 
   assert.match(errors, /no_such_theorem is not in the registry/);
   assert.match(errors, /noSuchDef is not declared in lean\/LusztigBound\/Defs\/GeomRep.lean/);
   assert.match(errors, /Mathlib entry needs name, module and code/);
+});
+
+test("a stated theorem of the book is not labelled like a stated conjecture", () => {
+  const fact = byId.get("fact-inverse");
+  const conjecture = byId.get("conj-p1");
+  assert.equal(fact.status, "stated");
+  assert.equal(fact.kind, "theorem");
+  assert.equal(conjecture.status, "stated");
+  assert.notEqual(statusLabel(fact), statusLabel(conjecture));
+  assert.match(statusLabel(fact), /书中已证/);
+  assert.equal(statusLabel(byId.get("thm-1-3")), "已证明");
 });

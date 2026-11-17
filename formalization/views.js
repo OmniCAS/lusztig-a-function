@@ -16,7 +16,7 @@ import { localizeRegistry } from "./english.js";
 import { escapeHTML, renderMarkdown, renderMathText } from "../src/markdown.js";
 import { tr, joinList } from "../src/i18n.js";
 import {
-  STATUS_LABEL, KIND_LABEL, PAPER_ID, PAPER_STATUS, certifiedTargets, challengeConfig, closure,
+  STATUS_LABEL, KIND_LABEL, PAPER_ID, PAPER_STATUS, certifiedTargets, challengeConfig, closure, statusLabel,
   coverage, matchesQuery, paperPage, sourceURL,
 } from "./model.js";
 
@@ -77,7 +77,7 @@ function paperHref(label, index = null) {
 }
 
 function statusBadge(item) {
-  return `<span class="badge status status-f-${item.status}">${STATUS_LABEL[item.status]}</span>`;
+  return `<span class="badge status status-f-${item.status}">${statusLabel(item)}</span>`;
 }
 
 function certifiedBadge(item) {
@@ -239,6 +239,7 @@ function coverageLegend() {
 function viewHome() {
   const proved = items.filter(item => item.status === "proved");
   const stated = items.filter(item => item.status === "stated");
+  const statedTheorems = stated.filter(item => item.kind === "theorem").length;
   const targets = items.flatMap(item => certifiedTargets(item).map(target => ({ item, target })));
   const { formal, total } = coverage(paperItems);
   const main = itemById.get("thm-1-3")?.lean?.[0];
@@ -262,7 +263,7 @@ function viewHome() {
         <dl class="stats f-stats">
           <div><dt>${formal}/${total}</dt><dd>${tr("论文条目已写成 Lean", "paper items written in Lean")}</dd></div>
           <div><dt>${targets.length}</dt><dd>${tr("comparator 认证的命题", "comparator-certified statements")}</dd></div>
-          <div><dt>${proved.length}/${items.length}</dt><dd>${stated.length ? tr(`清单条目已证明（另有 ${stated.length} 条只有陈述）`, `items proved (${stated.length} more stated only)`) : tr("清单条目已证明", "items proved")}</dd></div>
+          <div><dt>${proved.length}/${items.length}</dt><dd>${stated.length ? tr(`清单条目已证明（另有 ${stated.length} 条只有陈述${statedTheorems ? `，其中 ${statedTheorems} 条是书中已证、Lean 证明待做的定理` : ""}）`, `items proved (${stated.length} more stated only${statedTheorems ? `, ${statedTheorems} of them theorems of the book whose Lean proof is still to do` : ""})`) : tr("清单条目已证明", "items proved")}</dd></div>
           <div><dt>${data.source.leanLines}</dt><dd>${tr("行 Lean", "lines of Lean")}</dd></div>
         </dl>
       </section>
@@ -356,7 +357,7 @@ async function viewGraph(params) {
       </div>
       <div class="graph-legend">
         ${usedGroups.map(group => `<span class="legend-item"><i style="--c:${groupColor(group.id)}"></i>${escapeHTML(group.title)}</span>`).join("")}
-        <span class="legend-item">${tr("带缺角：comparator 认证；点线框：只有陈述，未证明；虚线框：未形式化；箭头由被依赖的条目指向使用它的条目；点击节点高亮上下游", "Cut corner: comparator-certified; dotted frame: stated, not proved; dashed frame: not formalized; arrows point from an item to the items that use it; click a node to highlight its dependencies and dependents")}</span>
+        <span class="legend-item">${tr("带缺角：comparator 认证；点线框：只有陈述（猜想，或书中已证、Lean 证明待做的定理）；虚线框：未形式化；箭头由被依赖的条目指向使用它的条目；点击节点高亮上下游", "Cut corner: comparator-certified; dotted frame: stated only (a conjecture, or a theorem of the book whose Lean proof is still to do); dashed frame: not formalized; arrows point from an item to the items that use it; click a node to highlight its dependencies and dependents")}</span>
       </div>
       <div class="graph-body">
         <div id="graph" class="graph-canvas"><div class="graph-loading">${tr("布局中…", "Laying out…")}</div></div>

@@ -1015,6 +1015,7 @@ function formalizationEntry(entry) {
 /** How the site states the status of a formalization item outside the formalization pages. */
 function leanState(item) {
   if (item.id === "conjecture-1-1") return tr("陈述与定义", "statement and definitions");
+  if (item.status === "stated" && item.kind === "theorem") return tr("书中已证，Lean 证明待做", "proved in the book; Lean proof to do");
   if (item.status === "stated") return tr("陈述已写成 Lean，未证明", "stated in Lean, not proved");
   return item.certified?.length || item.certified === true ? tr("comparator 认证", "comparator-certified") : item.status === "proved" ? tr("已证明", "proved") : tr("未形式化", "not formalized");
 }
