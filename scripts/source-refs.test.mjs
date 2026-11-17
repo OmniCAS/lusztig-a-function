@@ -6,7 +6,7 @@ import yaml from 'js-yaml';
 
 test('compound citations expose every explicit and inherited target with its own physical page', () => {
   const source=fs.readFileSync(new URL('../src/papers.js',import.meta.url),'utf8').replace(/^import .*;$/gm,'').replace(/export /g,'');
-  const context={byId:new Map(),yaml,papersSource:fs.readFileSync(new URL('../content/papers.yaml',import.meta.url),'utf8'),paperIndex:JSON.parse(fs.readFileSync(new URL('../content/paper-index.json',import.meta.url),'utf8'))};
+  const context={byId:new Map(),tr:(zh)=>zh,yaml,papersSource:fs.readFileSync(new URL('../content/papers.yaml',import.meta.url),'utf8'),paperIndex:JSON.parse(fs.readFileSync(new URL('../content/paper-index.json',import.meta.url),'utf8'))};
   vm.createContext(context);vm.runInContext(source+'\nthis.refs = sourceRefs;',context);
   const refs=sources=>JSON.parse(JSON.stringify(context.refs({sources}))).map(r=>[r.label,r.page]);
   assert.deepEqual(refs(['Lusztig 2003 §3.1、§5.1、§13.2']),[['§3.1',22],['§5.1',27],['§13.2',55]]);
@@ -25,7 +25,7 @@ test('compound citations expose every explicit and inherited target with its own
 
 test('source lists preserve original compound wording and rows without losing reader targets', () => {
   const source=fs.readFileSync(new URL('../src/papers.js',import.meta.url),'utf8').replace(/^import .*;$/gm,'').replace(/export /g,'');
-  const context={byId:new Map(),yaml,papersSource:fs.readFileSync(new URL('../content/papers.yaml',import.meta.url),'utf8'),paperIndex:JSON.parse(fs.readFileSync(new URL('../content/paper-index.json',import.meta.url),'utf8'))};
+  const context={byId:new Map(),tr:(zh)=>zh,yaml,papersSource:fs.readFileSync(new URL('../content/papers.yaml',import.meta.url),'utf8'),paperIndex:JSON.parse(fs.readFileSync(new URL('../content/paper-index.json',import.meta.url),'utf8'))};
   vm.createContext(context);vm.runInContext(source+'\nthis.rows = sourceDisplayRefs; this.refs = sourceRefs;',context);
   const sources=['Lusztig 2003 Ch. 14–16','Chen–Hu v10 Lemmas 3.3–3.10','Lusztig 2003 Ch. 14–16'];
   const rows=JSON.parse(JSON.stringify(context.rows({sources})));

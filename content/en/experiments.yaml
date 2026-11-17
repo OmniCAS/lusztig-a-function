@@ -1,6 +1,858 @@
 # English versions of content/experiments/experiments.yaml (fields of the experiments, category
 # titles, outcome descriptions). Every field is optional and falls back to Chinese. Articles:
-# content/en/experiments/<id>.md (also overview.md and timeline.md).
-categories: {}
-outcomes: {}
-experiments: {}
+# content/en/experiments/<id>.md (also overview.md and timeline.md). `reproduce` only where the
+# command has Chinese comments; `archives` maps the labels of `archive:` entries.
+categories:
+  theory: "Theoretical derivations and proofs"
+  hecke-verification: "Direct verification of structure constants"
+  example-5-3: "Chen–Hu Example 5.3"
+  sandwich-scans: "Targeted sandwich scans and tests of proof lemmas"
+  rank4-frontier: "Rank-4 finite-label scans"
+  tail-reduction: "Large-label tail: reduction and finite-M evidence"
+  tail-certificate: "Large-label tail: building the symbolic certificate (P0–P3)"
+  tail-proof: "Large-label tail: proof drafts and formalization"
+  literature: "Literature coverage and checks"
+  infrastructure: "Environment, reproduction and tools"
+
+outcomes:
+  confirmed: "Proved within the stated scope (including computer-assisted decisions for all lengths)"
+  refuted: "The statement or approach tested was refuted by a counterexample or an audit"
+  evidence: "Supporting evidence, not a proof (truncated searches, samples at finitely many M, etc.)"
+  partial: "Partly closed; definite gaps remain"
+  abandoned: "A route that was abandoned"
+  ongoing: "Still in progress or to be continued"
+  superseded: "Superseded by a later entry"
+
+experiments:
+  # ------------------------------------------------------------------ theory
+  chen-hu-proof-reconstruction:
+    title: "Close reading of Chen–Hu and reconstruction of the main line of proof"
+    question: >-
+      What exactly does Chen–Hu (arXiv:2503.06432 v9) prove? What are the hypotheses of the main
+      theorem, what does its proof depend on, and how far is it from Lusztig's Conjecture 13.4?
+    method: >-
+      Read the v9 PDF and the arXiv source section by section; organize the definitions, the
+      theorems and the main line of proof (deletion expansion → sets of intersecting hyperplanes →
+      Ramsey–Gram); separate the paper's conclusions, earlier results and LeanProver's own
+      derivations.
+    scale: >-
+      Four question-and-answer reports (Q1–Q4) and one report on the strong conjecture (Q5,
+      2026-08-31); 7 initial reference PDFs.
+    result: >-
+      Confirmed that the main result is the existence of some bound \(N'_L(W)\), which is not the
+      \(N_L(W)\) of Conjecture 13.4; worked out the proof dependencies Theorem 1.3 = Theorem 1.4 +
+      Theorem 1.5 and the place of Proposition 3.11, and proposed further directions (realizable
+      intersecting sets, weighted intersection invariants, etc.). There is no record that the
+      planned independent line-by-line check of Theorem 1.4 / Proposition 3.11 was completed.
+
+  sandwich-necessity-proof:
+    title: "Proof that the maximal spherical sandwich is a necessary condition"
+    question: >-
+      If \(N(W)\) is a bound, must the maximal spherical longest-element sandwich be
+      length-additive?
+    method: >-
+      In \(T_{w_I}^2\) the leading term \(\xi^N T_{w_I}\) is unique, and the standard-basis
+      coefficients are positive, lying in \(\mathbb N[\xi]\): if \(x w_I y\) is not additive, then
+      \(T_{xw_I}T_{w_Iy}=T_xT_{w_I}^2T_y\) has a coefficient of degree \(\ge N+1\).
+    scale: >-
+      A pen-and-paper proof (stated for equal parameters; the weighted version also has to keep
+      track of the weights).
+    result: >-
+      Proved: if \(\deg f_{x,y,z}\le N(W)\) for all \(x,y,z\), then for every spherical subset
+      with \(\ell(w_I)=N(W)\) and all \(x\in W^I\), \(y\in{}^IW\) we have
+      \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\). The condition is necessary, not sufficient.
+
+  sandwich-cone-type-equivalence:
+    title: "Cone-type / gate-uniqueness reformulation of the sandwich"
+    question: >-
+      For fixed \((W,I)\), can the sandwich proposition for all \(x,y\) be turned into a finitely
+      decidable problem?
+    method: >-
+      Use \({}^IW=\mathcal T(w_I)\), \(\mathcal T(xw_I)\subseteq\mathcal T(w_I)\),
+      \(\ell(w_I)=N(W)\Rightarrow D_R(xw_I)=I\), and the fact that every cone type has a unique
+      shortest representative (Parkinson–Yau 2022).
+    scale: >-
+      A pen-and-paper proof; used afterwards by all gate scans.
+    result: >-
+      For \(\ell(w_I)=N(W)\): the sandwich proposition \(\iff\) \(\mathcal T(xw_I)=\mathcal T(w_I)\)
+      for all \(x\in W^I\) \(\iff\) \(w_I\) is the unique shortest cone-type representative with
+      right descent set exactly \(I\). In Example 5.3 the three elementary-inversion states of the
+      \(A_3\) core merge into a single cone type in the 100-state minimal DFA.
+
+  # ------------------------------------------------------- hecke-verification
+  hecke-finite-exhaustive:
+    title: "Exhaustive verification of structure constants for the finite types A₂, A₃, B₃"
+    question: >-
+      For concrete finite Coxeter groups, is the largest degree of the standard-basis structure
+      constants exactly \(N_L(W)\)? Is the verifier implemented correctly?
+    method: >-
+      An independent Sage verifier expands \(T_xT_y\) by right multiplication, one letter at a time,
+      tracks the highest degree by dynamic programming, and rechecks the extremal witnesses with the
+      full Laurent polynomials; \(N_L(W)\) is computed by enumerating the finite parabolic subgroups.
+    scale: >-
+      \(A_2\) (36 products), \(A_3\) (576), \(B_3\) with \(L=(1,1,2)\) (2,304); all \((x,y,z)\).
+    result: >-
+      The observed largest degrees in the three cases are 3, 6 and 12, each equal to \(N_L(W)\);
+      there are 69, 2,045 and 13,574 nonzero structure constants. The extremal witness for \(A_2\)
+      is \(f_{w_0,w_0,w_0}=-v^{-3}+2v^{-1}-2v+v^3\).
+
+  hecke-universal-rank3-truncated:
+    title: "Truncated structure-constant search for the universal rank-3 group with unequal parameters"
+    question: >-
+      In a finite length box of the infinite group (three \(\infty\)-edges, \(L=(1,2,3)\)), does a
+      structure constant of degree greater than \(N_L(W)=3\) occur?
+    method: >-
+      The same verifier, with the explicit length truncation \(\ell(x),\ell(y)\le6\); the program
+      also records whether the box can go beyond \(N_L(W)\).
+    scale: >-
+      36,100 products, 58,177 nonzero structure constants; about 79 seconds.
+    result: >-
+      The observed largest degree is 3 = \(N_L(W)\); no counterexample was found. The a priori
+      degree ceiling for the inputs of this box is 15, so the box can go beyond the conjectured
+      bound and the search is nontrivial. This case already has a theoretical proof; the run mainly
+      tests the implementation of unequal parameters and of truncation.
+
+  # -------------------------------------------------------------- example-5-3
+  example-5-3-truncated-hecke-box:
+    title: "Truncated-box structure-constant search for Example 5.3 (later reclassified as a regression test)"
+    question: >-
+      Does Example 5.3 (\(N(W)=6\), \(N'(W)\ge7\)) have a structure constant of degree 7?
+    method: >-
+      The verifier with the truncation \(\ell(x)\le6,\ \ell(y)\le8\), enumerating all products.
+    scale: >-
+      96,492 products, 243,822 nonzero structure constants; about 159 seconds.
+    result: >-
+      The observed largest degree is 6. On 2026-09-01 the evidential status was corrected: the
+      general inequality \(\deg f\le\min\{L(x),L(y)\}\) together with \(\ell(x)\le6\) already
+      excludes terms of degree 7 a priori, so the box cannot test the conjecture and serves only as
+      a regression test; since then the verifier sets `can_test_degree_above_bound` automatically.
+
+  example-5-3-sandwich-box-search:
+    title: "Finite-box sandwich search for the two largest cores of Example 5.3"
+    question: >-
+      Within \(\ell(x),\ell(y)\le8\), is there a sandwich counterexample for
+      \(I=\{1,2\}\cong I_2(6)\) or for \(I=\{2,3,4\}\cong A_3\)?
+    method: >-
+      Enumerate the elements of length \(\le8\), first keep the \(x,y\) that are length-additive on
+      their respective sides, then check \(\ell(xw_Iy)\) exactly; on failure, output reduced words
+      and the length defect.
+    scale: >-
+      516 elements on each side; 130×130 = 16,900 pairs for \(I_2(6)\) and 71×71 = 5,041 pairs for
+      \(A_3\), 21,941 pairs in all; about 348 seconds (255 s + 93 s).
+    result: >-
+      No counterexample was found. The report extrapolates that length 12 would take about
+      4.1 hours, and concludes that enlarging the box is not the main route.
+
+  example-5-3-automaton-prototype:
+    title: "Brink–Howlett automaton prototype for Example 5.3 (outside the repository)"
+    question: >-
+      Can the Brink–Howlett elementary-root automaton turn the sandwich problem of Example 5.3 into
+      a finite computation?
+    method: >-
+      Generate the elementary roots and the elementary-inversion states exactly in
+      \(\mathbb Q(\sqrt3)\), minimize the DFA of reduced words, and check language inclusion by
+      reachability in a product built from the reversed language; in addition, a checker using
+      only the standard library, without Sage.
+    scale: >-
+      23 elementary roots, 174 states (408 ascent transitions), 100 cone states; for each of the
+      two cores 3,453 pair states / 8,276 edges were checked, and the reversed subset
+      determinization needs only 126/127 product states; cross-checked against Sage on the 3,350
+      elements of word length 0–12 and their 13,400 right-neighbour transitions.
+    result: >-
+      For both cores the product graph of the reversed languages has no non-reduced sink; a 1.3 MB
+      certificate `sandwich-certificate.json` (SHA-256 c620ec24…7a37) was generated and the checker
+      passes; the counts of coset candidates up to length 8 reproduce 130/71. The prototype was
+      then moved formally into the repository.
+
+  example-5-3-finite-state-certificate:
+    title: "Finite-state certificate for the optimal bound of Example 5.3 for all weight functions"
+    question: >-
+      For all positive weight functions \(L(s_1)=a,\ L(s_2)=L(s_3)=L(s_4)=b\), does Example 5.3
+      satisfy \(\deg f_{x,y,z}\le N_L(W)=\max\{3a+3b,6b\}\)?
+    method: >-
+      A product automaton \((P,Q)\) for Hecke deletion paths: \(P\) recognizes the reduced prefixes
+      of \(y\), and \(Q\) over-approximates the current branch; two integer max-plus potential
+      functions are verified edge by edge, \(h(u)\ge\mathrm{weight}(u\to v)+h(v)\); an independent
+      checker, which does not import the generator, rebuilds all the data.
+    scale: >-
+      23 roots, 174 states, 408 transitions; product automaton with 30,276 states and 112,744
+      edges; an augmented audit of 64,259 states \((P,Q,d)\). Pure Python standard library; the
+      checker runs in about 0.2 seconds.
+    result: >-
+      Every deletion path satisfies \(A+B\le6\) and \(A\le3\) (\(A\) is the number of
+      \(s_1\)-stays); a seventh stay is unreachable. Hence
+      \(\deg f_{x,y,z}\le\max\{3a+3b,6b\}=N_L(W)\) for all positive weights, and the bound is
+      attained by the squares of the two longest elements. The SHA-256 of the certificate has been
+      checked. Trust boundary: the Brink–Howlett theorem and the correctness of the simulation of
+      Hecke paths.
+
+  example-5-3-sandwich-automaton:
+    title: "All-length regular-language certificate for the sandwich in Example 5.3"
+    question: >-
+      Do the two largest cores of Example 5.3 satisfy sandwich additivity for all word lengths?
+    method: >-
+      Write the statement as
+      \(\operatorname{Red}(W^I)\operatorname{Red}(w_I)\operatorname{Red}({}^IW)\subseteq \operatorname{Red}(W)\)
+      and check product reachability with the Brink–Howlett automaton and its reversed NFA.
+    scale: >-
+      126 / 127 product states for the two cores; the 100-state minimal cone DFA.
+    result: >-
+      The non-reduced sink is unreachable; the verdict is `proved_for_all_lengths`. For
+      \(I_2(6)\), the 39 states of \(W^I\) collapse to 1 after multiplication by \(w_I\); for
+      \(A_3\), 23 collapse to 3, and the three are the same cone type in the minimal DFA; the
+      shortest cone representatives with right descent sets \(\{1,2\}\) and \(\{2,3,4\}\) are
+      unique and are exactly the \(w_I\).
+
+  hecke-deletion-shortcuts-refuted:
+    title: "Refuted shortcuts for Hecke deletions"
+    question: >-
+      Can the optimal bound of Example 5.3 be proved through simpler combinatorial properties (the
+      number of intersecting walls, greedy paths, a single spherical packet, the minimal cone DFA)?
+    method: >-
+      Test four candidate shortcuts on Example 5.3 and on examples of finite type.
+    scale: >-
+      The exact scale was not kept (there are only summary records).
+    result: >-
+      None of the four holds: (1) an inversion set can contain 7 or 8 pairwise intersecting walls,
+      but they need not be realizable by a single deletion path; (2) already in finite type there
+      are examples where the greedy descending path is not optimal; (3) there are non-spherical
+      local shapes with four stays, and the budget can be redistributed across local blocks;
+      (4) using only the 100-state minimal DFA produces spurious seventh stays, because language
+      equivalence does not preserve the deletion history; the Hecke certificate must use the
+      174-state automaton.
+
+  # ----------------------------------------------------------- sandwich-scans
+  affine-c2-negative-control:
+    title: "Affine C̃₂ negative control: “attains N(W)” cannot be dropped"
+    question: >-
+      If “\(\ell(w_I)=N(W)\)” is relaxed to “\(I\) is a spherical subset maximal under inclusion”,
+      does the sandwich proposition still hold?
+    method: >-
+      Exact length computations in the affine \(\widetilde C_2\) (matrix \((4,2;4)\)) with
+      \(I=\{1,3\}\).
+    scale: >-
+      A single explicit example, now part of the regression tests.
+    result: >-
+      \(x=s_2s_1s_2,\ w_I=s_3s_1,\ y=s_2s_3s_2\): \(\ell(xw_I)=5\), \(\ell(w_Iy)=5\), but
+      \(\ell(xw_Iy)=6<8\). The relaxed version is false.
+
+  a3-one-node-family-scan:
+    title: "All-length scan of the family extending the A₃ core by one outside vertex"
+    question: >-
+      With the \(A_3\) core \(\{2,3,4\}\) fixed and one outside vertex added, is there a sandwich
+      counterexample?
+    method: >-
+      \((m_{12},m_{13},m_{14})\in\{2,3,4,5,6,\infty\}^3\), with duplicates removed by swapping 3 and
+      4; for the cases in which the core attains the global \(N(W)=6\), decide the language
+      inclusion at all lengths.
+    scale: >-
+      126 matrices, 86 eligible (40 skipped because the core is not maximal); largest automaton
+      174 states, 127 product states.
+    result: >-
+      All 86 pass, 0 counterexamples. Only \((6,2,2)\), i.e. Example 5.3, has more than one
+      core-saturation image (3 of them), and they are still the same cone type.
+
+  i2-double-wing-family-scan:
+    title: "All-length scan of the I₂(m) double-wing family (6 ≤ m ≤ 12)"
+    question: >-
+      If the dihedral core of Example 5.3 is replaced by \(I_2(m)\), does a sandwich
+      counterexample appear?
+    method: >-
+      Matrices \(M_m\) (\(m_{12}=m\), two \(A_2\) wings sharing the centre); decide the language
+      inclusion at all lengths for \(\{1,2\}\).
+    scale: >-
+      7 cases (\(m=6,\dots,12\)).
+    result: >-
+      All 7 pass; in each case the core collapses to a single saturation state.
+
+  rank5-directed-scans:
+    title: "Targeted rank-5 scans: A₃ with two single wings, and branching at the Example 5.3 interface"
+    question: >-
+      Can adding a second outside direction (rank 5) produce a sandwich counterexample?
+    method: >-
+      All-length cone-gate decisions for two families: (a) the \(A_3\) core plus two outside
+      vertices, each attached by a single edge, with an arbitrary edge from
+      \(\{2,3,4,5,6,\infty\}\) between the outside vertices; (b) one outside vertex fixed to the
+      Example 5.3 interface \((6,2,2)\), the other arbitrary.
+    scale: >-
+      (a) 1,350 raw parameter choices → 395 matrix classes → 29 eligible; (b) 1,296 → 755
+      connected classes → 367 eligible; 12 overlap, 384 distinct classes in all. Largest
+      elementary/cone states 386/202 and 534/294.
+    result: >-
+      All 384 pass: 0 counterexamples, 0 state overflows.
+
+  gate-prefix-lemma-refuted:
+    title: "Machine refutation of the lemma “a bad gate contains a longer spherical prefix”"
+    question: >-
+      If a shortest cone representative \(g\ne w_I\) has \(D_R(g)=I\) (\(I\) spherical and maximal
+      under inclusion), must \(g\) have a weak-order prefix with spherical support of length
+      \(>\ell(w_I)\)? (If so, the general sandwich proposition would follow.)
+    method: >-
+      For the connected rank-4 matrix classes with labels in \(\{2,3,4,\infty\}\), enumerate the
+      non-spherical gates on inclusion-maximal descent sets and test the strengthened lemma.
+    scale: >-
+      250 matrix classes (246 nontrivial infinite), 94 relevant gates.
+    result: >-
+      92 satisfy it and 2 do not: both are in the affine \(\widetilde C_3\),
+      \(g_1=s_1s_2s_3s_2s_3s_4s_1s_4\) and \(g_2=s_1s_2s_4s_1s_4s_3s_2s_3\), with descent core
+      \(I_2(4)\times A_1\) (length 5), whereas \(N(W)=9\), so they are not sandwich
+      counterexamples. The strengthened lemma is false; a general proof has to track dependencies
+      across several spherical branches.
+
+  # ----------------------------------------------------------- rank4-frontier
+  rank4-gate-scan-through-label-7:
+    title: "Exhaustive rank-4 cone-gate scan: labels ≤ 7"
+    question: >-
+      Is there a sandwich counterexample among the connected rank-4 Coxeter groups with
+      off-diagonal labels taken from \(\{2,\dots,7,\infty\}\)?
+    method: >-
+      Enumerate the isomorphism classes of connected rank-4 matrices, compute all proper spherical
+      subsets attaining \(N(W)\), minimize the Brink–Howlett automaton and check gate uniqueness
+      (each decision covers all word lengths). Two layers: \(\{2,\dots,6,\infty\}\), and the new
+      layer of matrices containing a 7-edge.
+    scale: >-
+      2,380 classes (2,375 decided + 5 finite groups \(A_4,B_4,D_4,F_4,H_4\)) + 3,346 classes with
+      a 7-edge = 5,726 classes; state limits root 10,000 / state 50,000; largest elementary/cone
+      states 687/578 and 344/304.
+    result: >-
+      All 5,721 nontrivial infinite cases pass: 0 counterexamples, 0 overflows. A rank-4
+      counterexample, if one exists, must contain a finite label \(\ge8\).
+
+  rank4-label8-slice:
+    title: "Small label-8 slice on an earlier compute node"
+    question: >-
+      Is there a counterexample among the rank-4 classes with labels in \(\{2,3,4,8,\infty\}\) that
+      contain an 8-edge?
+    method: >-
+      The same cone-gate decision, run on an earlier compute node.
+    scale: >-
+      605 matrix classes.
+    result: >-
+      605/605 decided, 0 counterexamples. The outputs of this run were not found on the local
+      machine.
+
+  rank4-frontier-labels-8-15:
+    title: "Rank-4 finite-label frontier: the complete layers 8–15"
+    question: >-
+      Adding the largest finite labels 8, 9, …, 15 layer by layer, does a sandwich counterexample
+      appear?
+    method: >-
+      The sharding wrapper `rank4_label8_shard_scan.py` (each shard enumerates the complete
+      canonical list and takes its subset by global position) calls `inspect_matrix`;
+      `merge_rank4_label_layer.py` asserts that there are no duplicate or missing positions, no
+      overflows and no counterexamples.
+    scale: >-
+      8: 6,622; 9: 12,102; 10: 20,760; 11: 33,825; 12: 52,811; 13: 79,547; 14: 116,207; 15: 165,340
+      (487,214 in all). 16–64 shards; about 1–16 minutes per layer on the compute node (374 CPUs),
+      01:09–02:34 CST.
+    result: >-
+      All decided: 0 counterexamples, 0 overflows; the largest elementary/cone state counts grow
+      linearly from 346/306 to 360/320. 15 is a critical layer (the longest elements of
+      \(I_2(15)\) and \(H_3\) both have length 15).
+    reproduce: |-
+      cd project && sage -python scripts/rank4_label8_shard_scan.py --help  # shard each layer with --labels/--require-label/--shard-index/--shard-count, then run scripts/merge_rank4_label_layer.py
+
+  rank4-label9-require8-misscan:
+    title: "Misscan of the label-9 layer: the runner's default also required an 8"
+    question: >-
+      The complete scan of the 9-edge layer (what was actually run).
+    method: >-
+      The first sharded run of the 9-edge layer kept the runner's default `--require-label 8`, and
+      so scanned only the sublayer “containing both 8 and 9”.
+    scale: >-
+      16 shards, 5,480 matrix classes.
+    result: >-
+      5,480/5,480 decided, 0 counterexamples, 0 overflows, but this does not represent the complete
+      9-edge layer. After the default was changed to empty, the complete layer of 12,102 classes
+      was rerun with 32 shards; the directory of the misscan is kept as evidence for the sublayer.
+
+  rank4-frontier-label-16-raw:
+    title: "Critical rank-4 layer: sharded scan of label 16 over the raw edge space"
+    question: >-
+      Does the label-16 layer (where \(I_2(15)\times A_1\) and \(I_2(16)\) tie in length) contain a
+      counterexample?
+    method: >-
+      A new runner shards by intervals of raw edge assignments (all shards together enumerate the
+      \(16^6\) space only once); the merger checks that the intervals leave no gaps.
+    scale: >-
+      \(16^6=16{,}777{,}216\) raw assignments, 64 shards, 229,900 connected canonical classes;
+      02:55–05:10 CST.
+    result: >-
+      229,900/229,900 decided, 0 counterexamples, 0 overflows; largest states 362/322. The frontier
+      moves to \(\ge17\).
+    reproduce: |-
+      cd project && sage -python scripts/rank4_label_raw_shard_scan.py --help  # after the 64 shards, run scripts/merge_rank4_raw_label_layer.py
+
+  rank4-frontier-labels-17-23-summary:
+    title: "Rank-4 finite-label frontier: summary-only scans of labels 17–23"
+    question: >-
+      Continuing layer by layer up to the largest finite label 23, does a sandwich counterexample
+      appear? At the same time, collect structural statistics for the large-label tail.
+    method: >-
+      A summary-only runner over the raw edge space (it stores only summaries, counterexamples,
+      overflows and structural samples), 128 shards; the merger checks that the intervals leave no
+      gaps and that attempted = decided; a monitoring script aggregates read-only and merges once
+      all shards are present.
+    scale: >-
+      17: 313,276; 18: 419,322; 19: 552,387; 20: 717,345; 21: 919,625; 22: 1,165,241; 23: 1,460,822
+      (raw assignments \(23^6=148{,}035{,}889\)). The label-23 layer ran 09:11–22:03 CST.
+    result: >-
+      All decided: 0 counterexamples, 0 overflows; the largest states grow from 364/324 to
+      376/340. Every layer still has maximizer instances that do not contain the designated largest
+      edge (392 in layer 17 → 737 in layer 23); the samples kept are all of the tie type
+      \(A_1\times I_2(M-1)\), with a unique cone representative. Together with the earlier layers,
+      6,270,858 classes in all; a rank-4 counterexample, if one exists, must contain a finite label
+      \(\ge24\). The repository report goes only up to 22 (4,810,036 classes).
+
+  # ----------------------------------------------------------- tail-reduction
+  tail-template-classification-m16:
+    title: "Classification of interface templates for the large-label tail (critical value M = 16)"
+    question: >-
+      With the largest edge \(M\) fixed and the other labels taken from \(\{2,\dots,15,\infty\}\),
+      which templates have a maximizer not containing \(M\)?
+    method: >-
+      A purely combinatorial classification (finiteness and longest length of the proper parabolic
+      subgroups of rank \(\le3\) are given by formulas in the labels), modulo swapping the
+      endpoints of the largest edge and swapping the outside vertices; a slower Sage classifier
+      recomputes it independently.
+    scale: >-
+      192,241 connected interface templates; the fast version wrote its output at 02:46 CST, the
+      slow version, which constructs Sage reflection groups, at 06:03 CST; the two give the same
+      classification counts (the exact running times were not recorded).
+    result: >-
+      For \(M=16\), 315 templates have a maximizer not containing \(M\) (all with \(N=16\), coming
+      from ties with cores of smaller labels such as \(I_2(15)\times A_1\)). Under the assumption
+      “the other labels are \(\le15\)”, all maximizers contain the largest edge when \(M\ge17\);
+      but this cannot replace the complete layer 17 (where the other edges can also take the
+      values 16 and 17).
+
+  tail-max-edge-containment-refuted:
+    title: "Refutation of the inductive statement “a maximizer must contain the designated largest edge”"
+    question: >-
+      For largest finite label \(M\ge17\), can “every \(N(W)\)-maximizer contains a designated
+      largest edge” serve as the inductive statement for the tail?
+    method: >-
+      In the summary scans of the complete layers 17 and 18, count whether the maximizers contain
+      the required edge.
+    scale: >-
+      Layer 17: 313,276 classes; layer 18: 419,322 classes.
+    result: >-
+      In layer 17, 392 maximizer instances do not contain the required 17-edge; in layer 18, 442;
+      they keep occurring in later layers (737 in layer 23). The statement is false; the exceptions
+      are exactly the tie family \(A_1\times I_2(M-1)\).
+
+  tail-maximizer-reduction:
+    title: "Reduction of the maximizer shapes in the large-label tail"
+    question: >-
+      In rank 4 with largest finite label \(M\ge17\), what shapes can the proper spherical subsets
+      attaining \(N(W)\) have?
+    method: >-
+      Comparison of lengths in finite type: the longest element of an irreducible finite type of
+      rank 3 has length \(\le15\) (\(H_3\)), so the only spherical rank-3 triples of length
+      \(\ge M\) are \((2,2,M-1)\) and \((2,2,M)\). Rechecked by a script.
+    scale: >-
+      A combinatorial argument plus a check by enumeration.
+    result: >-
+      If some \(M\)-edge has an outside vertex commuting with both its endpoints, then
+      \(N(W)=M+1\) and the maximizers have the form \(A_1\times I_2(M)\); otherwise \(N(W)=M\) and
+      the maximizers are \(I_2(M)\) edges, possibly tied with \(A_1\times I_2(M-1)\). What remains
+      reduces to cone-gate uniqueness for three parametric families.
+
+  tail-family-smoke-and-sampling:
+    title: "Cone-gate sampling of representative matrices of the three tail families, and cone representative words"
+    question: >-
+      Do the three tail shapes keep gate uniqueness for large \(M\)? Do the state counts and the
+      cone representative words follow patterns that can be parametrized?
+    method: >-
+      Run the cone-gate checker on the representative edge signatures \((M,3,4,3,4,5)\),
+      \((M,2,3,2,4,5)\), \((M-1,2,M,2,3,4)\) and extract the cone representative words; in
+      addition, sample attachment templates by family at \(M=20\).
+    scale: >-
+      \(M\in\{17,18,19,20,25,30,40,60\}\) × 3 families = 24 matrices; at \(M=20\), 10 tail cases
+      sampled (20 non-tail cases skipped).
+    result: >-
+      All 24 decided, with exactly 1 cone representative in every case, 0 counterexamples; largest
+      states 414/412. The state counts are strictly linear: for \(I_2(M)\) they are \(2M+37\); for
+      \(A_1\times I_2(M)\), \(4M+138\)/\(4M+136\); for the tie family, \(6M+54\)/\(6M+52\). The
+      unique cone representative words are all the expected alternating/product longest words.
+      Sampling: 0 failures (the first version wrongly counted the finite cases and the cases
+      without a proper maximizer as failures; corrected to skip them).
+
+  tail-structural-example-classification:
+    title: "Classification of the structural samples kept by the scans"
+    question: >-
+      Are the samples “not containing the required edge” and “rank-3 maximizer” in the large-label
+      layers all of the expected tie family?
+    method: >-
+      Read the samples kept in the merged summaries of layers 19/20/21 and reclassify them using
+      1-based subsets.
+    scale: >-
+      16 samples per layer, 48 in all.
+    result: >-
+      All 48 are of the tie type \(A_1\times I_2(M-1)\), 0 failures (the first version had
+      misaligned subset indices; it passed after switching to 1-based indices).
+
+  tail-signature-table-exports:
+    title: "Export of rank-4 cone transition signature tables, and patterns across several M"
+    question: >-
+      Can the “block × generator” transition signature tables required by the Lean contracts be
+      exported from Sage? Are their size and structure affine in \(M\)?
+    method: >-
+      For a single matrix, export the minimal cone partition and the four-column transition table,
+      and verify the stability of the partition and the elementary-inversion semantics (transition
+      undefined \(\iff\) right descent); on \([15,15,15,15,M,M-1]\), compare \(M=17,25,40\).
+    scale: >-
+      Sample \([3,3,3,3,6,6]\): 47 states / 136 transition rows / 188 semantic checks; tail samples
+      \(M=17,25,40\): 185/217/277 states, 550/646/826 transitions, 740/868/1,108 checks.
+    result: >-
+      0 failures throughout; states = blocks = \(4M+117\), transitions \(12M+346\), checks
+      \(16M+468\), largest word length \(M+1\); the only parts that vary with \(M\) are two
+      families of alternating words (support \((1,3)\), count \(2M-3\); support \((2,3)\), count
+      \(2M-5\)).
+
+  # --------------------------------------------------------- tail-certificate
+  tail-symbolic-certificate-v1:
+    title: "First version of the symbolic tail certificate (single-outside-vertex guard index)"
+    question: >-
+      Can cone-gate uniqueness in the tail be split into finitely many proof obligations,
+      classified by how the outside vertices are attached, and closed one by one?
+    method: >-
+      Templates enumerated over the symbolic alphabet \(\{2,3,4,5,15,M-2,M-1,M,\infty\}\)
+      (representative value \(M=25\)) → attachment signatures → transition guard index →
+      certificate skeleton, a schema of 6 clause types (G0–G5), closure checklist, candidate
+      closure entries → partial certificate → dependency graph D1–D5 → extractors and checkers for
+      each dependency.
+    scale: >-
+      12,155 canonical templates (405 / 11,651 / 99 in the three families); signature classes
+      165/44/52; 16 guard rows, 16,428 maximizer-target incidences.
+    result: >-
+      Only 1 row was closed (all-commuting outside vertex, G0, 2 incidences); 15 rows stayed open,
+      compressed into D1–D5. The G5 target-indexing rule closed 2,795/2,950, 77 were reassigned to
+      D3, 78 residual; the unified gap layer has 4,464 = 2,266 strict length gaps + 2,198
+      equal-length-bound rows. A subsequent audit found that the single-outside-vertex signatures were
+      wrong, and the whole chain was superseded by v2.
+
+  tail-guard-index-all-outside-audit:
+    title: "All-outside audit of the single-outside-vertex guard index"
+    question: >-
+      The first guard index looks at only one outside vertex; does it lose information for rank-2
+      targets (which have two outside vertices)?
+    method: >-
+      For every maximizer-target incidence, recompute the guard classification using all outside
+      vertices and compare it entry by entry with the old classification.
+    scale: >-
+      16,428 incidences.
+    result: >-
+      For 8,388 incidences the guard classification disagrees; `downstream_rebuild_required=true`.
+      The guard, clause and refinement layers of the first certificate can no longer be used as
+      authoritative input.
+
+  tail-symbolic-certificate-v2:
+    title: "Rebuilding the symbolic tail certificate: all-outside v2"
+    question: >-
+      After rebuilding with all-outside semantics, which tail obligations can be closed by
+      combinatorial or indexing rules, and which still need cone-language lemmas?
+    method: >-
+      Rebuild the guard index, the skeleton, the clause schema, the incidence layer and the status
+      report; reverify one by one the D0 commutation absorption, the D3 target indexing, the D5
+      target-indexed decomposition and the gap length sublemma.
+    scale: >-
+      12,155 templates, 16,428 incidences, 16 guard rows.
+    result: >-
+      The dependency counts become D0 2, D1 1,568, D2 1,622, D3 63, D4 equal-length bound 3,857,
+      D4 near-tail length gap 2,732, D5 6,584. Closed: D0 2/2; D5 target indexing 6,483/6,584 (the 101
+      residual rows moved to the gap layer); D3 indexing 63/63 (cone uniqueness still open); strict
+      length sublemma 2,833/2,833. The complete certificate is not closed.
+
+  tail-equal-bound-refinement:
+    title: "Fine classification of the equal-length-bound non-tie rows, and recomputation of the gap layer"
+    question: >-
+      Do the 3,857 rows of v2 with “upper bound on the length of outside competitors = M” really
+      have equal-length competitors?
+    method: >-
+      Enumerate the finite spherical outside parabolic competitors in the same template,
+      distinguishing a conservative upper bound from a genuine equal length; recompute the gap
+      layer accordingly.
+    scale: >-
+      3,857 rows; 6,690 rows in the gap layer in all.
+    result: >-
+      3,353 rows only have a conservative upper bound and in fact have a strict length gap; 504 rows
+      have a genuine equal-length \(I_2(M)\) competitor; there is no genuine
+      \(A_1\times I_2(M-1)\) competitor. The strict gap layer becomes 6,186 rows (2,833 + 3,353),
+      and the tightened length sublemma holds for 6,186/6,186; the 504 rows (gap = 0) remain open.
+      The first version wrongly required all 6,690 rows to be strict; it was stopped by 504
+      failures and corrected.
+
+  tail-p0-residual-equal-i2m:
+    title: "P0: pairing witnesses and finite-M checks for the 504 residual equal-length I₂(M) rows"
+    question: >-
+      For the rows with a genuine equal-length \(I_2(M)\) competitor, can the cone representatives
+      of the two targets be separated by their right descent sets?
+    method: >-
+      Combinatorial pairing witnesses (each row paired with one equal-length \(I_2(M)\) target) and
+      a check of separation by the target-level right-descent schema; then the cone checker on all
+      templates at finitely many \(M\) (resumable JSONL).
+    scale: >-
+      504 rows / 252 templates; finite checks 252 × \(M\in\{17,25,40\}\) = 756 cases (preceded by a
+      one-off trial run of 24 cases).
+    result: >-
+      504/504 have a unique pairing witness with disjoint target vertices; 504/504 are separated by
+      target-level right descents; 756/756 cone checks with 0 failures. Separation at the level of
+      the cone language (which needs the semantic bridge “same cone ⇒ same right descent set”) is
+      not closed.
+
+  tail-open-obligation-priority-index:
+    title: "Priority index of the open obligations P0–P3"
+    question: >-
+      Which open obligations remain in the tail proof, and in what order should they be attacked?
+    method: >-
+      Collect the layers of v2, remove the parts already closed directly and reverified, and rank
+      what remains by type of dependency.
+    scale: >-
+      9,943 rows in the first version; 9,924 rows after the disconnected direct-product rows were
+      removed from P1.
+    result: >-
+      P0 right-descent separation for the residual equal-length rows: 504; P1 exclusion of cone
+      duplicates for the strict gaps: 6,167 (5,998 templates); P2 attachment lemmas: 3,190 (D1
+      1,568 + D2 1,622); P3 cone uniqueness in the tie family: 63; 9,924 in all.
+      complete_certificate = false.
+
+  tail-p1-strict-gap-smoke:
+    title: "P1: coverage index of the strict-gap rows and finite-M cone checks"
+    question: >-
+      Are all templates of the P1 strict length gaps gate-unique at finitely many \(M\)?
+    method: >-
+      Build a coverage index; run the cone checker (resumable) on every template at
+      \(M=17,25,40\); treat the disconnected templates separately as the direct-product / vacuous
+      case.
+    scale: >-
+      6,186 rows / 6,015 templates (6,115 rows with gap = 1, 71 rows with gap = 2); 18,045 cases;
+      17 disconnected templates / 19 rows (51 additional cases run).
+    result: >-
+      18,045/18,045 completed: 18,039 decided, 6 without a proper maximizer (all disconnected
+      direct products), 0 non-vacuous failures; largest state count 469. The direct-product
+      reduction is closed; the connected hard core of P1 is 6,167 rows / 5,998 templates.
+    reproduce: |-
+      cd project && sage -python scripts/run_tail_p1_strict_gap_cone_smoke_resumable_all_outside_v2.py --offset-templates 0 --limit-templates 40  # resume batch by batch
+
+  tail-p1-structure-audits:
+    title: "Structural audits of the connected hard core of P1 (representative words, linear growth, blueprints, interface quotient)"
+    question: >-
+      Which features of the finite-\(M\) check data for P1 can be lifted to invariants uniform in
+      \(M\)?
+    method: >-
+      On the 18,045 check results, analyse the patterns of the cone representative words, the
+      three-point linearity of the state counts in \(M\) and the feasibility of blueprints of the
+      longest target words, and construct a coarse interface quotient that keeps the target shape
+      and the label classes.
+    scale: >-
+      6,167 rows / 5,998 templates; 18,546 target representative words; 18,501 target checks.
+    result: >-
+      Representative words: 0 failures (17,763 alternating longest words of \(I_2(M)\), 783 of type
+      \(A_1\times I_2(M)\)); linear growth: 0 failures, 311/297 distinct elementary/cone formulas,
+      and within the coarse interface classes 458 groups whose formulas are not uniform;
+      blueprints: 6,167 rows, 0 failures (5,921 / 246); the interface quotient compresses to 329
+      classes (class sizes 1–256). All inputs are at finitely many \(M\); nothing is closed.
+
+  tail-p1-pattern-quotient:
+    title: "Target-preserving raw pattern quotient of P1 (compression failed)"
+    question: >-
+      Can a target-preserving relabelling quotient by concrete edge labels compress the connected
+      rows of P1 into a small number of entry points for proofs?
+    method: >-
+      Take the target-preserving canonical raw pattern of each of the 6,167 connected rows.
+    scale: >-
+      6,167 rows / 5,998 templates.
+    result: >-
+      It compresses only to 6,103 quotient patterns, i.e. almost no compression; the coarse
+      interface quotient (329 classes) was used instead.
+
+  tail-p1-transition-fingerprints:
+    title: "Local transition fingerprints of the P1 interface classes, and stability across several M"
+    question: >-
+      How many local cone-transition shapes do the 329 connected interface classes have? Are they
+      stable as \(M\) varies?
+    method: >-
+      Take one representative per class, rebuild the Brink–Howlett automaton and the minimal cone
+      partition at finitely many \(M\), and check that the shortest cone representative for the
+      target right descent set is unique, that there are no transitions in the target descent
+      directions, and that outside ascents leave the target cone; compare \(M=17,25,40\).
+    scale: >-
+      329 classes; a single-point audit at \(M=25\) plus a stability audit at \(M=17,25,40\).
+    result: >-
+      \(M=25\): 0 failures, 27 transition fingerprints (\(I_2(M)\) 286 classes,
+      \(A_1\times I_2(M)\) 43 classes), largest states 289/289. For all three values of \(M\),
+      329/329 classes are stable, with 0 failures; largest states 193, 289, 469. Still evidence at
+      finitely many \(M\).
+
+  tail-p2-attachment-split:
+    title: "P2: splitting the attachment obligations into bounded non-commuting and infinite-edge cases"
+    question: >-
+      Can the P2 attachment obligations be split cleanly by guard into two semantic lemmas?
+    method: >-
+      Extract the D1/D2 rows of v2 and classify them by guard and target shape (accepting both
+      spellings `inf` and `∞`).
+    scale: >-
+      3,190 rows.
+    result: >-
+      D1 is exactly `outside-small-finite-noncommuting` (1,568 rows: \(I_2(M)\) 1,490,
+      \(A_1\times I_2(M)\) 78), D2 exactly `outside-has-infinite-edge` (1,622 rows: 1,570 / 52).
+      The split is closed; neither semantic lemma has been proved.
+
+  # --------------------------------------------------------------- tail-proof
+  tail-proof-drafts:
+    title: "Natural-language proof drafts for the large-label tail"
+    question: >-
+      Can one give a proof of cone-gate uniqueness in the tail that is uniform for all
+      \(M\ge17\)?
+    method: >-
+      A draft of a parametric proof → a decomposition into five lemmas (cone-gate equivalence,
+      classification of the maximizers, longest words as representatives, invariance under
+      attachment, sufficiency of the symbolic certificate) → dedicated strategies for P0/P3 and
+      for P1 → the proof target “the same cone preserves right descents”. Three parallel subagents
+      were dispatched to attack P1, P0+P3 and P2 respectively; all three timed out at 600 seconds
+      without output.
+    scale: >-
+      Ten drafts / specification documents.
+    result: >-
+      The problem was compressed into a few semantic bridges: for P1, “a bad duplicate
+      representative ⇒ there is an outside spherical competitor of length \(\ge\ell(w_I)\)”, and
+      the stability of the 329 classes / 27 fingerprints for all \(M\); for P0/P3, “same cone ⇒
+      same right descent set” (a natural-language argument via one-letter cone membership was
+      given, still to be formalized); for P2, the D1/D2 lemmas. No proof was completed.
+
+  lean-tail-certificate-skeleton:
+    title: "Lean 4 tail-certificate skeleton"
+    question: >-
+      Can the proof interfaces, the finite evidence and the closure conditions of the tail
+      certificate be written in a form that the Lean kernel can check?
+    method: >-
+      Lean 4.29.0 / Lake, without mathlib; define a cone machine, local cone certificates and the
+      semantic interfaces of P0–P3, and prove contract theorems of the form “semantic lemma ⇒
+      certificate field”; encode the finite evidence (27 fingerprints, 329 classes, the P0 counts,
+      the signature-table counts for several \(M\)) as `rfl` theorems; a Python manifest maps the
+      Lean contract fields to the existing outputs.
+    scale: >-
+      35 modules, about 2,900 lines; the manifest tracks 9,924 open rows.
+    result: >-
+      `lake build` succeeds (according to the project's records), and a trust-boundary scan finds
+      no sorry/admit/axiom/unsafe/native_decide (a read-only recheck for this record agrees). Of
+      the 8 manifest fields only `p2Coverage` is closed; the other 7 are missing or only symbolic;
+      the stable partitions generated by Sage have not been imported as Lean witnesses. Not a
+      complete proof.
+
+  # --------------------------------------------------------------- literature
+  historical-methods-comparison:
+    title: "Comparison of five earlier optimal-bound proofs: what carries over"
+    question: >-
+      Why do the five known proofs of the optimal bound (affine, rank 3, complete graphs, weighted
+      complete graphs, no label 3) not cover Example 5.3?
+    method: >-
+      Analyse the papers one by one (five-dimensional tags in the paper library), compare the
+      common skeleton and the hypotheses that fail, and compute the spherical budget of
+      Example 5.3.
+    scale: >-
+      5 earlier papers + Chen–Hu; 7 entries in the paper library.
+    result: >-
+      What they have in common is that they keep realizable paths and assign the contributions to a
+      single finite spherical factor; Chen–Hu relax this to pairwise intersecting walls and thereby
+      lose optimality. Example 5.3 has both an \(I_2(6)\) core and an \(A_3\) core containing two
+      3-edges, and so avoids the hypotheses of all five classes; the closest is the Li–Shi method,
+      and the gap is to extend its local catalogue to one \(A_3\) component.
+      \(N_L(W)=\max\{3a+3b,6b\}\).
+
+  tail-literature-coverage:
+    title: "Coverage of the tail obligations and the rank-4 scan by published optimal-bound theorems"
+    question: >-
+      How many of the open tail obligations and of the scanned rank-4 classes are covered by the
+      existing literature (Xi, Shi–Yang, Li–Shi, Zhou)?
+    method: >-
+      Reread the four papers and confirm that all of them prove \(\deg f\le N(W)\), from which the
+      \(T_{w_I}^2\) argument gives the sandwich directly; bucket the obligation rows and the
+      scanned classes by graph class (no 2-edge / no 3-edge / mixed); recheck the totals of each
+      layer by Burnside counting; for the mixed rows, count the first-step attachment patterns.
+    scale: >-
+      9,924 open rows, 16,428 incidences, 12,155 templates; the scan layers from \(\le7\) to 23,
+      6,270,858 classes in all.
+    result: >-
+      7,984 rows (80.5%) fall into the graph classes without 2-edges or without 3-edges, leaving
+      1,940 mixed rows / 1,862 templates; among the mixed rows, in 1,356 every outside vertex is
+      blocked at the first step by Xi 2.2 / Li–Shi 2.7, and 584 contain a \(\{2,3\}\) or
+      \((2,2)\) attachment. Burnside counting reproduces the scan totals layer by layer; of the
+      scanned classes, 295,307 (4.7%) are mixed. These are coverage statistics only and close no
+      cone lemma; the proofs in the literature are cited, not rechecked.
+
+  chen-hu-v10-comparison:
+    title: "Comparison of v9 → v10 of the main paper, and check against the published version"
+    question: >-
+      What did v10 (Final version) of the main paper change relative to v9? Are the reports
+      written with the v9 numbering still valid?
+    method: >-
+      Download the v10 PDF and source and compare the numbered items and the text one by one;
+      check the Crossref/Springer metadata.
+    scale: >-
+      All 40 numbered items of §1–5; main .tex 101.6 KB → 120.8 KB.
+    result: >-
+      The numbers and labels of the 40 items are unchanged; the text has only unified notation,
+      corrected figure labels, renamed variables and updated acknowledgements; new are Appendix A
+      (Lemma A.1, paths in the Bruhat graph) and Appendix B (Theorem B.1, 2-spherical sets of
+      roots, mainly due to the referee). The full text of the published version in Inventiones
+      mathematicae (DOI 10.1007/s00222-026-01453-1) was not obtained because of the paywall; its
+      abstract and its 27 references agree with v10. The v10 files in the repository are not yet
+      committed to git.
+
+  public-math-library-scan:
+    title: "Search of a public library of formalized mathematics for related material"
+    question: >-
+      Does the problem collection of a public library of formalized mathematics already contain
+      results related to the boundedness of Lusztig's a-function, or formalizations that could be
+      reused?
+    method: >-
+      Shallow-clone the repository, run case-insensitive keyword searches over the manuscript TeX,
+      CONTENTS.md and the Lean library, and judge the hits by hand.
+    scale: >-
+      749 manuscript directories, 131,918 text files; HEAD 1581d4cb (2026-10-12).
+    result: >-
+      There is nothing about the a-function, boundedness, Conjecture 13.4, cells or unequal
+      parameters; the only neighbouring items are Family 168 (combinatorial invariance of KL
+      polynomials for equal parameters) and Family 254 (Artin groups). What could be reused is its
+      Lean library (the KL directory: 34 files, 42,948 lines, 0 sorry, including the Tits
+      representation, positive roots, the descent criterion, longest elements and the
+      one-parameter Hecke algebra). GitHub issues/PRs were not checked because the API returned
+      403.
+
+  # ----------------------------------------------------------- infrastructure
+  reverification-and-migration:
+    title: "Rechecking on another machine and migrating the research environment"
+    question: >-
+      Can the existing certificates and tests be reproduced independently in a new environment?
+    method: >-
+      On 2026-09-04, recheck the hashes, the checker, the language inclusion and the 19 tests in
+      the original environment; on 2026-09-05, build Sage 10.9 + Python 3.12.11 from source on a
+      new compute node (374 CPUs, about 1.5 TiB of memory), migrate the project and recheck
+      everything.
+    scale: >-
+      2 certificates, 19 Sage tests, website checks and build.
+    result: >-
+      Both rechecks pass: certificate SHA-256 OK; the checker confirms 23 / 174 / 408 / 30,276 /
+      112,744 and that a seventh deletion is unreachable; regenerating the language inclusion gives
+      no diff (126/127); the 19 tests pass. The Sage entry point `sage` points to `core/sage-10.9`.
+      (On 2026-10-15 the checker was run again, read-only, with the same results.)
+
+  agent-assistance-attempt:
+    title: "Attempt to connect an agent to assist with the tail proof"
+    question: >-
+      Can the tail proof be advanced with the assistance of an agent?
+    method: >-
+      Try to connect it in two working environments, and check the connection and the interface
+      compatibility.
+    scale: >-
+      6 smoke-test calls (historical logs).
+    result: >-
+      The connection did not succeed, and the problems with the connection and with interface
+      compatibility were not resolved; the attempt was stopped and work returned to the main line
+      of research. This record produced no mathematical results.
+archives:
+  "数学形式化库关联分析报告（2026-10-15）": "Analysis of links to mathematical formalization libraries (2026-10-15)"
+  "数学形式化库检索记录（2026-10-15）": "Search log of mathematical formalization libraries (2026-10-15)"
+  "环境迁移报告（2026-09-05）": "Environment migration report (2026-09-05)"

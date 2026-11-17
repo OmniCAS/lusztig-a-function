@@ -22,7 +22,7 @@ M_m=\begin{pmatrix}1&m&2&2\\m&1&3&3\\2&3&1&2\\2&3&2&1\end{pmatrix},\qquad 6\le m
 
 ## 结论与局限
 
-- 与 [[a3-one-node-family-scan]] 合计，完整决定了 93 个无限 Coxeter 系统上指定 core 的 sandwich 语言包含。
+- 与 [[a3-one-node-family-scan]] 合计，完整决定了 93 个（系统，指定 core）的 sandwich 语言包含，涉及 92 个不同的无限 Coxeter 系统（\(m=6\) 的矩阵就是 Example 5.3，在 \(A_3\) 族中以 \((6,2,2)\) 再次出现，两次指定的 core 不同）。
 - 只覆盖一个参数方向；\(m\ge8\) 的系统性检查后来由秩 4 前沿扫描（[[rank4-frontier-labels-8-15]] 起）完成。
 
 ## 复现

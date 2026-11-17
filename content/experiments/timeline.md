@@ -31,7 +31,7 @@
 | 09-01 | sandwich ⇔ cone-type 等式 ⇔ gate 唯一性 | 证明 | [[sandwich-cone-type-equivalence]] |
 | 09-01 | 秩 4 cone-gate 穷尽：标号 \(\le6\) 与新增 7 边，共 5,726 类 | 证明：0 反例 | [[rank4-gate-scan-through-label-7]] |
 | 09-01 | “坏 gate 含更长球形前缀”加强引理（250 类） | 否定：\(\widetilde C_3\) 中 2 个反例 | [[gate-prefix-lemma-refuted]] |
-| 09-01 | 秩 5 双单翼 29 个 + 分叉 interface 367 个（共 384 类） | 证明：0 反例 | [[rank5-directed-scans]] |
+| 09-01 | 秩 5 双单翼 29 个 + 分叉 interface 367 个（去掉 12 个重叠后共 384 类） | 证明：0 反例 | [[rank5-directed-scans]] |
 
 ## 2026-09-04 至 09-05 — 复核与迁移
 
@@ -95,7 +95,7 @@
 
 - [[sandwich-necessary]]：Lusztig 最优界推出达到 \(N(W)\) 的最大球形 sandwich 长度可加；以及它的 cone-type / gate 唯一性等价表述 [[sandwich-cone-type]]。
 - [[example-5-3-certificate]]：Chen–Hu Example 5.3 对全部正权满足 \(\deg f_{x,y,z}\le N_L(W)=\max\{3a+3b,6b\}\)，因此不是 Conjecture 13.4 的反例；其两个最大 core 的 sandwich 对全部词长成立。
-- 秩 4 有限标号前沿（[[rank4-frontier]]）：有限标号 \(\le23\)（允许 \(\infty\)）的 6,270,858 个连通秩 4 类全部满足 gate 唯一性；秩 4 反例若存在，最大有限标号至少 24。研究仓库报告只写到 22。另有 93 个定向族系统与 384 个秩 5 类全长度通过。
+- 秩 4 有限标号前沿（[[rank4-frontier]]）：有限标号 \(\le23\)（允许 \(\infty\)）的 6,270,858 个连通秩 4 类全部满足 gate 唯一性；秩 4 反例若存在，最大有限标号至少 24。研究仓库报告只写到 22。另有 93 个定向族（系统，core）判定（92 个不同系统）与 384 个秩 5 类全长度通过。
 - 大标号尾部的形状约简：\(M\ge17\) 时 maximizer 只能是 \(I_2(M)\)、\(A_1\times I_2(M)\) 或 \(I_2(M)\) 与 \(A_1\times I_2(M-1)\) 并列。
 
 **否定与放弃**

@@ -15,7 +15,7 @@
 1. **直接展开结构常数**（[[hecke-finite-exhaustive]]）。独立实现带权 Hecke 代数，逐个计算 \(T_xT_y=\sum_z f_{x,y,z}T_z\)。有限群可以穷尽；无限群只能截断，而且要先确认截断盒有能力越过猜想界。Example 5.3 的截断盒就因 \(\deg f\le\min\{L(x),L(y)\}\) 不可能出现 7 次项，被改判为回归测试（[[example-5-3-truncated-hecke-box]]）。
 2. **有限状态证书**（[[example-5-3-finite-state-certificate]]）。由 Brink–Howlett 定理，约化字由有限自动机识别：Example 5.3 有 23 个 elementary roots、174 个状态。把[[deletion-expansion|删除展开]]模拟成积自动机上的路径，再用 max-plus 势函数证明任一删除路径都满足 \(A+B\le6\)、\(A\le3\)，从而对一切正权得到最优界。checker 约 0.2 秒即可复核。
 3. **sandwich 的全词长判定**（[[sandwich-cone-type-equivalence]]）。当 \(\ell(w_I)=N(W)\) 时，sandwich 命题等价于“\(w_I\) 是右下降集恰为 \(I\) 的唯一最短 [[cone-types|cone type]] 代表”。这可以在自动机上判定，一次覆盖全部词长，而不是截断搜索。族扫描和秩 4、秩 5 扫描都用这个判定。
-4. **尾部约化与符号证书**（[[tail-maximizer-reduction]]、[[tail-symbolic-certificate-v2]]）。标号 \(M\) 可以任意大，无法逐个扫描。先用组合论证把 maximizer 的形状约化为三个参数族，再按 guard 规则把义务分成 P0–P3 逐类闭合；剩下的用 \(M\in\{17,25,40\}\) 等有限样本做证据（[[tail-open-obligation-priority-index]]）。
+4. **尾部约化与符号证书**（[[tail-maximizer-reduction]]、[[tail-symbolic-certificate-v2]]）。标号 \(M\) 可以任意大，无法逐个扫描。先用组合论证把 maximizer 的形状约化为三个参数族，再按 guard 规则把义务分成 D0–D5 逐类闭合，未闭合的部分排成 P0–P3；剩下的用 \(M\in\{17,25,40\}\) 等有限样本做证据（[[tail-open-obligation-priority-index]]）。
 
 ## 结果
 

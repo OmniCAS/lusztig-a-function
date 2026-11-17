@@ -68,11 +68,14 @@ export const experiments = registry.experiments.map((entry, order) => {
     start: isoDate(entry.period?.start),
     end: isoDate(entry.period?.end),
   };
-  for (const key of ["title", "question", "method", "scale", "result"]) localized(result, key, english.experiments?.[entry.id]?.[key]);
+  for (const key of ["title", "question", "method", "scale", "result", "reproduce"]) localized(result, key, english.experiments?.[entry.id]?.[key]);
   Object.defineProperty(result, "body", { get: () => entry.body ?? page(entry.id), enumerable: true });
   Object.defineProperty(result, "translated", { get: () => lang !== "en" || englishPages.has(entry.id), enumerable: true });
   return result;
 });
+
+/** The label of an `archive:` entry in the current language. */
+export const archiveLabel = label => (lang === "en" && english.archives?.[label]) || label;
 
 export const experimentById = new Map(experiments.map((entry) => [entry.id, entry]));
 /** The overview and timeline pages in the current language. */

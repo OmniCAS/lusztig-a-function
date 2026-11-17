@@ -19,7 +19,7 @@
 给定至少一条 \(M\) 边：
 
 1. 若某条 \(M\) 边有外点与两端都交换，则存在 \(A_1\times I_2(M)\) 型真抛物子群，\(N(W)=M+1\)，maximizer 都形如 \(A_1\times I_2(M)\)；
-2. 否则 \(N(W)=M\)，maximizer 恰为 [[dihedral-coxeter-i2m|\(I_2(M)\)]] 边，可能与 \(A_1\times I_2(M-1)\) 打平。
+2. 否则 \(N(W)=M\)，maximizer 是 [[dihedral-coxeter-i2m|\(I_2(M)\)]] 边；它可能与 \(A_1\times I_2(M-1)\) 打平，这时后者也是 maximizer。
 
 于是尾部的剩余目标是三个以 \(M\) 为参数的 cone-gate 唯一性族：\(I_2(M)\)、\(A_1\times I_2(M)\)、\(I_2(M)\) 与 \(A_1\times I_2(M-1)\) 并列。
 

@@ -21,7 +21,7 @@ P1 的 329 个连通接口类，在 cone 自动机中的局部转移形状有多
 
 - \(M=25\)：0 失败，27 种转移指纹，最大 elementary / cone 状态 289 / 289；导出完整 27 行指纹表（含代表边签名、类索引、目标形状）；各类 `outside_same_cone` 均为空，目标下降方向的已定义转移总数为 0。
 - \(M=17,25,40\)：329/329 类稳定、0 个不稳定、0 失败；最大状态分别为 193、289、469。
-- 27 行表与 329 的类和被编码进 Lean（`P1FiniteFingerprintEvidence.lean`、`P1FingerprintRepresentatives.lean`、`P1CaseMetadata.lean`、`P1TransitionStabilityEvidence.lean`），用 `rfl` 检查。
+- 27 行表及其类数总和 329 被编码进 Lean（`P1FiniteFingerprintEvidence.lean`、`P1FingerprintRepresentatives.lean`、`P1CaseMetadata.lean`、`P1TransitionStabilityEvidence.lean`），用 `rfl` 检查。
 
 ## 结论与局限
 

@@ -121,6 +121,8 @@ function prepareConcept(concept, order) {
   localized(prepared, "title", concept.title, concept.en);
   Object.defineProperty(prepared, "alt", { get: () => (lang === "en" ? concept.title : concept.en), enumerable: true });
   localized(prepared, "summary", concept.summary, englishSummary);
+  const sources = concept.sources ?? [];
+  localized(prepared, "sources", sources, sources.map(source => english.sources?.[source] ?? source));
   localized(prepared, "body", body, englishBody);
   Object.defineProperty(prepared, "translated", {
     get: () => lang !== "en" || Boolean(englishBody) || !body,

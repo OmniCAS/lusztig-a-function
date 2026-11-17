@@ -38,6 +38,12 @@ for (const [id, entry] of Object.entries(english.concepts ?? {})) {
   if (!conceptIds.has(id)) fail(`concepts.${id}: no such concept`);
   checkText(`concepts.${id}.summary`, entry?.summary);
 }
+// English versions of source entries (`sources: { <Chinese entry>: <English> }`): keys must be
+// entries of some concept; entries containing Chinese are counted.
+const allSources = new Set(registry.concepts.flatMap(concept => (concept.sources ?? []).map(String)));
+for (const key of Object.keys(english.sources ?? {})) if (!allSources.has(key)) fail(`sources["${key}"]: no concept has this source`);
+const chineseSources = [...allSources].filter(source => /[\u4e00-\u9fff]/.test(source));
+const englishSources = chineseSources.filter(source => english.sources?.[source]).length;
 const bodyDir = path.join(root, "content/en/concepts");
 const bodies = existsSync(bodyDir) ? readdirSync(bodyDir).filter(name => name.endsWith(".md")) : [];
 for (const name of bodies) {
@@ -87,8 +93,12 @@ for (const id of Object.keys(englishExperiments.outcomes ?? {}))
   if (!(id in experimentsRegistry.outcomes)) fail(`experiments outcomes.${id}: no such outcome`);
 for (const [id, entry] of Object.entries(englishExperiments.experiments ?? {})) {
   if (!experimentIds.has(id)) fail(`experiments.${id}: no such experiment`);
-  for (const key of ["title", "question", "method", "scale", "result"]) checkText(`experiments.${id}.${key}`, entry?.[key], experimentIds);
+  for (const key of ["title", "question", "method", "scale", "result", "reproduce"]) checkText(`experiments.${id}.${key}`, entry?.[key], experimentIds);
 }
+const archiveLabels = new Set(experimentsRegistry.experiments.flatMap(entry => ["code", "artifacts", "reports"]
+  .flatMap(key => entry[key] ?? []).map(String).filter(ref => ref.startsWith("archive:")).map(ref => ref.slice("archive:".length))));
+for (const label of Object.keys(englishExperiments.archives ?? {}))
+  if (!archiveLabels.has(label)) fail(`experiments archives["${label}"]: no such archive entry`);
 const experimentDir = path.join(root, "content/en/experiments");
 const experimentPages = existsSync(experimentDir) ? readdirSync(experimentDir).filter(name => name.endsWith(".md")) : [];
 for (const name of experimentPages) {
@@ -111,5 +121,6 @@ const summaries = Object.values(english.concepts ?? {}).filter(entry => entry?.s
 console.log(`English: ${summaries}/${conceptIds.size} concept summaries, ${bodies.length}/${conceptIds.size} concept bodies, ` +
   `${leanItems}/${leanTotal} formalization items, ${leanPaper}/${leanPaperTotal} paper items, ` +
   `${Object.keys(englishExperiments.experiments ?? {}).length}/${experimentIds.size} experiments (${experimentPages.length} pages), ` +
-  `${Object.keys(englishCases.titles ?? {}).length}/${caseIds.size} cases (${casePages.length} pages), ${errors.length} errors.`);
+  `${Object.keys(englishCases.titles ?? {}).length}/${caseIds.size} cases (${casePages.length} pages), ` +
+  `${englishSources}/${chineseSources.length} sources, ${errors.length} errors.`);
 process.exit(errors.length ? 1 : 0);

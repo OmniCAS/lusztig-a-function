@@ -26,13 +26,13 @@
 
 ## 结论与局限
 
-- 被 [[tail-symbolic-certificate-v2]] 取代：[[tail-guard-index-all-outside-audit]] 发现第一步的挂接签名只看了一个外点，16,428 个 incidence 中 8,388 个归类有误，所有下游层不再权威。
+- 被 [[tail-symbolic-certificate-v2]] 取代：[[tail-guard-index-all-outside-audit]] 发现第 2 步的挂接签名只看了一个外点，16,428 个 incidence 中 8,388 个归类有误，所有下游层不再权威。
 - 流水线结构（guard → 子句 → 依赖 → 抽取器 → 校验器）被 v2 原样沿用；建立的 [[tail-obligations]] 概念框架也来自这里。
 - 全程标记 `not_a_proof_yet`，没有闭合任何 cone 语言引理。
 
 ## 复现
 
-各脚本无需参数即可重跑（读写主项目 `playground/` 与 `reports/`），但结果已被 v2 取代，不建议作为依据：
+各脚本可直接重跑（第一个脚本带 `--M 25`，见下；读写主项目 `playground/` 与 `reports/`），但结果已被 v2 取代，不建议作为依据：
 
 ```bash
 cd project

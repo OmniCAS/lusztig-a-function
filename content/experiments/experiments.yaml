@@ -53,7 +53,7 @@ experiments:
   - id: chen-hu-proof-reconstruction
     title: "Chen–Hu 论文精读与证明主线重建"
     category: theory
-    period: {start: 2026-08-30, end: 2026-08-30}
+    period: {start: 2026-08-30, end: 2026-08-31}
     question: >-
       Chen–Hu（arXiv:2503.06432 v9）到底证明了什么？主定理的假设、证明依赖与 Lusztig
       Conjecture 13.4 的距离如何？
@@ -525,7 +525,7 @@ experiments:
     period: {start: null, end: 2026-09-06}
     period_note: "日期未记录；只知道早于 2026-09-06 的完整 8 边层扫描。"
     question: 标号 \(\{2,3,4,8,\infty\}\) 且含 8 边的秩 4 类中是否有反例？
-    method: 同一 cone-gate 判定，在 历史计算节点上运行。
+    method: 同一 cone-gate 判定，在历史计算节点上运行。
     scale: 605 个矩阵类。
     result: 605/605 判定，0 反例。本机未找到该运行的产物。
     outcome: superseded

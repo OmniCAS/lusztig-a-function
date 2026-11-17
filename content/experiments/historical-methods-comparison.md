@@ -26,7 +26,7 @@ Chen–Hu 之前，哪些情形已经证明了最优界 \(\deg f_{x,y,z}\le N_L(
 ## 结论与局限
 
 - 手写证明路线（扩展 Li–Shi 目录到 \(A_3\) 分量）只被提出，没有执行；Example 5.3 随后由计算机证书解决（[[example-5-3-finite-state-certificate]]）。
-- 历史结论按原文假设陈述，未逐行复核。2026-10-15 重读这些论文时进一步确认它们证明的都是 \(\deg f\le N(W)\) 形式，并提取了局部禁止前缀引理，见 [[tail-literature-coverage]]。
+- 历史结论按原文假设陈述，未逐行复核。2026-10-15 重读其中四篇（Xi、Zhou、Shi–Yang、Li–Shi）时进一步确认它们证明的都是 \(\deg f\le N(W)\) 形式，并提取了局部禁止前缀引理，见 [[tail-literature-coverage]]。
 - 对应概念：[[chen-hu-special-cases]]。
 
 ## 复现

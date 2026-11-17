@@ -41,7 +41,7 @@ const LABEL = new RegExp(
     `§\\s*(${NUM})`,
     "(?:Appendix|附录)\\s*([A-Z])(?![a-z])",
     "Ch(?:apter|\\.)\\s*(\\d+)",
-    "(?:式|eq\\.)\\s*\\((\\d+(?:\\.\\d+)*)\\)",
+    "(?:式|[Ee]q\\.)\\s*\\((\\d+(?:\\.\\d+)*)\\)",
     "Problem\\s*\\(([a-z])\\)",
   ].join("|"),
 );
@@ -98,7 +98,7 @@ function citationTargets(rest) {
         const inherited = [...match];
         inherited[slot] = number;
         inherited[0] = match[1] ? `${KIND[match[1].toLowerCase().replace(/\.$/, "")] ?? match[1]} ${number}`
-          : slot === 3 ? `§${number}` : slot === 5 ? `Ch. ${number}` : `式 (${number})`;
+          : slot === 3 ? `§${number}` : slot === 5 ? `Ch. ${number}` : `${tr("式", "Eq.")} (${number})`;
         targets.push(inherited);
       }
       match[slot] = end;

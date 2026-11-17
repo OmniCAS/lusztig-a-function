@@ -22,6 +22,7 @@ import { caseById, casesByConcept, viewCase, viewCases } from "./cases.js";
 import {
   OUTCOME_ORDER,
   OUTCOME_SHORT,
+  archiveLabel,
   categories as expCategories,
   experimentById,
   experiments,
@@ -233,9 +234,14 @@ function paperCite(paper) {
   return escapeHTML(paper.cite[0] ?? paper.id);
 }
 
+/** A citation label ("附录 B", "式 (1.2)") in the current language. */
+const refLabel = label => (lang === "en"
+  ? String(label ?? "").replace(/附录\s*/g, "Appendix ").replace(/式\s*\(/g, "Eq. (")
+  : String(label ?? "").replace(/^Appendix\s+/, "附录 ").replace(/^[Ee]q\.\s*\(/, "式 ("));
+
 function refChip(paper, ref, label = ref.label ?? ref.text, active = false) {
   const page = sourceLocation(ref);
-  return `<button class="ref-chip${active ? " active" : ""}" type="button" data-pdf-jump data-paper="${paper.id}" data-page="${ref.page ?? ""}" data-source="${escapeHTML(ref.sourceId ?? "")}">${escapeHTML(label)}${page}</button>`;
+  return `<button class="ref-chip${active ? " active" : ""}" type="button" data-pdf-jump data-paper="${paper.id}" data-page="${ref.page ?? ""}" data-source="${escapeHTML(ref.sourceId ?? "")}">${escapeHTML(refLabel(label))}${page}</button>`;
 }
 
 function sourceLocation(ref) {
@@ -1121,7 +1127,7 @@ function viewExperiment(id) {
     refs.length
       ? `<ul class="path-list">${refs
           .map((ref) => {
-            if (ref.startsWith("archive:")) return `<li title="${tr("内部归档；不提供公开文件路径或下载", "Internal archive; no public file path or download")}"><span class="root-tag">${tr("内部归档", "Internal archive")}</span><span>${escapeHTML(ref.slice("archive:".length))}</span></li>`;
+            if (ref.startsWith("archive:")) return `<li title="${tr("内部归档；不提供公开文件路径或下载", "Internal archive; no public file path or download")}"><span class="root-tag">${tr("内部归档", "Internal archive")}</span><span>${escapeHTML(archiveLabel(ref.slice("archive:".length)))}</span></li>`;
             const loc = locatePath(ref);
             return `<li title="${escapeHTML(loc.absolute)}"><span class="root-tag">${ROOT_LABELS[loc.root] ?? loc.root}</span><code>${escapeHTML(loc.path)}</code></li>`;
           })
@@ -1257,7 +1263,7 @@ function viewPaper(id, params) {
                 ({ concept, refs }) => `
             <li>
               <a href="#/c/${concept.id}${paper.file ? `?paper=${paper.id}${refs[0].page ? `&p=${refs[0].page}` : ""}${refs[0].sourceId ? `&source=${encodeURIComponent(refs[0].sourceId)}` : ""}` : ""}" style="--c:${layerColor(concept.layer)}" class="cite-concept">${escapeHTML(concept.title)}</a>
-              <div class="cite-refs">${refs.map((ref) => (paper.file ? refChip(paper, ref) : `<span class="ref-chip static">${escapeHTML(ref.label ?? ref.text)}</span>`)).join("")}</div>
+              <div class="cite-refs">${refs.map((ref) => (paper.file ? refChip(paper, ref) : `<span class="ref-chip static">${escapeHTML(refLabel(ref.label ?? ref.text))}</span>`)).join("")}</div>
             </li>`,
               )
               .join("")}</ul>`
