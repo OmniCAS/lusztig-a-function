@@ -89,6 +89,12 @@ On the same day there was also an [[agent-assistance-attempt|attempt to connect 
 | 10-15 | Comparison of v9 → v10 of the main paper, check of the published version | Proved: numbering unchanged | [[chen-hu-v10-comparison]] |
 | 10-15 | Search of a public library of formalized mathematics for related material | Partial: no related results; the Lean library is reusable | [[public-math-library-scan]] |
 
+## 2026-11-17 — Testing the statements P1–P15
+
+| Time | Attempt | Result | Entry |
+|---|---|---|---|
+| 11-17 | Direct computation on small groups to test P1–P15 as written in Lean, and the auxiliary statement \(\tilde P\) | Evidence: P1–P15 hold, the wrong variants fail; \(\tilde P\) has counterexamples for unequal parameters | [[p1-p15-small-groups]] |
+
 ## Current status
 
 **Proved (including computer-assisted proofs)**

@@ -28,6 +28,8 @@ i.e. \(J\cong\mathbb Z\times\mathbb Z\), with unit \(t_1+t_s\) (\(\mathcal D=\{1
 
 ## Role in the problem
 
+P1–P15 each play a part in \(J\): P2, P3, P5, P7 give the unit \(\sum_{d\in\mathcal D}n_dt_d\), P8 gives the decomposition by two-sided cells, and P15 gives the commutation between the actions of \(H\) and of \(J\). These deductions are written out in [What P1–P15 say](#/p1-p15-guide); in Lean P1–P15 are only stated, not proved.
+
 - \(J\) is one of the main reasons why boundedness is needed. Lusztig 2020, right after Problem (b) (existence of some bound), poses Problem (c): show that the multiplication above is associative (in general without unit); he points out that (c) is known, and that \(J\) has a unit, when \(W\) is a Weyl group or an affine Weyl group and \(L=\ell\).
 - [[chen-hu-main-theorem|Chen–Hu Theorem 1.3]] makes \(a\) and \(\gamma\) well defined for all positively weighted Coxeter groups of finite rank. For equal parameters, combined with Lusztig 2003 §15 (P1–P15 hold under the boundedness assumption), \(J\) is an associative ring; this is a direct combination of two proved results, and the introduction of the paper only says that “the definition of \(J\) needs boundedness and P1–P15”. In the general case of unequal parameters, associativity still depends on the unproved P1–P15.
 - Xi 2012 §1.7, under the assumption that “\(a\) is bounded by some \(\ell(w_0)\)”, uses \(\Omega=\{a=\ell(w_0)\}\) (contained in the lowest two-sided cell; that the two are equal is Xi's conjecture in §1.8) to define an associative ring \(J_\Omega\), and points out that it has in general no unit, because \(\Omega\) often contains infinitely many left cells. See [[lowest-two-sided-cell]].

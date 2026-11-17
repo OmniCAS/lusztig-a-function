@@ -33,12 +33,16 @@ groups:
   sharp:
     title: "Proof of Conjecture 1.1: Lusztig's sharp bound"
     summary: |-
-      Conjecture 1.1 (Lusztig's Conjecture 13.4) is proved and accepted by comparator: \(N_L(W)\) is a bound, and it is the least bound. The proof follows Qiyue Tang, “Lusztig's sharp bound for Hecke algebras” (hexagon:2611.00210): §2, Lemma 3.1, Lemmas 4.1–4.4 and §6 as in the paper; the part leading to Proposition 5.5 (the paper's Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4) is replaced by a direct induction.
+      Conjecture 1.1 (Lusztig's Conjecture 13.4) is proved and accepted by comparator: \(N_L(W)\) is a bound, and it is the least bound. The proof follows Qiyue Tang, “Lusztig's sharp bound for Hecke algebras” (hexagon:2611.00210): §2, Lemma 3.1, Lemmas 4.1–4.4 and §6 as in the paper; the part leading to Proposition 5.5 (the paper's Lemma 4.5, Propositions 4.6, 5.1, Lemmas 5.2, 5.3 and Theorem 5.4) is replaced by a direct induction.
 
   kl:
     title: "The Kazhdan–Lusztig basis and the a-function"
     summary: |-
       From Lusztig, *Hecke algebras with unequal parameters*, §4, §5 and §13: the bar involution, existence and uniqueness of the Kazhdan–Lusztig basis \(c_w\) (Theorem 5.2), the relation between the structure constants \(h_{x,y,z}\) and bounds (Lemma 13.5), and the a-function. Together with [the sharp bound](#/item/sharp-bound) this gives \(a(z)\le N_L(W)\), and \(\max_z a(z)=N_L(W)\).
+  p1-p15:
+    title: "Lusztig's conjectures P1–P15: statements"
+    summary: |-
+      The 15 properties proposed in §14 of Lusztig's book for bounded \((W,S,L)\), on the relations between the a-function, the cells and the integers \(\gamma_{x,y,z}\) (the coefficient of \(v^{a(z^{-1})}\) in \(h_{x,y,z^{-1}}\)). This group contains only statements: P1–P15 are written as Lean propositions and are not proved. What is proved and accepted by comparator is that the data these statements depend on exists and is unique, together with one simple implication (P4, P9, P10 imply P11). The statements themselves were tested numerically on a number of small groups.
   open:
     title: "Not formalized"
     summary: "The parts of the paper not yet written in Lean, and why."
@@ -716,7 +720,7 @@ items:
 
   sharp-simple:
     paper: "Replaces Tang, Lemma 4.5, Proposition 4.6, Proposition 5.1, Lemma 5.2, Lemma 5.3, Theorem 5.4"
-    title: "The boundary roots are simple (replacing Tang's Proposition 4.6 to Theorem 5.4)"
+    title: "The boundary roots are simple (replacing Tang's Lemma 4.5 to Theorem 5.4)"
     summary: |-
       Let \(C=C(y)\), and suppose that every boundary root \(\eta\in\partial C\) has the form \(-w^{-1}\alpha_s\) with \(C(w)=C\) ([Lemma 4.4](#/item/sharp-fold-roots) gives this for the \(y\) of the paper). Then every element of \(\partial C\) is a simple root.
     notes: |-
@@ -815,6 +819,241 @@ items:
 
       Lusztig's Lemma 13.5 states only the direction “bound ⟹ the \(h\) have degree \(\le N\)”; the converse is proved in the same way and is included here (`bound_iff_kl_bound`).
 
+  cells-kl-data:
+    paper: "Lusztig's book 4.1, 5.2, 13.1, 13.2, 13.6"
+    title: "Kazhdan–Lusztig data: existence and uniqueness"
+    summary: |-
+      The bar involution, the Kazhdan–Lusztig basis \(c_w\), the structure constants \(h_{x,y,z}\) and the a-function are combined into one structure `KLData`. Such data exists if and only if \((W,S,L)\) is bounded (in finite rank it always exists), and it is unique. P1–P15 are all written as propositions “for every element `D` of `KLData hb`”.
+    notes: |-
+      P1–P15 speak about \(c_w\), \(h_{x,y,z}\) and \(a\) at the same time. The statement file `CellDefs.lean` is a trusted file and cannot depend on proofs, so it cannot refer directly to `kl` and `aFun`, which are constructed in the proofs. Instead, these objects are written, together with the conditions that characterize them, as one structure:
+
+      - `bar`, `isBar`: the bar involution (semilinear, \(\overline{T_s}=T_s^{-1}\));
+      - `c`, `isKL`: \(\bar c_w=c_w\), \(c_w\equiv T_w\pmod{H_{<0}}\);
+      - `h`, `mul_eq`: \(c_xc_y=\sum_z h_{x,y,z}c_z\);
+      - `bounded`: \((W,S,L)\) is bounded. This is Lusztig's standing assumption from 13.6 on, and throughout §14;
+      - `a`, `a_bound`, `a_attained`: \(h_{x,y,z}\in v^{a(z)}\mathbb Z[v^{-1}]\), and some \(h_{x,y,z}\) contains \(v^{a(z)}\).
+
+      Each component is determined by its conditions: the bar involution is unique (see [the bar involution](#/item/kl-bar)), \(c\) is unique ([Theorem 5.2](#/item/kl-basis-thm)), \(h\) is unique because \((c_w)\) is a basis, and \(a\) is unique because the two properties bound it from above and from below. So there is at most one such datum (`klData_unique`). Existence is obtained by filling in the objects already constructed (`HeckeBasis.klData`); in finite rank, boundedness is provided by [Theorem 1.3](#/item/thm-1-3) (`klData_exists`).
+
+      Together these two facts show that a proposition “for every `D`” is a statement about \((W,S,L)\) itself: it is neither vacuous nor dependent on a choice.
+
+      In finite rank \(a(z)\le N_L(W)\) (`klData_a_le_nL`); this is [the bound on the a-function](#/item/a-function) restated for this structure.
+
+  cells-preorders:
+    paper: "Lusztig's book 8.1"
+    title: "The preorders ≤_L, ≤_R, ≤_LR and cells"
+    summary: |-
+      \(w\leftarrow_L w'\) means that there is \(s\in S\) such that \(c_w\) occurs in \(c_sc_{w'}\). \(\le_L\) is the preorder it generates; \(\le_R\) uses right multiplication instead, and \(\le_{LR}\) uses both. Elements related in both directions (\(w\le_Lw'\) and \(w'\le_Lw\)) form a left cell; right cells and two-sided cells are defined in the same way.
+    notes: |-
+      Definitions (Lusztig 8.1):
+
+      - \(w\leftarrow_L w'\): there is \(s\in S\) with \(h_{s,w',w}\ne0\), i.e. \(c_w\) occurs in the expansion of \(c_sc_{w'}\) (`arrowL`). \(w\leftarrow_R w'\) uses \(c_{w'}c_s\) instead (`arrowR`).
+      - \(w\le_L w'\): there is a chain \(w=w_0,w_1,\dots,w_n=w'\) (\(n\ge0\)) with \(w_i\leftarrow_L w_{i+1}\) at each step (`leL`). \(\le_R\) is analogous (`leR`); for \(\le_{LR}\) each step may be \(\leftarrow_L\) or \(\leftarrow_R\) (`leLR`).
+      - \(w\sim_L w'\): \(w\le_L w'\) and \(w'\le_L w\) (`eqvL`). The equivalence classes are called left cells. `eqvR` and `eqvLR` give the right cells and the two-sided cells.
+
+      How to think of it: \(\{c_w\mid w\le_L w'\}\) spans a left ideal of \(H\), and among the left ideals that are spanned by some of the \(c_w\) and contain \(c_{w'}\), it is the smallest (Lusztig Lemma 8.2). So \(w\le_L w'\) means that, starting from \(c_{w'}\) and multiplying on the left again and again, one can reach \(c_w\).
+
+      The smallest example: \(W=\{1,s\}\). Here \(c_1=1\), \(c_s=T_s+v^{-L(s)}\), \(c_sc_s=(v^{L(s)}+v^{-L(s)})c_s\). Hence \(s\leftarrow_L1\) (since \(c_sc_1=c_s\)) and \(s\leftarrow_Ls\), while \(c_1\) occurs in no \(c_sc_w\). So \(s\le_L1\), but not conversely: there are two left cells, \(\{1\}\) and \(\{s\}\), and the identity is the largest element in this order.
+
+      In Lean the preorders are written with `Relation.ReflTransGen` (the reflexive transitive closure); chains of length \(n=0\) give reflexivity.
+
+  cells-gamma-delta:
+    paper: "Lusztig's book 13.6(c), 5.3, 14.1"
+    title: "γ_{x,y,z}, Δ(z), n_z and the set 𝒟"
+    summary: |-
+      \(\gamma_{x,y,z}\) is the coefficient of \(v^{a(z^{-1})}\) in \(h_{x,y,z^{-1}}\). \(\Delta(z)\) and \(n_z\) are determined by \(p_{1,z}=n_zv^{-\Delta(z)}+\text{lower-degree terms}\), where \(p_{1,z}\) is the coefficient of \(T_1\) in \(c_z\). \(\mathcal D=\{z\mid a(z)=\Delta(z)\}\).
+    notes: |-
+      - \(\gamma_{x,y,z}\) (`gamma`, Lusztig 13.6(c)): \(h_{x,y,z}=\gamma_{x,y,z^{-1}}v^{a(z)}+\text{lower-degree terms}\). It is the coefficient of the highest power that the a-function allows, and it may be 0. Inverting the third index is Lusztig's convention: only with it can the cyclic symmetry \(\gamma_{x,y,z}=\gamma_{y,z,x}\) of P7 hold, and the multiplication of the asymptotic ring \(J\) is then \(t_xt_y=\sum_z\gamma_{x,y,z^{-1}}t_z\) (Lusztig 18.3).
+      - \(p_{y,w}\) (`p`, Lusztig 5.3): \(c_w=\sum_yp_{y,w}T_y\).
+      - \(\Delta(z)\) and \(n_z\) (Lusztig 14.1(a)): \(p_{1,z}=n_zv^{-\Delta(z)}+\text{lower-degree terms}\), \(n_z\ne0\), \(\Delta(z)\ge0\). In Lean this is the relation `IsLeading z d n`, read as “\(\Delta(z)=d\) and \(n_z=n\)”, rather than two functions. The reason: the functions make sense only if \(p_{1,z}\ne0\), which is a consequence of Lusztig 5.4 and is not yet formalized here (its statement is `HasLeadingTerms`); with a relation, the later propositions do not depend on values chosen arbitrarily for the case \(p_{1,z}=0\).
+      - \(\mathcal D\) (`distinguished`, Lusztig 14.1): \(\{z\mid a(z)=\Delta(z)\}\), i.e. the leading term of \(p_{1,z}\) is exactly \(n_zv^{-a(z)}\).
+
+      Proved and certified: for given \(z\) there is at most one pair \((d,n)\) satisfying `IsLeading z d n` (`klData_leading_unique`); \(p_{1,1}=1\), so \(\Delta(1)=0\) and \(n_1=1\) (`klData_leading_one`).
+
+      Example \(W=\{1,s\}\): \(h_{s,s,s}=v^{L(s)}+v^{-L(s)}\), so \(a(s)=L(s)\) and \(\gamma_{s,s,s}=1\); \(p_{1,s}=v^{-L(s)}\), so \(\Delta(s)=L(s)\) and \(n_s=1\). Hence \(a(s)=\Delta(s)\), and \(s\in\mathcal D\). Likewise \(a(1)=\Delta(1)=0\), so \(1\in\mathcal D\).
+
+  conj-p-statement:
+    paper: "Lusztig's book Conjectures 14.2; Chen–Hu §1.1"
+    title: "Conjectures 14.2: the statements of P1–P15 (not proved)"
+    summary: |-
+      The 15 properties that Lusztig proposed for bounded \((W,S,L)\), all written as Lean propositions (`KLData.P1` to `KLData.P15`); together they form `Conjectures_14_2`. This repository does not prove them.
+    notes: |-
+      The 15 properties fall into several groups, each with its own page:
+
+      - [P1](#/item/conj-p1): \(a(z)\le\Delta(z)\);
+      - [P2, P3, P5, P6, P13](#/item/conj-p2-p3-p5-p6-p13): the set \(\mathcal D\): exactly one element in each left cell, all of them involutions;
+      - [P4, P9, P10, P11, P14](#/item/conj-p4-p9-p10-p11-p14): the a-function and the cell preorders;
+      - [P7, P8](#/item/conj-p7-p8): the cyclic symmetry of \(\gamma\);
+      - [P12](#/item/conj-p12): the a-function and parabolic subgroups;
+      - [P15](#/item/conj-p15): a commutation relation in two variables.
+
+      `Conjectures_14_2 cs L` says: for every Hecke algebra \(H\) of \((W,S,L)\) and its [Kazhdan–Lusztig data](#/item/cells-kl-data) \(D\), P1 to P15 all hold. If \((W,S,L)\) is unbounded there is no such datum, and the proposition is vacuous; this agrees with Lusztig's assumption “\(W,L\) is bounded” at the beginning of §14.
+
+      Known cases (following the survey in Chen–Hu §1.1): for \(L=\ell\), P1–P15 hold as soon as \((W,S,\ell)\) is bounded (Lusztig §15, using the positivity proved by Elias–Williamson); the same holds in the quasisplit case (Lusztig §16). Chen–Hu's [Theorem 1.3](#/item/thm-1-3) says that boundedness always holds in finite rank, so for \(L=\ell\) these 15 properties hold for all Coxeter groups of finite rank. For general weight functions they have been proved only for certain families, and on the whole they remain conjectures. None of these known cases is formalized in Lean; the proof for \(L=\ell\) depends on the Hodge theory of Soergel bimodules.
+
+      Use: in §18 Lusztig defines the asymptotic ring \(J\) ([[asymptotic-ring-j]]) under the assumption “bounded, and P1–P15 hold”.
+
+      In 14.3–14.14 Lusztig proves that P4–P14 can be derived from P1, P2, P3 and an auxiliary statement \(\tilde P\), and he proves \(\tilde P\) in the equal-parameter case. But \(\tilde P\) is not part of the conjectures, and for unequal parameters it can fail; see [\(\tilde P\) and the reduction](#/item/conj-p-tilde).
+
+      Testing the statements: `scripts/check_p1_p15_small_groups.py` computes the Kazhdan–Lusztig basis directly on \(A_1\), \(A_1\times A_1\), \(A_2\), \(A_3\), \(B_2\), \(B_3\), \(I_2(5)\), \(G_2\) (including several choices of unequal weights) and tests P1–P15 as written here one by one; all of them hold. Four deliberately wrong variants (the inequality in P4 reversed; \(\gamma_{x,y,z}=\gamma_{y,x,z}\); P8 without the inverses; P15 without the condition \(a(w)=a(y)\)) fail on every non-commutative group tested. This is not a proof: on these groups no error was found in the statements, and the results agree with known results (symmetric groups with equal parameters, dihedral groups with arbitrary weights).
+
+  conj-p1:
+    paper: "Lusztig's book 14.2 P1"
+    title: "P1: a(z) ≤ Δ(z)"
+    summary: |-
+      For every \(z\in W\), \(a(z)\le\Delta(z)\). The left-hand side is determined by all the products \(c_xc_y\); the right-hand side depends only on one coefficient \(p_{1,z}\) of \(c_z\). The statement is written as a Lean proposition; it is not proved.
+    notes: |-
+      Statement (`KLData.P1`): if the leading term of \(p_{1,z}\) is \(nv^{-d}\) (`IsLeading z d n`), then \(a(z)\le d\).
+
+      Why the two sides are related: let \(\tau\colon H\to\mathcal A\) be “the coefficient of \(T_1\)”. Applying \(\tau\) to \(c_xc_y=\sum_zh_{x,y,z}c_z\) gives (Lusztig 14.5(a))
+      \[\sum_zh_{x,y,z}\,p_{1,z}\equiv\delta_{xy,1}\pmod{v^{-1}\mathbb Z[v^{-1}]}.\]
+      If \(x,y\) are chosen so that \(h_{x,y,z}\) contains \(v^{a(z)}\), the highest power in the \(z\)-th term on the left is \(v^{a(z)-\Delta(z)}\). P1 says that each term separately has degree at most 0. In general, terms of high degree could in principle cancel each other, so this is not obvious. For \(L=\ell\) the coefficients of \(h_{x,y,z}\) and of \(p_{1,z}\) are all nonnegative, so nothing cancels and P1 follows at once (Lusztig 15.2).
+
+      The \(z\) for which equality holds in P1 form [\(\mathcal D\)](#/item/cells-gamma-delta).
+
+  conj-p2-p3-p5-p6-p13:
+    paper: "Lusztig's book 14.2 P2, P3, P5, P6, P13"
+    title: "P2, P3, P5, P6, P13: the set 𝒟"
+    summary: |-
+      The elements of \(\mathcal D\) are involutions (P6), and each left cell contains exactly one of them (P13). For each \(y\) there is exactly one \(d\in\mathcal D\) with \(\gamma_{y^{-1},y,d}\ne0\) (P3), and this value is \(n_d=\pm1\) (P5). If \(d\in\mathcal D\) and \(\gamma_{x,y,d}\ne0\), then \(x=y^{-1}\) (P2). The statements are written as Lean propositions; they are not proved.
+    notes: |-
+      - **P2** (`KLData.P2`): \(d\in\mathcal D\) and \(\gamma_{x,y,d}\ne0\) ⟹ \(x=y^{-1}\).
+      - **P3** (`KLData.P3`): for each \(y\) there is a unique \(d\in\mathcal D\) with \(\gamma_{y^{-1},y,d}\ne0\).
+      - **P5** (`KLData.P5`): \(d\in\mathcal D\) and \(\gamma_{y^{-1},y,d}\ne0\) ⟹ \(\gamma_{y^{-1},y,d}=n_d=\pm1\). In Lean, “\(d\in\mathcal D\) and \(n_d=n\)” is written `IsLeading d (a d) n`.
+      - **P6** (`KLData.P6`): \(d\in\mathcal D\) ⟹ \(d^2=1\).
+      - **P13** (`KLData.P13`): every left cell \(\Gamma\) contains exactly one \(d\in\mathcal D\), and \(\gamma_{x^{-1},x,d}\ne0\) for all \(x\in\Gamma\). Lean does not introduce \(\Gamma\) separately and states two things: for every \(x\in W\) there is exactly one \(d\in\mathcal D\) with \(d\sim_Lx\); and whenever \(d\in\mathcal D\) and \(d\sim_Lx\), we have \(\gamma_{x^{-1},x,d}\ne0\).
+
+      The combined picture: \(\mathcal D\) is a set of involutions, one in each left cell; the \(d\) that P3 attaches to \(y\) is the one in the left cell containing \(y\). The elements of \(\mathcal D\) are called distinguished involutions.
+
+      In the asymptotic ring \(J\) (with multiplication \(t_xt_y=\sum_z\gamma_{x,y,z^{-1}}t_z\)) P2, P3, P5 together with P7 show that \(\sum_{d\in\mathcal D}n_dt_d\) is the unit element (when \(\mathcal D\) is finite; Lusztig 18.3). Right multiplication: \(t_x\cdot\sum_dn_dt_d=\sum_{d,z}n_d\gamma_{x,d,z^{-1}}t_z\). By P7, \(\gamma_{x,d,z^{-1}}=\gamma_{z^{-1},x,d}\); by P2, only the terms with \(z=x\) remain; by P3 and P5, exactly one \(d\) contributes, and its contribution is \(n_d\cdot n_d=1\). So \(t_x\cdot\sum_dn_dt_d=t_x\); left multiplication is the same.
+
+      Lusztig's derivations: P1, P3 ⟹ P5, using the identity \(\sum_{d\in\mathcal D}\gamma_{y^{-1},y,d}\,n_d=1\) (14.5); P2, P3 ⟹ P6 (14.6); \(\tilde P\), P2, P3, P4, P6, P8 ⟹ P13 (14.13).
+
+      Example \(W=\{1,s\}\): \(\mathcal D=\{1,s\}\), one element in each of the two left cells; \(\gamma_{s,s,s}=1=n_s\), \(\gamma_{1,1,1}=1=n_1\).
+
+  conj-p4-p9-p10-p11-p14:
+    paper: "Lusztig's book 14.2 P4, P9, P10, P11, P14; 14.11"
+    title: "P4, P9, P10, P11, P14: the a-function and cells"
+    summary: |-
+      Going down along the preorder, a does not decrease (P4), so a is constant on each two-sided cell. Two comparable elements with the same value of a lie in the same cell (P9, P10, P11). \(z\) and \(z^{-1}\) lie in the same two-sided cell (P14). The statements are written as Lean propositions; they are not proved. The step “P4, P9, P10 imply P11” has been proved separately; see [14.11](#/item/conj-p11-from-p4-p9-p10).
+    notes: |-
+      - **P4** (`KLData.P4`): \(z'\le_{LR}z\) ⟹ \(a(z')\ge a(z)\). Hence \(a(z')=a(z)\) when \(z'\sim_{LR}z\).
+      - **P9** (`KLData.P9`): \(z'\le_Lz\) and \(a(z')=a(z)\) ⟹ \(z'\sim_Lz\).
+      - **P10** (`KLData.P10`): the same, with \(L\) replaced by \(R\).
+      - **P11** (`KLData.P11`): the same, with \(LR\) instead.
+      - **P14** (`KLData.P14`): \(z\sim_{LR}z^{-1}\).
+
+      The picture: a divides \(W\) into strata, and the lower an element lies in the preorder, the larger its value of a. Example \(W=\{1,s\}\): \(s\le_L1\), \(a(s)=L(s)>0=a(1)\). P9–P11 say that within one stratum there are no strict relations: inside a stratum, comparable elements are equivalent. Consequently, for every integer \(n\), \(\{c_w\mid a(w)\ge n\}\) spans a two-sided ideal \(H_{\ge n}\) (by P4), and \(H_{\ge n}/H_{\ge n+1}\) decomposes, according to the left cells, into a direct sum of left modules (by P9; this is how Lusztig uses it in the proof of 18.2).
+
+      Lusztig's derivations: \(\tilde P\) ⟹ P4 (14.4); \(\tilde P\), P4, P8 ⟹ P9 (14.9); P9 ⟹ P10, by applying P9 to \(z^{-1},z'^{-1}\) (14.10); P4, P9, P10 ⟹ P11 (14.11); P6, P13 ⟹ P14 (14.14).
+
+      Of these, 14.11 has been proved in Lean and certified; see [P4, P9, P10 imply P11](#/item/conj-p11-from-p4-p9-p10).
+
+  conj-p7-p8:
+    paper: "Lusztig's book 14.2 P7, P8"
+    title: "P7, P8: the cyclic symmetry of γ, and cells"
+    summary: |-
+      \(\gamma_{x,y,z}=\gamma_{y,z,x}\) (P7). If \(\gamma_{x,y,z}\ne0\), then \(x\sim_Ly^{-1}\), \(y\sim_Lz^{-1}\), \(z\sim_Lx^{-1}\) (P8). The statements are written as Lean propositions; they are not proved.
+    notes: |-
+      - **P7** (`KLData.P7`): for all \(x,y,z\), \(\gamma_{x,y,z}=\gamma_{y,z,x}\).
+      - **P8** (`KLData.P8`): \(\gamma_{x,y,z}\ne0\) ⟹ \(x\sim_Ly^{-1}\), \(y\sim_Lz^{-1}\), \(z\sim_Lx^{-1}\).
+
+      P7 explains why the third index of \(\gamma\) is inverted: \(\gamma_{x,y,z}\) comes from the coefficient of \(c_{z^{-1}}\) in \(c_xc_y\), and only when it is written this way do the three indices play symmetric roles. P8 says that when \(\gamma_{x,y,z}\ne0\) the three elements are tied together by cells; in \(J\), \(t_xt_y\ne0\) can only happen when \(x\sim_Ly^{-1}\).
+
+      Lusztig's derivations: P2, P3, P4, P5 ⟹ P7 (14.7); P7 ⟹ P8 (14.8). The latter step: \(\gamma_{x,y,z}\ne0\) gives \(h_{x,y,z^{-1}}\ne0\), hence \(z^{-1}\le_Ly\) and \(z^{-1}\le_Rx\); then P7 is used to rotate the three indices cyclically.
+
+  conj-p12:
+    paper: "Lusztig's book 14.2 P12"
+    title: "P12: the a-function and parabolic subgroups"
+    summary: |-
+      Let \(I\subseteq S\) and \(y\in W_I\). The value \(a(y)\) computed in \(W_I\) equals \(a(y)\) computed in \(W\). The statement is written as a Lean proposition; it is not proved.
+    notes: |-
+      Statement (`KLData.P12`). In Lean a parabolic subgroup is written as a second Coxeter system \((W',S')\) together with an injective group homomorphism \(\iota\colon W'\to W\) that maps \(S'\) into \(S\) (\(S'=\{s'_i\mid i\in B'\}\), \(\iota(s'_i)=s_{f(i)}\), \(f\colon B'\to B\)), with weight function \(L'=L\circ\iota\). Then \(\iota\) identifies \((W',S')\) with \((W_I,I)\), where \(I=\{s_{f(i)}\mid i\in B'\}\), and every \((W_I,I)\) arises in this way. The proposition: for \(y\in W'\), \(a'(y)=a(\iota(y))\), where \(a'\) is the a-function of the Hecke algebra of \((W',S',L')\). Written this way, it does not require first establishing that “\(W_I\) is itself a Coxeter system”.
+
+      Meaning: the a-function is local. \(a_I(y)\le a(y)\) is the easy direction: the Hecke algebra of \(W_I\) is a subalgebra of \(H\), and the \(h_{x,y,z}\) of \(W_I\) are those of \(W\). The hard part is the converse: \(a(y)\) involves the \(h_{x,x',y}\) for all \(x,x'\in W\), whereas \(a_I(y)\) only looks at \(x,x'\in W_I\); P12 says that the additional ones do not make the degree higher.
+
+      Relation to this project: for finite \(W_I\), \(a_I(w_I)=L(w_I)\) (Lusztig Proposition 13.8). So P12 predicts \(a(w_I)=L(w_I)\), while [the certified result](#/item/a-function) is \(\max_za(z)=N_L(W)=\max_IL(w_I)\).
+
+      Lusztig's derivation: P3, P4, P8 for both \(W\) and \(W_I\) ⟹ P12 (14.12).
+
+  conj-p15:
+    paper: "Lusztig's book 14.2 P15; 14.15"
+    title: "P15: a commutation relation in two variables"
+    summary: |-
+      Let \(h'_{x,y,z}\) be obtained from \(h_{x,y,z}\) by replacing \(v\) by a second variable \(v'\). If \(a(w)=a(y)\), then \(\sum_{y'}h'_{w,x',y'}h_{x,y',y}=\sum_{y'}h_{x,w,y'}h'_{y',x',y}\). The statement is written as a Lean proposition; it is not proved.
+    notes: |-
+      Statement (`KLData.P15`). Both sides of the identity lie in \(\mathbb Z[v^{\pm1},v'^{\pm1}]\). The Lean statement does not introduce the ring of Laurent polynomials in two variables; instead it compares the coefficients of \(v'^m\) one at a time: for every \(m\in\mathbb Z\),
+      \[\sum_{y'}(h_{w,x',y'})_m\,h_{x,y',y}=\sum_{y'}(h_{y',x',y})_m\,h_{x,w,y'},\]
+      where \((q)_m\in\mathbb Z\) is the coefficient of \(v^m\) in \(q\), and the identity is in \(\mathcal A=\mathbb Z[v,v^{-1}]\). \(\mathbb Z[v^{\pm1},v'^{\pm1}]\) is a free \(\mathcal A\)-module with basis the \(v'^m\) (\(m\in\mathbb Z\)), so this is equivalent to the original identity. The sums are finite: \(y'\) runs over the support of \(h_{w,x',\cdot}\) and of \(h_{x,w,\cdot}\), respectively.
+
+      How to think of it: take the free module with basis \(e_w\) (\(w\in W\)). Let \(H\) act on the left by \(c_x\cdot e_w=\sum_{y'}h_{x,w,y'}e_{y'}\), and let another copy of \(H\), with variable \(v'\), act on the right by \(e_w\cdot c'_{x'}=\sum_{y'}h'_{w,x',y'}e_{y'}\). The two sides of P15 are the coefficients of \(e_y\) in \(c_x(e_wc'_{x'})\) and in \((c_xe_w)c'_{x'}\), respectively. For \(v'=v\) the two are equal for every \(y\): this is the associativity \((c_xc_w)c_{x'}=c_x(c_wc_{x'})\); with different variables the two actions do not commute in general. P15 says that if one looks only at those \(y\) with \(a(y)=a(w)\), that is, in the quotient after stratifying by a, they do commute (Lusztig 14.15).
+
+      Use: in §18, taking the coefficient of the highest power of \(v'\) turns \(h'\) into \(\gamma\) and gives a commutation relation between the action of \(H\) and the action of \(J\); Lusztig uses it to prove that \(\phi\colon H\to J_{\mathcal A}\) is an algebra homomorphism (Theorem 18.9).
+
+      P15 is not part of the reduction 14.4–14.14 and has to be proved separately. In 14.15 Lusztig reduces it (assuming P4, P9, P10) to the case where \(x=s\) and \(x'=s'\) are both simple reflections.
+
+  conj-p-tilde:
+    paper: "Lusztig's book 14.3–14.14"
+    title: "The auxiliary statement P̃ (does not hold in general) and Lusztig's reduction (14.3–14.14)"
+    summary: |-
+      \(\tilde P\): if \(\gamma_{x,y,z^{-1}}\ne0\) and \(z'\leftarrow_Lz\), then there is an \(x'\) such that the coefficient of \(v^{a(z)}\) in \(h_{x',y,z'}\) is nonzero. Lusztig proves that P4–P14 can be derived from P1, P2, P3 and \(\tilde P\), and he proves \(\tilde P\) in the equal-parameter case. It is not one of the conjectures: a computation in this project shows that \(\tilde P\) does not hold for \(B_2\) with \(L(s)=1\), \(L(t)=2\). The statement is written as a Lean proposition.
+    notes: |-
+      Statement (`KLData.Ptilde`, Lusztig 14.3). In particular it gives \(a(z')\ge a(z)\): going one step down along \(\leftarrow_L\), the top degree does not drop.
+
+      The derivations Lusztig gives in 14.4–14.14:
+
+      - \(\tilde P\) ⟹ P4 (14.4)
+      - P1, P3 ⟹ P5 (14.5)
+      - P2, P3 ⟹ P6 (14.6)
+      - P2, P3, P4, P5 ⟹ P7 (14.7)
+      - P7 ⟹ P8 (14.8)
+      - \(\tilde P\), P4, P8 ⟹ P9 (14.9)
+      - P9 ⟹ P10 (14.10)
+      - P4, P9, P10 ⟹ P11 (14.11)
+      - P3, P4, P8 (for \(W\) and \(W_I\)) ⟹ P12 (14.12)
+      - \(\tilde P\), P2, P3, P4, P6, P8 ⟹ P13 (14.13)
+      - P6, P13 ⟹ P14 (14.14)
+
+      So in the cases where \(\tilde P\) holds, P1–P14 reduce to the four statements P1, P2, P3, \(\tilde P\), and P15 is proved separately. For \(L=\ell\), Lusztig proves these four statements and P15 in §15, using positivity.
+
+      **\(\tilde P\) does not hold in general.** Take \(B_2\), \(S=\{s,t\}\), \(L(s)=1\), \(L(t)=2\), \(x=sts\), \(y=z=st\), \(z'=tst\). Then \(h_{sts,st,st}=v^2+2+v^{-2}\) and \(a(st)=2\), so \(\gamma_{x,y,z^{-1}}=1\ne0\); moreover \(c_tc_{st}=c_{tst}+(v+v^{-1})c_t\), so \(z'\leftarrow_Lz\). But the only nonzero \(h_{x',st,tst}\) are \(h_{t,st,tst}=1\) and \(h_{ts,st,tst}=v+v^{-1}\), and neither contains \(v^2\). On this group P1–P15 do hold: it belongs to the quasisplit case (the fixed-point group of the graph automorphism of \(A_3\)), and Lusztig proves P1–P15 one by one in §16 without going through \(\tilde P\).
+
+      The reason: for equal parameters, the coefficient of \(c_{x'}\) (\(x'\ne x\)) in \(c_sc_x\) is an integer; for unequal parameters it can have positive degree, here \(c_tc_{sts}=c_{stst}+(v+v^{-1})c_{ts}\). Hence the coefficient \(v^2+2+v^{-2}\) of \(c_{z'}\) in \(c_tc_xc_y\) equals \((v+v^{-1})\cdot h_{ts,st,tst}=(v+v^{-1})^2\): the \(v^2\) arises as the product of two factors of degree 1, not from a single \(h_{x',y,z'}\).
+
+      This counterexample was computed in this project with `scripts/check_p1_p15_small_groups.py` and then checked by hand. The script finds counterexamples for \(B_2\), \(G_2\) and \(B_3\) with unequal parameters, and finds that \(\tilde P\) holds in all the equal-parameter cases. We did a simple search and found no record of \(\tilde P\) failing; as far as we have checked, Geck's paper on dihedral groups with unequal parameters (arXiv:0711.2522) proves P1–P14 by a different criterion, and we did not see \(\tilde P\) being used. The search was not complete, so it cannot be concluded from it that the literature has no such record.
+
+      Conclusion: the route “P1, P2, P3, \(\tilde P\) imply P4–P14” applies only in the cases where \(\tilde P\) holds (for example, equal parameters). For general weight functions, P4–P14 need other proofs.
+
+      In Lean only 14.11 has been done so far (see [P4, P9, P10 imply P11](#/item/conj-p11-from-p4-p9-p10)). The remaining steps are algebraic derivations that do not need positivity; see [the formalization of the reduction](#/item/conj-p-reduction).
+
+  conj-p11-from-p4-p9-p10:
+    paper: "Lusztig's book 14.11"
+    title: "Lusztig 14.11: P4, P9, P10 imply P11"
+    summary: |-
+      If P4, P9, P10 hold, then P11 holds. This is an implication; it is proved and accepted by comparator. P4, P9, P10 themselves are not proved.
+    notes: |-
+      Proof: let \(z'\le_{LR}z\) and \(a(z')=a(z)\). Take a chain from \(z'\) to \(z\) in which each step is \(\leftarrow_L\) or \(\leftarrow_R\). By P4, a does not increase from step to step along the chain; the two ends have the same value, so the value is the same everywhere. Hence P9 or P10 applies to every step and shows that the two ends of the step are \(\sim_L\) or \(\sim_R\), and therefore \(\sim_{LR}\).
+
+      This is the simplest step of Lusztig's reduction 14.4–14.14, and so far the only one that has been formalized. It cannot detect whether the direction of a preorder or of the inequality has been written the wrong way round: with the inequality of P4 reversed, this proof still goes through. The direction is tested by the “P4 reversed” control of the [numerical check](#/item/conj-p-statement).
+
+  conj-p-reduction:
+    paper: "Lusztig's book 14.4–14.14"
+    title: "Formalizing the reduction 14.4–14.14: P1, P2, P3, P̃ imply P4–P14"
+    summary: |-
+      Not done yet. Lusztig's 14.4–14.14 is an algebraic derivation that does not depend on positivity; it can be formalized as “if P1, P2, P3, \(\tilde P\) hold, then P4–P14 hold”. Note that \(\tilde P\) does not hold in general for unequal parameters, so this reduction is useful only in cases such as equal parameters.
+    notes: |-
+      Foundations that have to be supplied first (all of them facts proved in the book, not yet formalized):
+
+      - The anti-involution \(T_w\mapsto T_{w^{-1}}\) (Lusztig 3.4), and what follows from it: \(c_w\mapsto c_{w^{-1}}\), \(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\), \(a(z)=a(z^{-1})\), \(\gamma_{x,y,z}=\gamma_{y^{-1},x^{-1},z^{-1}}\) (13.9), \(w\le_Lw'\iff w^{-1}\le_Rw'^{-1}\) (8.1), \(\Delta(z)=\Delta(z^{-1})\) (14.1). Needed for 14.4, 14.6, 14.10, 14.14.
+      - The formula 14.5(a) for the trace \(\tau\) (the coefficient of \(T_1\)) on the Kazhdan–Lusztig basis. The identity \(\tau(T_xT_y)=\delta_{xy,1}\) on the standard basis and the symmetry of the structure constants are already available (`LusztigBound/Sharp/Trace.lean`). Needed for 14.5.
+      - Lemma 8.2: \(\{c_w\mid w\le_Lw'\}\) spans a left ideal; hence \(h_{x,y,z}\ne0\) ⟹ \(z\le_Ly\) and \(z\le_Rx\). Needed for 14.7, 14.8, 14.13.
+      - \(p_{1,z}\ne0\) (Lusztig 5.4), i.e. `HasLeadingTerms`.
+      - P12 also needs the parabolic subalgebra \(H_I\subseteq H\), and the fact that \(c_y\) (\(y\in W_I\)) is the same element in the subalgebra and in the whole algebra (Lusztig 9.9).
+
+      The one step already done is 14.11 (`p11_of_p4_p9_p10`).
+
+      Before doing this, one should be clear about the goal: \(\tilde P\) has counterexamples for unequal parameters (see [\(\tilde P\)](#/item/conj-p-tilde)), so this reduction cannot prove P4–P14 in the general case. Its value lies in the equal-parameter case, and there the proofs of P1, P2, P3, \(\tilde P\) themselves need positivity, which at present cannot be formalized.
+
   section-5-2-3:
     title: "§5.2–5.3: affine type and hyperbolic type of rank 3"
     summary: |-
@@ -859,6 +1098,11 @@ paperItems:
     title: "Deletion sequences give intersecting sets"
   "Theorem 1.5":
     title: "Intersecting sets are uniformly bounded"
+  "§1.1 的应用":
+    label: "§1.1 Applications"
+    title: 'Conjectures P1–P15 and the ring \(J\) presuppose boundedness (cited background)'
+    note: |-
+      The introduction of the paper explains that boundedness is a premise of Lusztig's P1–P15 and of the ring \(J\). Here P1–P15 are written as Lean propositions, and the data they depend on is certified to exist and be unique; P1–P15 themselves are not proved.
   "§1.2 的常数":
     label: "§1.2 The constant"
     title: '\(N''_L(W)=N''(W)\,L_m\) is a bound'

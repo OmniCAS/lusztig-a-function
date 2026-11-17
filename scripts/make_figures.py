@@ -107,8 +107,52 @@ def short_argument():
     return svg(400, 320, "\n".join(body), "A2: the short argument moves d = ts to c = e, both against the wall α_s")
 
 
+# Lusztig's reduction 14.4–14.14 (Hecke algebras with unequal parameters): each conclusion with the
+# statements it is deduced from. P̃ (14.3) is an auxiliary statement that can fail for unequal
+# parameters; 14.11 is the step proved in Lean.
+REDUCTION = {
+    "P4": ["P̃"], "P5": ["P1", "P3"], "P6": ["P2", "P3"], "P7": ["P2", "P3", "P4", "P5"], "P8": ["P7"],
+    "P9": ["P̃", "P4", "P8"], "P10": ["P9"], "P11": ["P4", "P9", "P10"], "P12": ["P3", "P4", "P8"],
+    "P13": ["P̃", "P2", "P3", "P4", "P6", "P8"], "P14": ["P6", "P13"],
+}
+ORDER = ["P4", "P5", "P6", "P7", "P8", "P9", "P10", "P11", "P12", "P13", "P14"]  # 14.4 ... 14.14
+PREMISES = ["P1", "P2", "P3", "P̃", "P4", "P5", "P6", "P7", "P8", "P9", "P10", "P13"]
+GREEN = "#15803d"
+
+
+def reduction():
+    """A matrix: one row per conclusion (Lusztig 14.4–14.14), one column per premise."""
+    left, top, cw, rh = 110, 62, 44, 30
+    width, height = left + cw * len(PREMISES) + 24, top + rh * len(ORDER) + 20
+    out = []
+    for j, premise in enumerate(PREMISES):
+        x = left + cw * j + cw / 2
+        colour = OTHER if premise == "P̃" else INK
+        if premise == "P̃":
+            out.append(f'<rect x="{x - cw / 2 + 3:.1f}" y="{top - 34}" width="{cw - 6}" height="{rh * len(ORDER) + 34}" rx="6" fill="#fff7ed"/>')
+        out.append(f'<text x="{x:.1f}" y="{top - 14}" text-anchor="middle" font-size="14" fill="{colour}" {TEXT}>{premise}</text>')
+    for i, conclusion in enumerate(ORDER):
+        y = top + rh * i + rh / 2
+        colour = GREEN if conclusion == "P11" else INK
+        if conclusion == "P11":
+            out.append(f'<rect x="8" y="{y - rh / 2 + 2:.1f}" width="{width - 16}" height="{rh - 4}" rx="6" fill="#f0fdf4"/>')
+        out.append(f'<text x="18" y="{y + 5:.1f}" font-size="13" fill="{GRID}" {TEXT}>14.{4 + i}</text>')
+        out.append(f'<text x="{left - 14}" y="{y + 5:.1f}" text-anchor="end" font-size="14" fill="{colour}" font-weight="bold" {TEXT}>{conclusion}</text>')
+        out.append(f'<line x1="{left}" y1="{y + rh / 2:.1f}" x2="{width - 16}" y2="{y + rh / 2:.1f}" stroke="#eef2f7"/>')
+        for j, premise in enumerate(PREMISES):
+            x = left + cw * j + cw / 2
+            if premise in REDUCTION[conclusion]:
+                dot = OTHER if premise == "P̃" else GREEN if conclusion == "P11" else INK
+                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" fill="{dot}"/>')
+            elif premise == conclusion:
+                out.append(f'<text x="{x:.1f}" y="{y + 5:.1f}" text-anchor="middle" font-size="13" fill="{GRID}" {TEXT}>·</text>')
+    out.append(f'<text x="{left - 14}" y="{top - 14}" text-anchor="end" font-size="13" fill="{GRID}" {TEXT}>⇐</text>')
+    return svg(int(width), int(height), "\n".join(out), "Lusztig's reduction 14.4–14.14: each conclusion and the statements it uses")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "a2-cone-boundaries.svg").write_text(cone_boundaries(), encoding="utf-8")
     (OUT / "a2-short-argument.svg").write_text(short_argument(), encoding="utf-8")
+    (OUT / "p1-p15-reduction.svg").write_text(reduction(), encoding="utf-8")
     print("wrote", ", ".join(p.name for p in sorted(OUT.glob("*.svg"))))

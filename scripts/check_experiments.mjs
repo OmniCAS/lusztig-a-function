@@ -20,7 +20,7 @@ const OUTCOMES = ["confirmed", "refuted", "evidence", "partial", "abandoned", "o
 const SECTIONS = ["## 问题", "## 方法", "## 规模与参数", "## 结果", "## 结论与局限", "## 复现", "## 出处"];
 const REQUIRED_FIELDS = ["id", "title", "category", "period", "question", "method", "scale", "result", "outcome", "code", "artifacts", "reports", "concepts", "reproduce"];
 const FORBIDDEN = [/学习路径/, /已掌握/, /下一步建议/, /建议下一步/, /第\s*\d+\s*站/, /选路线/];
-const PATH_PREFIX = /^(repo|project|env|archive):\S+$/;
+const PATH_PREFIX = /^(repo|project|env|site|archive):\S+$/;
 const EXTRA_PAGES = ["timeline.md", "overview.md"];
 
 function isoDate(v) {
@@ -61,7 +61,7 @@ for (const e of entries) {
     if (!Array.isArray(e[f])) err(`${where}: ${f} must be a list`);
   }
   for (const f of ["code", "artifacts", "reports"]) {
-    for (const s of e[f] || []) if (!PATH_PREFIX.test(s)) err(`${where}: ${f} reference without repo:/project:/env:/archive: prefix: ${s}`);
+    for (const s of e[f] || []) if (!PATH_PREFIX.test(s)) err(`${where}: ${f} reference without repo:/project:/env:/site:/archive: prefix: ${s}`);
   }
   for (const c of e.concepts || []) if (!conceptIds.has(c)) err(`${where}: unknown concept ${c}`);
 }

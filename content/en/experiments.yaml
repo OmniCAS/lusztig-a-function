@@ -852,6 +852,22 @@ experiments:
       The connection did not succeed, and the problems with the connection and with interface
       compatibility were not resolved; the attempt was stopped and work returned to the main line
       of research. This record produced no mathematical results.
+  p1-p15-small-groups:
+    title: "A numerical test of the statements P1–P15 on small groups"
+    question: >-
+      Do Lusztig's conjectures P1–P15 as written in Lean (and the auxiliary statement \(\tilde P\)) hold on
+      small groups where everything can be computed directly? Are the statements themselves written correctly?
+    method: >-
+      A script copies the Lean definitions (\(\gamma\), \(\Delta\), \(n_z\), \(\mathcal D\), the three preorders,
+      P1–P15, \(\tilde P\)), computes the Kazhdan–Lusztig basis and \(h_{x,y,z}\) in the Hecke algebra directly,
+      and checks each statement; four deliberately wrong variants serve as controls.
+    scale: >-
+      \(A_1\), \(A_1\times A_1\), \(A_2\), \(A_3\), \(B_2\) (5 weight functions), \(I_2(5)\), \(G_2\) (4),
+      \(B_3\) (6); for \(B_3\) about 5 million coefficient identities of P15 per weight function; about two minutes.
+    result: >-
+      P1–P15 hold in all cases; the four wrong variants fail on every non-commutative group tested. \(\tilde P\)
+      holds in all equal-parameter cases and has counterexamples for \(B_2\), \(G_2\), \(B_3\) with unequal
+      parameters; the smallest one (\(B_2\), \(L(s)=1\), \(L(t)=2\)) was checked by hand.
 archives:
   "数学形式化库关联分析报告（2026-10-15）": "Analysis of links to mathematical formalization libraries (2026-10-15)"
   "数学形式化库检索记录（2026-10-15）": "Search log of mathematical formalization libraries (2026-10-15)"

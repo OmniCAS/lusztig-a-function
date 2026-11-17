@@ -23,10 +23,11 @@ const PAGES = {
   "problem.md": ["猜想的完整陈述", "逐项解释陈述中的符号", "具体例子", "研究现状", "术语表"],
   "sharp.md": ["结论与现状", "证明路线", "短论证", "与 Chen–Hu 证明的关系", "论文与形式化"],
   "lean-reading.md": ["主命题", "逐项对照", "通用的读法", "需要人来读和信任的部分"],
+  "p1-p15.md": ["现状", "三个对象", "十五条性质", "两个例子", "Lusztig 的归约", "在 Lean 里怎么写"],
 };
 // The paper a bare label refers to on each page (default: Chen–Hu v10). On the guide to the sharp
 // bound bare labels are Tang's, and Chen–Hu labels carry "Chen–Hu".
-const DEFAULT_CITE = { "sharp.md": "Tang 2026" };
+const DEFAULT_CITE = { "sharp.md": "Tang 2026", "p1-p15.md": "Lusztig 2003" };
 
 const FORBIDDEN = [
   /学习路径/, /学习路线/, /已掌握/, /掌握程度/, /进度/, /建议下一步/, /下一步建议/,
@@ -57,7 +58,8 @@ const V10_EQUATIONS = new Set(["1.1", "1.2", "1.3", "2.1", "3.1", "3.2", "3.3", 
 
 // Labels in other papers that the pages are allowed to cite (each checked against the PDF text).
 const EXTERNAL = {
-  "Lusztig 2003": { labels: ["lemma 13.3", "lemma 13.5", "conjecture 13.4", "theorem 5.2", "proposition 13.8"],
+  "Lusztig 2003": { labels: ["lemma 13.3", "lemma 13.5", "conjecture 13.4", "theorem 5.2", "proposition 13.8", "conjecture 14.2",
+    "lemma 8.2", "theorem 18.9"],
     sections: ["3.1", "13.2", "13.4", "13.6", "13.11", "14.1", "15", "15.1", "16", "18.1"] },
   "Lusztig 1985": { labels: ["theorem 7.2", "corollary 7.3"], sections: ["2.1", "7"] },
   "Lusztig 2020": { labels: [], sections: ["2"] },

@@ -29,6 +29,8 @@ Cells are the “indecomposable blocks” of the KL basis under multiplication. 
 
 ## Role in the problem
 
+The left, right and two-sided preorders are defined in Lean (Lusztig 2003 8.1), and P1–P15 are stated in terms of them; the cells, \(a\)-values and the set \(\mathcal D\) of \(A_2\) and of \(B_2\) (\(L(s)=1,\ L(t)=2\)) are in [What P1–P15 say](#/p1-p15-guide).
+
 - Boundedness matters to a large extent because the theory of cells needs it: P1–P15 ([[lusztig-p1-p15]]) use \(a\) to control the cells, and the asymptotic ring [[asymptotic-ring-j|J]] decomposes according to two-sided cells.
 - Xi 2012 Theorem 1.5 proves, under the assumption that “\(N(W)\) is an upper bound of \(a\)”, that the lowest two-sided cell exists, and relates it to \(w_I\); the shape \(x\cdot w_I\cdot y\) of its elements is exactly the shape of LeanProver's [[sandwich-necessary|sandwich statement]].
 - Lusztig 2003 §13.12 conjectures that every two-sided cell meets some finite \(W_I\), so that there are only finitely many two-sided cells.

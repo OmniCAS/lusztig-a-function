@@ -30,6 +30,8 @@ Rank 1, \(L(s)=a\): \(p_{1,s}=v^{-a}\), so \(\Delta(s)=a=a(s)\) and \(n_s=1\); m
 
 ## Role in the problem
 
+**In Lean (November 2026).** P1–P15 are written as Lean propositions, without proofs. What comparator certifies is that the data they depend on (the Kazhdan–Lusztig basis, \(h_{x,y,z}\), \(a\)) exists and is unique, and the implication of Lusztig 2003 14.11 (P4, P9, P10 imply P11). The statements were tested numerically on a number of small groups; in the course of this it turned out that Lusztig's auxiliary statement \(\tilde P\) can fail for unequal parameters (a computation of this project, checked by hand; \(\tilde P\) is not one of the conjectures). What each of the fifteen says, how they imply one another, and two complete examples are in the guide [What P1–P15 say](#/p1-p15-guide).
+
 Following the text of Chen–Hu v10 §1.1:
 
 - P1–P15 presuppose boundedness, and do not require \(N_L(W)\) to be a bound.

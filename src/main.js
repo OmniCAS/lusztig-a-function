@@ -73,6 +73,7 @@ function siteNav() {
       { route: "paper-guide", href: "#/paper-guide", label: tr("论文导读", "The paper"), hint: tr("Chen–Hu 证明了什么，证明怎样展开", "What Chen–Hu proved and how the proof goes") },
       { route: "problem", href: "#/problem", label: tr("问题导读", "The problem"), hint: tr("Lusztig 的最优界猜想：完整命题与符号", "Lusztig's conjectured optimal bound, symbol by symbol") },
       { route: "sharp-guide", href: "#/sharp-guide", label: tr("最优界的证明", "The sharp bound"), hint: tr("Conjecture 13.4 怎样被证明：路线、短论证与形式化", "How Conjecture 13.4 is proved: the route, the short argument, the formalization") },
+      { route: "p1-p15-guide", href: "#/p1-p15-guide", label: tr("P1–P15 在说什么", "What P1–P15 say"), hint: tr("Lusztig 的 15 条猜想：三个对象、六组性质、归约与例子", "Lusztig's fifteen conjectures: three objects, six groups, the reduction, examples") },
       { route: "lean-reading", href: "#/lean-reading", label: tr("怎么读 Lean 陈述", "Reading the Lean statements"), hint: tr("给不读 Lean 的数学家：逐项对照主命题", "For mathematicians who do not read Lean: the main statement term by term") },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
@@ -156,6 +157,14 @@ const OVERVIEW_DOCS = {
     get subtitle() { return tr("从一个达到最大次数的闭系数出发，经过路径、锥与边界根，压缩到一个有限抛物子群", "From a closed coefficient of maximal degree, through paths, cones and boundary roots, down to a finite parabolic subgroup"); },
     get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")]]; },
     concepts: ["sharp-bound-theorem", "closed-coefficient", "fold-paths", "cone-boundary", "boundary-fold-roots", "boundary-simple-roots", "tang-prop-5-5", "parabolic-compression"],
+  },
+  "p1-p15-guide": {
+    file: "p1-p15",
+    get crumb() { return tr("P1–P15 在说什么", "What P1–P15 say"); },
+    get title() { return tr("P1–P15 在说什么：Lusztig 的 15 条猜想", "What P1–P15 say: Lusztig's fifteen conjectures"); },
+    get subtitle() { return tr("a-函数、胞腔与首项系数 γ 之间的 15 条性质：陈述已写成 Lean，没有证明", "Fifteen properties relating the a-function, cells and the leading coefficients γ: stated in Lean, not proved"); },
+    get other() { return [["problem", tr("问题导读：Lusztig 最优界猜想", "The problem: Lusztig's optimal bound conjecture")], ["lean-reading", tr("怎么读 Lean 陈述", "How to read the Lean statements")]]; },
+    concepts: ["lusztig-p1-p15", "cells", "a-function", "kl-basis", "kl-structure-constants", "asymptotic-ring-j", "lowest-two-sided-cell", "bar-involution"],
   },
   "lean-reading": {
     file: "lean-reading",
@@ -660,6 +669,15 @@ function viewOverviewDoc(route) {
           <h4>${tr("核心概念", "Key concepts")}</h4>
           <div class="chips">${doc.concepts.filter((id) => byId.has(id)).map((id) => conceptLink(byId.get(id))).join("")}</div>
         </section>
+        ${route === "p1-p15-guide" && loadFormalization ? `
+        <section class="panel">
+          <h4>${tr("Lean 形式化", "Lean formalization")} <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></h4>
+          <ul class="exp-mini">
+            <li><a href="#/lean/item/conj-p-statement">${tr("Conjectures 14.2 的陈述（未证）", "The statement of Conjectures 14.2 (not proved)")}</a></li>
+            <li><a href="#/lean/item/cells-kl-data">${tr("Kazhdan–Lusztig 数据：存在且唯一（认证）", "The Kazhdan–Lusztig datum: exists and is unique (certified)")}</a></li>
+            <li><a href="#/lean/item/conj-p-tilde">${tr("辅助命题 P̃ 与归约", "The auxiliary statement P̃ and the reduction")}</a></li>
+          </ul>
+        </section>` : ""}
         ${route === "sharp-guide" && loadFormalization ? `
         <section class="panel">
           <h4>${tr("Lean 形式化", "Lean formalization")}</h4>
@@ -1058,6 +1076,7 @@ const ROOT_LABELS = {
   get repo() { return tr("研究仓库", "Research repository"); },
   get project() { return tr("主项目", "Main project"); },
   get env() { return tr("环境项目", "Environment project"); },
+  get site() { return tr("本站仓库", "This repository"); },
 };
 
 function viewExperiments(params) {
@@ -1620,6 +1639,7 @@ function render() {
     problem: () => viewOverviewDoc("problem"),
     "sharp-guide": () => viewOverviewDoc("sharp-guide"),
     "lean-reading": () => viewOverviewDoc("lean-reading"),
+    "p1-p15-guide": () => viewOverviewDoc("p1-p15-guide"),
     results: () => viewResults(route.params),
     list: () => viewList(route.params),
     c: () => viewConcept(route.arg, route.params),
