@@ -56,6 +56,11 @@
       "summary": "Conjecture 1.1（Lusztig 的 Conjecture 13.4）已证并通过 comparator：\\(N_L(W)\\) 是界，而且是最小的界。证明按 Qiyue Tang《Lusztig's sharp bound for Hecke algebras》（hexagon:2611.00210）：§2、Lemma 3.1、Lemma 4.1–4.4 和 §6 照论文做；Proposition 5.5 之前的一段（论文的 Proposition 4.6、5.1、Lemma 5.2、5.3、Theorem 5.4）换成了一个直接的归纳。"
     },
     {
+      "id": "kl",
+      "title": "Kazhdan–Lusztig 基与 a-函数",
+      "summary": "Lusztig《Hecke algebras with unequal parameters》§4、§5、§13 的内容：bar 对合、Kazhdan–Lusztig 基 \\(c_w\\) 的存在唯一性（Theorem 5.2）、结构常数 \\(h_{x,y,z}\\) 与界的关系（Lemma 13.5）、a-函数。结合[最优界](#/item/sharp-bound)得到 \\(a(z)\\le N_L(W)\\)，并且 \\(\\max_z a(z)=N_L(W)\\)。"
+    },
+    {
       "id": "open",
       "title": "未形式化",
       "summary": "论文里还没有写成 Lean 的部分，以及原因。"
@@ -250,7 +255,8 @@
         "eq-1-2",
         "conjecture-1-1",
         "weight-reflection",
-        "sharp-trace"
+        "sharp-trace",
+        "kl-bar"
       ]
     },
     {
@@ -4186,7 +4192,9 @@
         "sharp-longest",
         "sharp-demazure",
         "sharp-compression",
-        "sharp-maximal"
+        "sharp-maximal",
+        "kl-bar",
+        "kl-lemma-13-5"
       ]
     },
     {
@@ -5029,26 +5037,481 @@
       ],
       "summary": "对任意有限秩的正权 Coxeter 群 \\((W,S,L)\\)：若 \\(v^n\\) 出现在某个结构常数 \\(f_{x,y,z}\\) 里，则 \\(n\\le N_L(W)\\)；\\(v^{N_L(W)}\\) 以系数 1 出现在某个 \\(f_{x,x,x}\\) 里；所以 \\(N_L(W)\\) 是最小的界，\\(\\max\\deg f_{x,y,z}=N_L(W)\\)。这是 Conjecture 1.1（Lusztig 的 Conjecture 13.4）。",
       "notes": "四条认证的命题：`conjecture_1_1`（命题 `Conjecture_1_1` 成立）、`sharp_bound`（同一件事，展开写）、`sharp_bound_attained`、`sharp_bound_isLeast`。它们只依赖 `Defs.lean` 和 `ConjectureDefs.lean` 里的定义。\n\n证明的骨架（Tang）：设 \\(D\\) 是最小的界（存在性是 Chen–Hu 的 [Theorem 1.3](#/item/thm-1-3)）。某个 \\(f_{a,y,y}\\) 的次数是 \\(D\\)，取最短的这样的 \\(y\\)（[约化](#/item/sharp-reduction)）。[Proposition 5.5](#/item/sharp-prop-5-5) 给出 \\(y=uw_J\\)，[抛物压缩](#/item/sharp-compression)给出 \\(D\\le L(w_J)\\le N_L(W)\\)。反向不等式是[下界](#/item/lower-bound)。\n\n与论文不同的一段是 Proposition 5.5 的证明，见[边界根都是单根](#/item/sharp-simple)。\n",
-      "usedBy": []
+      "usedBy": [
+        "a-function"
+      ]
+    },
+    {
+      "id": "kl-bar",
+      "title": "bar 对合（Lusztig 4.1）",
+      "paper": "Lusztig 书 §3.2、§4.1",
+      "group": "kl",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.bar_involution",
+        "LusztigBound.bar_involution_involutive"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.bar_involution",
+          "file": "ChallengeKL.lean",
+          "line": 38,
+          "keyword": "theorem",
+          "doc": "**The bar involution** (Lusztig, 4.1). There is exactly one ring homomorphism `¯ : H → H`\nwhich is semilinear with respect to `¯ : 𝒜 → 𝒜` and maps `T_s` to `T_s⁻¹` for every `s ∈ S`.",
+          "code": "theorem LusztigBound.bar_involution {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H]\n    [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) :\n    ∃! θ : H →+* H, hb.IsBar θ"
+        },
+        {
+          "name": "LusztigBound.bar_involution_involutive",
+          "file": "ChallengeKL.lean",
+          "line": 45,
+          "keyword": "theorem",
+          "doc": "**The bar involution is an involution** (Lusztig, 4.1).",
+          "code": "theorem LusztigBound.bar_involution_involutive {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (θ : H →+* H) (hθ : hb.IsBar θ) (h : H) : θ (θ h) = h"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.IsBar",
+          "file": "LusztigBound/KLDefs.lean",
+          "line": 38,
+          "keyword": "def",
+          "doc": "`θ` is the **bar involution** of the Hecke algebra `H` (Lusztig, 4.1): a ring homomorphism\n`H → H` which is semilinear with respect to `¯ : 𝒜 → 𝒜` and maps `T_s` to `T_s⁻¹` for every\n`s ∈ S`. (`T_s⁻¹` is the inverse of `T_s` in `H`; the condition is written `θ(T_s) T_s = 1`.)",
+          "code": "def HeckeBasis.IsBar {cs : CoxeterSystem M W} {L : WeightFunction cs} {H : Type w} [Ring H]\n    [Algebra ℤ[T;T⁻¹] H] (hb : HeckeBasis cs L H) (θ : H →+* H) : Prop"
+        },
+        {
+          "name": "LusztigBound.barRing",
+          "file": "LusztigBound/KLDefs.lean",
+          "line": 28,
+          "keyword": "def",
+          "doc": "The involution `¯ : 𝒜 → 𝒜` of the ring `𝒜 = ℤ[v, v⁻¹]` with `v̄ = v⁻¹` (Lusztig, 4.1).",
+          "code": "noncomputable def barRing : ℤ[T;T⁻¹] →+* ℤ[T;T⁻¹]"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.bar",
+          "file": "LusztigBound/KL/Bar.lean",
+          "line": 243,
+          "keyword": "def",
+          "doc": "**The bar involution** `¯ : H → H` (Lusztig, 4.1).",
+          "code": "noncomputable def bar : H →+* H where\n  toFun"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.isBar_bar",
+          "file": "LusztigBound/KL/Bar.lean",
+          "line": 260,
+          "keyword": "theorem",
+          "doc": "`¯` is a bar involution in the sense of `HeckeBasis.IsBar`.",
+          "code": "theorem isBar_bar : hb.IsBar hb.bar"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.eq_bar_of_isBar",
+          "file": "LusztigBound/KL/Bar.lean",
+          "line": 284,
+          "keyword": "theorem",
+          "doc": "**Uniqueness of the bar involution**: a ring homomorphism `θ : H → H` which is semilinear\nwith respect to `¯ : 𝒜 → 𝒜` and maps `T_s` to `T_s⁻¹` is the bar involution.",
+          "code": "theorem eq_bar_of_isBar {θ : H →+* H} (hθ : hb.IsBar θ) : θ = hb.bar"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.bar_bar",
+          "file": "LusztigBound/KL/Bar.lean",
+          "line": 272,
+          "keyword": "theorem",
+          "doc": "The bar involution is an involution.",
+          "code": "theorem bar_bar (h : H) : hb.bar (hb.bar h) = h"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.bar_basis",
+          "file": "LusztigBound/KL/Bar.lean",
+          "line": 256,
+          "keyword": "theorem",
+          "doc": "`T̄_w = T_{w⁻¹}⁻¹`.",
+          "code": "theorem bar_basis (w : W) : hb.bar (hb.basis w) = hb.binv w⁻¹"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.isUnit_basis",
+          "file": "LusztigBound/KL/Bar.lean",
+          "line": 106,
+          "keyword": "theorem",
+          "doc": "Every `T_w` is invertible in `H`.",
+          "code": "theorem isUnit_basis (w : W) : IsUnit (hb.basis w)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.binv_simple",
+          "file": "LusztigBound/KL/Bar.lean",
+          "line": 143,
+          "keyword": "theorem",
+          "doc": "`T_s⁻¹ = T_s - ξ_s`.",
+          "code": "theorem binv_simple (i : B) :\n    hb.binv (cs.simple i) = hb.basis (cs.simple i) - L.xi i • (1 : H)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.barₗ_simple_mul_basis",
+          "file": "LusztigBound/KL/Bar.lean",
+          "line": 177,
+          "keyword": "theorem",
+          "doc": "`θ(T_s T_w) = θ(T_s) θ(T_w)`.",
+          "code": "theorem barₗ_simple_mul_basis (i : B) (w : W) :\n    hb.barₗ (hb.basis (cs.simple i) * hb.basis w) =\n      hb.barₗ (hb.basis (cs.simple i)) * hb.barₗ (hb.basis w)"
+        }
+      ],
+      "concepts": [
+        "bar-involution",
+        "hecke-algebra",
+        "laurent-polynomial"
+      ],
+      "uses": [
+        "def-hecke-basis",
+        "sharp-trace"
+      ],
+      "summary": "每个 \\(T_w\\) 在 \\(H\\) 中可逆，\\(T_s^{-1}=T_s-\\xi_s\\)。恰有一个环同态 \\(\\bar{\\ }:H\\to H\\)，关于 \\(\\mathcal A\\) 上的对合 \\(v\\mapsto v^{-1}\\) 半线性，并把 \\(T_s\\) 映到 \\(T_s^{-1}\\)。它是对合，\\(\\overline{T_w}=T_{w^{-1}}^{-1}\\)。",
+      "notes": "定义：\\(\\sum a_wT_w\\mapsto\\sum\\bar a_wT_{w^{-1}}^{-1}\\)（`barₗ`，半线性映射）。乘性归结为 \\(\\theta(T_sT_w)=\\theta(T_s)\\theta(T_w)\\)：\\(sw>w\\) 时是 \\(T_{(sw)^{-1}}^{-1}=T_s^{-1}T_{w^{-1}}^{-1}\\)；\\(sw<w\\) 时用 \\(T_sT_w=T_{sw}+\\xi_sT_w\\)、\\(\\bar\\xi_s=-\\xi_s\\) 和 \\((T_s^{-1})^2=1-\\xi_sT_s^{-1}\\)。再对 \\(\\ell(x)\\) 归纳得 \\(\\theta(T_xh)=\\theta(T_x)\\theta(h)\\)。\n\n唯一性：两个这样的同态在 \\(T_s\\) 上都取 \\(T_s\\) 的逆，于是在所有 \\(T_w\\) 上一致。可信定义 `IsBar` 把 “\\(\\theta(T_s)=T_s^{-1}\\)” 写成 \\(\\theta(T_s)T_s=1\\)。\n",
+      "usedBy": [
+        "kl-basis-thm"
+      ]
+    },
+    {
+      "id": "kl-basis-thm",
+      "title": "Kazhdan–Lusztig 基的存在唯一性（Lusztig Theorem 5.2）",
+      "paper": "Lusztig 书 Theorem 5.2",
+      "group": "kl",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.kl_basis",
+        "LusztigBound.kl_basis_triangular",
+        "LusztigBound.kl_basis_is_basis"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.kl_basis",
+          "file": "ChallengeKL.lean",
+          "line": 53,
+          "keyword": "theorem",
+          "doc": "**The Kazhdan–Lusztig basis** (Lusztig, Theorem 5.2). For every `w ∈ W` there is a unique\nelement `c_w ∈ H` with `c̄_w = c_w` and `c_w ≡ T_w` modulo `H_{<0} = ⊕_y 𝒜_{<0} T_y`.",
+          "code": "theorem LusztigBound.kl_basis {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H]\n    [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) (θ : H →+* H)\n    (hθ : hb.IsBar θ) : ∃! c : W → H, hb.IsKL θ c"
+        },
+        {
+          "name": "LusztigBound.kl_basis_triangular",
+          "file": "ChallengeKL.lean",
+          "line": 62,
+          "keyword": "theorem",
+          "doc": "**Triangularity** (Lusztig, Theorem 5.2(a), with lengths instead of the Bruhat order): the\ncoefficient of `T_w` in `c_w` is `1`, and every other `T_y` occurring in `c_w` has\n`ℓ(y) < ℓ(w)`.",
+          "code": "theorem LusztigBound.kl_basis_triangular {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (θ : H →+* H) (hθ : hb.IsBar θ) (c : W → H) (hc : hb.IsKL θ c) (w : W) :\n    hb.stdCoeff (c w) w = 1 ∧\n      ∀ y : W, hb.stdCoeff (c w) y ≠ 0 → y = w ∨ cs.length y < cs.length w"
+        },
+        {
+          "name": "LusztigBound.kl_basis_is_basis",
+          "file": "ChallengeKL.lean",
+          "line": 72,
+          "keyword": "theorem",
+          "doc": "**The `c_w` form a basis** of the `𝒜`-module `H`: every `h ∈ H` has a unique expansion\n`h = ∑_z l_z c_z` with a finitely supported family `l`.",
+          "code": "theorem LusztigBound.kl_basis_is_basis {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (θ : H →+* H) (hθ : hb.IsBar θ) (c : W → H) (hc : hb.IsKL θ c) (h : H) :\n    ∃! l : W →₀ ℤ[T;T⁻¹], h = Finsupp.linearCombination ℤ[T;T⁻¹] c l"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.IsKL",
+          "file": "LusztigBound/KLDefs.lean",
+          "line": 47,
+          "keyword": "def",
+          "doc": "The family `(c_w)_{w ∈ W}` is the **Kazhdan–Lusztig basis** of `H` with respect to the bar\ninvolution `θ` (Lusztig, Theorem 5.2): `c̄_w = c_w` and `c_w ≡ T_w` modulo\n`H_{<0} = ⊕_y 𝒜_{<0} T_y`, i.e. every coefficient of `c_w - T_w` in the standard basis lies in\n`𝒜_{<0}`.",
+          "code": "def HeckeBasis.IsKL {cs : CoxeterSystem M W} {L : WeightFunction cs} {H : Type w} [Ring H]\n    [Algebra ℤ[T;T⁻¹] H] (hb : HeckeBasis cs L H) (θ : H →+* H) (c : W → H) : Prop"
+        },
+        {
+          "name": "LusztigBound.IsNegative",
+          "file": "LusztigBound/KLDefs.lean",
+          "line": 32,
+          "keyword": "def",
+          "doc": "`p ∈ 𝒜_{<0} = v⁻¹ ℤ[v⁻¹]`: only negative powers of `v` occur in `p` (Lusztig, 5.1).",
+          "code": "def IsNegative (p : ℤ[T;T⁻¹]) : Prop"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.stdCoeff",
+          "file": "LusztigBound/KLDefs.lean",
+          "line": 22,
+          "keyword": "def",
+          "doc": "The coefficient of `T_y` in an element `h` of the Hecke algebra, with respect to the standard\nbasis: `h = ∑_y (coefficient of T_y in h) T_y`.",
+          "code": "noncomputable def HeckeBasis.stdCoeff {cs : CoxeterSystem M W} {L : WeightFunction cs}\n    {H : Type w} [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : HeckeBasis cs L H) (h : H) (y : W) :\n    ℤ[T;T⁻¹]"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.kl",
+          "file": "LusztigBound/KL/Basis.lean",
+          "line": 367,
+          "keyword": "def",
+          "doc": "The Kazhdan–Lusztig element `c_w`.",
+          "code": "noncomputable def kl (w : W) : H"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.isKL_kl",
+          "file": "LusztigBound/KL/Basis.lean",
+          "line": 383,
+          "keyword": "theorem",
+          "doc": "The elements `c_w` form a Kazhdan–Lusztig basis in the sense of `HeckeBasis.IsKL`.",
+          "code": "theorem isKL_kl : hb.IsKL hb.bar hb.kl"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.eq_kl_of_isKL",
+          "file": "LusztigBound/KL/Basis.lean",
+          "line": 406,
+          "keyword": "theorem",
+          "doc": "**Uniqueness** (Lusztig, Theorem 5.2): a family `c` with `c̄_w = c_w` and `c_w ≡ T_w` modulo\n`H_{<0}` is the family of the Kazhdan–Lusztig elements.",
+          "code": "theorem eq_kl_of_isKL {θ : H →+* H} (hθ : hb.IsBar θ) {c : W → H} (hc : hb.IsKL θ c) :\n    c = hb.kl"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.exists_sub_bar_eq",
+          "file": "LusztigBound/KL/Basis.lean",
+          "line": 270,
+          "keyword": "theorem",
+          "doc": "If `x ∈ H_{<n}` and `x̄ = -x`, then `x = y - ȳ` for some `y ∈ H_{<n}` whose coefficients lie\nin `𝒜_{<0}`.",
+          "code": "theorem exists_sub_bar_eq : ∀ (n : ℕ) (x : H), x ∈ hb.low n → hb.bar x = -x →\n    ∃ y ∈ hb.low n, (∀ z, IsNegative (hb.basis.repr y z)) ∧ x = y - hb.bar y"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.repr_map_of_mem_low",
+          "file": "LusztigBound/KL/Basis.lean",
+          "line": 203,
+          "keyword": "theorem",
+          "doc": "For a semilinear map `F` with `F(T_k) ≡ T_k` modulo `H_{<ℓ(k)}` and `x ∈ H_{<n+1}`: the\ncoefficient of `T_z`, `ℓ(z) = n`, in `F(x)` is the image of the coefficient of `T_z` in `x`.",
+          "code": "theorem repr_map_of_mem_low {τ : ℤ[T;T⁻¹] →+* ℤ[T;T⁻¹]} (F : H →ₛₗ[τ] H)\n    (hF : ∀ k, F (hb.basis k) - hb.basis k ∈ hb.low (cs.length k)) {n : ℕ} {x : H}\n    (hx : x ∈ hb.low (n + 1)) {z : W} (hz : cs.length z = n) :\n    hb.basis.repr (F x) z = τ (hb.basis.repr x z)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.bar_basis_sub_mem_low",
+          "file": "LusztigBound/KL/Basis.lean",
+          "line": 224,
+          "keyword": "theorem",
+          "doc": "`T̄_w ≡ T_w` modulo `H_{<ℓ(w)}`.",
+          "code": "theorem bar_basis_sub_mem_low : ∀ (n : ℕ) (w : W), cs.length w = n →\n    hb.bar (hb.basis w) - hb.basis w ∈ hb.low n"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.low",
+          "file": "LusztigBound/KL/Basis.lean",
+          "line": 113,
+          "keyword": "def",
+          "doc": "`H_{<n}`: the span of the `T_y` with `ℓ(y) < n`.",
+          "code": "noncomputable def low (n : ℕ) : Submodule ℤ[T;T⁻¹] H"
+        },
+        {
+          "name": "LusztigBound.negPart_sub_barRing",
+          "file": "LusztigBound/KL/Basis.lean",
+          "line": 76,
+          "keyword": "theorem",
+          "doc": "If `b̄ = -b`, then `b = d - d̄`, where `d` is the part of `b` with negative exponents.",
+          "code": "theorem negPart_sub_barRing {b : ℤ[T;T⁻¹]} (hb : barRing b = -b) :\n    negPart b - barRing (negPart b) = b"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.klBasis",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 137,
+          "keyword": "def",
+          "doc": "**The Kazhdan–Lusztig basis** `(c_w)_{w ∈ W}` as a basis of the `𝒜`-module `H`.",
+          "code": "noncomputable def klBasis : Module.Basis W ℤ[T;T⁻¹] H"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.klMap_injective",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 97,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem klMap_injective : Function.Injective hb.klMap"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.klMap_surjective",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 124,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem klMap_surjective : Function.Surjective hb.klMap"
+        }
+      ],
+      "concepts": [
+        "kl-basis",
+        "bar-involution",
+        "hecke-algebra"
+      ],
+      "uses": [
+        "kl-bar"
+      ],
+      "summary": "对每个 \\(w\\in W\\)，恰有一个 \\(c_w\\in H\\) 满足 \\(\\bar c_w=c_w\\) 且 \\(c_w\\equiv T_w\\) 模 \\(H_{<0}=\\bigoplus_y\\mathcal A_{<0}T_y\\)（\\(\\mathcal A_{<0}=v^{-1}\\mathbb Z[v^{-1}]\\)）。\\(c_w\\) 中 \\(T_w\\) 的系数是 1，其余出现的 \\(T_y\\) 都有 \\(\\ell(y)<\\ell(w)\\)；\\((c_w)\\) 是 \\(H\\) 的一组 \\(\\mathcal A\\)-基。",
+      "notes": "不用 Bruhat 序，用长度滤过 \\(H_{<n}\\)（\\(\\ell(y)<n\\) 的 \\(T_y\\) 张成的子模）。\n\n- \\(\\overline{T_w}\\equiv T_w\\) 模 \\(H_{<\\ell(w)}\\)（对 \\(\\ell(w)\\) 归纳，\\(\\overline{T_w}=(T_s-\\xi_s)\\overline{T_{sw}}\\)）。\n- 对满足 \\(F(T_k)\\equiv T_k\\) 模 \\(H_{<\\ell(k)}\\) 的半线性映射 \\(F\\) 和 \\(x\\in H_{<n+1}\\)：\\(F(x)\\) 在长度为 \\(n\\) 的 \\(T_z\\) 处的系数是 \\(x\\) 的相应系数的像（`repr_map_of_mem_low`）。这条引理用了三次：bar 对合、映射 \\(T_w\\mapsto c_w\\)、以及唯一性。\n- 若 \\(x\\in H_{<n}\\) 且 \\(\\bar x=-x\\)，则 \\(x=y-\\bar y\\)，\\(y\\in H_{<n}\\) 的系数在 \\(\\mathcal A_{<0}\\) 里（`exists_sub_bar_eq`）：从最长的项剥起，用到 \\(\\bar b=-b\\) 的 \\(b\\in\\mathcal A\\) 等于 \\(d-\\bar d\\)，\\(d\\) 是 \\(b\\) 的负指数部分。\n- 存在性：\\(c_w=T_w+y\\)，其中 \\(\\overline{T_w}-T_w=y-\\bar y\\)。唯一性：系数在 \\(\\mathcal A_{<0}\\) 里且被 bar 固定的元素是 0（看一个最长的项）。\n- 基：\\(T_w\\mapsto c_w\\) 对长度滤过是幂幺三角的，所以是双射。\n",
+      "usedBy": [
+        "kl-lemma-13-5"
+      ]
+    },
+    {
+      "id": "kl-lemma-13-5",
+      "title": "Lusztig Lemma 13.5：界对 h_{x,y,z} 同样成立，反之亦然",
+      "paper": "Lusztig 书 Lemma 13.5",
+      "group": "kl",
+      "kind": "lemma",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.lemma_13_5",
+        "LusztigBound.bound_iff_kl_bound"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.lemma_13_5",
+          "file": "ChallengeKL.lean",
+          "line": 82,
+          "keyword": "theorem",
+          "doc": "**Lusztig, Lemma 13.5(b).** If `N` is a bound for `(W, S, L)`, then\n`v^{-N} h_{x,y,z} ∈ ℤ[v⁻¹]`: if `c_x c_y = ∑_z l_z c_z` and `v^n` occurs in `l_z`, then\n`n ≤ N`.",
+          "code": "theorem LusztigBound.lemma_13_5 {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H]\n    [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) (θ : H →+* H)\n    (hθ : hb.IsBar θ) (c : W → H) (hc : hb.IsKL θ c) {N : ℕ} (hN : hb.IsBound N) {x y : W}\n    {l : W →₀ ℤ[T;T⁻¹]} (hl : c x * c y = Finsupp.linearCombination ℤ[T;T⁻¹] c l) {z : W}\n    {n : ℤ} (h : (l z).coeff n ≠ 0) : n ≤ (N : ℤ)"
+        },
+        {
+          "name": "LusztigBound.bound_iff_kl_bound",
+          "file": "ChallengeKL.lean",
+          "line": 93,
+          "keyword": "theorem",
+          "doc": "**A bound for the `f_{x,y,z}` is the same as a bound for the `h_{x,y,z}`** (Lusztig,\nLemma 13.5(b), and its converse): `N` is a bound for `(W, S, L)` if and only if\n`v^{-N} h_{x,y,z} ∈ ℤ[v⁻¹]` for all `x, y, z`.",
+          "code": "theorem LusztigBound.bound_iff_kl_bound {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (θ : H →+* H) (hθ : hb.IsBar θ) (c : W → H) (hc : hb.IsKL θ c) (N : ℕ) :\n    hb.IsBound N ↔\n      ∀ (x y : W) (l : W →₀ ℤ[T;T⁻¹]),\n        c x * c y = Finsupp.linearCombination ℤ[T;T⁻¹] c l →\n          ∀ (z : W) (n : ℤ), (l z).coeff n ≠ 0 → n ≤ (N : ℤ)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.degLE_klStructConst",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 239,
+          "keyword": "theorem",
+          "doc": "**Lusztig, Lemma 13.5(b).** If `N` is a bound for `(W, S, L)`, then\n`v^{-N} h_{x,y,z} ∈ ℤ[v⁻¹]` for all `x, y, z`.",
+          "code": "theorem degLE_klStructConst {N : ℕ} (hN : hb.IsBound N) (x y z : W) :\n    DegLE (hb.klStructConst x y z) N"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.isBound_of_degLE_klStructConst",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 331,
+          "keyword": "theorem",
+          "doc": "**The converse of Lemma 13.5.** If `v^{-N} h_{x,y,z} ∈ ℤ[v⁻¹]` for all `x, y, z`, then `N`\nis a bound for `(W, S, L)`.",
+          "code": "theorem isBound_of_degLE_klStructConst {N : ℕ}\n    (h : ∀ x y z, DegLE (hb.klStructConst x y z) N) : hb.IsBound N"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.klStructConst",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 227,
+          "keyword": "def",
+          "doc": "The structure constants `h_{x,y,z}` of the Kazhdan–Lusztig basis:\n`c_x c_y = ∑_z h_{x,y,z} c_z`.",
+          "code": "noncomputable def klStructConst (x y z : W) : ℤ[T;T⁻¹]"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.degLE_repr_of_degLE_repr_klMap",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 167,
+          "keyword": "theorem",
+          "doc": "If the coefficients of `∑_w g_w c_w` in the standard basis have degree `≤ n`, then the\n`g_w` have degree `≤ n`: remove a term of greatest length.",
+          "code": "theorem degLE_repr_of_degLE_repr_klMap {n : ℤ} : ∀ (m : ℕ) (g : H),\n    (hb.basis.repr g).support.card = m →\n    (∀ z, DegLE (hb.basis.repr (hb.klMap g) z) n) → ∀ z, DegLE (hb.basis.repr g z) n"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.degCoeff_kl",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 62,
+          "keyword": "theorem",
+          "doc": "The coefficients of `c_w` lie in `𝒜_{≤0} = ℤ[v⁻¹]`.",
+          "code": "theorem degCoeff_kl (w : W) : hb.DegCoeff (hb.kl w) 0"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.klBasis_repr_mul",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 305,
+          "keyword": "theorem",
+          "doc": "The coordinates of a product in the Kazhdan–Lusztig basis.",
+          "code": "theorem klBasis_repr_mul (X Y : H) (z : W) :\n    hb.klBasis.repr (X * Y) z =\n      ∑ x ∈ (hb.klBasis.repr X).support, ∑ y ∈ (hb.klBasis.repr Y).support,\n        hb.klBasis.repr X x * hb.klBasis.repr Y y * hb.klStructConst x y z"
+        }
+      ],
+      "concepts": [
+        "kl-structure-constants",
+        "a-function-vs-degree",
+        "structure-constants-f"
+      ],
+      "uses": [
+        "kl-basis-thm",
+        "sharp-trace"
+      ],
+      "summary": "设 \\(c_xc_y=\\sum_zh_{x,y,z}c_z\\)。\\(N\\) 是 \\((W,S,L)\\) 的界（对标准基的 \\(f_{x,y,z}\\)）当且仅当所有 \\(h_{x,y,z}\\) 的次数 \\(\\le N\\)。",
+      "notes": "\\(c_w\\) 是 \\(T_y\\) 的 \\(\\mathcal A_{\\le0}\\)-组合（Theorem 5.2），反过来 \\(T_w\\) 也是 \\(c_y\\) 的 \\(\\mathcal A_{\\le0}\\)-组合：若 \\(\\sum_wg_wc_w\\) 在标准基下的系数次数都 \\(\\le n\\)，则各 \\(g_w\\) 的次数 \\(\\le n\\)（`degLE_repr_of_degLE_repr_klMap`，每次去掉一个最长的项）。所以一个元素在两组基下“系数次数 \\(\\le n\\)”是同一件事，而 \\(c_xc_y\\) 与 \\(T_xT_y\\) 的展开互相用 \\(\\mathcal A_{\\le0}\\) 系数表示。\n\nLusztig 的 Lemma 13.5 只陈述“界 ⟹ \\(h\\) 的次数 \\(\\le N\\)”这一个方向；反方向同理，这里一并证了（`bound_iff_kl_bound`）。\n",
+      "usedBy": [
+        "a-function"
+      ]
     },
     {
       "id": "a-function",
-      "title": "a-函数有界（推论）",
-      "paper": "摘要；Lusztig 书 §13",
-      "group": "open",
+      "title": "a-函数：a(z) ≤ N_L(W)，且最大值就是 N_L(W)",
+      "paper": "摘要；Lusztig 书 13.6；Xi 的问题",
+      "group": "kl",
       "kind": "theorem",
-      "status": "planned",
-      "lean": [],
+      "status": "proved",
+      "certified": [
+        "LusztigBound.a_function_bound",
+        "LusztigBound.a_function"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.a_function",
+          "file": "ChallengeKL.lean",
+          "line": 119,
+          "keyword": "theorem",
+          "doc": "**Lusztig's a-function is bounded by `N_L(W)`** (Lusztig, 13.6, with Conjecture 13.4; for\n`L = ℓ` this is the bound asked for by Xi). For a positively weighted Coxeter group of finite\nrank there is a function `a : W → ℕ` such that, for every `z ∈ W`: `h_{x,y,z} ∈ v^{a(z)} ℤ[v⁻¹]`\nfor all `x, y`; the term `v^{a(z)}` occurs in some `h_{x,y,z}`; and `a(z) ≤ N_L(W)`. (The first\ntwo properties determine `a`.) Moreover the bound is attained: `a(z) = N_L(W)` for some `z`, so\n`max_z a(z) = N_L(W)`.",
+          "code": "theorem LusztigBound.a_function {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    [Finite B] (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w)\n    [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) (θ : H →+* H)\n    (hθ : hb.IsBar θ) (c : W → H) (hc : hb.IsKL θ c) :\n    ∃ a : W → ℕ,\n      (∀ (x y : W) (l : W →₀ ℤ[T;T⁻¹]),\n        c x * c y = Finsupp.linearCombination ℤ[T;T⁻¹] c l →\n          ∀ (z : W) (n : ℤ), (l z).coeff n ≠ 0 → n ≤ (a z : ℤ)) ∧\n      (∀ z : W, ∃ (x y : W) (l : W →₀ ℤ[T;T⁻¹]),\n        c x * c y = Finsupp.linearCombination ℤ[T;T⁻¹] c l ∧ (l z).coeff (a z : ℤ) ≠ 0) ∧\n      (∀ z : W, a z ≤ LusztigBound.nL cs L) ∧ ∃ z : W, a z = LusztigBound.nL cs L"
+        },
+        {
+          "name": "LusztigBound.a_function_bound",
+          "file": "ChallengeKL.lean",
+          "line": 105,
+          "keyword": "theorem",
+          "doc": "**The bound for the `h_{x,y,z}`** in finite rank: if `c_x c_y = ∑_z l_z c_z` and `v^n` occurs\nin `l_z`, then `n ≤ N_L(W)`.",
+          "code": "theorem LusztigBound.a_function_bound {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    [Finite B] (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w)\n    [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) (θ : H →+* H)\n    (hθ : hb.IsBar θ) (c : W → H) (hc : hb.IsKL θ c) {x y : W} {l : W →₀ ℤ[T;T⁻¹]}\n    (hl : c x * c y = Finsupp.linearCombination ℤ[T;T⁻¹] c l) {z : W} {n : ℤ}\n    (h : (l z).coeff n ≠ 0) : n ≤ (LusztigBound.nL cs L : ℤ)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.aFun",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 265,
+          "keyword": "def",
+          "doc": "Lusztig's **a**-function (Lusztig, 13.6): `a(z)` is the greatest `n` such that `v^n` occurs\nin some `h_{x,y,z}`, `x, y ∈ W`. (It is meaningful when `(W, S, L)` is bounded.)",
+          "code": "noncomputable def aFun (z : W) : ℕ"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.aFun_le_nL",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 295,
+          "keyword": "theorem",
+          "doc": "**The a-function is bounded by `N_L(W)`** (finite rank): `a(z) ≤ N_L(W)` for all `z ∈ W`.\nFor `L = ℓ` this answers Xi's question; in general it is Lusztig's Conjecture 13.4 in the form\nused for the a-function.",
+          "code": "theorem aFun_le_nL [Finite B] (z : W) : hb.aFun z ≤ nL cs L"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.exists_aFun_eq_nL",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 352,
+          "keyword": "theorem",
+          "doc": "**The a-function attains `N_L(W)`** (finite rank): `a(z) = N_L(W)` for some `z ∈ W`. So\n`max_z a(z) = N_L(W)`. Otherwise `N_L(W) - 1` would bound all `h_{x,y,z}`, hence be a bound,\nwhile `N_L(W)` is the least bound.",
+          "code": "theorem exists_aFun_eq_nL [Finite B] : ∃ z : W, hb.aFun z = nL cs L"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.aFun_le",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 275,
+          "keyword": "theorem",
+          "doc": "`a(z) ≤ N` for every bound `N`.",
+          "code": "theorem aFun_le {N : ℕ} (hN : hb.IsBound N) (z : W) : hb.aFun z ≤ N"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.le_aFun",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 285,
+          "keyword": "theorem",
+          "doc": "If `v^n` occurs in `h_{x,y,z}`, then `n ≤ a(z)`.",
+          "code": "theorem le_aFun {N : ℕ} (hN : hb.IsBound N) {x y z : W} {n : ℤ}\n    (h : (hb.klStructConst x y z).coeff n ≠ 0) : n ≤ hb.aFun z"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.exists_coeff_aFun_ne_zero",
+          "file": "LusztigBound/KL/AFunction.lean",
+          "line": 280,
+          "keyword": "theorem",
+          "doc": "The degree `a(z)` is attained: `v^{a(z)}` occurs in some `h_{x,y,z}`.",
+          "code": "theorem exists_coeff_aFun_ne_zero {N : ℕ} (hN : hb.IsBound N) (z : W) :\n    ∃ x y : W, (hb.klStructConst x y z).coeff (hb.aFun z : ℤ) ≠ 0"
+        }
+      ],
       "concepts": [
         "a-function",
         "kl-basis",
         "kl-structure-constants",
-        "a-function-vs-degree"
+        "a-function-vs-degree",
+        "lusztig-conjecture-13-4"
       ],
       "uses": [
+        "kl-lemma-13-5",
+        "sharp-bound",
         "thm-1-3"
       ],
-      "summary": "由界推出 a-函数有界。需要先有 Kazhdan–Lusztig 基 \\(C_w\\) 和结构常数 \\(h_{x,y,z}\\)；论文里这是引用的事实，不在证明之内。",
+      "summary": "有限秩时存在函数 \\(a:W\\to\\mathbb N\\)：对每个 \\(z\\)，所有 \\(h_{x,y,z}\\) 的次数 \\(\\le a(z)\\)，并且某个 \\(h_{x,y,z}\\) 含 \\(v^{a(z)}\\)（这两条决定 \\(a\\)，即 Lusztig 的 a-函数）；\\(a(z)\\le N_L(W)\\)；并且有 \\(z\\) 使 \\(a(z)=N_L(W)\\)。",
+      "notes": "论文摘要里的“a-函数有界”是 [Theorem 1.3](#/item/thm-1-3) 加 [Lemma 13.5](#/item/kl-lemma-13-5)。有了[最优界](#/item/sharp-bound)，上界可取 \\(N_L(W)\\)；\\(L=\\ell\\) 时这正是 Xi 的问题里要的界 \\(N(W)\\)。\n\n\\(a(z)\\) 定义为 \\(\\{n\\ge0\\mid v^n\\text{ 出现在某个 }h_{x,y,z}\\text{ 里}\\}\\) 的上确界（`aFun`）。这个集合含 0，因为 \\(c_e=1\\)、\\(h_{e,z,z}=1\\)；有界由 Lemma 13.5。最大值取到 \\(N_L(W)\\)：否则 \\(N_L(W)-1\\) 界住所有 \\(h\\)，由 Lemma 13.5 的反方向它是界，与 \\(N_L(W)\\) 是最小的界矛盾。\n",
       "usedBy": []
     },
     {
@@ -5246,11 +5709,13 @@
       "label": "a-函数的推论",
       "section": "s1",
       "title": "界给出 a-函数的上界（引用的事实）",
-      "status": "not-formalized",
+      "status": "certified",
       "items": [
-        "a-function"
+        "a-function",
+        "kl-lemma-13-5",
+        "kl-basis-thm"
       ],
-      "note": "需要 Kazhdan–Lusztig 基；论文引用而不证明。"
+      "note": "论文引用而不证明。这里按 Lusztig 的书做了 bar 对合、Kazhdan–Lusztig 基（Theorem 5.2）和 Lemma 13.5，并认证 \\(a(z)\\le N_L(W)\\)。"
     },
     {
       "label": "(1.2)，(1.3)",
@@ -5613,7 +6078,7 @@
         "n-prime",
         "lower-bound"
       ],
-      "note": "论文经由 a-函数得到“任何界 \\(\\ge N(W)\\)”；这里直接对标准基的结构常数证明。“\\(N'(W)\\) 是 a-函数的上界”属于未形式化的 a-函数部分。"
+      "note": "论文经由 a-函数得到“任何界 \\(\\ge N(W)\\)”；这里直接对标准基的结构常数证明。“\\(N'(W)\\) 是 a-函数的上界”由 [Lemma 13.5](#/item/kl-lemma-13-5) 得到。"
     },
     {
       "label": "§5.1",
@@ -5726,9 +6191,9 @@
     }
   ],
   "source": {
-    "commit": "2702863dead4d206a9f94548fcb367f538beeced",
-    "date": "2026-11-16",
-    "certifiedTargets": 48,
-    "leanLines": 7747
+    "commit": "ba05c8ef6dd7e37e1f6dc96c756aa0840d894727",
+    "date": "2026-11-17",
+    "certifiedTargets": 57,
+    "leanLines": 7799
   }
 }
