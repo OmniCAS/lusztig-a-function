@@ -1079,6 +1079,14 @@ a.card:hover {
   line-height: 1.85;
 }
 
+/* Figures in the text (public/figures/, drawn by scripts/make_figures.py). */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 18px auto 6px;
+}
+
 .prose h2 {
   margin: 28px 0 10px;
   padding-bottom: 4px;

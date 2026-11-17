@@ -59,7 +59,15 @@ wc=(wd\,w_I)(w_Iw_Jw_I)=q\cdot(w_Iw_Jw_I),
 - \(w_I=sts\)，\(w_J=t\)，\(u=w_Iw_J=ts\)，\(c=d\,u^{-1}=e\)，长度从 2 降到 0。
 - \(u\alpha_t=ts\,\alpha_t=\alpha_s\)，于是 \(\gamma=c\,\alpha_s=\alpha_s\)：读出 \(\gamma\) 是单根。
 
+![短论证在 A₂ 中的一步](figures/a2-short-argument.svg)
+
+*图：阴影是锥 \(C(s)\)，它的边界只有墙 \(\alpha_s\)（蓝线）。\(d=ts\) 贴着这面墙（下方的点）；房间 \(dW_I\) 就是整个 \(W\)，其中离 \(e\) 最近的 chamber 是 \(c=e\)，它也贴着同一面墙（上方的点）。*
+
 **假设不能丢。** 仍取 \(A_2\)，锥 \(C=C(st)=\{e,s\}\)，边界 \(\partial C=\{\alpha_t,\ \alpha_s+\alpha_t\}\)。这个锥只有一个代表 \(w=st\)，它唯一的左下降 \(s\) 给出 \(-w^{-1}\alpha_s=\alpha_s+\alpha_t\)；没有 \(w\) 使 \(w\alpha_t\) 是单根的相反数（\(st\,\alpha_t=-(\alpha_s+\alpha_t)\)）。假设不成立，边界里也确实有非单根 \(\alpha_s+\alpha_t\)。看看证明在哪里断开：取 \(d=s\)、\(j=t\)，\(\gamma=s\alpha_t=\alpha_s+\alpha_t\)。\(d\alpha_s=-\alpha_s\)，\(d\alpha_t=\gamma\in\partial C\)，所以 \(J=\{t\}\)，\(I=\{s,t\}\)，\(u=w_Iw_J=ts\)。对边界根 \(\eta=\alpha_t\)，\(\beta=d^{-1}\eta=\alpha_s+\alpha_t\)，而 \(u\beta=ts(\alpha_s+\alpha_t)=-\alpha_t<0\)：第 2 步的结论失败，\(c=du^{-1}=s\cdot st=t\) 跑出了 \(C\)。
+
+![A₂ 的锥 C(s) 与 C(st) 及其边界](figures/a2-cone-boundaries.svg)
+
+*图：\(A_2\) 的六个 chamber 与三面墙。左边是锥 \(C(s)=\{e,t,ts\}\)，边界只有单根的墙 \(\alpha_s\)（蓝）；右边是锥 \(C(st)=\{e,s\}\)，边界是墙 \(\alpha_t\)（单根，蓝）与墙 \(\alpha_s+\alpha_t\)（非单根，橙）。墙 \(\alpha_s+\alpha_t\) 只贴着 chamber \(s\)，不贴着 \(e\)。*
 
 ## 在本问题中的作用
 
