@@ -189,7 +189,15 @@ What is known: for `L = ℓ` (and in the quasisplit case) P1–P15 hold for ever
 (Lusztig, §15 and §16, using the positivity proved by Elias and Williamson), hence for every
 Coxeter group of finite rank by Theorem 1.3. For general weights they are open in general.
 Lusztig's 14.4–14.14 deduce P4–P14 from P1, P2, P3 and `P̃` without positivity; of these
-deductions only 14.11 is formalized.
+deductions 14.9 and 14.11 are formalized.
+
+**Next stage (pending).** `Challenge/Deductions.lean` lists 24 statements to be proved: 13 facts
+of Lusztig's book on which P1–P15 rest (symmetry under inversion, Lemma 8.2, the trace
+congruence 14.5(a), `p_{1,z} ≠ 0`, Propositions 13.7 and 13.8) and the 11 deductions 14.4–14.14.
+It is not a comparator suite yet. Proved so far: 14.9 (`KLData.P9_of_Ptilde_P4_P8`,
+`KL/Deductions.lean`) and 14.11 (certified, see above). The work packages, their order and what
+each statement needs are in `docs/deductions-plan.md`. The 13 facts were evaluated on small
+groups as they are written in Lean (script below).
 
 `P̃` is an auxiliary statement, proved by Lusztig in the split case. It is not one of the
 conjectures and it fails in general: for `B₂` with `L(s) = 1`, `L(t) = 2` (a quasisplit case,

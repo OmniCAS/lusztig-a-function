@@ -8,6 +8,8 @@ definition of the same name (`gamma`, `p`, `IsLeading`, `distinguished`, `arrowL
 
 What to expect.
 
+* The facts of Lusztig's book stated in part A of `Challenge/Deductions.lean` (symmetry under
+  inversion, `a(1) = 0`, the trace congruence 14.5(a), ...) are evaluated too; they should hold.
 * P1-P15: in the groups listed at the end the conjectures are known to hold (symmetric groups
   with equal parameters: Lusztig; dihedral groups with arbitrary weights: Geck), so every check
   should succeed. The exit status is 0 exactly when P1-P15 hold in all cases.
@@ -316,6 +318,43 @@ def statements(G, with_p15=True):
     return res
 
 
+def facts(G):
+    """The statements of Part A of `Challenge/Deductions.lean` (facts of Lusztig's book), with
+    the names they have there."""
+    W, a, inv = G.elems, G.a, G.inv
+    S = list(G.gens)
+    weight = {w: sum(G.weights[i] for i in G.word[w]) for w in W}   # L(w)
+    res = {}
+    res["klData_h_inv"] = all(G.hc(x, y, z) == G.hc(inv[y], inv[x], inv[z])
+                              for x in W for y in W for z in W)
+    res["klData_le_of_h_ne_zero"] = all(G.le_r(z, x) and G.le_l(z, y)
+                                        for x in W for y in W for z in G.h[x][y])
+    res["klData_leL_inv"] = all(G.le_l(w, w2) == G.le_r(inv[w], inv[w2]) for w in W for w2 in W)
+    res["klData_leLR_inv"] = all(G.le_lr(w, w2) == G.le_lr(inv[w], inv[w2])
+                                 for w in W for w2 in W)
+    res["klData_a_one"] = a[G.e] == 0
+    res["klData_a_pos"] = all(any(L <= a[z] for L in G.weights) for z in W if z != G.e)
+    w0 = W[-1]
+    res["klData_a_longest"] = a[w0] == weight[w0] and all(a[w] < weight[w0] for w in W if w != w0)
+    res["klData_a_inv"] = all(a[inv[z]] == a[z] for z in W)
+    res["klData_gamma_inv"] = all(G.gamma(x, y, z) == G.gamma(inv[y], inv[x], inv[z])
+                                  for x in W for y in W for z in W)
+    res["klData_hasLeadingTerms"] = all(z in G.lead for z in W)
+    res["klData_leading_inv"] = all(G.lead[inv[z]] == G.lead[z] for z in W)
+    res["klData_leading_le"] = all(0 < G.lead[z][0] <= weight[z] for z in W if z != G.e)
+    ok = True
+    for x in W:
+        for y in W:
+            total = {}
+            for z, q in G.h[x][y].items():
+                total = padd(total, pmul(q, G.c[z].get(G.e, {})))
+            if G.mul(x, y) == G.e:
+                total = padd(total, ONE, -1)
+            ok = ok and all(e < 0 for e in total)
+    res["klData_trace"] = ok
+    return res
+
+
 def check_p12(G, make):
     """P12: the a-function of every standard parabolic subgroup is the restriction of a."""
     ok = True
@@ -396,7 +435,12 @@ def main():
         else:
             print("  P~ holds")
         print("  " + "; ".join(f"{k}: {'holds' if v else 'fails'}" for k, v in controls.items()))
-    print("P1-P15 HOLD IN ALL CASES" if all_ok else "SOME OF P1-P15 FAILS")
+        fact_res = facts(G)
+        bad_facts = [k for k, v in fact_res.items() if not v]
+        all_ok = all_ok and not bad_facts
+        print("  facts of the book (Challenge/Deductions.lean, part A): "
+              + ("all hold" if not bad_facts else "FAIL: " + ", ".join(bad_facts)))
+    print("P1-P15 AND THE FACTS HOLD IN ALL CASES" if all_ok else "SOMETHING FAILS")
     return 0 if all_ok else 1
 
 

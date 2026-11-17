@@ -27,6 +27,7 @@ import LusztigBound.KL.AFunction
 import LusztigBound.KL.Bar
 import LusztigBound.KL.Basis
 import LusztigBound.KL.Cells
+import LusztigBound.KL.Deductions
 import LusztigBound.Ramsey.Gram
 import LusztigBound.Ramsey.Ramsey
 import LusztigBound.Ramsey.Theorem15

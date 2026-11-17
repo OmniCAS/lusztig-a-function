@@ -97,7 +97,7 @@ to in `LusztigBound/Defs/`. Everything else is the development that proves them.
 
 | Path | Content |
 | --- | --- |
-| `Challenge/` | the statements checked by comparator, with `sorry` (trusted). `Main.lean`: Theorem 1.3, existence of the Hecke algebra, (1.2), `N_L(W)`. `Geometry.lean`: §2–§5 and the appendices. `Bounds.lean`: the value of the bound. `Sharp.lean`: Conjecture 1.1. `Boundary.lean`: Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4. `KL.lean`: the Kazhdan–Lusztig basis and the **a**-function. `Cells.lean`: the datum behind Lusztig's conjectures P1–P15 |
+| `Challenge/` | the statements checked by comparator, with `sorry` (trusted). `Main.lean`: Theorem 1.3, existence of the Hecke algebra, (1.2), `N_L(W)`. `Geometry.lean`: §2–§5 and the appendices. `Bounds.lean`: the value of the bound. `Sharp.lean`: Conjecture 1.1. `Boundary.lean`: Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4. `KL.lean`: the Kazhdan–Lusztig basis and the **a**-function. `Cells.lean`: the datum behind Lusztig's conjectures P1–P15. Pending, not yet a comparator suite: `Deductions.lean`, the facts behind P1–P15 and Lusztig's deductions 14.4–14.14 |
 | `Solution/` | the same statements, file by file, proved from the development |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` (`comparator/x.json`) |
 | `LusztigBound/Defs/` | the trusted definitions. `Hecke.lean`: weight functions, Hecke algebra, bound. `Deletion.lean`: deletion sequences, condition (1.3), `ξ_I`. `Conjecture.lean`: parabolic subgroups, `N_L(W)`, Conjecture 1.1. `GeomRep.lean`: geometric representation, Coxeter relations, roots (its definitions are trusted). `TitsCone.lean`: dual space, hyperplanes, chambers, Tits cone, intersecting sets. `ChamberPath.lean`: the notation of §2.3. `Bound.lean`: the number `N'(W)`. `Example53.lean`: the Coxeter matrix of Example 5.3. `Cone.lean`: continuation cones, boundaries, canonical simple systems. `KL.lean`: bar involutions, Kazhdan–Lusztig bases. `Cells.lean`: the Kazhdan–Lusztig datum, cells, `γ_{x,y,z}`, `Δ`, `𝒟`, and the statements of Lusztig's conjectures P1–P15 (not proved) |
@@ -112,6 +112,7 @@ to in `LusztigBound/Defs/`. Everything else is the development that proves them.
 | `scripts/check_p1_p15_small_groups.py` | a numerical test of the statements P1–P15 on small finite groups (not a proof) |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the formalized items (see below) |
 | `docs/layout-mapping.json` | old path → new path for the files moved on 2026-11-17 |
+| `docs/deductions-plan.md` | plan for the pending statements of `Challenge/Deductions.lean` |
 
 The files in `Challenge/` and in `LusztigBound/Defs/` import nothing of this repository outside
 `LusztigBound/Defs/`; `scripts/export_formalization.py --check` verifies this.
