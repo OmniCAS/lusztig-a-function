@@ -73,7 +73,7 @@ wc=(wd\,w_I)(w_Iw_Jw_I)=q\cdot(w_Iw_Jw_I),
 
 这是最优界证明的中心一步。有了它，\(C(y)\) 的边界只是若干单根 \(\{\alpha_i\mid i\in J\}\)，\(J\) 是 \(y\) 的右下降集，于是 \(y=u\,w_J\)（[[tang-prop-5-5|Proposition 5.5]]），证明转入[[parabolic-compression|抛物压缩]]。
 
-**与 Tang 原路线的对照。** Tang 先证明整个边界 \(\partial C\) 是一个有限反射子群的典范单根系（Lemma 4.5、Proposition 4.6，用到 Dyer 的反射子群理论和二面体反射子群的反演集）；再用“有限子群含于某个有限抛物子群的共轭”和一个正则泛函，把边界写成 \(d\,\Pi_J\)（Proposition 5.1）；然后用 Bruhat 序的子字性质（Lemma 5.2）和弱序中有界子集的并（Lemma 5.3），最后得到边界就是 \(\Pi_K\)（Theorem 5.4）。这些被引用的经典结果 Mathlib 里都没有。短论证不经过反射子群，只用一个有限抛物子群的陪集，在 Lean 里约 460 行（`Simple.lean` 231 行，`ParabolicLength.lean` 228 行）。两条路线的输入（Lemma 4.4）和输出（边界由单根组成）一样，所以证明的其余部分不受影响。Tang 对这一段的证明没有在 Lean 里检查：其中 Proposition 4.6、5.1 和 Theorem 5.4 的陈述由短论证证明并认证，Lemma 4.5、5.2、5.3 没有形式化。
+**与 Tang 原路线的对照。** Tang 先证明整个边界 \(\partial C\) 是一个有限反射子群的典范单根系（Lemma 4.5、Proposition 4.6，用到 Dyer 的反射子群理论和二面体反射子群的反演集）；再用“有限子群含于某个有限抛物子群的共轭”和一个正则泛函，把边界写成 \(d\,\Pi_J\)（Proposition 5.1）；然后用 Bruhat 序的子字性质（Lemma 5.2）和弱序中有界子集的并（Lemma 5.3），最后得到边界就是 \(\Pi_K\)（Theorem 5.4）。这些被引用的经典结果 Mathlib 里都没有。短论证不经过反射子群，只用一个有限抛物子群的陪集，在 Lean 里约 460 行（`Simple.lean` 231 行，`ParabolicLength.lean` 228 行）。两条路线的输入（Lemma 4.4）和输出（边界由单根组成）一样，所以证明的其余部分不受影响。这一段的陈述现在都已认证：Proposition 4.6、5.1 和 Theorem 5.4 由短论证证明，Lemma 4.5、5.2 和 Lemma 5.3 的存在性部分单独证明（[4.5](#/lean/item/sharp-lemma-4-5)、[5.2](#/lean/item/sharp-lemma-5-2)、[5.3](#/lean/item/sharp-lemma-5-3)）。Tang 的证明里，只有 Lemma 4.5 和 Lemma 5.3 存在性部分的证明被形式化；Lemma 5.2 改用反演集证明，Lemma 5.3 中“最大公共后缀”的部分没有形式化。
 
 ## 常见误区
 
@@ -84,5 +84,5 @@ wc=(wd\,w_I)(w_Iw_Jw_I)=q\cdot(w_Iw_Jw_I),
 ## 出处
 
 - 本站形式化时找到的论证，Lean：`LusztigBound/Sharp/Simple.lean`、`LusztigBound/Sharp/ParabolicLength.lean`。
-- 它代替的论文段落：Tang 2026 Lemma 4.5、Proposition 4.6、Proposition 5.1、Lemma 5.2、Lemma 5.3、Theorem 5.4。其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述已认证，Lean：`Challenge/Boundary.lean`、`LusztigBound/Sharp/Boundary.lean`。
+- 它代替的论文段落：Tang 2026 Lemma 4.5、Proposition 4.6、Proposition 5.1、Lemma 5.2、Lemma 5.3、Theorem 5.4。这一段的陈述都已认证（Lemma 5.3 只有存在性部分），Lean：`Challenge/Boundary.lean`、`LusztigBound/Sharp/Boundary.lean`、`LusztigBound/Sharp/TangLemmas.lean`。
 - 有限抛物子群的标准事实：Humphreys 1990 §1.10；Björner–Brenti 2005 §2.4。
