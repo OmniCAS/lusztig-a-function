@@ -46,8 +46,8 @@ theorem LusztigBound.equation_1_2 {B : Type u} {W : Type v} [Group W] {M : Coxet
 /-- **The number `N_L(W)` of Conjecture 1.1.** For a Coxeter group of finite rank,
 `N_L(W) = max_I L(w_I)` is well defined: it is the greatest of the numbers `L(w_I)`, where `I`
 runs over the subsets of `S` with `W_I` finite and `w_I` is the longest element of `W_I`.
-(Conjecture 1.1 itself is the proposition `LusztigBound.Conjecture_1_1`; it is an open problem
-and is only stated, in `LusztigBound/ConjectureDefs.lean`.) -/
+(Conjecture 1.1 itself is the proposition `LusztigBound.Conjecture_1_1`, stated in
+`LusztigBound/ConjectureDefs.lean`; it is the subject of `ChallengeSharp.lean`.) -/
 theorem LusztigBound.nL_isGreatest {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}
     [Finite B] (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) :
     IsGreatest (LusztigBound.longestWeights cs L) (LusztigBound.nL cs L) :=

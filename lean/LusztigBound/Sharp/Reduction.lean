@@ -11,8 +11,8 @@ Let `D` be the least bound (it exists by the theorem of Chen and Hu). Then
   `W_J` and `u w_J u⁻¹` reduced (`MinimalStructure`: this is what Proposition 5.5 asserts),
   then `D ≤ L(w_J) ≤ N_L(W)` by the compression argument of §6 (`Compression.le`).
 
-So `MinimalStructure` implies that `N_L(W)` is a bound. `MinimalStructure` itself (§3–§5 of the
-paper) is not proved here.
+So `MinimalStructure` implies that `N_L(W)` is a bound. `MinimalStructure` itself is proved in
+`LusztigBound/Sharp/Simple.lean` and `LusztigBound/Sharp/Main.lean`.
 -/
 import LusztigBound.Sharp.Compression
 

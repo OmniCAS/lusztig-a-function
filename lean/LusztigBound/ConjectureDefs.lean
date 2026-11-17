@@ -3,7 +3,9 @@ Statement-level definitions for Conjecture 1.1 of the paper (Lusztig, *Hecke alg
 unequal parameters*, Conjecture 13.4) and for §5: standard parabolic subgroups, their longest
 elements, and the numbers `N_L(W)` and `N(W)`.
 
-Conjecture 1.1 is an open problem. This file states it; nothing in this repository proves it.
+This file only states Conjecture 1.1. The proof (after Q. Tang, *Lusztig's sharp bound for Hecke
+algebras*, hexagon:2611.00210) is in `LusztigBound/Sharp/`; the statements checked by comparator
+are in `ChallengeSharp.lean`.
 -/
 import LusztigBound.Defs
 import Mathlib.Algebra.Group.Subgroup.Lattice
@@ -45,7 +47,8 @@ noncomputable def nL (cs : CoxeterSystem M W) (L : WeightFunction cs) : ℕ :=
 /-- **Conjecture 1.1** (Lusztig, Conjecture 13.4): the number `N_L(W)` is a bound for any
 positively weighted Coxeter group `(W, S, L)` of finite rank.
 
-This is the statement of an open conjecture, as a proposition; it is not proved here. -/
+This is the statement, as a proposition. It is proved in `LusztigBound/Sharp/Main.lean`
+(`conjecture_1_1_holds`); the statement checked by comparator is in `ChallengeSharp.lean`. -/
 def Conjecture_1_1 (cs : CoxeterSystem M W) (L : WeightFunction cs) : Prop :=
   ∀ (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : HeckeBasis cs L H), hb.IsBound (nL cs L)
 
