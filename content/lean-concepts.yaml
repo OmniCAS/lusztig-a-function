@@ -33,7 +33,7 @@ concepts:
   bilinear-form:
     decls:
       - bil
-      - { name: simpleRoot, file: LusztigBound/GeomRep.lean }
+      - { name: simpleRoot, file: LusztigBound/Defs/GeomRep.lean }
       - bil_rho
     note: |-
       空间 \(V\) 是 `B →₀ ℝ`：`B` 上有限支撑的实值函数，`simpleRoot i` 是第 `i` 个坐标向量 \(\alpha_{s_i}\)。`bil M` 是 \(V\) 上的双线性型，用 `Finsupp.lift` 在基上取值 \(B(\alpha_{s_i},\alpha_{s_j})=-\cos(\pi/m_{ij})\)。Lean 里 \(\pi/0=0\)，所以 \(m_{ij}=\infty\)（记作 `0`）时这个公式恰好给出 \(-1\)，与论文的约定一致。\(W\)-不变性是 `bil_rho`。
@@ -150,7 +150,7 @@ concepts:
   parabolic-subgroup:
     decls: [parabolic]
     note: |-
-      Mathlib 还没有标准抛物子群，本项目在 `ConjectureDefs.lean` 里定义：`parabolic cs I` 是 `cs.simple '' I`（即 \(\{s_i\mid i\in I\}\)）生成的子群 `Subgroup.closure`，也就是 \(W_I\)。它是 \(N_L(W)\) 的定义的一部分，所以属于需要人来读的定义。
+      Mathlib 还没有标准抛物子群，本项目在 `Defs/Conjecture.lean` 里定义：`parabolic cs I` 是 `cs.simple '' I`（即 \(\{s_i\mid i\in I\}\)）生成的子群 `Subgroup.closure`，也就是 \(W_I\)。它是 \(N_L(W)\) 的定义的一部分，所以属于需要人来读的定义。
 
   spherical-subset:
     decls:
@@ -174,7 +174,7 @@ concepts:
   geometric-representation:
     decls:
       - rho
-      - { name: simpleRoot, file: LusztigBound/GeomRep.lean }
+      - { name: simpleRoot, file: LusztigBound/Defs/GeomRep.lean }
       - refl
     note: |-
       几何表示是群同态 `rho cs : W →* Module.End ℝ (B →₀ ℝ)`，用 `cs.lift` 定义：指定每个单反射的像（这里是关于 \(\alpha_{s_i}\) 的反射 `refl M (simpleRoot i)`），并验证它们满足 Coxeter 关系（`isLiftable_refl`），就得到整个群上的同态。`rho cs w v` 就是 \(w\cdot v\)。双线性型见 [[bilinear-form]]。
@@ -197,22 +197,22 @@ concepts:
   descent-root-criterion:
     decls:
       - isRightDescent_iff_nonpos
-      - { name: Nonpos, file: LusztigBound/GeomRep.lean }
+      - { name: Nonpos, file: LusztigBound/Defs/GeomRep.lean }
     note: |-
       判据写成 `cs.IsRightDescent w i ↔ Nonpos (rho cs w (simpleRoot i))`。`rho cs w` 是 \(w\) 在几何表示里的作用，`simpleRoot i` 是单根 \(\alpha_{s_i}\)，`Nonpos v` 说 `v` 的每个坐标都 \(\le0\)。根不是正根就是负根，所以这就是 \(w\alpha_{s_i}\in\Phi^-\)。
 
   root-hyperplanes:
     decls:
       - hyperplane
-      - { name: rootHyperplanes, file: LusztigBound/TitsConeDefs.lean }
+      - { name: rootHyperplanes, file: LusztigBound/Defs/TitsCone.lean }
       - Separates
     note: |-
       超平面在对偶空间 \(V^*\)（`Module.Dual ℝ (B →₀ ℝ)`）里：`hyperplane α = {f | f α = 0}`，全体正根超平面 \(\mathfrak P\) 是 `rootHyperplanes cs`。`Separates α A A'` 说任取 \(f\in A\)、\(g\in A'\) 都有 \(f(\alpha)g(\alpha)<0\)，即 \(H_\alpha\) 把 \(A\) 和 \(A'\) 分在两侧。超平面的集合 \(\mathfrak Q\) 的类型是 `Set (Set (Module.Dual ℝ (B →₀ ℝ)))`。
 
   chambers-tits-cone:
     decls:
-      - { name: dualAct, file: LusztigBound/TitsConeDefs.lean }
-      - { name: fundChamber, file: LusztigBound/TitsConeDefs.lean }
+      - { name: dualAct, file: LusztigBound/Defs/TitsCone.lean }
+      - { name: fundChamber, file: LusztigBound/Defs/TitsCone.lean }
       - chamber
       - titsCone
       - titsConeInterior
@@ -256,7 +256,7 @@ concepts:
       - cone
       - mem_cone_iff_boundary
     note: |-
-      `cone cs w` 是 \(\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\)，也就是 cone type \(\mathcal T(w)\)，即 Tang 的延拓锥 \(C(w)\)。它定义在可信文件 `ConeDefs.lean` 里：Tang 的几条认证陈述用到它，所以属于需要人来读的定义。`mem_cone_iff_boundary`：\(c\in\mathcal T(w)\) 当且仅当 \(\mathcal T(w)\) 的边界根都不是 \(c^{-1}\) 的反演根（边界根见 [[cone-boundary]]）。
+      `cone cs w` 是 \(\{c\mid\ell(wc)=\ell(w)+\ell(c)\}\)，也就是 cone type \(\mathcal T(w)\)，即 Tang 的延拓锥 \(C(w)\)。它定义在可信文件 `Defs/Cone.lean` 里：Tang 的几条认证陈述用到它，所以属于需要人来读的定义。`mem_cone_iff_boundary`：\(c\in\mathcal T(w)\) 当且仅当 \(\mathcal T(w)\) 的边界根都不是 \(c^{-1}\) 的反演根（边界根见 [[cone-boundary]]）。
 
   # ---------- L3 ----------
   weight-function:
@@ -270,7 +270,7 @@ concepts:
   hecke-algebra:
     decls:
       - HeckeBasis
-      - { name: WeightFunction.xi, file: LusztigBound/Defs.lean }
+      - { name: WeightFunction.xi, file: LusztigBound/Defs/Hecke.lean }
       - exists_hecke_algebra
     note: |-
       Lean 不构造一个特定的 Hecke 代数，而是写一个结构 `HeckeBasis cs L H`：环 `H` 是 `ℤ[T;T⁻¹]`-代数，带一组以 `W` 为指标的基 `basis`（即 \(T_w\)），满足两条乘法规则。二次关系写成 \(T_s^2=\xi_sT_s+T_e\)，其中 `L.xi i` 是 \(\xi_s=v^{L(s)}-v^{-L(s)}\)；它与 \((T_s-v^{L(s)})(T_s+v^{-L(s)})=0\) 等价。`exists_hecke_algebra` 证明这样的 `H` 存在。为什么这样写，见[怎么读 Lean 陈述](#/lean-reading)。
@@ -362,7 +362,7 @@ concepts:
       - Conjecture_1_1
       - conjecture_1_1
     note: |-
-      猜想本身是一个命题 `Conjecture_1_1 cs L`，定义在 `ConjectureDefs.lean`：对每个 `ℤ[T;T⁻¹]`-代数 `H` 和其上的 Hecke 基 `hb`，都有 `hb.IsBound (nL cs L)`。定理 `conjecture_1_1` 说这个命题对每个有限秩的 `cs` 和每个 `L` 成立，由 comparator 认证。`.{u, v, w}` 只是宇宙层级的标注。
+      猜想本身是一个命题 `Conjecture_1_1 cs L`，定义在 `Defs/Conjecture.lean`：对每个 `ℤ[T;T⁻¹]`-代数 `H` 和其上的 Hecke 基 `hb`，都有 `hb.IsBound (nL cs L)`。定理 `conjecture_1_1` 说这个命题对每个有限秩的 `cs` 和每个 `L` 成立，由 comparator 认证。`.{u, v, w}` 只是宇宙层级的标注。
 
   bound-hierarchy:
     decls: [bound_iff_kl_bound]
@@ -581,7 +581,7 @@ concepts:
       - boundary
       - mem_cone_iff_boundary
     note: |-
-      `boundary cs C`（与 `cone` 一起定义在可信文件 `ConeDefs.lean` 里）是 \(C\) 的边界根：正根 \(\gamma\)，并且有 \(c\notin C\)、\(cs\in C\)，使 \(csc^{-1}\) 在几何表示里是关于 \(\gamma\) 的反射，即 \(\gamma\) 的墙隔开了 \(C\) 内外相邻的两个元素。`mem_cone_iff_boundary` 用这个集合刻画锥本身：\(c\in\mathcal T(w)\) 当且仅当没有边界根是 \(c^{-1}\) 的反演根。
+      `boundary cs C`（与 `cone` 一起定义在可信文件 `Defs/Cone.lean` 里）是 \(C\) 的边界根：正根 \(\gamma\)，并且有 \(c\notin C\)、\(cs\in C\)，使 \(csc^{-1}\) 在几何表示里是关于 \(\gamma\) 的反射，即 \(\gamma\) 的墙隔开了 \(C\) 内外相邻的两个元素。`mem_cone_iff_boundary` 用这个集合刻画锥本身：\(c\in\mathcal T(w)\) 当且仅当没有边界根是 \(c^{-1}\) 的反演根。
 
   maximal-path-cone:
     decls:
@@ -600,12 +600,12 @@ concepts:
       - simple_of_mem_boundary
       - tang_boundary_simple
       - tang_theorem_5_4
-      - { name: canonicalSimpleSystem, file: LusztigBound/ConeDefs.lean }
+      - { name: canonicalSimpleSystem, file: LusztigBound/Defs/Cone.lean }
       - tang_proposition_4_6
     note: |-
       短论证本身是 `simple_of_mem_boundary`：若锥 `cone cs y` 的每个边界根都满足 `hfold`（就是 Lemma 4.4 的结论），则每个边界根都是单根 `simpleRoot i`。陈述里没有 Hecke 代数：这一步是纯组合的。认证的形式是 `tang_boundary_simple`：对论文里的 \(y\)（某个 \(f_{a,y,y}\) 中 \(v^D\) 的系数非零，且 \(y\) 在这样的元素中最短），\(\partial C(y)\) 恰是 \(y\) 的右下降对应的单根。
 
-      被代替的那段里的结论也写成了认证的陈述：`tang_theorem_5_4` 是 Tang 的 Theorem 5.4，对任意边界形如 \(d\,\Pi_J\) 的锥成立，用同样的归纳证明；`tang_proposition_4_6` 是 Proposition 4.6，其中 Dyer 的典范单根系 `canonicalSimpleSystem` 定义在可信文件 `ConeDefs.lean` 里；Proposition 5.1 见[它的条目](#/lean/item/sharp-prop-5-1)。Lean 确认的是这些陈述，不是 Tang 的证明。
+      被代替的那段里的结论也写成了认证的陈述：`tang_theorem_5_4` 是 Tang 的 Theorem 5.4，对任意边界形如 \(d\,\Pi_J\) 的锥成立，用同样的归纳证明；`tang_proposition_4_6` 是 Proposition 4.6，其中 Dyer 的典范单根系 `canonicalSimpleSystem` 定义在可信文件 `Defs/Cone.lean` 里；Proposition 5.1 见[它的条目](#/lean/item/sharp-prop-5-1)。Lean 确认的是这些陈述，不是 Tang 的证明。
 
   tang-prop-5-5:
     decls:

@@ -44,4 +44,4 @@ The four statements certified by comparator: `conjecture_1_1`, `sharp_bound`, `s
 
 - Tang 2026 Theorem 1.1, §1.4.
 - The conjecture: Lusztig 2003 §13.4; existence: Chen–Hu v10 Theorem 1.3.
-- Lean: `LusztigBound/Sharp/Main.lean`; the trusted statements are in `ChallengeSharp.lean`.
+- Lean: `LusztigBound/Sharp/Main.lean`; the trusted statements are in `Challenge/Sharp.lean`.

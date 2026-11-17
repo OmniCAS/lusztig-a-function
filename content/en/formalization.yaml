@@ -743,7 +743,7 @@ items:
     summary: |-
       For every positively weighted Coxeter group \((W,S,L)\) of finite rank: if \(v^n\) occurs in some structure constant \(f_{x,y,z}\), then \(n\le N_L(W)\); \(v^{N_L(W)}\) occurs with coefficient 1 in some \(f_{x,x,x}\); so \(N_L(W)\) is the least bound, \(\max\deg f_{x,y,z}=N_L(W)\). This is Conjecture 1.1 (Lusztig's Conjecture 13.4).
     notes: |-
-      Four certified statements: `conjecture_1_1` (the proposition `Conjecture_1_1` holds), `sharp_bound` (the same, written out), `sharp_bound_attained`, `sharp_bound_isLeast`. They depend only on the definitions in `Defs.lean` and `ConjectureDefs.lean`.
+      Four certified statements: `conjecture_1_1` (the proposition `Conjecture_1_1` holds), `sharp_bound` (the same, written out), `sharp_bound_attained`, `sharp_bound_isLeast`. They depend only on the definitions in `Defs/Hecke.lean` and `Defs/Conjecture.lean`.
 
       The skeleton of the proof (Tang): let \(D\) be the least bound (it exists by Chen–Hu's [Theorem 1.3](#/item/thm-1-3)). Some \(f_{a,y,y}\) has degree \(D\); take the shortest such \(y\) ([reduction](#/item/sharp-reduction)). [Proposition 5.5](#/item/sharp-prop-5-5) gives \(y=uw_J\), and [parabolic compression](#/item/sharp-compression) gives \(D\le L(w_J)\le N_L(W)\). The reverse inequality is the [lower bound](#/item/lower-bound).
 
@@ -865,7 +865,7 @@ items:
     summary: |-
       The bar involution, the Kazhdan–Lusztig basis \(c_w\), the structure constants \(h_{x,y,z}\) and the a-function are combined into one structure `KLData`. Such data exists if and only if \((W,S,L)\) is bounded (in finite rank it always exists), and it is unique. P1–P15 are all written as propositions “for every element `D` of `KLData hb`”.
     notes: |-
-      P1–P15 speak about \(c_w\), \(h_{x,y,z}\) and \(a\) at the same time. The statement file `CellDefs.lean` is a trusted file and cannot depend on proofs, so it cannot refer directly to `kl` and `aFun`, which are constructed in the proofs. Instead, these objects are written, together with the conditions that characterize them, as one structure:
+      P1–P15 speak about \(c_w\), \(h_{x,y,z}\) and \(a\) at the same time. The statement file `Defs/Cells.lean` is a trusted file and cannot depend on proofs, so it cannot refer directly to `kl` and `aFun`, which are constructed in the proofs. Instead, these objects are written, together with the conditions that characterize them, as one structure:
 
       - `bar`, `isBar`: the bar involution (semilinear, \(\overline{T_s}=T_s^{-1}\));
       - `c`, `isKL`: \(\bar c_w=c_w\), \(c_w\equiv T_w\pmod{H_{<0}}\);

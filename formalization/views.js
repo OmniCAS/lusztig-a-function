@@ -40,6 +40,8 @@ const paperLabels = paperIndex[PAPER_ID]?.labels ?? {};
 // Lean sources of the project in lean/, loaded on demand.
 const sourceLoaders = {
   ...import.meta.glob("../lean/*.lean", { query: "?raw", import: "default" }),
+  ...import.meta.glob("../lean/Challenge/*.lean", { query: "?raw", import: "default" }),
+  ...import.meta.glob("../lean/Solution/*.lean", { query: "?raw", import: "default" }),
   ...import.meta.glob("../lean/LusztigBound/*.lean", { query: "?raw", import: "default" }),
   ...import.meta.glob("../lean/LusztigBound/*/*.lean", { query: "?raw", import: "default" }),
 };

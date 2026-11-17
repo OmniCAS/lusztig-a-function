@@ -42,5 +42,5 @@ cd lean && python3 scripts/check_p1_p15_small_groups.py
 ## Sources
 
 - Script: `lean/scripts/check_p1_p15_small_groups.py` in this repository.
-- Statements: `lean/LusztigBound/CellDefs.lean`; the [P1–P15 group](#/lean/item/conj-p-statement) of the formalization list.
+- Statements: `lean/LusztigBound/Defs/Cells.lean`; the [P1–P15 group](#/lean/item/conj-p-statement) of the formalization list.
 - Lusztig 2003 §14 (Conjectures 14.2, \(\tilde P\) in 14.3, the reduction 14.4–14.14).

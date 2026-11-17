@@ -1,4 +1,4 @@
-This page is for mathematicians who do not read Lean: how the results of this site are stated in Lean, how to read such a statement as ordinary mathematics, and which parts a human has to read and trust. The example is the main statement, Lusztig 2003 Conjecture 13.4 (Conjecture 1.1 in the paper of Chen–Hu). Its Lean form is taken from `lean/ChallengeSharp.lean`; only the line breaks are changed below.
+This page is for mathematicians who do not read Lean: how the results of this site are stated in Lean, how to read such a statement as ordinary mathematics, and which parts a human has to read and trust. The example is the main statement, Lusztig 2003 Conjecture 13.4 (Conjecture 1.1 in the paper of Chen–Hu). Its Lean form is taken from `lean/Challenge/Sharp.lean`; only the line breaks are changed below.
 
 ## The main statement
 
@@ -48,11 +48,11 @@ v^{-N_L(W)}f_{x,y,z}\in\mathbb Z[v^{-1}]\qquad\text{for all }x,y,z\in W .
 
 ## The two companion statements
 
-- `theorem_1_3` (Chen–Hu's main theorem, `lean/Challenge.lean`): the conclusion is `∃ N : ℕ, ∀ H …, hb.IsBound N`, i.e. there is an \(N\) that is a bound for every Hecke algebra \(H\). Unfolded, `hb.IsBound N` says “the coefficient of \(v^n\) in some \(f_{x,y,z}\) is nonzero \(\Rightarrow\) \(n\le N\)”.
-- `sharp_bound_isLeast` (`lean/ChallengeSharp.lean`): the conclusion is `IsLeast {N : ℕ | hb.IsBound N} (nL cs L)`, i.e. \(N_L(W)\) is the least of all bounds, that is, \(\max_{x,y,z}\deg f_{x,y,z}=N_L(W)\).
+- `theorem_1_3` (Chen–Hu's main theorem, `lean/Challenge/Main.lean`): the conclusion is `∃ N : ℕ, ∀ H …, hb.IsBound N`, i.e. there is an \(N\) that is a bound for every Hecke algebra \(H\). Unfolded, `hb.IsBound N` says “the coefficient of \(v^n\) in some \(f_{x,y,z}\) is nonzero \(\Rightarrow\) \(n\le N\)”.
+- `sharp_bound_isLeast` (`lean/Challenge/Sharp.lean`): the conclusion is `IsLeast {N : ℕ | hb.IsBound N} (nL cs L)`, i.e. \(N_L(W)\) is the least of all bounds, that is, \(\max_{x,y,z}\deg f_{x,y,z}=N_L(W)\).
 
 ## What a human has to read and trust
 
-In the statement files (`Challenge*.lean`) the proof is written as `sorry`, which means “no proof given here”; the complete proofs are in the corresponding `Solution*.lean` files. comparator checks three things: the statements on both sides are identical; the proofs pass the Lean kernel; and only the three standard axioms (`propext`, `Quot.sound`, `Classical.choice`, i.e. ordinary classical mathematics) are used. So what a human has to read is only the statements and the definitions they use: `Defs.lean` (76 lines), `ConjectureDefs.lean` (55 lines), and for the Kazhdan–Lusztig part also `KLDefs.lean` (51 lines). The proofs themselves need not be read by anyone.
+In the statement files (the directory `lean/Challenge/`) the proof is written as `sorry`, which means “no proof given here”; the complete proofs are in the files of the same name in `lean/Solution/`. comparator checks three things: the statements on both sides are identical; the proofs pass the Lean kernel; and only the three standard axioms (`propext`, `Quot.sound`, `Classical.choice`, i.e. ordinary classical mathematics) are used. So what a human has to read is only the statements and the definitions they use: `Defs/Hecke.lean` (76 lines), `Defs/Conjecture.lean` (55 lines), and for the Kazhdan–Lusztig part also `Defs/KL.lean` (51 lines). These trusted definitions are all in `lean/LusztigBound/Defs/`, so what has to be read are the two directories `Challenge/` and `LusztigBound/Defs/`. The proofs themselves need not be read by anyone.
 
 How a single concept is defined in Lean is shown in the section “In Lean” at the end of its concept page, for example [the Hecke algebra](#/c/hecke-algebra). All certified statements are listed by the items of the paper in the [formalization overview](#/lean); the item page of the main statement is [the certified statements of Conjecture 1.1](#/lean/item/sharp-bound), and how the proof goes is explained in [The proof of the sharp bound](#/sharp-guide).

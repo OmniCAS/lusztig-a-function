@@ -59,10 +59,10 @@ export function certifiedTargets(item) {
 
 /** The comparator configuration that checks a certified target of an item. */
 export function challengeConfig(item, target = certifiedTargets(item)[0]) {
-  // Challenge.lean → comparator.json; Challenge<Name>.lean → comparator.<name>.json.
+  // Challenge/<Name>.lean → comparator/<name>.json (Challenge/Main.lean → comparator/main.json).
   const file = item.lean?.find(entry => entry.name === target)?.file ?? "";
-  const name = /^Challenge(\w+)\.lean$/.exec(file)?.[1];
-  return name ? `comparator.${name.toLowerCase()}.json` : "comparator.json";
+  const name = /^Challenge\/(\w+)\.lean$/.exec(file)?.[1] ?? "Main";
+  return `comparator/${name.toLowerCase()}.json`;
 }
 
 /** Link to the declaration at the commit the registry was exported from (`path`: the Lean

@@ -84,5 +84,5 @@ wc=(wd\,w_I)(w_Iw_Jw_I)=q\cdot(w_Iw_Jw_I),
 ## 出处
 
 - 本站形式化时找到的论证，Lean：`LusztigBound/Sharp/Simple.lean`、`LusztigBound/Sharp/ParabolicLength.lean`。
-- 它代替的论文段落：Tang 2026 Lemma 4.5、Proposition 4.6、Proposition 5.1、Lemma 5.2、Lemma 5.3、Theorem 5.4。其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述已认证，Lean：`ChallengeBoundary.lean`、`LusztigBound/Sharp/Boundary.lean`。
+- 它代替的论文段落：Tang 2026 Lemma 4.5、Proposition 4.6、Proposition 5.1、Lemma 5.2、Lemma 5.3、Theorem 5.4。其中 Proposition 4.6、5.1 与 Theorem 5.4 的陈述已认证，Lean：`Challenge/Boundary.lean`、`LusztigBound/Sharp/Boundary.lean`。
 - 有限抛物子群的标准事实：Humphreys 1990 §1.10；Björner–Brenti 2005 §2.4。

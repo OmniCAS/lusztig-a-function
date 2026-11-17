@@ -42,5 +42,5 @@ cd lean && python3 scripts/check_p1_p15_small_groups.py
 ## 出处
 
 - 脚本：本站仓库 `lean/scripts/check_p1_p15_small_groups.py`。
-- 陈述：`lean/LusztigBound/CellDefs.lean`；形式化清单的 [P1–P15 一组](#/lean/item/conj-p-statement)。
+- 陈述：`lean/LusztigBound/Defs/Cells.lean`；形式化清单的 [P1–P15 一组](#/lean/item/conj-p-statement)。
 - Lusztig 2003 §14（Conjectures 14.2、14.3 的 \(\tilde P\)、归约 14.4–14.14）。

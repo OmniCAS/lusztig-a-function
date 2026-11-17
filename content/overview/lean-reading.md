@@ -1,4 +1,4 @@
-这一页写给不读 Lean 的数学家：本站的结论在 Lean 里是怎样陈述的，怎样把一条陈述读成通常的数学语言，以及其中哪些部分需要人来读和信任。例子是主命题，也就是 Lusztig 2003 Conjecture 13.4（Chen–Hu 论文里的 Conjecture 1.1）。它在 Lean 里的写法出自 `lean/ChallengeSharp.lean`，下面只调整了换行。
+这一页写给不读 Lean 的数学家：本站的结论在 Lean 里是怎样陈述的，怎样把一条陈述读成通常的数学语言，以及其中哪些部分需要人来读和信任。例子是主命题，也就是 Lusztig 2003 Conjecture 13.4（Chen–Hu 论文里的 Conjecture 1.1）。它在 Lean 里的写法出自 `lean/Challenge/Sharp.lean`，下面只调整了换行。
 
 ## 主命题
 
@@ -48,11 +48,11 @@ v^{-N_L(W)}f_{x,y,z}\in\mathbb Z[v^{-1}]\qquad\text{对所有 }x,y,z\in W .
 
 ## 配套的两条陈述
 
-- `theorem_1_3`（Chen–Hu 的主定理，`lean/Challenge.lean`）：结论是 `∃ N : ℕ, ∀ H …, hb.IsBound N`，即存在 \(N\)，对每个 Hecke 代数 \(H\) 都是界。`hb.IsBound N` 展开就是“\(v^n\) 在某个 \(f_{x,y,z}\) 中系数非零 \(\Rightarrow\) \(n\le N\)”。
-- `sharp_bound_isLeast`（`lean/ChallengeSharp.lean`）：结论是 `IsLeast {N : ℕ | hb.IsBound N} (nL cs L)`，即 \(N_L(W)\) 是所有界中最小的，也就是 \(\max_{x,y,z}\deg f_{x,y,z}=N_L(W)\)。
+- `theorem_1_3`（Chen–Hu 的主定理，`lean/Challenge/Main.lean`）：结论是 `∃ N : ℕ, ∀ H …, hb.IsBound N`，即存在 \(N\)，对每个 Hecke 代数 \(H\) 都是界。`hb.IsBound N` 展开就是“\(v^n\) 在某个 \(f_{x,y,z}\) 中系数非零 \(\Rightarrow\) \(n\le N\)”。
+- `sharp_bound_isLeast`（`lean/Challenge/Sharp.lean`）：结论是 `IsLeast {N : ℕ | hb.IsBound N} (nL cs L)`，即 \(N_L(W)\) 是所有界中最小的，也就是 \(\max_{x,y,z}\deg f_{x,y,z}=N_L(W)\)。
 
 ## 需要人来读和信任的部分
 
-陈述文件（`Challenge*.lean`）里，证明的位置写的是 `sorry`，表示“此处不给证明”；完整证明在对应的 `Solution*.lean` 里。comparator 核对三件事：两边的陈述完全相同；证明通过 Lean 内核的检查；只用到三条标准公理（`propext`、`Quot.sound`、`Classical.choice`，即通常的经典数学）。所以需要人来读的只有陈述和它用到的定义：`Defs.lean`（76 行）、`ConjectureDefs.lean`（55 行），Kazhdan–Lusztig 基的部分再加 `KLDefs.lean`（51 行）。证明本身不需要人来读。
+陈述文件（`lean/Challenge/` 目录）里，证明的位置写的是 `sorry`，表示“此处不给证明”；完整证明在 `lean/Solution/` 里同名的文件中。comparator 核对三件事：两边的陈述完全相同；证明通过 Lean 内核的检查；只用到三条标准公理（`propext`、`Quot.sound`、`Classical.choice`，即通常的经典数学）。所以需要人来读的只有陈述和它用到的定义：`Defs/Hecke.lean`（76 行）、`Defs/Conjecture.lean`（55 行），Kazhdan–Lusztig 基的部分再加 `Defs/KL.lean`（51 行）。这些可信定义都在 `lean/LusztigBound/Defs/` 里，所以要读的就是 `Challenge/` 和 `LusztigBound/Defs/` 两个目录。证明本身不需要人来读。
 
 单个概念在 Lean 里怎样定义，见概念页末尾的“Lean 里怎么表达”一节，例如 [Hecke 代数](#/c/hecke-algebra)。全部认证的陈述按论文条目列在[形式化总览](#/lean)；主命题的条目页是 [Conjecture 1.1 的认证命题](#/lean/item/sharp-bound)，证明怎样展开见[最优界的证明](#/sharp-guide)。

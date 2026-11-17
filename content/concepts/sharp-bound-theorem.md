@@ -44,4 +44,4 @@ comparator 认证的四条命题：`conjecture_1_1`、`sharp_bound`、`sharp_bou
 
 - Tang 2026 Theorem 1.1、§1.4。
 - 猜想：Lusztig 2003 §13.4；存在性：Chen–Hu v10 Theorem 1.3。
-- Lean：`LusztigBound/Sharp/Main.lean`，可信陈述在 `ChallengeSharp.lean`。
+- Lean：`LusztigBound/Sharp/Main.lean`，可信陈述在 `Challenge/Sharp.lean`。

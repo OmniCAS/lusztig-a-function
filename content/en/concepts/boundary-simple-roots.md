@@ -84,5 +84,5 @@ This is the central step of the proof of the sharp bound. With it, the boundary 
 ## Sources
 
 - An argument found during the formalization for this site; Lean: `LusztigBound/Sharp/Simple.lean`, `LusztigBound/Sharp/ParabolicLength.lean`.
-- The parts of the paper it replaces: Tang 2026 Lemma 4.5, Proposition 4.6, Proposition 5.1, Lemma 5.2, Lemma 5.3, Theorem 5.4. The statements of Propositions 4.6, 5.1 and Theorem 5.4 among them are certified; Lean: `ChallengeBoundary.lean`, `LusztigBound/Sharp/Boundary.lean`.
+- The parts of the paper it replaces: Tang 2026 Lemma 4.5, Proposition 4.6, Proposition 5.1, Lemma 5.2, Lemma 5.3, Theorem 5.4. The statements of Propositions 4.6, 5.1 and Theorem 5.4 among them are certified; Lean: `Challenge/Boundary.lean`, `LusztigBound/Sharp/Boundary.lean`.
 - Standard facts on finite parabolic subgroups: Humphreys 1990 §1.10; Björner–Brenti 2005 §2.4.

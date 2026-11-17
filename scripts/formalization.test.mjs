@@ -54,12 +54,12 @@ test("the line numbers of the registry point at the declarations in lean/", () =
 
 test("certified items name the comparator configuration that checks each target", () => {
   assert.deepEqual(certifiedTargets(byId.get("thm-1-3")), ["LusztigBound.theorem_1_3"]);
-  assert.equal(challengeConfig(byId.get("thm-1-3")), "comparator.json");
-  assert.equal(challengeConfig(byId.get("thm-1-4")), "comparator.geometry.json");
-  assert.equal(challengeConfig({ certified: ["A.b"], lean: [{ name: "A.b", file: "ChallengeBounds.lean" }] }), "comparator.bounds.json");
+  assert.equal(challengeConfig(byId.get("thm-1-3")), "comparator/main.json");
+  assert.equal(challengeConfig(byId.get("thm-1-4")), "comparator/geometry.json");
+  assert.equal(challengeConfig({ certified: ["A.b"], lean: [{ name: "A.b", file: "Challenge/Bounds.lean" }] }), "comparator/bounds.json");
   const lemma = byId.get("lemma-2-2");
   assert.equal(certifiedTargets(lemma).length, 3);
-  for (const target of certifiedTargets(lemma)) assert.equal(challengeConfig(lemma, target), "comparator.geometry.json");
+  for (const target of certifiedTargets(lemma)) assert.equal(challengeConfig(lemma, target), "comparator/geometry.json");
   assert.deepEqual(certifiedTargets({}), []);
   assert.deepEqual(certifiedTargets({ certified: "A.b" }), ["A.b"]);
 });
@@ -147,12 +147,12 @@ test("the concept sections \"Lean 里怎么表达\" refer to existing concepts a
 test("the concept-section checks report unknown names and missing notes", () => {
   const broken = structuredClone(leanConcepts);
   broken.concepts["no-such-concept"] = { note: "x", decls: ["IsRoot"] };
-  broken.concepts["root-system"].decls.push("no_such_theorem", { name: "noSuchDef", file: "LusztigBound/GeomRep.lean" });
+  broken.concepts["root-system"].decls.push("no_such_theorem", { name: "noSuchDef", file: "LusztigBound/Defs/GeomRep.lean" });
   broken.concepts["coxeter-system"].mathlib.push({ name: "CoxeterSystem.length" });
   const errors = checkLeanConcepts(data, conceptIds, broken, leanConceptsEnglish).join("\n");
   assert.match(errors, /no-such-concept: no such concept/);
   assert.match(errors, /no-such-concept: no English note/);
   assert.match(errors, /no_such_theorem is not in the registry/);
-  assert.match(errors, /noSuchDef is not declared in lean\/LusztigBound\/GeomRep.lean/);
+  assert.match(errors, /noSuchDef is not declared in lean\/LusztigBound\/Defs\/GeomRep.lean/);
   assert.match(errors, /Mathlib entry needs name, module and code/);
 });

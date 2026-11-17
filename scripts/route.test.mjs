@@ -23,10 +23,10 @@ test("reading routes keep exact source keys and malformed fragments do not stop 
 });
 
 test("nested routes keep every path segment", () => {
-  const route = parseHash(`#/lean/src/${encodeURIComponent("LusztigBound/Main.lean")}?L=12`);
+  const route = parseHash(`#/lean/src/${encodeURIComponent("LusztigBound/Bounds/Main.lean")}?L=12`);
   assert.equal(route.name, "lean");
   assert.equal(route.arg, "src");
-  assert.deepEqual(route.rest, ["src", "LusztigBound/Main.lean"]);
+  assert.deepEqual(route.rest, ["src", "LusztigBound/Bounds/Main.lean"]);
   assert.equal(route.params.get("L"), "12");
   assert.deepEqual(parseHash("#/lean").rest, []);
 });
