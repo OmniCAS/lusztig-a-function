@@ -1,5 +1,12 @@
 import "katex/dist/katex.min.css";
 import "./styles.css";
+import { setupComments } from "./comments.js";
+
+const renderComments = setupComments({
+  host: document.querySelector('#site-comments'),
+  api: import.meta.env.VITE_CHATCOMMENT_API,
+  site: import.meta.env.VITE_CHATCOMMENT_SITE,
+});
 
 import {
   ancestors,
@@ -1735,6 +1742,8 @@ function render() {
               ? OVERVIEW_DOCS[name].crumb
               : null;
   document.title = title ? `${title} · ${siteName()}` : tr(`${siteName()} · 概念、证明与形式化`, `${siteName()} · concepts, proof and formalization`);
+  void renderComments(location.hash, lang);
+  document.querySelector('#comments-jump').textContent = tr('留言', 'Comments');
   window.scrollTo(0, 0);
 }
 

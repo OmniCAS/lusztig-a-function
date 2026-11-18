@@ -1,5 +1,7 @@
 # Lusztig a-函数有界性 · 概念、证明与形式化
 
+可选留言接入与部署配置见 [ChatComment 留言说明](docs/comments.md)。
+
 一个中英双语的研究网站，围绕 Chen–Hu 定理：有限秩 Coxeter 群的 Lusztig a-函数有界（arXiv:2503.06432，Invent. Math. 2026）。它把三样东西放在一起：概念与结论（108 个概念、249 条依赖）、论文本身（页内阅读、逐页对照）、以及 Lean 4 形式化（`lean/`，五组 comparator 配置共认证 57 条命题）：Chen–Hu 的定理，以及沿用 Tang 的预印本对 Lusztig 最优界猜想（Conjecture 13.4）的证明。另有 9 个 Hecke 代数案例和 47 项计算实验与证明尝试。
 
 纯静态站点：Vite 5 + 原生 JavaScript，KaTeX 排版公式，Cytoscape 画依赖图，pdf.js 读原文。构建结果可以放在任何静态文件服务上。
