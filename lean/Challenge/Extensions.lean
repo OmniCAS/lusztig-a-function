@@ -1,5 +1,5 @@
 /-
-Eighth challenge file for `comparator`: extensions of Lusztig's sharp bound proved in this
+Ninth challenge file for `comparator`: extensions of Lusztig's sharp bound proved in this
 repository.
 
 * `parabolic_coxeterSystem`: a standard parabolic subgroup `W_K` is a Coxeter system for the

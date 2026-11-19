@@ -17,6 +17,7 @@ import LusztigBound.Defs.KL
 import LusztigBound.Defs.Parabolic
 import LusztigBound.Defs.TitsCone
 import LusztigBound.Extensions.LocalBound
+import LusztigBound.Extensions.LowestCell
 import LusztigBound.Extensions.Parabolic
 import LusztigBound.Geometry.Bruhat
 import LusztigBound.Geometry.ChamberPath

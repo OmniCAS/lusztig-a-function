@@ -1,0 +1,17 @@
+{
+    "challenge_module": "Challenge.LowestCell",
+    "solution_module": "Solution.LowestCell",
+    "theorem_names": [
+        "LusztigBound.top_coeff_eq",
+        "LusztigBound.top_coeff_symm",
+        "LusztigBound.top_coeff_ne_zero",
+        "LusztigBound.lowest_left_cell",
+        "LusztigBound.lowest_two_sided_cell"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

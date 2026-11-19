@@ -1,7 +1,8 @@
 # Status
 
-Last updated: 2026-11-19 (extensions: parabolic subgroups are Coxeter systems, the local sharp
-bound, the sharp bound in arbitrary rank, the sandwich property; before that: the facts of
+Last updated: 2026-11-19 (the top coefficients `Γ(x,y,z)` and the lowest two-sided cell, any
+positive weight; extensions: parabolic subgroups are Coxeter systems, the local sharp bound, the
+sharp bound in arbitrary rank, the sandwich property; before that: the facts of
 Lusztig's book behind P1–P15 and Lusztig's deductions
 14.4–14.14; the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4;
 the statements of Lusztig's conjectures P1–P15; before that: Conjecture 1.1 proved;
@@ -9,7 +10,7 @@ Kazhdan–Lusztig basis and the **a**-function).
 
 ## Proved and accepted by comparator
 
-`scripts/comparator/run-all.sh` ends, for each of the nine configurations, with
+`scripts/comparator/run-all.sh` ends, for each of the ten configurations, with
 
 ```
 Running Lean default kernel on solution.
@@ -29,11 +30,12 @@ Your solution is okay!
 | `comparator/deductions.json` (`Challenge/Deductions.lean`), 24 targets | Facts of Lusztig's book: `klData_h_inv` (`h_{x,y,z} = h_{y⁻¹,x⁻¹,z⁻¹}`), `klData_le_of_h_ne_zero` (`h_{x,y,z} ≠ 0` implies `z ≤_R x`, `z ≤_L y`), `klData_leL_inv`, `klData_leLR_inv`, `klData_a_one` (`a(1) = 0`), `klData_a_pos`, `klData_a_longest` (`a(w₀) = L(w₀)`, and `a(w) < L(w₀)` otherwise), `klData_a_inv`, `klData_gamma_inv`, `klData_hasLeadingTerms` (`p_{1,z} ≠ 0`), `klData_leading_inv`, `klData_leading_le` (`0 < Δ(z) ≤ L(z)`), `klData_trace` (14.5(a)). Lusztig's deductions: `p4_of_ptilde` (14.4), `p5_of_p1_p3` (14.5), `p6_of_p2_p3` (14.6), `p7_of_p2_p3_p4_p5` (14.7), `p8_of_p7` (14.8), `p9_of_ptilde_p4_p8` (14.9), `p10_of_p9` (14.10), `p12_of_p3_p4_p8` (14.12), `p13_of_ptilde_p2_p3_p4_p6_p7_p8` (14.13, with the hypothesis P7 added), `p14_of_p6_p13` (14.14), `p4_p14_of_p1_p2_p3_ptilde` (all together). **These are implications: their hypotheses, among them P1, P2, P3 and `P̃`, are not proved, and `P̃` fails in general.** |
 | `comparator/bounds.json` (`Challenge/Bounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
 | `comparator/extensions.json` (`Challenge/Extensions.lean`), 11 targets | `parabolic_coxeterSystem` (a standard parabolic subgroup `W_K` is a Coxeter system for the restricted Coxeter matrix, with the simple reflections `s_k`), `local_bound`, `local_bound_right`, `local_bound_left` (if `x ∈ W_I`, `y ∈ W_J` and `v^n` occurs in `f_{x,y,z}`, then `n ≤ L(w_K)` for a finite `W_K`, `K ⊆ I ∩ J`; and the same for `(y, z)` and `(x, z)`), `isBound_iff_longestWeights_le`, `bounded_iff_bddAbove_longestWeights`, `sharp_bound_isLeast_of_bddAbove`, `klData_exists_iff_bddAbove`, `klData_a_isGreatest` (arbitrary rank: bounded iff the `L(w_I)` are bounded; then `N_L(W)` is the least bound and the greatest value of the **a**-function), `sandwich_of_isBound`, `sandwich` (if `L(w_I)` is a bound, `ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)` for `x` without right descents and `y` without left descents in `I`; any positive weight). No statement assumes `S` finite. |
+| `comparator/lowestcell.json` (`Challenge/LowestCell.lean`), 5 targets | `top_coeff_eq` (`Γ(x,y,z)`, the coefficient of `v^{N_L(W)}` in `h_{x,y,z}`, is that of `f_{x,y,z}`, and `≥ 0`), `top_coeff_symm` (`Γ(x,y,z) = Γ(y,z⁻¹,x⁻¹) = Γ(y⁻¹,x⁻¹,z⁻¹)`), `top_coeff_ne_zero` (`Γ(x,y,z) ≠ 0` implies `a(x) = a(y) = a(z) = N_L(W)`, `x ∼_R z`, `y ∼_L z`, `x ∼_L y⁻¹`), `lowest_left_cell` (the left cell of the longest element `w₀` of a finite `W_J` with `L(w₀) = N_L(W)` is `{x w₀ | x minimal in x W_J}`), `lowest_two_sided_cell` (`w₀ ≤_LR w` for all `w`, and `a(z) = N_L(W)` implies `z ∼_LR w₀`). Any positive weight, any rank. |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
 `Classical.choice`, and they replay in the Lean kernel. `lake build` has no `sorry` outside the
-nine challenge files.
+ten challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
@@ -64,7 +66,9 @@ and `LusztigBound/Defs/`, and they import nothing of this repository outside `Lu
   subgroup);
 - for `Challenge/Extensions.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Conjecture.lean`,
   `LusztigBound/Defs/Parabolic.lean` (the restricted Coxeter matrix `restrictMatrix`) and
-  `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum).
+  `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum);
+- for `Challenge/LowestCell.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Conjecture.lean`
+  and `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum, the preorders and cells).
 
 ## Lusztig's sharp bound (Conjecture 1.1)
 
@@ -276,6 +280,22 @@ eleven statements, accepted by comparator). None of them assumes that `S` is fin
     (`exists_coeff_pos_of_length_lt`), so `f_{xw,wy,z}` has degree `> L(w_I)`;
   - for the next batch (the lowest two-sided cell): if `N` is a bound, the coefficients of `v^N` in
     `h_{x,y,z}` and `f_{x,y,z}` agree (`coeff_klStructConst_eq`; not a comparator target).
+
+## The top coefficients and the lowest two-sided cell
+
+`LusztigBound/Extensions/LowestCell.lean`, `Challenge/LowestCell.lean` (five statements, accepted by
+comparator), for any positive weight and any rank. With `N = N_L(W)` and `Γ(x,y,z)` the
+coefficient of `v^N` in `h_{x,y,z}`: `Γ(x,y,z)` is the coefficient of `v^N` in `f_{x,y,z}` and is
+`≥ 0`; it is invariant under `(x,y,z) ↦ (y,z⁻¹,x⁻¹)` and `(y⁻¹,x⁻¹,z⁻¹)`; if it is non-zero, then
+`a(x) = a(y) = a(z) = N`, `x ∼_R z`, `y ∼_L z`, `x ∼_L y⁻¹`. For the longest element `w₀` of a
+finite `W_J` with `L(w₀) = N`: the left cell of `w₀` is `{x w₀ | x minimal in x W_J}`, `w₀ ≤_LR w`
+for every `w` (so the two-sided cell of `w₀` is the lowest one), and every `z` with `a(z) = N` lies
+in it. For `L = ℓ` these are Xi's Theorem 1.5 and Corollary 1.6, which assume the sharp bound;
+Chen–Hu report that Xie generalized them to general weights. The proof follows Xi's argument
+with general `L`. Facts supplied for it: `c_s c_w = c_{sw} + (lower terms)` for `sw > w`, hence
+`ab ≤_L b` and `ab ≤_R a` when `ℓ(ab) = ℓ(a) + ℓ(b)`; `x ≤_L y` implies `R(y) ⊆ R(x)` (Lusztig
+8.6). Not formalized: whether `{z | a(z) = N}` is the whole lowest cell, and Xi's description of it
+(Remark 1.8, open in general).
 
 ## Coverage of the paper
 

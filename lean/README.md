@@ -98,7 +98,11 @@ subgroups are Coxeter systems; the local sharp bound `deg f_{x,y,z} ≤ N_L(W_{s
 `(W, S, L)` is bounded iff the `L(w_I)` are bounded, and then `N_L(W)` is the least bound and the
 greatest value of the **a**-function; the sandwich property `ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)`.
 
-See `STATUS.md` for the list of the 108 statements checked by comparator, for what is not
+`Challenge/LowestCell.lean` has the top coefficients of the `h_{x,y,z}` and the lowest two-sided
+cell for any positive weight: the cell of the longest element `w₀` of a finite `W_J` with
+`L(w₀) = N_L(W)` is the lowest two-sided cell and contains every `z` with `a(z) = N_L(W)`.
+
+See `STATUS.md` for the list of the 113 statements checked by comparator, for what is not
 formalized, and for how the proofs differ from the papers.
 
 ## Layout
@@ -119,7 +123,7 @@ to in `LusztigBound/Defs/`. Everything else is the development that proves them.
 | `LusztigBound/Bounds/` | Theorem 1.3 (`Main.lean`); §5.1 and Example 5.3 (`Conjecture.lean`, `Example53.lean`); standard parabolic subgroups, the constant `N'(W) L_m`, the lower bound `N_L(W)`, the finite case, `N(W) = 6` in Example 5.3 (`Parabolic.lean`, `Bounds.lean`, `Example53Longest.lean`) |
 | `LusztigBound/Sharp/` | Conjecture 1.1 (Lusztig's sharp bound), after Tang: degree calculus, trace, cones and boundaries, paths, fold roots, the boundary roots are simple, parabolic compression; `Main.lean` has the theorem; `Boundary.lean` has the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4 |
 | `LusztigBound/KL/` | the bar involution, the Kazhdan–Lusztig basis (Lusztig's Theorem 5.2), Lemma 13.5, the **a**-function; `Cells.lean`: the datum behind P1–P15 exists and is unique; `Inverse.lean`, `Ideals.lean`, `TraceKL.lean`, `Leading.lean`, `AValues.lean`: facts of Lusztig's book (the antiautomorphism `T_w ↦ T_{w⁻¹}`, `T_s c_w`, Lemma 8.2, the trace congruence, the leading term of `p_{1,z}`, values of the **a**-function); `Deductions.lean`, `ParabolicSub.lean`: Lusztig's deductions 14.4–14.14 |
-| `LusztigBound/Extensions/` | extensions proved here: `Parabolic.lean` (standard parabolic subgroups are Coxeter systems; their Hecke algebras), `LocalBound.lean` (the local sharp bound, arbitrary rank, the sandwich property, the top coefficients of `h` and `f`) |
+| `LusztigBound/Extensions/` | extensions proved here: `Parabolic.lean` (standard parabolic subgroups are Coxeter systems; their Hecke algebras), `LocalBound.lean` (the local sharp bound, arbitrary rank, the sandwich property, the top coefficients of `h` and `f`), `LowestCell.lean` (the top coefficients `Γ` and the lowest two-sided cell) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `scripts/check_p1_p15_small_groups.py` | a numerical test of the statements P1–P15 on small finite groups (not a proof) |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the formalized items (see below) |
@@ -145,7 +149,7 @@ in Lean and is not proved: the conjectures P1–P15 and `P̃`), `planned` or `no
 never lists certified targets.
 
 The check also verifies that the certified targets of the registry are exactly the targets of
-the nine comparator configurations. The JSON file (statements and line numbers taken from the
+the ten comparator configurations. The JSON file (statements and line numbers taken from the
 sources) is what the site's formalization pages display; the site reads it from here, and its
 `npm run check:formalization` checks the line numbers against the sources.
 
@@ -165,7 +169,7 @@ and the proofs replay in the Lean kernel.
 
 ```bash
 scripts/comparator/setup.sh     # once: builds comparator + lean4export at the toolchain tag into .tools/
-scripts/comparator/run-all.sh   # all nine configurations; each prints "Your solution is okay!" on success
+scripts/comparator/run-all.sh   # all ten configurations; each prints "Your solution is okay!" on success
 scripts/comparator/run.sh comparator/geometry.json   # a single configuration
 ```
 
