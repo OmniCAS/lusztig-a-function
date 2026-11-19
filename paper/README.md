@@ -6,7 +6,7 @@ A self-contained paper for mathematicians (arXiv math.RT, cross-list cs.LO) abou
 formalization in [`../lean`](../lean). It is separate from the website. Sections 1–7 are
 ordinary mathematics; everything about Lean is in Section 8 and Appendix A.
 
-Status: **draft.** `main.pdf` (18 pages) is compiled from `main.tex` with Tectonic 0.17.0;
+Status: **draft.** `main.pdf` (19 pages) is compiled from `main.tex` with Tectonic 0.17.0;
 the build has no overfull boxes, no undefined references and no BibTeX warnings. The author
 list, addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -61,7 +61,8 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   1. Theorem 4.3, a shorter proof of Tang's Proposition 5.5 (checked in Lean). The statement is
      Tang's.
   2. Example 7.1: Lusztig's auxiliary statement `P̃` fails for `B_2`, `L = (1, 2)` (computation,
-     checked by hand; not formalized). Worded as "this route to P4–P14 is not available in
+     checked by hand, and checked in Lean: `comparator/counterexampleb2.json`, 5 statements,
+     commit c75f8f1). Worded as "this route to P4–P14 is not available in
      general", never as an error of Lusztig. The weaker `P̃_=` fails for `B_3`, `L(t) = 2`,
      `L(s) = L(u) = 1`: found by computer and reproduced by a second, independently written
      program (`projects/11-19-lusztig-extensions-lean/reports/11-19-b3-recheck.md`); not checked
@@ -89,7 +90,7 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
 
 Formalization:
 
-1. Rerun the ten comparator configurations on Linux with the `landrun` sandbox at a tagged
+1. Rerun the eleven comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 8.2 now says that the runs were made on macOS without the sandbox, and
    should be updated after that run.
 2. Freeze the line counts of Section 8.4 at the tagged commit.
