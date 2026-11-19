@@ -6229,6 +6229,7 @@
         "conj-p4-p9-p10-p11-p14",
         "conj-p12",
         "conj-p15",
+        "conj-b2-afun",
         "fact-inverse",
         "fact-a-values"
       ]
@@ -6791,13 +6792,171 @@
         "cells-preorders",
         "conj-p-statement"
       ],
-      "summary": "\\(\\tilde P\\)：若 \\(\\gamma_{x,y,z^{-1}}\\ne0\\) 且 \\(z'\\leftarrow_Lz\\)，则存在 \\(x'\\) 使 \\(h_{x',y,z'}\\) 里 \\(v^{a(z)}\\) 的系数非零。Lusztig 证明 P4–P14 可以由 P1、P2、P3 和 \\(\\tilde P\\) 推出，并在等参数情形证明了 \\(\\tilde P\\)。它不是猜想：这里的计算表明，\\(B_2\\) 取 \\(L(s)=1\\)、\\(L(t)=2\\) 时 \\(\\tilde P\\) 不成立。陈述已写成 Lean 命题。",
-      "notes": "陈述（`KLData.Ptilde`，Lusztig 14.3）。它特别给出 \\(a(z')\\ge a(z)\\)：沿 \\(\\leftarrow_L\\) 往下走一步，最高次不会掉。\n\nLusztig 在 14.4–14.14 给出的推导：\n\n- \\(\\tilde P\\) ⟹ P4（14.4）\n- P1、P3 ⟹ P5（14.5）\n- P2、P3 ⟹ P6（14.6）\n- P2、P3、P4、P5 ⟹ P7（14.7）\n- P7 ⟹ P8（14.8）\n- \\(\\tilde P\\)、P4、P8 ⟹ P9（14.9）\n- P9 ⟹ P10（14.10）\n- P4、P9、P10 ⟹ P11（14.11）\n- P3、P4、P8（对 \\(W\\) 和 \\(W_I\\)）⟹ P12（14.12）\n- \\(\\tilde P\\)、P2、P3、P4、P6、P8 ⟹ P13（14.13）\n- P6、P13 ⟹ P14（14.14）\n\n所以在 \\(\\tilde P\\) 成立的情形，P1–P14 归结为 P1、P2、P3、\\(\\tilde P\\) 四条，P15 另外证。\\(L=\\ell\\) 时 Lusztig 在 §15 用正性证明了这四条和 P15。\n\n**\\(\\tilde P\\) 一般不成立。** 取 \\(B_2\\)，\\(S=\\{s,t\\}\\)，\\(L(s)=1\\)，\\(L(t)=2\\)，\\(x=sts\\)，\\(y=z=st\\)，\\(z'=tst\\)。这时 \\(h_{sts,st,st}=v^2+2+v^{-2}\\)，\\(a(st)=2\\)，所以 \\(\\gamma_{x,y,z^{-1}}=1\\ne0\\)；又 \\(c_tc_{st}=c_{tst}+(v+v^{-1})c_t\\)，所以 \\(z'\\leftarrow_Lz\\)。但非零的 \\(h_{x',st,tst}\\) 只有 \\(h_{t,st,tst}=1\\) 和 \\(h_{ts,st,tst}=v+v^{-1}\\)，都不含 \\(v^2\\)。在这个群上 P1–P15 是成立的：它属于 quasisplit 情形（\\(A_3\\) 的图自同构的不动点群），Lusztig 在 §16 逐条证明 P1–P15，没有经过 \\(\\tilde P\\)。\n\n原因：等参数时，\\(c_sc_x\\) 里 \\(c_{x'}\\)（\\(x'\\ne x\\)）的系数是整数；不等参数时它可以有正的次数，这里 \\(c_tc_{sts}=c_{stst}+(v+v^{-1})c_{ts}\\)。于是 \\(c_tc_xc_y\\) 里 \\(c_{z'}\\) 的系数 \\(v^2+2+v^{-2}\\) 等于 \\((v+v^{-1})\\cdot h_{ts,st,tst}=(v+v^{-1})^2\\)：\\(v^2\\) 由两个一次的因子相乘得到，而不是来自某一个 \\(h_{x',y,z'}\\)。\n\n这个反例是本项目用 `scripts/check_p1_p15_small_groups.py` 算出、再手算复核的。脚本在 \\(B_2\\)、\\(G_2\\)、\\(B_3\\) 的不等参数情形都找到反例，在等参数情形 \\(\\tilde P\\) 都成立。我们做了简单的检索，没有找到关于 \\(\\tilde P\\) 不成立的记载；据我们的查阅，Geck 处理二面体群不等参数的论文（arXiv:0711.2522）用另外的判据证明 P1–P14，未见用到 \\(\\tilde P\\)。检索不完整，不能据此说文献里没有。\n\n结论：“P1、P2、P3、\\(\\tilde P\\) 推出 P4–P14”这条路只适用于 \\(\\tilde P\\) 成立的情形（例如等参数）。一般的权函数下，P4–P14 要用别的证法。\n\n这些推导都是代数推导，不需要正性，Lean 里已经全部证明并通过 comparator，见[归约的形式化](#/item/conj-p-reduction)。\n",
+      "summary": "\\(\\tilde P\\)：若 \\(\\gamma_{x,y,z^{-1}}\\ne0\\) 且 \\(z'\\leftarrow_Lz\\)，则存在 \\(x'\\) 使 \\(h_{x',y,z'}\\) 里 \\(v^{a(z)}\\) 的系数非零。Lusztig 证明 P4–P14 可以由 P1、P2、P3 和 \\(\\tilde P\\) 推出，并在等参数情形证明了 \\(\\tilde P\\)。它不是猜想：\\(B_2\\) 取 \\(L(s)=1\\)、\\(L(t)=2\\) 时 \\(\\tilde P\\) 不成立，这已在 Lean 里证明（[B₂ 的反例](#/item/conj-p-tilde-b2)）。陈述已写成 Lean 命题。",
+      "notes": "陈述（`KLData.Ptilde`，Lusztig 14.3）。它特别给出 \\(a(z')\\ge a(z)\\)：沿 \\(\\leftarrow_L\\) 往下走一步，最高次不会掉。\n\nLusztig 在 14.4–14.14 给出的推导：\n\n- \\(\\tilde P\\) ⟹ P4（14.4）\n- P1、P3 ⟹ P5（14.5）\n- P2、P3 ⟹ P6（14.6）\n- P2、P3、P4、P5 ⟹ P7（14.7）\n- P7 ⟹ P8（14.8）\n- \\(\\tilde P\\)、P4、P8 ⟹ P9（14.9）\n- P9 ⟹ P10（14.10）\n- P4、P9、P10 ⟹ P11（14.11）\n- P3、P4、P8（对 \\(W\\) 和 \\(W_I\\)）⟹ P12（14.12）\n- \\(\\tilde P\\)、P2、P3、P4、P6、P8 ⟹ P13（14.13）\n- P6、P13 ⟹ P14（14.14）\n\n所以在 \\(\\tilde P\\) 成立的情形，P1–P14 归结为 P1、P2、P3、\\(\\tilde P\\) 四条，P15 另外证。\\(L=\\ell\\) 时 Lusztig 在 §15 用正性证明了这四条和 P15。\n\n**\\(\\tilde P\\) 一般不成立。** 取 \\(B_2\\)，\\(S=\\{s,t\\}\\)，\\(L(s)=1\\)，\\(L(t)=2\\)，\\(x=sts\\)，\\(y=z=st\\)，\\(z'=tst\\)。这时 \\(h_{sts,st,st}=v^2+2+v^{-2}\\)，\\(a(st)=2\\)，所以 \\(\\gamma_{x,y,z^{-1}}=1\\ne0\\)；又 \\(c_tc_{st}=c_{tst}+(v+v^{-1})c_t\\)，所以 \\(z'\\leftarrow_Lz\\)。但非零的 \\(h_{x',st,tst}\\) 只有 \\(h_{t,st,tst}=1\\) 和 \\(h_{ts,st,tst}=v+v^{-1}\\)，都不含 \\(v^2\\)。在这个群上 P1–P15 是成立的：它属于 quasisplit 情形（\\(A_3\\) 的图自同构的不动点群），Lusztig 在 §16 逐条证明 P1–P15，没有经过 \\(\\tilde P\\)。\n\n原因：等参数时，\\(c_sc_x\\) 里 \\(c_{x'}\\)（\\(x'\\ne x\\)）的系数是整数；不等参数时它可以有正的次数，这里 \\(c_tc_{sts}=c_{stst}+(v+v^{-1})c_{ts}\\)。于是 \\(c_tc_xc_y\\) 里 \\(c_{z'}\\) 的系数 \\(v^2+2+v^{-2}\\) 等于 \\((v+v^{-1})\\cdot h_{ts,st,tst}=(v+v^{-1})^2\\)：\\(v^2\\) 由两个一次的因子相乘得到，而不是来自某一个 \\(h_{x',y,z'}\\)。\n\n这个反例是本项目用 `scripts/check_p1_p15_small_groups.py` 算出、再手算复核的，现在在 Lean 里证明了（[B₂ 的反例](#/item/conj-p-tilde-b2)，内核计算）。脚本在 \\(B_2\\)、\\(G_2\\)、\\(B_3\\) 的不等参数情形都找到反例，在等参数情形 \\(\\tilde P\\) 都成立。我们做了简单的检索，没有找到关于 \\(\\tilde P\\) 不成立的记载；据我们的查阅，Geck 处理二面体群不等参数的论文（arXiv:0711.2522）用另外的判据证明 P1–P14，未见用到 \\(\\tilde P\\)。检索不完整，不能据此说文献里没有。\n\n结论：“P1、P2、P3、\\(\\tilde P\\) 推出 P4–P14”这条路只适用于 \\(\\tilde P\\) 成立的情形（例如等参数）。一般的权函数下，P4–P14 要用别的证法。\n\n这些推导都是代数推导，不需要正性，Lean 里已经全部证明并通过 comparator，见[归约的形式化](#/item/conj-p-reduction)。\n",
       "usedBy": [
+        "conj-p-tilde-b2",
         "ded-14-4",
         "ded-14-13",
         "ded-14-9"
       ]
+    },
+    {
+      "id": "conj-b2-afun",
+      "title": "B₂，L(s) = 1，L(t) = 2：权函数、Kazhdan–Lusztig 数据与 a-函数的值",
+      "paper": "本项目（内核计算）",
+      "group": "p1-p15",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.exists_weightFunction_B₂",
+        "LusztigBound.nonempty_klData_B₂",
+        "LusztigBound.aFun_B₂"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.exists_weightFunction_B₂",
+          "file": "Challenge/CounterexampleB2.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "Weights `L(s₀) = 1`, `L(s₁) = 2` on `B₂` exist.",
+          "code": "theorem LusztigBound.exists_weightFunction_B₂ {W : Type v} [Group W]\n    (cs : CoxeterSystem (CoxeterMatrix.B 2) W) :\n    ∃ L : LusztigBound.WeightFunction cs, L (cs.simple 0) = 1 ∧ L (cs.simple 1) = 2"
+        },
+        {
+          "name": "LusztigBound.nonempty_klData_B₂",
+          "file": "Challenge/CounterexampleB2.lean",
+          "line": 39,
+          "keyword": "theorem",
+          "doc": "Every Hecke algebra of `B₂` (for any weights) has its Kazhdan–Lusztig datum.",
+          "code": "theorem LusztigBound.nonempty_klData_B₂ {W : Type v} [Group W]\n    (cs : CoxeterSystem (CoxeterMatrix.B 2) W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) :\n    Nonempty (LusztigBound.KLData hb)"
+        },
+        {
+          "name": "LusztigBound.aFun_B₂",
+          "file": "Challenge/CounterexampleB2.lean",
+          "line": 46,
+          "keyword": "theorem",
+          "doc": "The **a**-function of `B₂` with `L(s) = 1`, `L(t) = 2` on `1, s, t, st, ts, sts, tst, stst`.",
+          "code": "theorem LusztigBound.aFun_B₂ {W : Type v} [Group W]\n    (cs : CoxeterSystem (CoxeterMatrix.B 2) W) (L : LusztigBound.WeightFunction cs)\n    (hL₀ : L (cs.simple 0) = 1) (hL₁ : L (cs.simple 1) = 2)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) :\n    D.a 1 = 0 ∧ D.a (cs.simple 0) = 1 ∧ D.a (cs.simple 1) = 2 ∧\n      D.a (cs.simple 0 * cs.simple 1) = 2 ∧ D.a (cs.simple 1 * cs.simple 0) = 2 ∧\n      D.a (cs.simple 0 * cs.simple 1 * cs.simple 0) = 2 ∧\n      D.a (cs.simple 1 * cs.simple 0 * cs.simple 1) = 3 ∧\n      D.a (cs.simple 0 * cs.simple 1 * cs.simple 0 * cs.simple 1) = 6"
+        },
+        {
+          "name": "LusztigBound.Compute.B2.realizes",
+          "file": "LusztigBound/Compute/B2.lean",
+          "line": 131,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem realizes : tables.Realizes cs where\n  gens"
+        },
+        {
+          "name": "LusztigBound.Compute.B2.weight",
+          "file": "LusztigBound/Compute/B2.lean",
+          "line": 173,
+          "keyword": "def",
+          "doc": "The weight function with `L(s) = 1`, `L(t) = 2`.",
+          "code": "noncomputable def weight : WeightFunction cs"
+        },
+        {
+          "name": "LusztigBound.Compute.B2.aFun",
+          "file": "LusztigBound/Compute/B2.lean",
+          "line": 204,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem aFun :\n    D.a 1 = 0 ∧ D.a (cs.simple 0) = 1 ∧ D.a (cs.simple 1) = 2 ∧\n      D.a (cs.simple 0 * cs.simple 1) = 2 ∧ D.a (cs.simple 1 * cs.simple 0) = 2 ∧\n      D.a (cs.simple 0 * cs.simple 1 * cs.simple 0) = 2 ∧\n      D.a (cs.simple 1 * cs.simple 0 * cs.simple 1) = 3 ∧\n      D.a (cs.simple 0 * cs.simple 1 * cs.simple 0 * cs.simple 1) = 6"
+        },
+        {
+          "name": "LusztigBound.Compute.Tables.Realizes.kl_eq",
+          "file": "LusztigBound/Compute/Hecke.lean",
+          "line": 420,
+          "keyword": "theorem",
+          "doc": "**The Kazhdan–Lusztig elements**: if `tb.KLOK E μ`, then `c_w` is the expression `E w`.",
+          "code": "theorem kl_eq {E : Fin n → Expr B} {μ : B → Fin n → Vec n} (hok : tb.KLOK E μ) (w : Fin n) :\n    hb.kl (tb.elt cs w) = klExpr hb (E w)"
+        },
+        {
+          "name": "LusztigBound.Compute.Tables.Realizes.coeff_h",
+          "file": "LusztigBound/Compute/Hecke.lean",
+          "line": 490,
+          "keyword": "theorem",
+          "doc": "**The coefficients of the `h_{x,y,z}`**, computed by the kernel.",
+          "code": "theorem coeff_h (D : KLData hb) (x y z : Fin n) (m : ℤ) :\n    (D.h (tb.elt cs x) (tb.elt cs y) (tb.elt cs z)).coeff m = coeffAt (prodC E μ x y) z m"
+        },
+        {
+          "name": "LusztigBound.Compute.Tables.Realizes.a_eq",
+          "file": "LusztigBound/Compute/Hecke.lean",
+          "line": 496,
+          "keyword": "theorem",
+          "doc": "**The a-function**: if no monomial `v^k c_z` with `k > A(z)` occurs in any `c_x c_y`, and\n`v^{A(z)} c_z` occurs in `c_{x₀} c_{y₀}`, then `a(z) = A(z)`.",
+          "code": "theorem a_eq (D : KLData hb) {A : Fin n → ℕ}\n    (hA : ∀ x y : Fin n, ∀ t ∈ prodC E μ x y, t.1 ≤ (A t.2.1 : ℤ))\n    {z : Fin n} (x₀ y₀ : Fin n) (h₀ : coeffAt (prodC E μ x₀ y₀) z (A z) ≠ 0) :\n    D.a (tb.elt cs z) = A z"
+        }
+      ],
+      "concepts": [
+        "a-function",
+        "kl-structure-constants"
+      ],
+      "uses": [
+        "cells-kl-data"
+      ],
+      "summary": "设 \\((W,S)\\) 是 \\(B_2\\) 型（Mathlib 的 `CoxeterMatrix.B 2`），\\(s=s_0\\)，\\(t=s_1\\)。满足 \\(L(s)=1\\)、\\(L(t)=2\\) 的权函数存在；每个 Hecke 代数都有它的 Kazhdan–Lusztig 数据；a-函数在 \\(1,s,t,st,ts,sts,tst,stst\\) 上的值依次是 \\(0,1,2,2,2,2,3,6\\)。对任意这样的 \\(W\\)、Hecke 代数和数据成立。",
+      "notes": "证明是内核里的有限计算（`decide +kernel`），通用部分按表格参数化（`LusztigBound/Compute/Tables.lean`、`Hecke.lean`），只有“这些表描述 \\(W\\)”是 \\(B_2\\) 专有的（`Compute/B2.lean` 的 `realizes`）：\n\n- 群：8 个元素用固定的字 \\(1,s,t,st,ts,sts,tst,stst\\) 表示。左乘单反射的表由 16 个群恒等式验证（其中两个用辫关系 \\(stst=tsts\\)），所以这些元素取遍 \\(W\\)；它们在 8 阶二面体群里的像两两不同，所以互不相同。长度由“\\(\\ell(w)\\le k+1\\iff\\ell(w)\\le k\\) 或某个 \\(\\ell(sw)\\le k\\)”逐层算出。\n- Hecke 代数：元素写成整数单项式 \\(c\\,v^kX_w\\) 的列表，\\(X_w\\) 解释为 \\(T_w\\) 或 \\(c_w\\)。左乘 \\(T_s\\) 的列表运算只用 Hecke 代数的两条定义关系证明正确。\n- KL 基：\\(c_{st}=c_sc_t\\)，\\(c_{ts}=c_tc_s\\)，\\(c_{sts}=c_sc_tc_s\\)，\\(c_{tst}=c_tc_sc_t-(v+v^{-1})c_t\\)，\\(c_{stst}=c_sc_tc_sc_t-(v+v^{-1})c_sc_t\\)。右边都是 bar 不变的，计算只需检查它们 \\(\\equiv T_w\\) 模 \\(H_{<0}\\)，再用 KL 基的唯一性。16 条 \\(c_sc_w\\)、\\(c_tc_w\\) 在标准基里验证。\n- 64 个乘积 \\(c_xc_y\\) 在 KL 基里算出（内核约 0.1 秒），\\(h_{x,y,z}\\) 的系数由 KL 基的线性无关性读出；a-函数的值由“没有超过 \\(a(z)\\) 的次数”和每个 \\(z\\) 的一个见证 \\((x,y)\\) 得到。\n",
+      "usedBy": [
+        "conj-p-tilde-b2"
+      ]
+    },
+    {
+      "id": "conj-p-tilde-b2",
+      "title": "P̃ 在 B₂、L(s) = 1、L(t) = 2 时不成立",
+      "paper": "本项目（内核计算）",
+      "group": "p1-p15",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.ptilde_witness_B₂",
+        "LusztigBound.not_ptilde_B₂"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.not_ptilde_B₂",
+          "file": "Challenge/CounterexampleB2.lean",
+          "line": 76,
+          "keyword": "theorem",
+          "doc": "**`P̃` fails** for `B₂` with `L(s₀) = 1`, `L(s₁) = 2`.",
+          "code": "theorem LusztigBound.not_ptilde_B₂ {W : Type v} [Group W]\n    (cs : CoxeterSystem (CoxeterMatrix.B 2) W) (L : LusztigBound.WeightFunction cs)\n    (hL₀ : L (cs.simple 0) = 1) (hL₁ : L (cs.simple 1) = 2)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) :\n    ¬D.Ptilde"
+        },
+        {
+          "name": "LusztigBound.ptilde_witness_B₂",
+          "file": "Challenge/CounterexampleB2.lean",
+          "line": 60,
+          "keyword": "theorem",
+          "doc": "The instance `x = sts`, `y = z = st`, `z' = tst` of `P̃` for `B₂` with `L(s) = 1`,\n`L(t) = 2`: the hypotheses of `P̃` hold, its conclusion fails, and `a(z') = a(z) + 1`.",
+          "code": "theorem LusztigBound.ptilde_witness_B₂ {W : Type v} [Group W]\n    (cs : CoxeterSystem (CoxeterMatrix.B 2) W) (L : LusztigBound.WeightFunction cs)\n    (hL₀ : L (cs.simple 0) = 1) (hL₁ : L (cs.simple 1) = 2)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) :\n    D.a (cs.simple 0 * cs.simple 1) = 2 ∧\n      D.a (cs.simple 1 * cs.simple 0 * cs.simple 1) = 3 ∧\n      D.gamma (cs.simple 0 * cs.simple 1 * cs.simple 0) (cs.simple 0 * cs.simple 1)\n        (cs.simple 0 * cs.simple 1)⁻¹ = 1 ∧\n      D.arrowL (cs.simple 1 * cs.simple 0 * cs.simple 1) (cs.simple 0 * cs.simple 1) ∧\n      ∀ x' : W, (D.h x' (cs.simple 0 * cs.simple 1)\n        (cs.simple 1 * cs.simple 0 * cs.simple 1)).coeff\n          (D.a (cs.simple 0 * cs.simple 1) : ℤ) = 0"
+        },
+        {
+          "name": "LusztigBound.Compute.B2.not_ptilde",
+          "file": "LusztigBound/Compute/B2.lean",
+          "line": 241,
+          "keyword": "theorem",
+          "doc": "**`P̃` fails** for `B₂` with `L(s) = 1`, `L(t) = 2`.",
+          "code": "theorem not_ptilde : ¬D.Ptilde"
+        },
+        {
+          "name": "LusztigBound.Compute.B2.ptilde_witness",
+          "file": "LusztigBound/Compute/B2.lean",
+          "line": 216,
+          "keyword": "theorem",
+          "doc": "The instance `x = sts`, `y = z = st`, `z' = tst` of `P̃`.",
+          "code": "theorem ptilde_witness :\n    D.a (cs.simple 0 * cs.simple 1) = 2 ∧\n      D.a (cs.simple 1 * cs.simple 0 * cs.simple 1) = 3 ∧\n      D.gamma (cs.simple 0 * cs.simple 1 * cs.simple 0) (cs.simple 0 * cs.simple 1)\n        (cs.simple 0 * cs.simple 1)⁻¹ = 1 ∧\n      D.arrowL (cs.simple 1 * cs.simple 0 * cs.simple 1) (cs.simple 0 * cs.simple 1) ∧\n      ∀ x' : W, (D.h x' (cs.simple 0 * cs.simple 1)\n        (cs.simple 1 * cs.simple 0 * cs.simple 1)).coeff\n          (D.a (cs.simple 0 * cs.simple 1) : ℤ) = 0"
+        }
+      ],
+      "concepts": [
+        "lusztig-p1-p15",
+        "a-function",
+        "cells"
+      ],
+      "uses": [
+        "conj-p-tilde",
+        "conj-b2-afun"
+      ],
+      "summary": "对 \\(B_2\\)、\\(L(s)=1\\)、\\(L(t)=2\\) 的每个 Hecke 代数及其 Kazhdan–Lusztig 数据，\\(\\tilde P\\)（`KLData.Ptilde`）不成立。取 \\(x=sts\\)，\\(y=z=st\\)，\\(z'=tst\\)：\\(a(z)=2\\)，\\(a(z')=3\\)，\\(\\gamma_{x,y,z^{-1}}=1\\)，\\(z'\\leftarrow_Lz\\)，而对每个 \\(x'\\)，\\(h_{x',y,z'}\\) 里 \\(v^{a(z)}\\) 的系数都是 0。",
+      "notes": "后四条正是 \\(\\tilde P\\) 的条件代入 \\((x,y,z,z')=(sts,st,st,tst)\\)：\\(\\gamma_{x,y,z^{-1}}\\) 是 \\(h_{sts,st,st}=v^2+2+v^{-2}\\) 的 \\(v^2\\) 系数；\\(z'\\leftarrow_Lz\\) 因为 \\(h_{t,st,tst}=1\\)；非零的 \\(h_{x',st,tst}\\) 只有 \\(h_{t,st,tst}=1\\) 和 \\(h_{ts,st,tst}=v+v^{-1}\\)。这里 \\(a(z')=a(z)+1\\)，与 \\(B_3\\) 上满足 \\(a(z')=a(z)\\) 的反例不同。计算方法见 [a-函数的值](#/item/conj-b2-afun)。\n",
+      "usedBy": []
     },
     {
       "id": "conj-p11-from-p4-p9-p10",
@@ -9085,9 +9244,9 @@
     }
   ],
   "source": {
-    "commit": "5b0f15118213acc02e30e6136dc91bbd085289c6",
+    "commit": "f7804c0e3bc98dea96ec54d86aeba19c71eaed77",
     "date": "2026-11-19",
-    "certifiedTargets": 113,
-    "leanLines": 17973
+    "certifiedTargets": 118,
+    "leanLines": 18904
   }
 }
