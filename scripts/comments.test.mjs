@@ -15,6 +15,14 @@ test('reply parent anchors scroll inside comments without changing the SPA route
   assert.equal(interceptCommentAnchor(event,host),true);assert.ok(prevented);assert.ok(scrolled);
 });
 
+test('book introduction and chapter routes keep independent stable discussions',()=>{
+  assert.equal(commentPage('#/book'),'/book');
+  assert.equal(commentPage('#/book/coxeter-groups?lang=en'),'/book/coxeter-groups');
+  const pages=commentPages({bookChapters:[{id:'coxeter-groups'},{id:'a-function-conjecture',guide:'problem'},{id:'tools'}]});
+  assert.ok(pages.includes('/book'));assert.ok(pages.includes('/book/coxeter-groups'));assert.ok(pages.includes('/book/tools'));
+  assert.ok(pages.includes('/problem'));assert.ok(!pages.includes('/book/a-function-conjecture'));
+});
+
 test('thread keys ignore filters, language and paper positions but preserve route identity', () => {
   assert.equal(commentPage('#/'), '/');
   assert.equal(commentPage(''), '/');

@@ -18,6 +18,8 @@ export function getCommentPages(root=fileURLToPath(new URL('../',import.meta.url
   }
   for(const rel of ['Challenge','Solution','LusztigBound']) collect(rel);
   if(fs.existsSync(path.join(root,'lean/LusztigBound.lean'))) files.push('LusztigBound.lean');
-  return commentPages({concepts:y('content/registry.yaml').concepts,experiments:y('content/experiments/experiments.yaml').experiments,cases:j('content/cases/index.json'),papers:y('content/papers.yaml').papers,items:j('lean/docs/formalization.json').items,files});
+  const book=y('content/book.yaml');
+  const bookChapters=[...book.parts.flatMap(part=>part.chapters),...book.appendices];
+  return commentPages({bookChapters,concepts:y('content/registry.yaml').concepts,experiments:y('content/experiments/experiments.yaml').experiments,cases:j('content/cases/index.json'),papers:y('content/papers.yaml').papers,items:j('lean/docs/formalization.json').items,files});
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) console.log(JSON.stringify(getCommentPages(),null,2));
