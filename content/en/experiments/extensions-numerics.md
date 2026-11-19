@@ -30,7 +30,7 @@ The generators of \(B_3\) are written \(t,s,u\), with \(t\) the one on the doubl
 
 - **Test 1 (local sharp bound)**: no violation in the 32 cases.
 - **Test 2 (extremal triples)**: no counterexample. The 11 cases of rank 3 have between 14 and 7359 triples of degree \(N\); the four rank-4 cases sampled from \(\Lambda\) give between 1505 and 3854 each (with repetitions).
-- **Test 3 (leading coefficient)**: always 1 in the finite groups. In affine \(\tilde A_2\) (\(L=\ell\), \(N=3\)), 15 of the 1419 triples of degree 3 have coefficient 2; the shortest is \(x=y=z=s_0s_1s_0s_2s_0s_1s_0\), with \(f_{x,x,x}=2v^3-5v+5v^{-1}-2v^{-3}=2\xi^3+\xi\). Recomputing with four different reduced expressions of \(x\) gives the same result.
+- **Test 3 (leading coefficient)**: always 1 in the finite groups. In affine \(\tilde A_2\) (\(L=\ell\), \(N=3\)), 15 of the 1419 triples of degree 3 have coefficient 2; the shortest is \(x=y=z=s_0s_1s_0s_2s_0s_1s_0\), with \(f_{x,x,x}=2v^3-5v+5v^{-1}-2v^{-3}=2\xi^3+\xi\). Recomputing with four different reduced expressions of \(x\) gives the same result; this equation was later certified in Lean ([formalization item](#/lean/item/ext-affine-a2)).
 - **Test 4 (local bound for the \(a\)-function)**: holds in all 16 finite cases.
 - **Test 5 (\(\tilde P_=\))**: 8 counterexamples on \(B_3\) with \(L=(2,1,1)\); it holds in the other 15 cases. For example \((x,y,z,z')=(stsus,\ sust,\ stu,\ tstu)\): \(a=3\), \(\gamma_{x,y,z^{-1}}=1\), \(z'\leftarrow_Lz\), \(z\sim_Lz'\), and \(h_{x',y,z'}=0\) for every \(x'\). On the same groups the unrestricted \(\tilde P\) has counterexamples in every case with unequal parameters except the commutative \(A_1\times A_1\).
 

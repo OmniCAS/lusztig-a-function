@@ -12,11 +12,12 @@ This page lists separately what LeanProver obtained beyond the formalization, ho
 | Lusztig 2003 §14.13 lacks P7 among its premises | Completing a list of premises | Certified in Lean (with the completed premises) | Not changed in the 2014 revision; no erratum found |
 | The local sharp bound | Generalization | Certified in Lean | Not found; other local bounds exist in the affine case |
 | Arbitrary rank | Generalization | Certified in Lean | Not found |
-| Several parameters: the Newton polytope | Generalization | Outline of a proof, not formalized | Not found |
+| Signed weights (nonzero) | Generalization | Certified in Lean | Not searched for |
+| Several parameters: the Newton polytope | Generalization | Key inequality certified in Lean; the multiparameter statement itself is a written argument | Not found |
 | The sandwich statement (any positive weight) | Consequence | Certified in Lean | Not found in general; the technique is from Xi 2012 |
 | Other proofs of two classical facts | New proofs of known results | Certified in Lean | Not searched for |
 
-"Certified in Lean" means that the statement is in the trusted files and comparator checks the proof; see [Appendix A](#/lean-reading). Only one item is now an outline of a proof without formalization: the case of several parameters (A3 of [Where the problem goes next](#/extensions-guide)). Only we have checked it; nobody else has read it.
+"Certified in Lean" means that the statement is in the trusted files and comparator checks the proof; see [Appendix A](#/lean-reading). Only one item is not fully formalized: the case of several parameters. Its key inequality is certified, and the step from it to the multiparameter Hecke algebra is a written argument (A3 of [Where the problem goes next](#/extensions-guide)). Only we have checked that step; nobody else has read it.
 
 ## Boundary roots are simple: a short proof
 
@@ -47,13 +48,13 @@ In the book, 14.13 reads "\(\tilde P\), P2, P3, P4, P6, P8 ⟹ P13", but its arg
 
 ## Three generalizations
 
-All three follow from the sharp bound; their written proofs are in A1–A3 of [Where the problem goes next](#/extensions-guide). The first two are proved in Lean and certified by comparator, without assuming \(S\) finite (formalization items [local sharp bound](#/lean/item/ext-local-bound) and [arbitrary rank](#/lean/item/ext-arbitrary-rank)); the third has only an outline of a proof.
+All three follow from the sharp bound; their written proofs are in A1–A3 of [Where the problem goes next](#/extensions-guide). The first two are proved in Lean and certified by comparator, without assuming \(S\) finite (formalization items [local sharp bound](#/lean/item/ext-local-bound) and [arbitrary rank](#/lean/item/ext-arbitrary-rank)); for the third, the key inequality is certified and the translation to the multiparameter algebra is a written argument.
 
 - **The local sharp bound:** \(\deg f_{x,y,z}\le N_L(W_{\mathrm{supp}(x)\cap\mathrm{supp}(y)})\). Affine Weyl groups have local bounds of another form: Theorem 2.4 of Guilhot 2008 gives a bound that depends on \(x,y\) and is computed from separating hyperplanes, and Bremke gives a bound on the degree in the \(\xi_s\). We have not seen a bound of this form, defined by supports, that holds for general Coxeter groups.
 - **Arbitrary rank:** when \(S\) may be infinite, \((W,S,L)\) is bounded if and only if \(N_L(W)<\infty\), and then \(N_L(W)\) is the least bound. Lusztig, Chen–Hu and Tang all treat finite rank only, and we found no discussion of infinite rank.
-- **Several parameters:** in the Hecke algebra with general parameters, the Newton polytope of every structure constant lies in \(\mathrm{conv}\{e_I\}-\mathbb R_{\ge0}^k\). We have not seen this form; for now there is only an outline of the proof.
+- **Several parameters:** in the Hecke algebra with general parameters, the Newton polytope of every structure constant lies in \(\mathrm{conv}\{e_I\}-\mathbb R_{\ge0}^k\). We have not seen this form. The key inequality is certified in Lean: for every positive weight, the weight of a deletion sequence is at most some \(L(w_K)\), with equality attained at each \(e_K\) ([formalization item](#/lean/item/ext-deletion-weight)); the step from it to the multiparameter algebra is a written argument.
 
-The first two are direct consequences; their value is in putting the sharp bound in its most general setting. The rigor of the third still depends on a formalization or a complete written proof.
+The first two are direct consequences; their value is in putting the sharp bound in its most general setting. For the third, the remaining step is a written argument. In addition, nonzero signed weights are certified: the structure constants for the weight \(\varepsilon L\) are \(\varepsilon(x)\varepsilon(y)\varepsilon(z)f_{x,y,z}\), and the local sharp bound holds for them ([formalization item](#/lean/item/ext-signed-weights)); zero weights have not been checked.
 
 ## The sandwich statement
 
@@ -68,7 +69,7 @@ In formalizing the basic facts of Lusztig 2003, two of them were proved differen
 These items appear on the site and are easy to mistake for results of this project:
 
 - **The existence of the lowest two-sided cell.** Every \((W,S,L)\) of finite rank with positive weights has a lowest two-sided cell, and it contains \(\{z\mid a(z)=N_L(W)\}\) ([[lowest-two-sided-cell]]). "Conjecture 13.4 ⟹ lowest two-sided cell" is a theorem of Xi 2012 (\(L=\ell\)) and Xie 2017 (general \(L\)), and Chen–Hu §1.1(4) already points out this implication. It now holds unconditionally because of Tang's theorem; it is not our deduction. This step (any positive weight, any rank) is now certified in Lean; the argument is Xi's, and what is new is only that it holds unconditionally and is machine-checked ([formalization item](#/lean/item/ext-lowest-cell)). Whether the lowest cell is exactly \(\{a=N_L(W)\}\), and whether it equals the set of all \(x\cdot w_I\cdot y\), is still the conjecture of Xi 2012 §1.8.
-- **The top coefficient can be 2.** In affine \(\tilde A_2\), \(f_{x,x,x}=2\xi^3+\xi\) (D2). When the bound is \(N\), the coefficient of \(v^N\) in \(f_{x,y,z}\) is a \(\gamma\). On the lowest two-sided cell of an affine Weyl group the \(\gamma\) are tensor product multiplicities of representations of the dual group (work of Xi), and these can exceed 1. So this is an instance of a known phenomenon.
+- **The top coefficient can be 2.** In affine \(\tilde A_2\), \(f_{x,x,x}=2\xi^3+\xi\) (D2). When the bound is \(N\), the coefficient of \(v^N\) in \(f_{x,y,z}\) is a \(\gamma\). On the lowest two-sided cell of an affine Weyl group the \(\gamma\) are tensor product multiplicities of representations of the dual group (work of Xi), and these can exceed 1. So this is an instance of a known phenomenon. The equation itself is certified in Lean ([formalization item](#/lean/item/ext-affine-a2)).
 - **Conjecture D1 (\(\Omega\subseteq\Lambda\)).** It is half of the conjecture of Xi 2012 §1.8, and Gao also proposed it for rank 3. Our part is only to restate it in terms of structure constants of the standard basis and to give numerical evidence.
 - **Standard parabolic subgroups are Coxeter systems.** This is a classical result of Bourbaki (*Lie groups and Lie algebras*, Chapter IV), and the local sharp bound uses it; here it is only formalized.
 - **Conjecture D3.** It follows directly from P12 and the sharp bound, so it should not count as a result.

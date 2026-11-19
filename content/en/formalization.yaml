@@ -1452,6 +1452,27 @@ items:
     notes: |-
       \(h_{x,y,z}=v^3+2v+2v^{-1}+v^{-3}\), so \(\gamma_{x,y,z^{-1}}=1\); \(c_tc_{stu}=c_{tstu}+(v+v^{-1})c_{ut}\), so \(z'\leftarrow_Lz\) holds in one step; \(z\le_Lz'\) goes through a chain. For every \(x'\), \(h_{x',y,z'}\) is the zero polynomial, not just with zero coefficient of \(v^3\). Unlike [the counterexample in B₂](#/item/conj-p-tilde-b2), here \(a(z')=a(z)\), and \(z\) and \(z'\) lie in the same left cell. The data agree with the recomputations by two independent programs.
     paper: "This project (a kernel computation)"
+  ext-signed-weights:
+    title: "Signed weights: structure constants and the local sharp bound"
+    summary: |-
+      Let \(L\) be a positive weight and \(\varepsilon:W\to\{\pm1\}\) a character. The Hecke algebra of the weight \(L'(s)=\varepsilon(s)L(s)\) (`SignedHeckeBasis`, with quadratic relation \(T_s^2=(v^{L'(s)}-v^{-L'(s)})T_s+1\)) exists, and its structure constants are \(\varepsilon(x)\varepsilon(y)\varepsilon(z)f_{x,y,z}\), where \(f\) are the structure constants for \(L\); so the local sharp bound holds for it too. Any rank.
+    notes: |-
+      \(T'_w=\varepsilon(w)T_w\) turns a Hecke basis for the weight \(\varepsilon L\) into one for the weight \(L\), and conversely: \(\varepsilon(s)(v^{\varepsilon(s)L(s)}-v^{-\varepsilon(s)L(s)})=v^{L(s)}-v^{-L(s)}\). The structure constants do not depend on the algebra (by the expansion (1.2)). Zero weights are not covered; “every integer-valued weight that is nonzero on \(S\) has the form \(\varepsilon L\)” is not formalized.
+    paper: "This project"
+  ext-deletion-weight:
+    title: "The weights of deletion sequences: the support-function form of the Newton polytope"
+    summary: |-
+      Let \(\omega\) be a reduced word and \(I\) a deletion sequence for \((x,\omega)\). Then \(\sum_{i\in I}L(s_i)\le L(w_K)\) for the longest element \(w_K\) of some finite \(W_K\); and for a reduced word of \(w_K\), all positions form a deletion sequence, of weight \(L(w_K)\). Any rank, any positive weight.
+    notes: |-
+      By (1.2), \(f_{x,y,z_I}=\sum_{I'}\xi_{I'}\), where \(I'\) runs over the deletion sequences with \(z_{I'}=z_I\). Each \(\xi_{I'}\) is monic of degree equal to the weight of \(I'\), and nothing cancels, so \(f_{x,y,z_I}\) has a term of degree at least the weight of \(I\); then apply the local sharp bound. The index set of (1.2) does not depend on \(L\), so these two statements, holding for every positive weight \(L\), are the Newton polytope inclusion for the multiparameter structure constants in support-function form, in each positive integer direction. The translation to the multiparameter Hecke algebra is not formalized.
+    paper: "This project"
+  ext-affine-a2:
+    title: "A structure constant of Ã₂: f_{x,x,x} = 2ξ³ + ξ"
+    summary: |-
+      In the affine Weyl group of type \(\tilde A_2\) (`affineA2`: \(m(i,j)=3\) for \(i\ne j\)), with \(L=\ell\), \(x=s_0s_1s_0s_2s_0s_1s_0\) and \(\xi=v-v^{-1}\), we have \(f_{x,x,x}=2\xi^3+\xi\).
+    notes: |-
+      The geometric representation of \(\tilde A_2\) is given by integer matrices in the basis of simple roots and is faithful (`rho_injective`), so equalities in the group and right descents (`isRightDescent_iff_nonpos`) are decided on integer vectors. By (1.2), \(f_{x,x,x}\) is the sum of the \(\xi_I\) over the deletion sequences \(I\) of the 7 positions with \(z_I=x\); among the 128 subsets the kernel finds \(\{3\}\), \(\{0,3,6\}\), \(\{2,3,4\}\), so \(f_{x,x,x}=\xi+2\xi^3\). Kernel time is about 0.3 seconds. The coefficient 2 of the top term \(\xi^3\) means that here the sharp bound \(3=L(w_K)\) is attained by two different deletion sequences.
+    paper: "This project (a kernel computation)"
 paperItems:
   "§1.1 定义":
     label: "§1.1 Definitions"
