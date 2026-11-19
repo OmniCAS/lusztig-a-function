@@ -68,9 +68,12 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
      by hand, not certified in Lean.
   3. §7.2: the argument of 14.13 uses P7, which is not among its listed hypotheses (still so in
      arXiv:math/0208154v2). The conclusion is not in question.
-  4. Propositions 6.1, 6.3, 6.8 and Corollaries 6.2, 6.9 (local bound, arbitrary rank, Newton
-     polytope, sandwich, `Λ ⊆ Ω`): proofs in the paper, not yet formalized (the Lean session is
-     working on them). Called propositions with proofs, not checked results.
+  4. Proposition 6.1 (local bound), Corollary 6.2 (arbitrary rank) and Proposition 6.8
+     (sandwich): checked in Lean (`comparator/extensions.json`, 11 statements, commit e96e474),
+     with no statement assuming `S` finite. Proposition 6.3 (Newton polytope), Theorem 6.5 and
+     Corollary 6.9 (`Λ ⊆ Ω`): proofs in the paper, not yet formalized (6.3 and 6.5 are in
+     progress); called propositions with proofs, not checked results, until comparator accepts
+     them. For `L = ℓ` and affine `W`, 6.8 is contained in Shi's description of the lowest cell.
 - Not ours, and said so: boundedness (Chen–Hu, Invent. Math. 2026), the sharp bound (Tang,
   unrefereed), and the lowest two-sided cell (Xi for `L = ℓ`, Xie for general `L`, as recorded in
   Chen–Hu §1.1(4)). Theorem 6.5 is a self-contained proof of that known consequence; it does not
@@ -85,7 +88,7 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
 
 Formalization:
 
-1. Rerun the eight comparator configurations on Linux with the `landrun` sandbox at a tagged
+1. Rerun the nine comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 8.2 now says that the runs were made on macOS without the sandbox, and
    should be updated after that run.
 2. Freeze the line counts of Section 8.4 at the tagged commit.

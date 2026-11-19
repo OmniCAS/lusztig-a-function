@@ -59,7 +59,7 @@
 \keywords{Hecke algebra, Coxeter group, unequal parameters, Lusztig's $\mathbf a$-function, Kazhdan--Lusztig cells, cone type, formalization, Lean}
 
 \begin{abstract}
-Let $(W,S,L)$ be a Coxeter group of finite rank with a positive weight function, and let $f_{x,y,z}$ be the structure constants of its Hecke algebra in the standard basis. Lusztig conjectured that $\deg f_{x,y,z}\le N_L(W)$, the largest weight of the longest element of a finite standard parabolic subgroup. Chen and Hu proved that some bound exists, and Tang has proposed a proof of the conjecture in a preprint that has not been refereed. We have checked a complete proof of both results in the proof assistant Lean, starting from the defining relations of the Hecke algebra: $N_L(W)$ is the least bound, and Lusztig's $\mathbf a$-function satisfies $\max_z\mathbf a(z)=N_L(W)$. In the checked proof, the part of Tang's argument that uses Dyer's theory of reflection subgroups, finite subgroups of Coxeter groups and joins in the weak order is replaced by a short induction on length, which we present here as an ordinary proof. We also derive consequences of the sharp bound: a local form of it, its extension to Coxeter groups of arbitrary rank and to several parameters, and a length-additivity property of the longest elements of maximal weight; and we give a self-contained proof, along Xi's argument, of the known consequence that the lowest two-sided cell exists for every positive weight function. Finally, concerning Lusztig's conjectures P1--P15, we give an example in type $B_2$ with unequal parameters where his auxiliary statement $\tilde P$, from which he deduces P4--P14, does not hold, and we note that his deduction of P13 also uses P7.
+Let $(W,S,L)$ be a Coxeter group of finite rank with a positive weight function, and let $f_{x,y,z}$ be the structure constants of its Hecke algebra in the standard basis. Lusztig conjectured that $\deg f_{x,y,z}\le N_L(W)$, the largest weight of the longest element of a finite standard parabolic subgroup. Chen and Hu proved that some bound exists, and Tang has proposed a proof of the conjecture in a preprint that has not been refereed. We have checked a complete proof of both results in the proof assistant Lean, starting from the defining relations of the Hecke algebra: $N_L(W)$ is the least bound, and Lusztig's $\mathbf a$-function satisfies $\max_z\mathbf a(z)=N_L(W)$. In the checked proof, the part of Tang's argument that uses Dyer's theory of reflection subgroups, finite subgroups of Coxeter groups and joins in the weak order is replaced by a short induction on length, which we present here as an ordinary proof. We also derive consequences of the sharp bound, several of which are also checked in Lean: a local form of it, its extension to Coxeter groups of arbitrary rank and to several parameters, and a length-additivity property of the longest elements of maximal weight; and we give a self-contained proof, along Xi's argument, of the known consequence that the lowest two-sided cell exists for every positive weight function. Finally, concerning Lusztig's conjectures P1--P15, we give an example in type $B_2$ with unequal parameters where his auxiliary statement $\tilde P$, from which he deduces P4--P14, does not hold, and we note that his deduction of P13 also uses P7.
 \end{abstract}
 
 \maketitle
@@ -110,7 +110,7 @@ The theorems of Chen--Hu and of Tang are theirs; what we add to them is a machin
 \item \emph{Verification.} A complete machine-checked proof of the boundedness theorem of Chen and Hu, including the explicit constant and their Example 5.3, and of Conjecture~\ref{conj:134} (Theorem~\ref{thm:main}). It also covers the Kazhdan--Lusztig basis, Lusztig's Lemma 13.5 and the $\aF$-function, the statements of Lusztig's conjectures P1--P15, and his deductions 14.4--14.14 \cite{Lusztig2003}.
 \item \emph{A shorter proof of a step of Tang's argument} (checked in Lean). The step that produces the parabolic factorization $y=u\cdot w_J$ (Tang's Proposition 5.5) is proved by a short induction on length (Theorem~\ref{thm:simple}, Corollary~\ref{cor:factorization}). It uses only standard facts on finite parabolic subgroups; it does not use Dyer's theory of reflection subgroups, the theorem that finite subgroups lie in conjugates of finite parabolic subgroups, the subword property, or joins in the weak order. The statement is Tang's; the argument is new as far as we know.
 \item \emph{Two remarks on P1--P15} (Section~\ref{sec:p1p15}). Lusztig's auxiliary statement $\tilde P$ \cite[14.3]{Lusztig2003}, from which he deduces P4--P14 together with P1--P3, does not hold in type $B_2$ with weights $1,2$ (Example~\ref{ex:ptilde}; an explicit computation, which we have checked by hand); so for unequal parameters this route to P4--P14 is not available in general. This does not affect any theorem of \cite{Lusztig2003}: Lusztig proves $\tilde P$ only for $L=\ell$, and P1--P15 do hold for that group. We did not find this example in the literature. Secondly, the argument of \cite[14.13]{Lusztig2003} uses the cyclic symmetry P7, which is not among its listed hypotheses; the formal version adds it.
-\item \emph{Consequences of the sharp bound} (Section~\ref{sec:consequences}; proved here, not yet formalized): a local bound in terms of supports (Proposition~\ref{prop:local}); the sharp bound for Coxeter groups of arbitrary rank (Corollary~\ref{cor:rank}); the Newton polytopes of the structure constants of the multi-parameter Hecke algebra (Proposition~\ref{prop:newton}); and the length-additivity of $x\cdot w_I\cdot y$ when $L(w_I)=\NL$ (Proposition~\ref{prop:sandwich}), by the positivity argument of Xi \cite[Theorem 1.5]{Xi2012}. Each is a short deduction from Theorem~\ref{thm:main}; we did not find them stated in the literature.
+\item \emph{Consequences of the sharp bound} (Section~\ref{sec:consequences}). Checked in Lean: a local bound in terms of supports (Proposition~\ref{prop:local}); the sharp bound for Coxeter groups of arbitrary rank (Corollary~\ref{cor:rank}); and the length-additivity of $x\cdot w_I\cdot y$ when $L(w_I)=\NL$ (Proposition~\ref{prop:sandwich}), by the positivity argument of Xi \cite[Theorem 1.5]{Xi2012}. Proved here, not yet formalized: the Newton polytopes of the structure constants of the multi-parameter Hecke algebra (Proposition~\ref{prop:newton}). Each is a short deduction from Theorem~\ref{thm:main}; we did not find them stated in the literature in this generality. For $L=\ell$ and affine Weyl groups, Proposition~\ref{prop:sandwich} is contained in Shi's description of the elements of maximal $\aF$-value.
 \item \emph{A known consequence, written out.} That Conjecture~\ref{conj:134} implies the existence of the lowest two-sided cell is due to Xi for $L=\ell$ \cite{Xi2012} and to Xie for general $L$ \cite{Xie2017}, as recorded in \cite[\S1.1(4)]{ChenHu}. With Theorem~\ref{thm:main} it becomes unconditional. We give a self-contained proof along Xi's argument (Theorem~\ref{thm:lowest}), together with an example in which a top-degree coefficient equals $2$.
 \end{enumerate}
 
@@ -292,7 +292,7 @@ Section~\ref{sec:p1p15} uses further facts of \cite{Lusztig2003}, all of which a
 \section{Consequences of the sharp bound}\label{sec:consequences}
 %======================================================================
 
-The results of this section are proved here and are not yet formalized. Those of \S\S\ref{ss:local}--\ref{ss:several} and \S\ref{ss:sandwich} are short deductions from Theorem~\ref{thm:main} which we did not find in the literature; \S\ref{ss:lowest} gives a known consequence with a self-contained proof.
+Proposition~\ref{prop:local}, Corollary~\ref{cor:rank} and Proposition~\ref{prop:sandwich} are checked in Lean, without assuming $S$ finite (Section~\ref{sec:formal}); the other results of this section are proved here and are not yet formalized. Those of \S\S\ref{ss:local}--\ref{ss:several} and \S\ref{ss:sandwich} are short deductions from Theorem~\ref{thm:main} which we did not find in the literature; \S\ref{ss:lowest} gives a known consequence with a self-contained proof.
 
 \subsection{A local bound}\label{ss:local}
 For $w\in W$ let $\supp(w)\subseteq S$ be the set of generators occurring in a reduced expression of $w$, and for $K\subseteq S$ let $N_L(W_K)=\max\{L(w_I)\mid I\subseteq K,\ W_I\text{ finite}\}$.
@@ -304,6 +304,8 @@ For all $x,y,z\in W$, $\deg f_{x,y,z}\le N_L(W_{\supp(x)\cap\supp(y)})$.
 \begin{proof}
 Let $K=\supp(y)$ and write $x=x'x''$ with $x'\in W^K$ and $x''\in W_K$. Then $T_x=T_{x'}T_{x''}$, the product $T_{x''}T_y$ lies in the Hecke algebra of $W_K$ (a subalgebra of $\Hk$), and $T_{x'}T_u=T_{x'u}$ for $u\in W_K$. Hence each $f_{x,y,z}$ is zero or equal to a structure constant $f_{x'',y,u}$ of $W_K$. Let $K'=\supp(x'')$; since $x=x'x''$ is length-additive, $K'\subseteq\supp(x)\cap\supp(y)$. Writing $y=y_1y_2$ with $y_1\in W_{K'}$ and $y_2\in{}^{K'}W$, the same argument on the right shows that $f_{x'',y,u}$ is zero or a structure constant of $W_{K'}$. Apply Theorem~\ref{thm:main} to $W_{K'}$, a Coxeter group of finite rank with the restricted weight function.
 \end{proof}
+
+By Lemma~\ref{lem:struct}(c), $f_{x,y,z}=f_{y,z^{-1},x^{-1}}=f_{z^{-1},x,y^{-1}}$, and $\supp(w^{-1})=\supp(w)$; so the same bound holds with $\supp(y)\cap\supp(z)$ or $\supp(x)\cap\supp(z)$ in place of $\supp(x)\cap\supp(y)$. The checked version states all three.
 
 The bound is attained for $x=y=z=w_I$ but is not sharp in general: in type $A_2$ with $L=\ell$ one has $T_{sts}T_{st}=T_s+\xi T_{st}+\xi T_{ts}+\xi^2T_{sts}$ ($\xi=v-v^{-1}$), so $f_{sts,st,sts}=\xi^2$ has degree $2$, while the bound is $3$. For affine Weyl groups, Guilhot \cite[Theorem 2.4]{Guilhot2008} gives a bound for $\deg f_{x,y,z}$ of a different kind, which depends on $x$ and $y$ through hyperplanes of the corresponding alcove geometry.
 
@@ -491,7 +493,7 @@ A formal proof is only as good as its statement. The development separates state
 Two choices deserve comment. The theorems are stated for \emph{every} algebra with a Hecke basis rather than for one construction of $\Hk$, which makes them independent of how $\Hk$ is built; that such an algebra exists is a separate checked statement (\lean{exists_hecke_algebra}). And ``longest'' is a predicate, so the definition of $\NL$ does not presuppose the uniqueness of the longest element; that $\NL$ is a maximum is again checked (\lean{nL_isGreatest}).
 
 \subsection{How the statements are checked}
-Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge (the elaborated statements are compared), that the proofs use no axioms beyond the three standard ones (\lean{propext}, \lean{Quot.sound}, \lean{Classical.choice}), and that the exported proofs are accepted by the Lean kernel. There are eight pairs, with $97$ statements in all (Appendix~\ref{app:table}). The runs reported here were made on macOS, where the sandbox \lean{landrun} used by \lean{comparator} is not available; there the same checks run without a sandbox, which is adequate for checking one's own files.
+Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge (the elaborated statements are compared), that the proofs use no axioms beyond the three standard ones (\lean{propext}, \lean{Quot.sound}, \lean{Classical.choice}), and that the exported proofs are accepted by the Lean kernel. There are nine pairs, with $108$ statements in all (Appendix~\ref{app:table}). The runs reported here were made on macOS, where the sandbox \lean{landrun} used by \lean{comparator} is not available; there the same checks run without a sandbox, which is adequate for checking one's own files.
 
 A machine-readable registry lists every formalized item with its reference in the literature, its Lean declarations, its status and its dependencies; a script checks that it agrees with the sources and with the comparator configurations. Every numbered item of \cite{ChenHu} is listed in it with its status.
 
@@ -504,7 +506,7 @@ For a conjecture that is only stated, the formal statement is the whole content,
 \toprule
 Directory of \lean{lean/LusztigBound/} & Content & Lines \\
 \midrule
-\lean{Defs/} & trusted definitions & 1093 \\
+\lean{Defs/} & trusted definitions & 1113 \\
 \lean{Reduction/} & path expansion; existence of $\Hk$ & 928 \\
 \lean{Roots/} & geometric representation, roots; Appendix B of \cite{ChenHu} & 1215 \\
 \lean{Ramsey/} & Ramsey's theorem, Gram matrices, Theorem 1.5 of \cite{ChenHu} & 532 \\
@@ -512,16 +514,17 @@ Directory of \lean{lean/LusztigBound/} & Content & Lines \\
 \lean{Bounds/} & Theorem~\ref{thm:chenhu}, the value of the bound & 1402 \\
 \lean{Sharp/} & Section~\ref{sec:sharp} & 4845 \\
 \lean{KL/} & Section~\ref{sec:kl}, Section~\ref{sec:p1p15} & 3696 \\
+\lean{Extensions/} & parabolic subgroups; Propositions~\ref{prop:local}, \ref{prop:sandwich}, Corollary~\ref{cor:rank} & 767 \\
 \bottomrule
 \end{tabular}
 \end{center}
-The statements in \lean{Challenge/} have $1221$ lines; the whole development has about $19{,}000$. Theorem~\ref{thm:simple} is \lean{Sharp/Simple.lean} ($231$ lines), with $228$ lines of facts on parabolic subgroups in \lean{Sharp/ParabolicLength.lean}.
+The statements in \lean{Challenge/} have $1355$ lines; the whole development has about $20{,}000$. Theorem~\ref{thm:simple} is \lean{Sharp/Simple.lean} ($231$ lines), with $228$ lines of facts on parabolic subgroups in \lean{Sharp/ParabolicLength.lean}.
 
 \subsection{What is not formalized}
 \begin{itemize}
 \item Sections 5.2 and 5.3 of \cite{ChenHu}, which are not needed for Theorem~\ref{thm:chenhu}.
 \item The proofs of Tang's Propositions 4.6, 5.1, Theorem 5.4, and the maximality assertion of his Lemma 5.3; their statements are checked. Dyer's theorem that reflection subgroups are Coxeter groups is not needed.
-\item Section~\ref{sec:consequences}. Formalizing Propositions~\ref{prop:local}, \ref{prop:newton}, \ref{prop:sandwich} and Corollary~\ref{cor:rank} is in progress; until it is finished they are results with proofs in this paper, not checked results.
+\item From Section~\ref{sec:consequences}: Proposition~\ref{prop:newton}, Theorem~\ref{thm:top} and Corollary~\ref{cor:lambda}. Formalizing the first two is in progress; until it is finished they are results with proofs in this paper, not checked results.
 \item P1--P15 and $\tilde P$ are only stated.
 \item The computations behind Examples~\ref{ex:coef2} and~\ref{ex:ptilde} and the remarks after them. The values of Example~\ref{ex:ptilde} and the tests of Section~\ref{sec:p1p15} are reproduced by the script \lean{lean/scripts/check_p1_p15_small_groups.py}, which evaluates the Lean definitions transcribed into Python; it is not a proof.
 \end{itemize}
@@ -536,7 +539,7 @@ The Lean development and the text of this paper were written with the help of AI
 \section{Results and their formal counterparts}\label{app:table}
 %======================================================================
 
-All Lean names are in the namespace \lean{LusztigBound}. ``Checked'' means that the statement is among the $97$ statements accepted by \lean{comparator}; other names are theorems of the development.
+All Lean names are in the namespace \lean{LusztigBound}. ``Checked'' means that the statement is among the $108$ statements accepted by \lean{comparator}; other names are theorems of the development.
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
 \toprule
@@ -553,13 +556,16 @@ Tang's 4.5, 4.6, 5.1--5.4 & checked: \lean{tang_lemma_4_5}, \lean{tang_propositi
 Theorem~\ref{thm:kl} & checked: \lean{bar_involution}, \lean{bar_involution_involutive}, \lean{kl_basis}, \lean{kl_basis_triangular}, \lean{kl_basis_is_basis} \\
 Lemma 13.5 and converse & checked: \lean{lemma_13_5}, \lean{bound_iff_kl_bound} \\
 Corollary~\ref{cor:afun} & checked: \lean{a_function_bound}, \lean{a_function} \\
-Section~\ref{sec:consequences} & not formalized \\
+Proposition~\ref{prop:local} & checked: \lean{local_bound}, \lean{local_bound_right}, \lean{local_bound_left}; uses \lean{parabolic_coxeterSystem} (checked) \\
+Corollary~\ref{cor:rank} & checked: \lean{isBound_iff_longestWeights_le}, \lean{bounded_iff_bddAbove_longestWeights}, \lean{sharp_bound_isLeast_of_bddAbove}, \lean{klData_exists_iff_bddAbove}, \lean{klData_a_isGreatest} \\
+Proposition~\ref{prop:sandwich} & checked: \lean{sandwich_of_isBound}, \lean{sandwich} \\
+Rest of Section~\ref{sec:consequences} & not formalized \\
 Example~\ref{ex:ptilde} & computation, not formalized \\
 Section~\ref{sec:p1p15} & statements: \lean{KLData.P1}, \dots, \lean{KLData.P15}, \lean{KLData.Ptilde}; checked: the 7 statements of \lean{Challenge/Cells.lean} and the 24 of \lean{Challenge/Deductions.lean} \\
 \bottomrule
 \end{longtable}
 
-\subsection*{The 97 checked statements}
+\subsection*{The 108 checked statements}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
 \toprule
@@ -574,6 +580,7 @@ Configuration & Statements \\
 \lean{kl} (9) & \lean{bar_involution}, \lean{bar_involution_involutive}, \lean{kl_basis}, \lean{kl_basis_triangular}, \lean{kl_basis_is_basis}, \lean{lemma_13_5}, \lean{bound_iff_kl_bound}, \lean{a_function_bound}, \lean{a_function} \\
 \lean{cells} (7) & \lean{klData_exists_iff}, \lean{klData_exists}, \lean{klData_unique}, \lean{klData_a_le_nL}, \lean{klData_leading_unique}, \lean{klData_leading_one}, \lean{p11_of_p4_p9_p10} \\
 \lean{deductions} (24) & 13 facts of \cite{Lusztig2003}: \lean{klData_h_inv}, \lean{klData_le_of_h_ne_zero}, \lean{klData_leL_inv}, \lean{klData_leLR_inv}, \lean{klData_a_one}, \lean{klData_a_pos}, \lean{klData_a_longest}, \lean{klData_a_inv}, \lean{klData_gamma_inv}, \lean{klData_hasLeadingTerms}, \lean{klData_leading_inv}, \lean{klData_leading_le}, \lean{klData_trace}; 11 deductions: \lean{p4_of_ptilde}, \lean{p5_of_p1_p3}, \lean{p6_of_p2_p3}, \lean{p7_of_p2_p3_p4_p5}, \lean{p8_of_p7}, \lean{p9_of_ptilde_p4_p8}, \lean{p10_of_p9}, \lean{p12_of_p3_p4_p8}, \lean{p13_of_ptilde_p2_p3_p4_p6_p7_p8}, \lean{p14_of_p6_p13}, \lean{p4_p14_of_p1_p2_p3_ptilde} \\
+\lean{extensions} (11) & \lean{parabolic_coxeterSystem}, \lean{local_bound}, \lean{local_bound_right}, \lean{local_bound_left}, \lean{isBound_iff_longestWeights_le}, \lean{bounded_iff_bddAbove_longestWeights}, \lean{sharp_bound_isLeast_of_bddAbove}, \lean{klData_exists_iff_bddAbove}, \lean{klData_a_isGreatest}, \lean{sandwich_of_isBound}, \lean{sandwich} \\
 \bottomrule
 \end{longtable}
 
