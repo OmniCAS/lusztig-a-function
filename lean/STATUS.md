@@ -20,6 +20,10 @@ Lean default kernel accepts the solution
 Your solution is okay!
 ```
 
+Last full run: commit `78c19a8` (2026-11-19), all twelve configurations accepted with exactly
+these lines, in 7 minutes on the machine used; the exported axioms are `propext`, `Quot.sound`,
+`Classical.choice` only.
+
 | Configuration | Targets |
 | --- | --- |
 | `comparator/main.json` (`Challenge/Main.lean`), 4 targets | `theorem_1_3` (Theorem 1.3), `exists_hecke_algebra` (an algebra with a `HeckeBasis` exists, so Theorem 1.3 is not vacuous), `equation_1_2` (the expansion (1.2)), `nL_isGreatest` (the number `N_L(W)` of Conjecture 1.1 is a well-defined maximum) |
