@@ -29,7 +29,7 @@ universe u v w
 variable {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
   {L : WeightFunction cs} {H : Type w} [Ring H] [Algebra ℤ[T;T⁻¹] H]
   {B' : Type u} {W' : Type v} [Group W'] {M' : CoxeterMatrix B'} {cs' : CoxeterSystem M' W'}
-  {L' : WeightFunction cs'} {H' : Type w} [Ring H'] [Algebra ℤ[T;T⁻¹] H']
+  {L' : WeightFunction cs'} {H' : Type*} [Ring H'] [Algebra ℤ[T;T⁻¹] H']
 
 /-- `(W', S', L')` is a standard parabolic subsystem of `(W, S, L)`: `ι : W' → W` is an injective
 homomorphism which maps the simple reflection `s'_i` to `s_{f(i)}`, and `L' = L ∘ ι`. Then `ι`

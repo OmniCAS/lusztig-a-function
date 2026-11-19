@@ -14,7 +14,10 @@ import LusztigBound.Defs.Example53
 import LusztigBound.Defs.GeomRep
 import LusztigBound.Defs.Hecke
 import LusztigBound.Defs.KL
+import LusztigBound.Defs.Parabolic
 import LusztigBound.Defs.TitsCone
+import LusztigBound.Extensions.LocalBound
+import LusztigBound.Extensions.Parabolic
 import LusztigBound.Geometry.Bruhat
 import LusztigBound.Geometry.ChamberPath
 import LusztigBound.Geometry.Chambers

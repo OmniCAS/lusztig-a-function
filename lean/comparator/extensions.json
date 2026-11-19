@@ -1,0 +1,23 @@
+{
+    "challenge_module": "Challenge.Extensions",
+    "solution_module": "Solution.Extensions",
+    "theorem_names": [
+        "LusztigBound.parabolic_coxeterSystem",
+        "LusztigBound.local_bound",
+        "LusztigBound.local_bound_right",
+        "LusztigBound.local_bound_left",
+        "LusztigBound.isBound_iff_longestWeights_le",
+        "LusztigBound.bounded_iff_bddAbove_longestWeights",
+        "LusztigBound.sharp_bound_isLeast_of_bddAbove",
+        "LusztigBound.klData_exists_iff_bddAbove",
+        "LusztigBound.klData_a_isGreatest",
+        "LusztigBound.sandwich_of_isBound",
+        "LusztigBound.sandwich"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

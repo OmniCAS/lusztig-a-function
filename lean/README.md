@@ -93,7 +93,12 @@ the statements rest (symmetry under inversion, Lemma 8.2, the trace congruence 1
 P3 imply P4–P14. These are implications between conjectures, and the auxiliary statement `P̃`
 fails for some unequal weights; they do not prove P4–P14.
 
-See `STATUS.md` for the list of the 97 statements checked by comparator, for what is not
+`Challenge/Extensions.lean` has extensions proved here, in arbitrary rank: standard parabolic
+subgroups are Coxeter systems; the local sharp bound `deg f_{x,y,z} ≤ N_L(W_{supp x ∩ supp y})`;
+`(W, S, L)` is bounded iff the `L(w_I)` are bounded, and then `N_L(W)` is the least bound and the
+greatest value of the **a**-function; the sandwich property `ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)`.
+
+See `STATUS.md` for the list of the 108 statements checked by comparator, for what is not
 formalized, and for how the proofs differ from the papers.
 
 ## Layout
@@ -106,7 +111,7 @@ to in `LusztigBound/Defs/`. Everything else is the development that proves them.
 | `Challenge/` | the statements checked by comparator, with `sorry` (trusted). `Main.lean`: Theorem 1.3, existence of the Hecke algebra, (1.2), `N_L(W)`. `Geometry.lean`: §2–§5 and the appendices. `Bounds.lean`: the value of the bound. `Sharp.lean`: Conjecture 1.1. `Boundary.lean`: Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4. `KL.lean`: the Kazhdan–Lusztig basis and the **a**-function. `Cells.lean`: the datum behind Lusztig's conjectures P1–P15. `Deductions.lean`: the facts of Lusztig's book behind P1–P15 and Lusztig's deductions 14.4–14.14 |
 | `Solution/` | the same statements, file by file, proved from the development |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` (`comparator/x.json`) |
-| `LusztigBound/Defs/` | the trusted definitions. `Hecke.lean`: weight functions, Hecke algebra, bound. `Deletion.lean`: deletion sequences, condition (1.3), `ξ_I`. `Conjecture.lean`: parabolic subgroups, `N_L(W)`, Conjecture 1.1. `GeomRep.lean`: geometric representation, Coxeter relations, roots (its definitions are trusted). `TitsCone.lean`: dual space, hyperplanes, chambers, Tits cone, intersecting sets. `ChamberPath.lean`: the notation of §2.3. `Bound.lean`: the number `N'(W)`. `Example53.lean`: the Coxeter matrix of Example 5.3. `Cone.lean`: continuation cones, boundaries, canonical simple systems. `KL.lean`: bar involutions, Kazhdan–Lusztig bases. `Cells.lean`: the Kazhdan–Lusztig datum, cells, `γ_{x,y,z}`, `Δ`, `𝒟`, and the statements of Lusztig's conjectures P1–P15 (not proved) |
+| `LusztigBound/Defs/` | the trusted definitions. `Hecke.lean`: weight functions, Hecke algebra, bound. `Deletion.lean`: deletion sequences, condition (1.3), `ξ_I`. `Conjecture.lean`: parabolic subgroups, `N_L(W)`, Conjecture 1.1. `GeomRep.lean`: geometric representation, Coxeter relations, roots (its definitions are trusted). `TitsCone.lean`: dual space, hyperplanes, chambers, Tits cone, intersecting sets. `ChamberPath.lean`: the notation of §2.3. `Bound.lean`: the number `N'(W)`. `Example53.lean`: the Coxeter matrix of Example 5.3. `Cone.lean`: continuation cones, boundaries, canonical simple systems. `KL.lean`: bar involutions, Kazhdan–Lusztig bases. `Cells.lean`: the Kazhdan–Lusztig datum, cells, `γ_{x,y,z}`, `Δ`, `𝒟`, and the statements of Lusztig's conjectures P1–P15 (not proved). `Parabolic.lean`: the restricted Coxeter matrix of a standard parabolic subgroup |
 | `LusztigBound/Reduction/` | §1.2: paths, deletion sequences, the expansion (1.2) and the degree bound (`Path.lean`, `Hecke.lean`, `Deletion.lean`, `Expansion.lean`); existence of the Hecke algebra (`HeckeExistence.lean`) |
 | `LusztigBound/Roots/` | §2.1: positivity of roots, inversion sets (`Basic.lean`, `RootSystem.lean`); Appendix B (`Dominance.lean`, `TwoSpherical.lean`) |
 | `LusztigBound/Ramsey/` | §4: Ramsey's theorem, the Gram matrix bound, Lemma 2.6, Theorem 1.5 (`Ramsey.lean`, `Gram.lean`, `Theorem15.lean`) |
@@ -114,6 +119,7 @@ to in `LusztigBound/Defs/`. Everything else is the development that proves them.
 | `LusztigBound/Bounds/` | Theorem 1.3 (`Main.lean`); §5.1 and Example 5.3 (`Conjecture.lean`, `Example53.lean`); standard parabolic subgroups, the constant `N'(W) L_m`, the lower bound `N_L(W)`, the finite case, `N(W) = 6` in Example 5.3 (`Parabolic.lean`, `Bounds.lean`, `Example53Longest.lean`) |
 | `LusztigBound/Sharp/` | Conjecture 1.1 (Lusztig's sharp bound), after Tang: degree calculus, trace, cones and boundaries, paths, fold roots, the boundary roots are simple, parabolic compression; `Main.lean` has the theorem; `Boundary.lean` has the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4 |
 | `LusztigBound/KL/` | the bar involution, the Kazhdan–Lusztig basis (Lusztig's Theorem 5.2), Lemma 13.5, the **a**-function; `Cells.lean`: the datum behind P1–P15 exists and is unique; `Inverse.lean`, `Ideals.lean`, `TraceKL.lean`, `Leading.lean`, `AValues.lean`: facts of Lusztig's book (the antiautomorphism `T_w ↦ T_{w⁻¹}`, `T_s c_w`, Lemma 8.2, the trace congruence, the leading term of `p_{1,z}`, values of the **a**-function); `Deductions.lean`, `ParabolicSub.lean`: Lusztig's deductions 14.4–14.14 |
+| `LusztigBound/Extensions/` | extensions proved here: `Parabolic.lean` (standard parabolic subgroups are Coxeter systems; their Hecke algebras), `LocalBound.lean` (the local sharp bound, arbitrary rank, the sandwich property, the top coefficients of `h` and `f`) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `scripts/check_p1_p15_small_groups.py` | a numerical test of the statements P1–P15 on small finite groups (not a proof) |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the formalized items (see below) |
@@ -139,7 +145,7 @@ in Lean and is not proved: the conjectures P1–P15 and `P̃`), `planned` or `no
 never lists certified targets.
 
 The check also verifies that the certified targets of the registry are exactly the targets of
-the eight comparator configurations. The JSON file (statements and line numbers taken from the
+the nine comparator configurations. The JSON file (statements and line numbers taken from the
 sources) is what the site's formalization pages display; the site reads it from here, and its
 `npm run check:formalization` checks the line numbers against the sources.
 
@@ -159,7 +165,7 @@ and the proofs replay in the Lean kernel.
 
 ```bash
 scripts/comparator/setup.sh     # once: builds comparator + lean4export at the toolchain tag into .tools/
-scripts/comparator/run-all.sh   # all eight configurations; each prints "Your solution is okay!" on success
+scripts/comparator/run-all.sh   # all nine configurations; each prints "Your solution is okay!" on success
 scripts/comparator/run.sh comparator/geometry.json   # a single configuration
 ```
 

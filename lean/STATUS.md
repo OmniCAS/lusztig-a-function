@@ -1,13 +1,15 @@
 # Status
 
-Last updated: 2026-11-17 (the facts of Lusztig's book behind P1–P15 and Lusztig's deductions
+Last updated: 2026-11-19 (extensions: parabolic subgroups are Coxeter systems, the local sharp
+bound, the sharp bound in arbitrary rank, the sandwich property; before that: the facts of
+Lusztig's book behind P1–P15 and Lusztig's deductions
 14.4–14.14; the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4;
 the statements of Lusztig's conjectures P1–P15; before that: Conjecture 1.1 proved;
 Kazhdan–Lusztig basis and the **a**-function).
 
 ## Proved and accepted by comparator
 
-`scripts/comparator/run-all.sh` ends, for each of the eight configurations, with
+`scripts/comparator/run-all.sh` ends, for each of the nine configurations, with
 
 ```
 Running Lean default kernel on solution.
@@ -26,11 +28,12 @@ Your solution is okay!
 | `comparator/boundary.json` (`Challenge/Boundary.lean`), 9 targets | `tang_boundary_simple` (for the element `y` of Tang's paper, `∂C(y) = Π_K` with `K` the right descent set of `y`), `tang_proposition_4_6` (`∂C(y)` is the canonical simple system of a finite reflection subgroup), `tang_proposition_5_1` (`∂C(y) = d Π_J`), `tang_theorem_5_4` (a cone with `∂C = d Π_J` has `∂C = Π_K`, `C = C(w_K)`, and its representatives are `p w_K`), `tang_proposition_5_5` (`y = u w_J`, `C(y) = C(w_J)`, `ℓ(u w_J u⁻¹) = 2ℓ(u) + ℓ(w_J)`), `canonical_simple_system_parabolic` (the canonical simple system of `W_K` is `Π_K`). These are the statements of the paper; the proofs are not the paper's, see below. Also `tang_lemma_4_5` (Lemma 4.5: `N(w) ∩ Ψ⁺_R` is an inversion set of the subgroup `R`), `tang_lemma_5_2` (Lemma 5.2: a common additive right suffix of `q w_J` and the `q s w_J` is a suffix of every element of `q W_J`), `tang_lemma_5_3` (Lemma 5.3, existence part: `q k = p (z k z⁻¹) z` with lengths adding, `z Π_J = Π_K`, `p W_K` without common right descent). |
 | `comparator/deductions.json` (`Challenge/Deductions.lean`), 24 targets | Facts of Lusztig's book: `klData_h_inv` (`h_{x,y,z} = h_{y⁻¹,x⁻¹,z⁻¹}`), `klData_le_of_h_ne_zero` (`h_{x,y,z} ≠ 0` implies `z ≤_R x`, `z ≤_L y`), `klData_leL_inv`, `klData_leLR_inv`, `klData_a_one` (`a(1) = 0`), `klData_a_pos`, `klData_a_longest` (`a(w₀) = L(w₀)`, and `a(w) < L(w₀)` otherwise), `klData_a_inv`, `klData_gamma_inv`, `klData_hasLeadingTerms` (`p_{1,z} ≠ 0`), `klData_leading_inv`, `klData_leading_le` (`0 < Δ(z) ≤ L(z)`), `klData_trace` (14.5(a)). Lusztig's deductions: `p4_of_ptilde` (14.4), `p5_of_p1_p3` (14.5), `p6_of_p2_p3` (14.6), `p7_of_p2_p3_p4_p5` (14.7), `p8_of_p7` (14.8), `p9_of_ptilde_p4_p8` (14.9), `p10_of_p9` (14.10), `p12_of_p3_p4_p8` (14.12), `p13_of_ptilde_p2_p3_p4_p6_p7_p8` (14.13, with the hypothesis P7 added), `p14_of_p6_p13` (14.14), `p4_p14_of_p1_p2_p3_ptilde` (all together). **These are implications: their hypotheses, among them P1, P2, P3 and `P̃`, are not proved, and `P̃` fails in general.** |
 | `comparator/bounds.json` (`Challenge/Bounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
+| `comparator/extensions.json` (`Challenge/Extensions.lean`), 11 targets | `parabolic_coxeterSystem` (a standard parabolic subgroup `W_K` is a Coxeter system for the restricted Coxeter matrix, with the simple reflections `s_k`), `local_bound`, `local_bound_right`, `local_bound_left` (if `x ∈ W_I`, `y ∈ W_J` and `v^n` occurs in `f_{x,y,z}`, then `n ≤ L(w_K)` for a finite `W_K`, `K ⊆ I ∩ J`; and the same for `(y, z)` and `(x, z)`), `isBound_iff_longestWeights_le`, `bounded_iff_bddAbove_longestWeights`, `sharp_bound_isLeast_of_bddAbove`, `klData_exists_iff_bddAbove`, `klData_a_isGreatest` (arbitrary rank: bounded iff the `L(w_I)` are bounded; then `N_L(W)` is the least bound and the greatest value of the **a**-function), `sandwich_of_isBound`, `sandwich` (if `L(w_I)` is a bound, `ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)` for `x` without right descents and `y` without left descents in `I`; any positive weight). No statement assumes `S` finite. |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
 `Classical.choice`, and they replay in the Lean kernel. `lake build` has no `sorry` outside the
-eight challenge files.
+nine challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
@@ -58,7 +61,10 @@ and `LusztigBound/Defs/`, and they import nothing of this repository outside `Lu
 - for `Challenge/Boundary.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Conjecture.lean`, the
   definitions in `LusztigBound/Defs/GeomRep.lean`, and `LusztigBound/Defs/Cone.lean` (continuation
   cones, boundaries, the positive roots and the canonical simple system of a reflection
-  subgroup).
+  subgroup);
+- for `Challenge/Extensions.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Conjecture.lean`,
+  `LusztigBound/Defs/Parabolic.lean` (the restricted Coxeter matrix `restrictMatrix`) and
+  `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum).
 
 ## Lusztig's sharp bound (Conjecture 1.1)
 
@@ -245,6 +251,31 @@ equal and unequal weights; about two minutes) and evaluates P1–P15 as they are
 inequality reversed, `γ_{x,y,z} = γ_{y,x,z}`, P8 without the inverses, P15 without the
 hypothesis `a(w) = a(y)`) fail in every non-commutative case. This is not a proof: no
 mis-statement was found on these groups, and the results agree with what is known there.
+
+## Extensions: parabolic subgroups, the local bound, arbitrary rank, the sandwich property
+
+Results of this project beyond the papers (`LusztigBound/Extensions/`, `Challenge/Extensions.lean`,
+eleven statements, accepted by comparator). None of them assumes that `S` is finite.
+
+- `Extensions/Parabolic.lean`: a standard parabolic subgroup `W_K` (any `K ⊆ S`) is a Coxeter system
+  for the restricted Coxeter matrix (`parabolicSystem`). The map `W(M|_K) → W`, `s_k ↦ s_k`, is
+  injective because the geometric representation of `W(M|_K)` is the restriction of that of `W` to
+  the span of the `α_k` (`rho_incl_embV`) and both are faithful; its image is `W_K`. Lengths agree
+  (`length_coe`), and the structure constants of `H` for `a, b ∈ W_K` are those of the Hecke algebra
+  of `W_K` (`structConst_coe`, `structConst_eq_zero_of_notMem`), through the embedding of
+  `KL/ParabolicSub.lean` (its universe was generalised for this).
+- `Extensions/LocalBound.lean`:
+  - the local sharp bound: write `x = x¹ x₂`, `y = y₁ y²` with `x₂, y₁ ∈ W_{K₀}`,
+    `K₀ = supp x ∩ supp y`; then `T_x T_y = ∑_u f_{x₂,y₁,u} T_{x¹ u y²}` with distinct `x¹ u y²`, and
+    Lusztig's sharp bound for the finite-rank Coxeter system `W_{K₀}` applies;
+  - arbitrary rank: `N` is a bound iff `L(w_I) ≤ N` for every finite `W_I`
+    (`isBound_iff_longestWeights_le`), hence the least bound is `sup L(w_I)` when this is finite, and
+    the **a**-function attains it (`exists_aFun_eq_of_isLeast`, the old proof without `[Finite B]`);
+  - the sandwich property for any positive weight: `f_{xw,wy,z} = ∑_{u ∈ W_I} f_{w,w,u} f_{xu,y,z}`
+    without cancellation; if `ℓ(xw·y) < ℓ(xw) + ℓ(y)`, some `f_{xw,y,z}` has a term of degree `≥ 1`
+    (`exists_coeff_pos_of_length_lt`), so `f_{xw,wy,z}` has degree `> L(w_I)`;
+  - for the next batch (the lowest two-sided cell): if `N` is a bound, the coefficients of `v^N` in
+    `h_{x,y,z}` and `f_{x,y,z}` agree (`coeff_klStructConst_eq`; not a comparator target).
 
 ## Coverage of the paper
 

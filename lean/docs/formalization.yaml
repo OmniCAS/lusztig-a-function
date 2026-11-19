@@ -62,6 +62,9 @@ groups:
 - id: p1-p15
   title: Lusztig 的猜想 P1–P15：陈述
   summary: Lusztig 书 §14 对有界的 \((W,S,L)\) 提出的 15 条性质，讲 a-函数、胞腔和整数 \(\gamma_{x,y,z}\)（\(h_{x,y,z^{-1}}\) 里 \(v^{a(z^{-1})}\) 的系数）之间的关系。P1–P15 写成了 Lean 命题，没有证明。已证并通过 comparator 的有三部分：这些陈述依赖的数据存在且唯一；书里它们依赖的 13 条基本事实；Lusztig 的推导 14.4–14.14（由 \(\tilde P\)、P1、P2、P3 推出 P4–P14，这些是蕴含关系，假设本身是猜想）。陈述本身在一批小群上做过数值检验。
+- id: extensions
+  title: 推广：抛物子群、局部界、任意秩、sandwich
+  summary: 本项目在最优界之上证明的推广：标准抛物子群是 Coxeter 系统；局部最优界 \(\deg f_{x,y,z}\le N_L(W_{\mathrm{supp}x\cap\mathrm{supp}y})\)；任意秩时有界当且仅当各 \(L(w_I)\) 有界，此时最优界与 a-函数的最大值都是 \(N_L(W)\)；以及对任意正权成立的 sandwich 性质。
 - id: open
   title: 未形式化
   summary: 论文里还没有写成 Lean 的部分，以及原因。
@@ -3828,6 +3831,183 @@ items:
     - [14.7](#/item/ded-14-7) 里用了 P6（由 P2、P3 推出）来简化记号。
 
     这条归约证不出一般情形的 P4–P14：\(\tilde P\) 在不等参数下有反例（见 [\(\tilde P\)](#/item/conj-p-tilde)）。它在 \(\tilde P\) 成立的情形（例如等参数）有内容，而那里 P1、P2、P3、\(\tilde P\) 的证明要用正性，没有形式化。
+- id: ext-parabolic-system
+  title: 标准抛物子群是 Coxeter 系统
+  paper: Bourbaki IV §1.8 Théorème 2（标准事实）
+  group: extensions
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.parabolic_coxeterSystem
+  lean:
+  - name: LusztigBound.parabolic_coxeterSystem
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.restrictMatrix
+    file: LusztigBound/Defs/Parabolic.lean
+  - name: LusztigBound.parabolicSystem
+    file: LusztigBound/Extensions/Parabolic.lean
+  - name: LusztigBound.incl_injective
+    file: LusztigBound/Extensions/Parabolic.lean
+  - name: LusztigBound.rho_incl_embV
+    file: LusztigBound/Extensions/Parabolic.lean
+  - name: LusztigBound.range_incl
+    file: LusztigBound/Extensions/Parabolic.lean
+  - name: LusztigBound.length_coe
+    file: LusztigBound/Extensions/Parabolic.lean
+  - name: LusztigBound.structConst_coe
+    file: LusztigBound/Extensions/Parabolic.lean
+  - name: LusztigBound.structConst_eq_zero_of_notMem
+    file: LusztigBound/Extensions/Parabolic.lean
+  concepts:
+  - parabolic-subgroup
+  uses:
+  - geom-rep
+  - root-system
+  - hecke-existence
+  summary: 对任意 \(K\subseteq S\)（不要求有限），\(W_K\) 配上限制在 \(K\) 上的 Coxeter 矩阵是一个 Coxeter 系统，单反射就是 \(s_k\)（\(k\in K\)）。由此 \(W_K\) 的长度就是 \(W\) 的长度，\(W_K\) 的 Hecke 代数的结构常数就是 \(H\) 的结构常数。
+  notes: |
+    证明：令 \(W'\) 是限制矩阵给出的 Coxeter 群，\(\iota\colon W'\to W\) 把 \(s_k\) 送到 \(s_k\)（`incl`）。\(W'\) 的几何表示是 \(W\) 的几何表示在 \(\alpha_k\)（\(k\in K\)）张成的子空间上的限制（`rho_incl_embV`：在单反射上直接验证，双线性形式只用到 \(K\) 中的矩阵元）。两个几何表示都忠实，所以 \(\iota\) 单；它的像由 \(s_k\) 生成，就是 \(W_K\)。把 \(W'\) 的 Coxeter 系统沿 \(W'\cong W_K\) 搬过去即得。
+
+    长度相等（`length_coe`）：\(W_K\) 中元素的约化字只用 \(K\) 中的字母。于是 \(W_K\) 是 `IsParabolicSub` 意义下的标准抛物子系统，已有的嵌入 \(H(W_K)\to H\)（\(T_y\mapsto T_y\)）是乘法的，给出 `structConst_coe` 与 `structConst_eq_zero_of_notMem`（\(a,b\in W_K\) 时 \(f_{a,b,u}=0\) 除非 \(u\in W_K\)）。
+- id: ext-local-bound
+  title: 局部最优界：deg f_{x,y,z} ≤ N_L(W_{supp x ∩ supp y})
+  paper: 本项目（由最优界推出）
+  group: extensions
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.local_bound
+  - LusztigBound.local_bound_right
+  - LusztigBound.local_bound_left
+  lean:
+  - name: LusztigBound.local_bound
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.local_bound_right
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.local_bound_left
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.HeckeBasis.local_bound
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.HeckeBasis.exists_longest_of_coeff_ne_zero
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.exists_mul_right_min
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.exists_mul_left_min
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.exists_finite_support
+    file: LusztigBound/Extensions/LocalBound.lean
+  concepts:
+  - parabolic-subgroup
+  - nlw-candidate
+  - lusztig-conjecture-13-4
+  uses:
+  - ext-parabolic-system
+  - sharp-bound
+  - conjecture-1-1
+  summary: 若 \(x\in W_I\)、\(y\in W_J\)，且 \(v^n\) 出现在 \(f_{x,y,z}\) 里，则存在有限的 \(W_K\)（\(K\subseteq I\cap J\)）使 \(n\le L(w_K)\)。取 \(I\)、\(J\) 为支撑，就是 \(\deg f_{x,y,z}\le N_L(W_{\mathrm{supp}x\cap\mathrm{supp}y})\)。对 \((y,z)\)、\((x,z)\) 两对同样成立。不假设 \(S\) 有限。
+  notes: |
+    证明：取 \(I_0=\mathrm{supp}\,x\subseteq I\)、\(J_0=\mathrm{supp}\,y\subseteq J\)（约化字的字母集，有限），\(K_0=I_0\cap J_0\)。写 \(x=x^1x_2\)、\(y=y_1y^2\)，\(x_2,y_1\in W_{K_0}\)，\(x^1\) 没有 \(K_0\) 中的右下降，\(y^2\) 没有 \(K_0\) 中的左下降。\(y^2\in W_{J_0}\) 的左下降都在 \(J_0\) 里，所以 \(y^2\) 没有 \(I_0\) 中的左下降。于是对 \(u\in W_{K_0}\)，\(T_{x^1}T_uT_{y^2}=T_{x^1uy^2}\)，而且 \(u\mapsto x^1uy^2\) 单，所以
+
+    \[T_xT_y=\sum_{u\in W_{K_0}}f_{x_2,y_1,u}\,T_{x^1uy^2}.\]
+
+    \(f_{x_2,y_1,u}\) 是有限秩 Coxeter 系统 \(W_{K_0}\) 的 Hecke 代数的结构常数（[抛物子群](#/item/ext-parabolic-system)），对它用[最优界](#/item/sharp-bound)，再取达到 \(N_L(W_{K_0})\) 的有限 \(W_K\)，\(K\subseteq K_0\)。另外两个形式由循环对称 \(f_{x,y,z}=f_{y,z^{-1},x^{-1}}\) 得到。
+- id: ext-arbitrary-rank
+  title: 任意秩：有界当且仅当 L(w_I) 有界，此时最优界是 N_L(W)
+  paper: 本项目（由局部界推出）
+  group: extensions
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.isBound_iff_longestWeights_le
+  - LusztigBound.bounded_iff_bddAbove_longestWeights
+  - LusztigBound.sharp_bound_isLeast_of_bddAbove
+  - LusztigBound.klData_exists_iff_bddAbove
+  - LusztigBound.klData_a_isGreatest
+  lean:
+  - name: LusztigBound.sharp_bound_isLeast_of_bddAbove
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.isBound_iff_longestWeights_le
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.bounded_iff_bddAbove_longestWeights
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.klData_exists_iff_bddAbove
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.klData_a_isGreatest
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.HeckeBasis.isBound_iff_longestWeights_le
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.HeckeBasis.exists_aFun_eq_of_isLeast
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.KLData.a_isGreatest
+    file: LusztigBound/Extensions/LocalBound.lean
+  concepts:
+  - boundedness-property
+  - nlw-candidate
+  - a-function
+  uses:
+  - ext-local-bound
+  - lower-bound
+  - a-function
+  summary: 对任意秩的 \((W,S,L)\)（\(S\) 可以无限）：\(N\) 是界当且仅当对每个有限的 \(W_I\) 有 \(L(w_I)\le N\)；所以有界当且仅当这些 \(L(w_I)\) 有界，此时 \(N_L(W)=\sup L(w_I)\) 是最小的界，也是 a-函数的最大值；Kazhdan–Lusztig 数据存在当且仅当它们有界。
+  notes: |
+    “\(\Leftarrow\)” 是[局部界](#/item/ext-local-bound)取 \(I=J=S\)：每个出现在 \(f_{x,y,z}\) 里的 \(v^n\) 都满足 \(n\le L(w_K)\)，\(W_K\) 有限。“\(\Rightarrow\)” 是 \(f_{w_I,w_I,w_I}\) 在 \(v^{L(w_I)}\) 处系数为 1（与秩无关）。其余各条是推论：\(0\) 在集合里，有上界时上确界取到，就是最小的界；a-函数的最大值取到最小的界（`exists_aFun_eq_of_isLeast`，原来有限秩的证明去掉有限性）。
+
+    例子：可数多个生成元、任意两生成元之积阶为 \(\infty\) 的 universal Coxeter 群，权有界时有界；\(A_\infty\)（有限置换群）无界。
+- id: ext-sandwich
+  title: sandwich 性质：ℓ(x·w_I·y) = ℓ(x) + ℓ(w_I) + ℓ(y)
+  paper: 本项目（由最优界推出；等参数的必要性见网站概念页）
+  group: extensions
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.sandwich_of_isBound
+  - LusztigBound.sandwich
+  lean:
+  - name: LusztigBound.sandwich
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.sandwich_of_isBound
+    file: Challenge/Extensions.lean
+  - name: LusztigBound.HeckeBasis.sandwich_of_isBound
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.HeckeBasis.exists_coeff_pos_of_length_lt
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.HeckeBasis.structConst_eq_zero_or_top
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.HeckeBasis.structConst_of_isLeftDescent
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.sandwich_of_weights_le
+    file: LusztigBound/Extensions/LocalBound.lean
+  concepts:
+  - sandwich-necessary
+  - sandwich-open-question
+  uses:
+  - ext-arbitrary-rank
+  - ext-parabolic-system
+  - sharp-bound
+  summary: 若 \(L(w_I)\) 是界（等价地，对每个有限的 \(W_J\) 有 \(L(w_I)\ge L(w_J)\)），则对没有 \(I\) 中右下降的 \(x\) 和没有 \(I\) 中左下降的 \(y\)，\(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\)。对任意正权成立，不只是 \(L=\ell\)。`sandwich` 是只关于 Coxeter 群的陈述，证明经过 Hecke 代数。
+  notes: |
+    证明：\(T_{xw}T_{wy}=T_x(T_wT_w)T_y=\sum_{u\in W_I}f_{w,w,u}\,T_{xu}T_y\)，所以 \(f_{xw,wy,z}=\sum_uf_{w,w,u}f_{xu,y,z}\)，每一项都是零或首项系数为正，不会相消。\(u=w\) 的一项含 \(f_{w,w,w}\)，它首一、次数 \(L(w)\)。若 \(\ell(xw\cdot y)<\ell(xw)+\ell(y)\)，则某个 \(f_{xw,y,z}\) 有次数 \(\ge1\) 的项（`exists_coeff_pos_of_length_lt`：对 \(\ell(y)\) 归纳；需要“非零的结构常数最高次数 \(\ge0\)”，`structConst_eq_zero_or_top`），于是 \(f_{xw,wy,z}\) 的次数 \(>L(w)\)，与 \(L(w)\) 是界矛盾。
+
+    有了 Conjecture 1.1，取 \(L(w_I)=N_L(W)\)，sandwich 对所有有限秩的带权 Coxeter 群成立。
+- id: ext-top-coeff
+  title: N 是界时，h_{x,y,z} 与 f_{x,y,z} 的 v^N 系数相同
+  paper: Lusztig 书 13.6 的推导；Xi 2012 §1.4
+  group: extensions
+  kind: lemma
+  status: proved
+  lean:
+  - name: LusztigBound.HeckeBasis.coeff_klStructConst_eq
+    file: LusztigBound/Extensions/LocalBound.lean
+  - name: LusztigBound.HeckeBasis.coeff_klBasis_repr_eq
+    file: LusztigBound/Extensions/LocalBound.lean
+  concepts:
+  - a-function
+  - kl-structure-constants
+  uses:
+  - kl-lemma-13-5
+  summary: 若 \(N\) 是界，则 \(h_{x,y,z}\) 与 \(f_{x,y,z}\) 的 \(v^N\) 系数相等。不假设有限秩。最低双边胞腔（下一批）要用它。
+  notes: |
+    \(c_xc_y=T_xT_y+(c_x-T_x)c_y+T_x(c_y-T_y)\)，后两项的标准基系数次数 \(\le N-1\)。一般地，若 \(X\) 的标准基系数次数 \(\le N\)，则 \(X\) 在两组基下的坐标的 \(v^N\) 系数相同：\(X=\sum_uX_uc_u+\sum_uX_u(T_u-c_u)\)，后一和的系数次数 \(\le N-1\)。
 paperSections:
 - id: s1
   title: §1 Introduction
