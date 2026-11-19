@@ -39,7 +39,7 @@ The generators of \(B_3\) are written \(t,s,u\), with \(t\) the one on the doubl
 - This is numerical evidence, not a proof. The local sharp bound has a proof sketch ([Where the problem goes next](#/extensions-guide), A1), which is not formalized.
 - The rank-3 cases all lie in the known range (Gao's theorem covers rank 3); in rank 4 only two groups were tested, by sampling small balls rather than exhaustive search.
 - The example with leading coefficient 2 refutes “the leading coefficient is always 0 or 1”; what the coefficient counts is not yet clear.
-- The 8 counterexamples to \(\tilde P_=\) are a computation; on 2026-11-19 a second, independently written program reproduced them exactly. They **have not been checked by hand** and are not yet certified in Lean. They do not contradict Lusztig's reduction: the reduction is an implication, and \(\tilde P\) is an auxiliary statement that holds with equal parameters.
+- The 8 counterexamples to \(\tilde P_=\) are a computation; on 2026-11-19 a second, independently written program reproduced them exactly. One of them, \((stsus,\ sust,\ stu,\ tstu)\), is certified in Lean (a kernel computation, [formalization item](#/lean/item/conj-p-tilde-eq-b3)). That there are exactly 8 has not been checked by hand and is not certified in Lean. They do not contradict Lusztig's reduction: the reduction is an implication, and \(\tilde P\) is an auxiliary statement that holds with equal parameters.
 
 ## Reproduce
 

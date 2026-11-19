@@ -7,8 +7,8 @@ This page lists separately what LeanProver obtained beyond the formalization, ho
 | Result | Kind | Reliability | Literature |
 | --- | --- | --- | --- |
 | Boundary roots are simple: a short proof | A new proof of a known result (Tang 2026 Prop 5.5) | Certified in Lean | Not found |
-| \(\tilde P\) fails for unequal parameters | Counterexample | The \(B_2\) example certified in Lean; those for \(G_2\), \(B_3\) computed | No record found |
-| \(\tilde P_=\) fails for \(B_3\) | Counterexample | Computed; two independent programs agree | No record found |
+| \(\tilde P\) fails for unequal parameters | Counterexample | Certified in Lean for \(B_2\) and \(B_3\); computed for \(G_2\) | No record found |
+| \(\tilde P_=\) fails for \(B_3\) | Counterexample | Certified in Lean | No record found |
 | Lusztig 2003 §14.13 lacks P7 among its premises | Completing a list of premises | Certified in Lean (with the completed premises) | Not changed in the 2014 revision; no erratum found |
 | The local sharp bound | Generalization | Certified in Lean | Not found; other local bounds exist in the affine case |
 | Arbitrary rank | Generalization | Certified in Lean | Not found |
@@ -34,8 +34,8 @@ This page lists separately what LeanProver obtained beyond the formalization, ho
 
 **What we found.**
 
-- \(\tilde P\) fails for \(B_2\) with \(L(s)=1\), \(L(t)=2\), at \((x,y,z,z')=(sts,\ st,\ st,\ tst)\). This example has been checked by hand and is certified in Lean: for every such \(B_2\), every Hecke algebra and its Kazhdan–Lusztig datum, \(\tilde P\) fails, by a finite computation in the kernel ([formalization item](#/lean/item/conj-p-tilde-b2)). The unequal-parameter cases of \(G_2\) and \(B_3\) have counterexamples too (computed).
-- The weaker form \(\tilde P_=\), which asks only for the cases with \(a(z')=a(z)\), has 8 counterexamples for \(B_3\) when the generator on the double bond has weight 2 and the other two have weight 1. An example is \((x,y,z,z')=(stsus,\ sust,\ stu,\ tstu)\). This one is a computation, reproduced by a second, independently written program; not checked by hand and not yet certified in Lean.
+- \(\tilde P\) fails for \(B_2\) with \(L(s)=1\), \(L(t)=2\), at \((x,y,z,z')=(sts,\ st,\ st,\ tst)\). This example has been checked by hand and is certified in Lean: for every such \(B_2\), every Hecke algebra and its Kazhdan–Lusztig datum, \(\tilde P\) fails, by a finite computation in the kernel ([formalization item](#/lean/item/conj-p-tilde-b2)). \(\tilde P\) also fails for \(B_3\); this follows in Lean from the counterexample to \(\tilde P_=\) below (\(\tilde P\) implies \(\tilde P_=\)). The unequal-parameter case of \(G_2\) has counterexamples too (computed).
+- The weaker form \(\tilde P_=\), which asks only for the cases with \(a(z')=a(z)\), has 8 counterexamples for \(B_3\) when the generator on the double bond has weight 2 and the other two have weight 1. An example is \((x,y,z,z')=(stsus,\ sust,\ stu,\ tstu)\). This example is certified in Lean (a kernel computation, [formalization item](#/lean/item/conj-p-tilde-eq-b3)); that there are exactly 8 counterexamples is only a computation, reproduced by two independent programs. \(\tilde P_=\) is a weakening written down by this project; it is not in Lusztig's book.
 - So for general weight functions the route "\(\tilde P\), P1, P2, P3 imply P4–P14" does not work. Lusztig's deductions themselves are correct.
 - Details are in [What P1–P15 say](#/p1-p15-guide) and in D4 of [Where the problem goes next](#/extensions-guide).
 

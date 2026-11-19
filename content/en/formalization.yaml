@@ -1078,7 +1078,7 @@ items:
     paper: "Lusztig's book 14.3–14.14"
     title: "The auxiliary statement P̃ (does not hold in general) and Lusztig's reduction (14.3–14.14)"
     summary: |-
-      \(\tilde P\): if \(\gamma_{x,y,z^{-1}}\ne0\) and \(z'\leftarrow_Lz\), then there is an \(x'\) such that the coefficient of \(v^{a(z)}\) in \(h_{x',y,z'}\) is nonzero. Lusztig proves that P4–P14 can be derived from P1, P2, P3 and \(\tilde P\), and he proves \(\tilde P\) in the equal-parameter case. It is not one of the conjectures: \(\tilde P\) does not hold for \(B_2\) with \(L(s)=1\), \(L(t)=2\), and this is proved in Lean ([the counterexample in B₂](#/item/conj-p-tilde-b2)). The statement is written as a Lean proposition.
+      \(\tilde P\): if \(\gamma_{x,y,z^{-1}}\ne0\) and \(z'\leftarrow_Lz\), then there is an \(x'\) such that the coefficient of \(v^{a(z)}\) in \(h_{x',y,z'}\) is nonzero. Lusztig proves that P4–P14 can be derived from P1, P2, P3 and \(\tilde P\), and he proves \(\tilde P\) in the equal-parameter case. It is not one of the conjectures: \(\tilde P\) does not hold for \(B_2\) with \(L(s)=1\), \(L(t)=2\), and this is proved in Lean ([the counterexample in B₂](#/item/conj-p-tilde-b2)); the weaker statement \(\tilde P_=\), with \(a(z')=a(z)\) added, fails for \(B_3\) too ([the counterexample in B₃](#/item/conj-p-tilde-eq-b3)). The statement is written as a Lean proposition.
     notes: |-
       Statement (`KLData.Ptilde`, Lusztig 14.3). In particular it gives \(a(z')\ge a(z)\): going one step down along \(\leftarrow_L\), the top degree does not drop.
 
@@ -1424,6 +1424,33 @@ items:
       For \(B_2\) with \(L(s)=1\), \(L(t)=2\), and every Hecke algebra with its Kazhdan–Lusztig datum, \(\tilde P\) (`KLData.Ptilde`) does not hold. Take \(x=sts\), \(y=z=st\), \(z'=tst\): \(a(z)=2\), \(a(z')=3\), \(\gamma_{x,y,z^{-1}}=1\), \(z'\leftarrow_Lz\), and for every \(x'\) the coefficient of \(v^{a(z)}\) in \(h_{x',y,z'}\) is 0.
     notes: |-
       The last four facts are exactly the conditions of \(\tilde P\) at \((x,y,z,z')=(sts,st,st,tst)\): \(\gamma_{x,y,z^{-1}}\) is the coefficient of \(v^2\) in \(h_{sts,st,st}=v^2+2+v^{-2}\); \(z'\leftarrow_Lz\) because \(h_{t,st,tst}=1\); the only nonzero \(h_{x',st,tst}\) are \(h_{t,st,tst}=1\) and \(h_{ts,st,tst}=v+v^{-1}\). Here \(a(z')=a(z)+1\), unlike the counterexample in \(B_3\), which has \(a(z')=a(z)\). For the method of computation see [the values of the a-function](#/item/conj-b2-afun).
+    paper: "This project (a kernel computation)"
+  conj-p-tilde-eq:
+    title: "The auxiliary statement P̃₌: P̃ with a(z') = a(z) added (false in general)"
+    summary: |-
+      \(\tilde P_=\): if \(\gamma_{x,y,z^{-1}}\ne0\), \(z'\leftarrow_Lz\) and \(a(z')=a(z)\), then there is an \(x'\) such that the coefficient of \(v^{a(z)}\) in \(h_{x',y,z'}\) is nonzero. It follows from \(\tilde P\) and is not in Lusztig's book; it is written down to record that the statement still fails once the phenomenon \(a(z')=a(z)+1\) of the \(B_2\) counterexample is excluded ([the counterexample in B₃](#/item/conj-p-tilde-eq-b3)). The statement is written as a Lean proposition.
+    notes: |-
+      In the \(B_2\) counterexample \(a(z')=a(z)+1\): one step down along \(\leftarrow_L\) the a-function increases, so it is not surprising that \(v^{a(z)}\) does not occur. \(\tilde P_=\) excludes this case and asks only about steps where \(a\) stays the same. For \(B_3\) with \(L=(1,1,2)\) it still fails, and in the counterexample \(z\sim_Lz'\).
+    paper: "This project"
+  conj-b3-afun:
+    title: "B₃ with L(s₀) = L(s₁) = 1, L(s₂) = 2: the weight function, the Kazhdan–Lusztig datum and the values of the a-function"
+    summary: |-
+      Let \((W,S)\) be of type \(B_3\) (Mathlib's `CoxeterMatrix.B 3`: \(m(s_0,s_1)=3\), \(m(s_1,s_2)=4\), \(m(s_0,s_2)=2\)). A weight function with \(L(s_0)=L(s_1)=1\), \(L(s_2)=2\) exists; every Hecke algebra has its Kazhdan–Lusztig datum; and the values of the a-function lie in \(\{0,1,2,3,6,7,12\}\). This holds for every such \(W\), Hecke algebra and datum.
+    notes: |-
+      A kernel computation by the same method as for [B₂](#/item/conj-b2-afun). With 48 elements the kernel does not share repeated intermediate computations, so all intermediate results are given as data and checked locally, one by one:
+
+      - The group: the geometric representation is faithful (`rho_injective`); in the basis \(\alpha_0,\alpha_1,\sqrt2\,\alpha_2\) of simple roots its matrices are integer matrices (`χ_gen`: 9 equations “a simple reflection acting on a basis vector”, using \(2\cos(\pi/3)=1\) and \(2\cos(\pi/4)=\sqrt2\)). So \(W\) is represented faithfully by these integer matrices, and the identities needed in \(W\) are decided on integer matrices. Lengths are checked by a local criterion.
+      - The KL basis: the standard-basis expansions of the 48 elements \(c_w\) are data. Each is checked to be \(\equiv T_w\) modulo \(H_{<0}\) and to satisfy \(c_w=c_sc_{w'}-\sum\mu_zc_z\) (with coefficients invariant under \(v\mapsto v^{-1}\)), so bar invariance follows by induction. The 72 products \(c_sc_w\) with \(sw>w\) are verified in the standard basis.
+      - The products: all 2304 products \(c_xc_y\) are data, each checked by \(c_wc_y=c_s(c_{w'}c_y)-\sum\mu_zc_zc_y\); the values of the a-function are read off from them.
+
+      Kernel time is about 57 seconds (44.6 seconds for the 2304 products). The data are generated by `scripts/compute/gen_tables.py`; they are only a certificate, and the kernel checks all of it.
+    paper: "This project (a kernel computation)"
+  conj-p-tilde-eq-b3:
+    title: "P̃₌ fails for B₃ with L(s₀) = L(s₁) = 1, L(s₂) = 2"
+    summary: |-
+      Write \(u=s_0\), \(s=s_1\), \(t=s_2\), with \(L(u)=L(s)=1\), \(L(t)=2\). For every Hecke algebra of \(B_3\) with its Kazhdan–Lusztig datum, \(\tilde P_=\) (`KLData.PtildeEq`) does not hold, and hence neither does \(\tilde P\) (\(\tilde P\) implies \(\tilde P_=\)). Take \(x=stsus\), \(y=sust\), \(z=stu\), \(z'=tstu\): \(a(z)=a(z')=3\), \(\gamma_{x,y,z^{-1}}=1\), \(z'\leftarrow_Lz\), \(z\sim_Lz'\), and \(h_{x',y,z'}=0\) for every \(x'\).
+    notes: |-
+      \(h_{x,y,z}=v^3+2v+2v^{-1}+v^{-3}\), so \(\gamma_{x,y,z^{-1}}=1\); \(c_tc_{stu}=c_{tstu}+(v+v^{-1})c_{ut}\), so \(z'\leftarrow_Lz\) holds in one step; \(z\le_Lz'\) goes through a chain. For every \(x'\), \(h_{x',y,z'}\) is the zero polynomial, not just with zero coefficient of \(v^3\). Unlike [the counterexample in B₂](#/item/conj-p-tilde-b2), here \(a(z')=a(z)\), and \(z\) and \(z'\) lie in the same left cell. The data agree with the recomputations by two independent programs.
     paper: "This project (a kernel computation)"
 paperItems:
   "§1.1 定义":
