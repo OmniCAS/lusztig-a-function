@@ -1,0 +1,167 @@
+# The book: the reading part of the site ("正文"), organized as parts, chapters and sections.
+# Every concept page (content/concepts/<id>.md) appears exactly once as a section, and every guide
+# (content/overview/<file>.md) at most once, as the opening page of a chapter; scripts/check-content.mjs
+# checks this. The table of contents, the numbering, the previous and next page and the breadcrumbs
+# of the book are all generated from this file (src/book.js).
+#
+# A chapter has an id (its route is #/book/<id>, or the guide's route when it has a guide), a title
+# in both languages, and either a guide (the route name of a guide in src/main.js) or a short
+# introduction (zh, en) shown above the list of its sections.
+
+intro:
+  title: { zh: 导言, en: Introduction }
+
+parts:
+  - id: preliminaries
+    title: { zh: 预备知识, en: Preliminaries }
+    chapters:
+      - id: coxeter-groups
+        title: { zh: Coxeter 群, en: Coxeter groups }
+        intro:
+          zh: |-
+            本章介绍全书用到的 Coxeter 群的组合语言：Coxeter 系统、长度与约化字、交换条件、下降集与反射，以及 Bruhat 序、弱序和标准抛物子群。球形子集与它的最长元 \(w_I\) 是后面的核心对象：Lusztig 猜想中的界 \(N_L(W)\) 就是用它们定义的。本章最后是有限 Coxeter 群的分类与秩 2 的二面体群。
+          en: |-
+            This chapter introduces the combinatorial language of Coxeter groups used throughout the book: Coxeter systems, length and reduced words, the exchange condition, descents and reflections, the Bruhat and weak orders, and standard parabolic subgroups. Spherical subsets and their longest elements \(w_I\) are central later on: the bound \(N_L(W)\) of Lusztig's conjecture is defined through them. The chapter ends with the classification of finite Coxeter groups and the dihedral groups of rank 2.
+        sections: [coxeter-matrix, coxeter-system, length-reduced-word, exchange-condition, matsumoto-theorem, descent-set, reflections, bruhat-order, bruhat-graph, parabolic-subgroup, weak-order, spherical-subset, coset-representatives, finite-coxeter-classification, coxeter-types, dihedral-coxeter-i2m]
+      - id: geometric-representation
+        title: { zh: 几何表示与根系, en: The geometric representation and roots }
+        intro:
+          zh: |-
+            本章把 Coxeter 群放进几何表示：根系与反演集，以及对偶空间里的根超平面、chamber 与 Tits 锥。Chen–Hu 的证明（第三部分）在 Tits 锥内部用超平面和 chamber 论证；cone type 则是最优界证明（第四部分）中延拓锥的来源。
+          en: |-
+            This chapter places Coxeter groups in the geometric representation: the root system and inversion sets, and, in the dual space, root hyperplanes, chambers and the Tits cone. The proof of Chen–Hu (Part III) argues with hyperplanes and chambers inside the Tits cone; cone types are where the continuation cones of the proof of the sharp bound (Part IV) come from.
+        sections: [geometric-representation, root-system, inversion-set, descent-root-criterion, root-hyperplanes, chambers-tits-cone, chamber-distance, finite-stabilizer, dihedral-criterion, finite-cosine-set, dominance-order, elementary-roots, cone-types, cone-type-automaton]
+      - id: hecke-algebras
+        title: { zh: Hecke 代数与 Kazhdan–Lusztig 基, en: Hecke algebras and the Kazhdan–Lusztig basis }
+        intro:
+          zh: |-
+            本章定义带权 Hecke 代数与它的标准基结构常数 \(f_{x,y,z}\)，有界性问题问的就是它们关于 \(v\) 的最高次数。删除展开把乘积写成按字母删除的求和，是两个证明共同的出发点（最优界的证明用它的左乘形式）；\(T_{w_I}^2\) 的展开说明次数 \(N_L(W)\) 一定会出现。本章后半是 bar 对合与 Kazhdan–Lusztig 基，\(a\)-函数用它们的结构常数 \(h_{x,y,z}\) 定义。
+          en: |-
+            This chapter defines the Hecke algebra with weights and the structure constants \(f_{x,y,z}\) of its standard basis; the boundedness problem is about their highest degree in \(v\). The deletion expansion writes a product as a sum over deletions of letters, the common starting point of both proofs (the proof of the sharp bound uses it in its left-multiplication form); the expansion of \(T_{w_I}^2\) shows that the degree \(N_L(W)\) always occurs. The second half is the bar involution and the Kazhdan–Lusztig basis, whose structure constants \(h_{x,y,z}\) define the \(a\)-function.
+        sections: [weight-function, hecke-algebra, hecke-multiplication-rule, structure-constants-f, deletion-expansion, naive-degree-bound, longest-element-square, bar-involution, r-polynomials, kl-basis, kl-polynomials, kl-structure-constants]
+
+  - id: problem
+    title: { zh: 问题, en: The problem }
+    chapters:
+      - id: a-function-conjecture
+        title: { zh: a-函数与 Lusztig 的猜想, en: The a-function and Lusztig's conjecture }
+        guide: problem
+        sections: [boundedness-property, a-function, a-function-vs-degree, nlw-candidate, nlw-lower-bound, lusztig-conjecture-13-4, lusztig-problem-existence, bound-hierarchy, running-example-dihedral]
+      - id: known-cases
+        title: { zh: 已知情形, en: Known cases }
+        intro:
+          zh: |-
+            在 Chen–Hu 之前，猜想 13.4 已在一些类里得到证明：有限型、等参数的仿射 Weyl 群（Lusztig 1985）、秩 3（等参数，Zhou 2013）、Coxeter 图为完全图（等参数 Xi 2012，带权 Shi–Yang 2016），以及 Coxeter 矩阵不含 3 的情形（带权，Li–Shi 2019）。其中 Zhou、Xi 与 Li–Shi 的证明都用到只涉及三四个生成元的局部“禁止前缀”引理；本章先介绍这类引理，再逐一介绍各个结果。
+          en: |-
+            Before Chen–Hu, Conjecture 13.4 had been proved for several classes: finite type, affine Weyl groups with equal parameters (Lusztig 1985), rank 3 with equal parameters (Zhou 2013), complete Coxeter graphs (Xi 2012 for equal parameters, Shi–Yang 2016 with weights), and Coxeter matrices without the entry 3, with weights (Li–Shi 2019). The proofs of Zhou, Xi and Li–Shi all use local “forbidden prefix” lemmas that involve only three or four generators; this chapter introduces these lemmas first and then the results one by one.
+        sections: [finite-type-known, lusztig-1985-affine, forbidden-prefix-lemmas, zhou-2013-rank-three, xi-2012-complete-graph, shi-yang-2016-weighted-complete, li-shi-2019-no-three]
+
+  - id: boundedness
+    title: { zh: 有界性：Chen–Hu 的证明, en: "Boundedness: the proof of Chen–Hu" }
+    chapters:
+      - id: boundedness-overview
+        title: { zh: 证明概览, en: Overview of the proof }
+        guide: paper-guide
+        sections: []
+      - id: intersecting-sets
+        title: { zh: 从乘法到相交集, en: From multiplication to intersecting sets }
+        intro:
+          zh: |-
+            本章是 Chen–Hu 证明的前一半，Theorem 1.4：删除展开里满足降长条件的 \(p\) 次删除，给出 \(p\) 个两两相交的根超平面，即一个相交集。证明沿删除序列走 chamber 路径，逐步构造相交集并保持五个归纳不变量，其中最长的一步是 Proposition 3.11。这一半与权函数 \(L\) 无关。
+          en: |-
+            This chapter is the first half of the proof of Chen–Hu, Theorem 1.4: \(p\) deletions satisfying the descent condition in the deletion expansion give \(p\) root hyperplanes that intersect pairwise, an intersecting set. The proof follows the chamber path of the deletion sequence and builds the intersecting set step by step, keeping five inductive invariants; the longest step is Proposition 3.11. This half does not involve the weight function \(L\).
+        sections: [deletion-sequence, chamber-path, pairwise-intersection, intersecting-set, separation-lemmas, induction-invariants, repair-construction, prop-3-11, chen-hu-thm-1-4]
+      - id: ramsey-gram
+        title: { zh: 相交集的大小有界, en: The size of intersecting sets is bounded }
+        intro:
+          zh: |-
+            本章是 Chen–Hu 证明的后一半，Theorem 1.5：有限秩时，相交集的大小一致有界。论证按两根的内积给相交集的边染色，用 Ramsey 定理找到内积全都相同的一大组根，再由 Gram 矩阵的秩得出矛盾。相交集的最大大小 \(N'(W)\) 乘以 \(\max_sL(s)\)，就是 Chen–Hu 的界 \(N'_L(W)\)。
+          en: |-
+            This chapter is the second half of the proof of Chen–Hu, Theorem 1.5: in finite rank the size of intersecting sets is uniformly bounded. The argument colours the edges of an intersecting set by the inner products of the roots, uses Ramsey's theorem to find a large set of roots whose inner products are all equal, and reaches a contradiction through the rank of their Gram matrix. The largest size \(N'(W)\) of an intersecting set, multiplied by \(\max_sL(s)\), is the bound \(N'_L(W)\) of Chen–Hu.
+        sections: [ramsey-gram, chen-hu-thm-1-5, intersecting-invariant]
+      - id: main-theorem
+        title: { zh: 主定理、特例与附录, en: "The main theorem, special cases and the appendices" }
+        intro:
+          zh: |-
+            本章把两半合起来，得到 Theorem 1.3：每个有限秩正权 Coxeter 群都有一致的界，因此 \(a\)-函数有界。随后是论文中的特例（等参数的有限型、仿射型与秩 3 双曲型）、说明这个界一般不是最优界的 Example 5.3，以及论文的两个附录：附录 A 用 Bruhat 图中的路径重写乘积，附录 B 用 2-spherical 根集重述 Theorem 1.4。
+          en: |-
+            This chapter puts the two halves together into Theorem 1.3: every Coxeter group of finite rank with a positive weight function has a uniform bound, so the \(a\)-function is bounded. Then come the special cases of the paper (finite type, affine type and hyperbolic type of rank 3, with equal parameters), Example 5.3, which shows that this bound is in general not the sharp one, and the two appendices of the paper: Appendix A rewrites the product with paths in the Bruhat graph, and Appendix B restates Theorem 1.4 with 2-spherical sets of roots.
+        sections: [chen-hu-main-theorem, chen-hu-special-cases, example-5-3, appendix-a-bruhat-paths, two-spherical-set, inversion-set-inner-products, appendix-b-theorem]
+
+  - id: sharp-bound
+    title: { zh: 最优界：猜想 13.4 的证明, en: "The sharp bound: a proof of Conjecture 13.4" }
+    chapters:
+      - id: sharp-overview
+        title: { zh: 证明概览, en: Overview of the proof }
+        guide: sharp-guide
+        sections: []
+      - id: fold-paths
+        title: { zh: 闭系数与折叠路径, en: Closed coefficients and fold paths }
+        intro:
+          zh: |-
+            最优界证明的第一步：把要估计的最大次数 \(D\) 化到一个闭系数 \(f_{a,y,y}\) 上，并把 \(T_aT_y\) 展开成从 \(y\) 出发的折叠路径之和。因为次数不会相消，\(D\) 就是一条回到 \(y\) 的路径上的最大折叠权；后面几章分析的都是这样一条路径。
+          en: |-
+            The first step of the proof of the sharp bound: the largest degree \(D\) to be estimated is carried to a closed coefficient \(f_{a,y,y}\), and \(T_aT_y\) is expanded as a sum over fold paths starting at \(y\). Since degrees do not cancel, \(D\) is the largest fold weight of a path back to \(y\); the following chapters study such a path.
+        sections: [degree-no-cancellation, closed-coefficient, fold-paths]
+      - id: cones
+        title: { zh: 延拓锥与边界根, en: Continuation cones and boundary roots }
+        intro:
+          zh: |-
+            本章研究这条最大路径上的状态。路径上每个状态的延拓锥都相同（Tang 2026 Lemma 4.2）；取最短的 \(y\)，锥的每个边界根都是某次折叠的折叠根（Lemma 4.4）。本站的短论证再证明这些边界根都是单根，代替了 Tang 预印本里从 Lemma 4.5 到 Theorem 5.4 的一段。
+          en: |-
+            This chapter studies the states along such a maximal path. Every state on the path has the same continuation cone (Tang 2026 Lemma 4.2); with \(y\) chosen shortest, every boundary root of the cone is the fold root of some fold (Lemma 4.4). The short argument of this site then shows that these boundary roots are simple, replacing the part from Lemma 4.5 to Theorem 5.4 of Tang's preprint.
+        sections: [cone-boundary, maximal-path-cone, boundary-fold-roots, boundary-simple-roots]
+      - id: compression
+        title: { zh: 抛物分解与压缩, en: Parabolic decomposition and compression }
+        intro:
+          zh: |-
+            边界根都是单根，于是 \(y=u\,w_J\)，其中 \(W_J\) 是有限抛物子群（Proposition 5.5）。把 \(T_a\) 在陪集 \(uW_J\) 上的作用压缩到 \(W_J\) 的 Hecke 代数里，比较次数，就得到 \(D\le L(w_J)\le N_L(W)\)，即最优界定理。
+          en: |-
+            Since the boundary roots are simple, \(y=u\,w_J\) with \(W_J\) a finite parabolic subgroup (Proposition 5.5). Compressing the action of \(T_a\) on the coset \(uW_J\) into the Hecke algebra of \(W_J\) and comparing degrees gives \(D\le L(w_J)\le N_L(W)\), the sharp bound theorem.
+        sections: [tang-prop-5-5, parabolic-compression, sharp-bound-theorem]
+
+  - id: cells
+    title: { zh: 胞腔与 P1–P15, en: Cells and P1–P15 }
+    chapters:
+      - id: cells
+        title: { zh: 胞腔与最低双边胞腔, en: Cells and the lowest two-sided cell }
+        intro:
+          zh: |-
+            本章介绍由 Kazhdan–Lusztig 基的乘法定义的左、右与双边胞腔，以及最低双边胞腔，\(a\)-函数取到最大值的元素都在其中。它们是下一章 P1–P15 的对象：P1–P15 讲的是 \(a\)-函数、胞腔与首项系数之间的关系。
+          en: |-
+            This chapter introduces the left, right and two-sided cells defined by multiplication in the Kazhdan–Lusztig basis, and the lowest two-sided cell, which contains every element where the \(a\)-function takes its largest value. They are the objects of P1–P15 in the next chapter, which are about the relations between the \(a\)-function, cells and leading coefficients.
+        sections: [cells, lowest-two-sided-cell]
+      - id: p1-p15
+        title: { zh: P1–P15 与渐近环, en: P1–P15 and the asymptotic ring }
+        guide: p1-p15-guide
+        sections: [lusztig-p1-p15, asymptotic-ring-j]
+
+  - id: further
+    title: { zh: 延伸, en: Further directions }
+    chapters:
+      - id: extensions
+        title: { zh: 推广与相关猜想, en: Generalizations and related conjectures }
+        guide: extensions-guide
+        sections: []
+
+appendices:
+  - id: lean-reading
+    title: { zh: 怎么读 Lean 陈述, en: How to read the Lean statements }
+    guide: lean-reading
+    sections: []
+  - id: tools
+    title: { zh: 通用工具, en: General tools }
+    intro:
+      zh: |-
+        本附录收集正文用到、但不属于 Coxeter 群理论本身的一般工具：群的表示与群作用、二面体群、双线性型与线性反射、偏序集、凸锥、Laurent 多项式、代数的结构常数、Ramsey 定理、有限自动机与 Burnside 引理。各节都很短，供查阅。
+      en: |-
+        This appendix collects general tools that the text uses but that are not part of the theory of Coxeter groups itself: group presentations and group actions, dihedral groups, bilinear forms and linear reflections, posets, convex cones, Laurent polynomials, structure constants of algebras, Ramsey's theorem, finite automata and Burnside's lemma. The sections are short and meant for reference.
+    sections: [group-presentation, group-action, dihedral-group, bilinear-form, linear-reflection, poset, convex-cone, laurent-polynomial, algebra-structure-constants, ramsey-theorem, finite-automaton, burnside-lemma]
+  - id: exploration
+    title: { zh: 证明之前的探索, en: Exploration before the proof }
+    intro:
+      zh: |-
+        本附录是猜想 13.4 的证明出现之前 LeanProver 的工作记录：精确计算、最大球形 sandwich 条件及其等价表述、Example 5.3 的全长度证书、秩 4 的扫描与大标号尾部。最优界在 Lean 中证明之后，sandwich 命题随之对所有有限秩 Coxeter 群成立（见 [[sandwich-open-question|Sandwich 命题是否普遍成立]]）；这里的记录按当时的结果保留。
+      en: |-
+        This appendix records the work of LeanProver before the proof of Conjecture 13.4 appeared: exact computations, the maximal spherical sandwich condition and its equivalent forms, the full-length certificate for Example 5.3, the rank 4 scans and the tail of large labels. Once the sharp bound was proved in Lean, the sandwich statement followed for all Coxeter groups of finite rank (see [[sandwich-open-question|Does the sandwich statement hold in general]]); the records are kept with their results as they were.
+    sections: [exact-verifier, sandwich-necessary, sandwich-cone-type, example-5-3-certificate, sandwich-language-certificate, parabolic-heredity, rank4-class-counting, rank4-frontier, large-label-tail, tail-obligations, lean-tail-skeleton, literature-coverage, sandwich-open-question, dominance-antichain-filter, open-directions]
