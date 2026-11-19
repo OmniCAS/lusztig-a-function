@@ -4255,6 +4255,92 @@ items:
     - \(a(z)=N\)：取 \(\Gamma(x,y,z)\ne0\)，则 \(x\sim_Rz\)；写 \(y=y'k\)，\(u=k^{-1}w_0\)，取 \(f_{z,u,z'}\ne0\)；\(f_{x,yu,z'}=\sum_df_{x,y,d}f_{d,u,z'}\) 中 \(d=z\) 的项次数 \(\ge N\)，没有相消，所以 \(\Gamma(x,yu,z')\ne0\)，\(x\sim_L(yu)^{-1}\)；而 \(yu=y'w_0\sim_Lw_0\)。
 
     没有形式化的：\(\Omega=\{z\mid a(z)=N\}\) 是否等于整个最低胞腔、\(\Omega=\{a\cdot w_I\cdot b\}\)（Xi 的 Remark 1.8，一般情形未解决），以及 \(\Omega\) 上的环结构。
+- id: ext-signed-weights
+  title: 带符号的权：结构常数与局部最优界
+  paper: 本项目
+  group: extensions
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.exists_signedHeckeBasis
+  - LusztigBound.signed_structConst
+  - LusztigBound.signed_local_bound
+  lean:
+  - name: LusztigBound.signed_structConst
+    file: Challenge/Weights.lean
+  - name: LusztigBound.signed_local_bound
+    file: Challenge/Weights.lean
+  - name: LusztigBound.exists_signedHeckeBasis
+    file: Challenge/Weights.lean
+  - name: LusztigBound.SignedHeckeBasis
+    file: LusztigBound/Defs/Signed.lean
+  - name: LusztigBound.SignedHeckeBasis.structConst_eq_sign
+    file: LusztigBound/Extensions/Signed.lean
+  - name: LusztigBound.SignedHeckeBasis.toHeckeBasis
+    file: LusztigBound/Extensions/Signed.lean
+  - name: LusztigBound.HeckeBasis.structConst_eq
+    file: LusztigBound/Extensions/Signed.lean
+  concepts:
+  - hecke-algebra
+  - structure-constants-f
+  uses:
+  - ext-local-bound
+  summary: 设 \(L\) 是正权，\(\varepsilon:W\to\{\pm1\}\) 是特征，权 \(L'(s)=\varepsilon(s)L(s)\) 的 Hecke 代数（`SignedHeckeBasis`，二次关系 \(T_s^2=(v^{L'(s)}-v^{-L'(s)})T_s+1\)）存在，其结构常数是 \(\varepsilon(x)\varepsilon(y)\varepsilon(z)f_{x,y,z}\)，\(f\) 是 \(L\) 的结构常数；因此局部最优界对它也成立。任意秩。
+  notes: |
+    \(T''_w=\varepsilon(w)T_w\) 把权 \(\varepsilon L\) 的 Hecke 基变成权 \(L\) 的 Hecke 基，反之亦然：\(\varepsilon(s)(v^{\varepsilon(s)L(s)}-v^{-\varepsilon(s)L(s)})=v^{L(s)}-v^{-L(s)}\)。结构常数与代数无关（由展开式 (1.2)）。零权不在其中；“每个在 \(S\) 上非零的整数值权都是 \(\varepsilon L\) 的形式”没有形式化。
+- id: ext-deletion-weight
+  title: 删除序列的权：Newton 多面体的支撑函数形式
+  paper: 本项目
+  group: extensions
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.deletion_weight_le
+  - LusztigBound.deletion_weight_longest
+  lean:
+  - name: LusztigBound.deletion_weight_le
+    file: Challenge/Weights.lean
+  - name: LusztigBound.deletion_weight_longest
+    file: Challenge/Weights.lean
+  - name: LusztigBound.posWeight_le_of_isDeletionSequence
+    file: LusztigBound/Extensions/DeletionWeight.lean
+  - name: LusztigBound.isDeletionSequence_range_of_isLongest
+    file: LusztigBound/Extensions/DeletionWeight.lean
+  concepts:
+  - deletion-sequence
+  - structure-constants-f
+  uses:
+  - ext-local-bound
+  summary: 设 \(\omega\) 是约化字，\(I\) 是 \((x,\omega)\) 的删除序列，则对某个有限 \(W_K\) 的最长元 \(w_K\)，\(\sum_{i\in I}L(s_i)\le L(w_K)\)；对 \(w_K\) 的约化字，全部位置构成删除序列，权等于 \(L(w_K)\)。任意秩、任意正权。
+  notes: |
+    由 (1.2)，\(f_{x,y,z_I}=\sum_{I'}\xi_{I'}\)（\(I'\) 取满足 \(z_{I'}=z_I\) 的删除序列）；每个 \(\xi_{I'}\) 首一、次数为 \(I'\) 的权，不相消，所以 \(f_{x,y,z_I}\) 有次数不小于 \(I\) 的权的项，再用局部最优界。(1.2) 的指标集与 \(L\) 无关，所以对所有正权 \(L\) 成立的这两条，就是多参数结构常数的 Newton 多面体包含关系在每个正整数方向上的支撑函数形式；到多参数 Hecke 代数的翻译没有形式化。
+- id: ext-affine-a2
+  title: Ã₂ 的一个结构常数：f_{x,x,x} = 2ξ³ + ξ
+  paper: 本项目（内核计算）
+  group: extensions
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.affineA2_structConst
+  lean:
+  - name: LusztigBound.affineA2_structConst
+    file: Challenge/AffineA2.lean
+  - name: LusztigBound.affineA2
+    file: LusztigBound/Defs/AffineA2.lean
+  - name: LusztigBound.Compute.AffineA2.structConst_word
+    file: LusztigBound/Compute/AffineA2.lean
+  - name: LusztigBound.Compute.AffineA2.good_eq
+    file: LusztigBound/Compute/AffineA2.lean
+  - name: LusztigBound.Compute.AffineA2.isRightDescent_iff
+    file: LusztigBound/Compute/AffineA2.lean
+  concepts:
+  - structure-constants-f
+  - deletion-sequence
+  uses:
+  - ext-deletion-weight
+  summary: 在 \(\tilde A_2\) 型仿射 Weyl 群里（`affineA2`：\(i\ne j\) 时 \(m(i,j)=3\)），取 \(L=\ell\)，\(x=s_0s_1s_0s_2s_0s_1s_0\)，\(\xi=v-v^{-1}\)，则 \(f_{x,x,x}=2\xi^3+\xi\)。
+  notes: |
+    \(\tilde A_2\) 的几何表示在单根基下是整数矩阵，并且是忠实的（`rho_injective`），所以群里的相等与右下降（`isRightDescent_iff_nonpos`）都在整数向量上判定。由 (1.2)，\(f_{x,x,x}\) 是 7 个位置的删除序列 \(I\) 中满足 \(z_I=x\) 的那些 \(\xi_I\) 之和；内核在 128 个子集里找到 \(\{3\}\)、\(\{0,3,6\}\)、\(\{2,3,4\}\)，所以 \(f_{x,x,x}=\xi+2\xi^3\)。内核时间约 0.3 秒。最高次 \(\xi^3\) 的系数 2 说明这里最优界 \(3=L(w_K)\) 由两条不同的删除序列达到。
 paperSections:
 - id: s1
   title: §1 Introduction

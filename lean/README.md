@@ -94,7 +94,8 @@ P3 imply P4–P14. These are implications between conjectures, and the auxiliary
 fails for some unequal weights; they do not prove P4–P14. `Challenge/CounterexampleB2.lean`
 proves that `P̃` fails for `B₂` with weights `1, 2`, and `Challenge/CounterexampleB3.lean` that
 even `P̃₌` (with the hypothesis `a(z') = a(z)` added) fails for `B₃` with weights `1, 1, 2`, by
-computations done in the Lean kernel.
+computations done in the Lean kernel. `Challenge/Weights.lean` has signed weights and the weights
+of deletion sequences, and `Challenge/AffineA2.lean` a structure constant of `Ã₂`.
 
 `Challenge/Extensions.lean` has extensions proved here, in arbitrary rank: standard parabolic
 subgroups are Coxeter systems; the local sharp bound `deg f_{x,y,z} ≤ N_L(W_{supp x ∩ supp y})`;
@@ -105,7 +106,7 @@ greatest value of the **a**-function; the sandwich property `ℓ(x w_I y) = ℓ(
 cell for any positive weight: the cell of the longest element `w₀` of a finite `W_J` with
 `L(w₀) = N_L(W)` is the lowest two-sided cell and contains every `z` with `a(z) = N_L(W)`.
 
-See `STATUS.md` for the list of the 124 statements checked by comparator, for what is not
+See `STATUS.md` for the list of the 130 statements checked by comparator, for what is not
 formalized, and for how the proofs differ from the papers.
 
 ## Layout
@@ -115,10 +116,10 @@ to in `LusztigBound/Defs/`. Everything else is the development that proves them.
 
 | Path | Content |
 | --- | --- |
-| `Challenge/` | the statements checked by comparator, with `sorry` (trusted). `Main.lean`: Theorem 1.3, existence of the Hecke algebra, (1.2), `N_L(W)`. `Geometry.lean`: §2–§5 and the appendices. `Bounds.lean`: the value of the bound. `Sharp.lean`: Conjecture 1.1. `Boundary.lean`: Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4. `KL.lean`: the Kazhdan–Lusztig basis and the **a**-function. `Cells.lean`: the datum behind Lusztig's conjectures P1–P15. `Deductions.lean`: the facts of Lusztig's book behind P1–P15 and Lusztig's deductions 14.4–14.14. `Extensions.lean`, `LowestCell.lean`: extensions proved here. `CounterexampleB2.lean`: `P̃` fails for `B₂` with weights `1, 2`. `CounterexampleB3.lean`: `P̃₌` fails for `B₃` with weights `1, 1, 2` |
+| `Challenge/` | the statements checked by comparator, with `sorry` (trusted). `Main.lean`: Theorem 1.3, existence of the Hecke algebra, (1.2), `N_L(W)`. `Geometry.lean`: §2–§5 and the appendices. `Bounds.lean`: the value of the bound. `Sharp.lean`: Conjecture 1.1. `Boundary.lean`: Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4. `KL.lean`: the Kazhdan–Lusztig basis and the **a**-function. `Cells.lean`: the datum behind Lusztig's conjectures P1–P15. `Deductions.lean`: the facts of Lusztig's book behind P1–P15 and Lusztig's deductions 14.4–14.14. `Extensions.lean`, `LowestCell.lean`: extensions proved here. `CounterexampleB2.lean`: `P̃` fails for `B₂` with weights `1, 2`. `CounterexampleB3.lean`: `P̃₌` fails for `B₃` with weights `1, 1, 2`. `Weights.lean`: signed weights, the weights of deletion sequences. `AffineA2.lean`: `f_{x,x,x} = 2ξ³ + ξ` in `Ã₂` |
 | `Solution/` | the same statements, file by file, proved from the development |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` (`comparator/x.json`) |
-| `LusztigBound/Defs/` | the trusted definitions. `Hecke.lean`: weight functions, Hecke algebra, bound. `Deletion.lean`: deletion sequences, condition (1.3), `ξ_I`. `Conjecture.lean`: parabolic subgroups, `N_L(W)`, Conjecture 1.1. `GeomRep.lean`: geometric representation, Coxeter relations, roots (its definitions are trusted). `TitsCone.lean`: dual space, hyperplanes, chambers, Tits cone, intersecting sets. `ChamberPath.lean`: the notation of §2.3. `Bound.lean`: the number `N'(W)`. `Example53.lean`: the Coxeter matrix of Example 5.3. `Cone.lean`: continuation cones, boundaries, canonical simple systems. `KL.lean`: bar involutions, Kazhdan–Lusztig bases. `Cells.lean`: the Kazhdan–Lusztig datum, cells, `γ_{x,y,z}`, `Δ`, `𝒟`, and the statements of Lusztig's conjectures P1–P15 (not proved). `Parabolic.lean`: the restricted Coxeter matrix of a standard parabolic subgroup. `PtildeEq.lean`: `P̃₌`, the statement `P̃` with the hypothesis `a(z') = a(z)` added |
+| `LusztigBound/Defs/` | the trusted definitions. `Hecke.lean`: weight functions, Hecke algebra, bound. `Deletion.lean`: deletion sequences, condition (1.3), `ξ_I`. `Conjecture.lean`: parabolic subgroups, `N_L(W)`, Conjecture 1.1. `GeomRep.lean`: geometric representation, Coxeter relations, roots (its definitions are trusted). `TitsCone.lean`: dual space, hyperplanes, chambers, Tits cone, intersecting sets. `ChamberPath.lean`: the notation of §2.3. `Bound.lean`: the number `N'(W)`. `Example53.lean`: the Coxeter matrix of Example 5.3. `Cone.lean`: continuation cones, boundaries, canonical simple systems. `KL.lean`: bar involutions, Kazhdan–Lusztig bases. `Cells.lean`: the Kazhdan–Lusztig datum, cells, `γ_{x,y,z}`, `Δ`, `𝒟`, and the statements of Lusztig's conjectures P1–P15 (not proved). `Parabolic.lean`: the restricted Coxeter matrix of a standard parabolic subgroup. `PtildeEq.lean`: `P̃₌`, the statement `P̃` with the hypothesis `a(z') = a(z)` added. `Signed.lean`: Hecke algebras for the weights `ε(s) L(s)`. `AffineA2.lean`: the Coxeter matrix of type `Ã₂` |
 | `LusztigBound/Reduction/` | §1.2: paths, deletion sequences, the expansion (1.2) and the degree bound (`Path.lean`, `Hecke.lean`, `Deletion.lean`, `Expansion.lean`); existence of the Hecke algebra (`HeckeExistence.lean`) |
 | `LusztigBound/Roots/` | §2.1: positivity of roots, inversion sets (`Basic.lean`, `RootSystem.lean`); Appendix B (`Dominance.lean`, `TwoSpherical.lean`) |
 | `LusztigBound/Ramsey/` | §4: Ramsey's theorem, the Gram matrix bound, Lemma 2.6, Theorem 1.5 (`Ramsey.lean`, `Gram.lean`, `Theorem15.lean`) |
@@ -126,8 +127,8 @@ to in `LusztigBound/Defs/`. Everything else is the development that proves them.
 | `LusztigBound/Bounds/` | Theorem 1.3 (`Main.lean`); §5.1 and Example 5.3 (`Conjecture.lean`, `Example53.lean`); standard parabolic subgroups, the constant `N'(W) L_m`, the lower bound `N_L(W)`, the finite case, `N(W) = 6` in Example 5.3 (`Parabolic.lean`, `Bounds.lean`, `Example53Longest.lean`) |
 | `LusztigBound/Sharp/` | Conjecture 1.1 (Lusztig's sharp bound), after Tang: degree calculus, trace, cones and boundaries, paths, fold roots, the boundary roots are simple, parabolic compression; `Main.lean` has the theorem; `Boundary.lean` has the statements of Tang's Propositions 4.6, 5.1, 5.5 and Theorem 5.4 |
 | `LusztigBound/KL/` | the bar involution, the Kazhdan–Lusztig basis (Lusztig's Theorem 5.2), Lemma 13.5, the **a**-function; `Cells.lean`: the datum behind P1–P15 exists and is unique; `Inverse.lean`, `Ideals.lean`, `TraceKL.lean`, `Leading.lean`, `AValues.lean`: facts of Lusztig's book (the antiautomorphism `T_w ↦ T_{w⁻¹}`, `T_s c_w`, Lemma 8.2, the trace congruence, the leading term of `p_{1,z}`, values of the **a**-function); `Deductions.lean`, `ParabolicSub.lean`: Lusztig's deductions 14.4–14.14 |
-| `LusztigBound/Extensions/` | extensions proved here: `Parabolic.lean` (standard parabolic subgroups are Coxeter systems; their Hecke algebras), `LocalBound.lean` (the local sharp bound, arbitrary rank, the sandwich property, the top coefficients of `h` and `f`), `LowestCell.lean` (the top coefficients `Γ` and the lowest two-sided cell) |
-| `LusztigBound/Compute/` | finite Coxeter groups and their Hecke algebras by tables, evaluated by the kernel: `Tables.lean` (the computable part), `Hecke.lean` (correctness, generic in the tables), `B2.lean` (`B₂` with weights `1, 2`: the **a**-function, the failure of `P̃`), `Mat3.lean` (`3 × 3` integer matrices), `B3Rep.lean` (the geometric representation of `B₃` by integer matrices, faithful), `B3Data.lean` (generated tables of `B₃`), `B3Checks.lean` (their kernel checks), `B3.lean` (`B₃` with weights `1, 1, 2`: the failure of `P̃₌`) |
+| `LusztigBound/Extensions/` | extensions proved here: `Parabolic.lean` (standard parabolic subgroups are Coxeter systems; their Hecke algebras), `LocalBound.lean` (the local sharp bound, arbitrary rank, the sandwich property, the top coefficients of `h` and `f`), `LowestCell.lean` (the top coefficients `Γ` and the lowest two-sided cell), `Signed.lean` (signed weights), `DeletionWeight.lean` (the weights of deletion sequences) |
+| `LusztigBound/Compute/` | finite Coxeter groups and their Hecke algebras by tables, evaluated by the kernel: `Tables.lean` (the computable part), `Hecke.lean` (correctness, generic in the tables), `B2.lean` (`B₂` with weights `1, 2`: the **a**-function, the failure of `P̃`), `Mat3.lean` (`3 × 3` integer matrices), `B3Rep.lean` (the geometric representation of `B₃` by integer matrices, faithful), `B3Data.lean` (generated tables of `B₃`), `B3Checks.lean` (their kernel checks), `B3.lean` (`B₃` with weights `1, 1, 2`: the failure of `P̃₌`), `AffineA2.lean` (`Ã₂` by integer vectors: `f_{x,x,x} = 2ξ³ + ξ`) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `scripts/compute/gen_tables.py` | generates the tables of `Compute/B3Data.lean` (a certificate, checked by the kernel; not trusted) |
 | `scripts/check_p1_p15_small_groups.py` | a numerical test of the statements P1–P15 on small finite groups (not a proof) |
@@ -154,7 +155,7 @@ in Lean and is not proved: the conjectures P1–P15 and `P̃`), `planned` or `no
 never lists certified targets.
 
 The check also verifies that the certified targets of the registry are exactly the targets of
-the twelve comparator configurations. The JSON file (statements and line numbers taken from the
+the fourteen comparator configurations. The JSON file (statements and line numbers taken from the
 sources) is what the site's formalization pages display; the site reads it from here, and its
 `npm run check:formalization` checks the line numbers against the sources.
 
@@ -174,7 +175,7 @@ and the proofs replay in the Lean kernel.
 
 ```bash
 scripts/comparator/setup.sh     # once: builds comparator + lean4export at the toolchain tag into .tools/
-scripts/comparator/run-all.sh   # all twelve configurations; each prints "Your solution is okay!" on success
+scripts/comparator/run-all.sh   # all fourteen configurations; each prints "Your solution is okay!" on success
 scripts/comparator/run.sh comparator/geometry.json   # a single configuration
 ```
 

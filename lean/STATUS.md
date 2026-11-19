@@ -1,6 +1,7 @@
 # Status
 
-Last updated: 2026-11-19 (`P̃₌`, the statement `P̃` with `a(z') = a(z)` added, fails for `B₃` with
+Last updated: 2026-11-19 (signed weights; the weights of deletion sequences; `f_{x,x,x} = 2ξ³ + ξ`
+in `Ã₂`; `P̃₌`, the statement `P̃` with `a(z') = a(z)` added, fails for `B₃` with
 weights `1, 1, 2`; Lusztig's auxiliary statement `P̃` fails for `B₂` with weights `1, 2`; both by
 kernel computations; the top coefficients `Γ(x,y,z)` and the lowest two-sided cell, any
 positive weight; extensions: parabolic subgroups are Coxeter systems, the local sharp bound, the
@@ -12,7 +13,7 @@ Kazhdan–Lusztig basis and the **a**-function).
 
 ## Proved and accepted by comparator
 
-`scripts/comparator/run-all.sh` ends, for each of the twelve configurations, with
+`scripts/comparator/run-all.sh` ends, for each of the fourteen configurations, with
 
 ```
 Running Lean default kernel on solution.
@@ -22,7 +23,9 @@ Your solution is okay!
 
 Last full run: commit `78c19a8` (2026-11-19), all twelve configurations accepted with exactly
 these lines, in 7 minutes on the machine used; the exported axioms are `propext`, `Quot.sound`,
-`Classical.choice` only.
+`Classical.choice` only. The two configurations added afterwards, `weights.json` and
+`affinea2.json`, were run on their own and accepted; no older configuration depends on the files
+added with them.
 
 | Configuration | Targets |
 | --- | --- |
@@ -39,11 +42,13 @@ these lines, in 7 minutes on the machine used; the exported axioms are `propext`
 | `comparator/lowestcell.json` (`Challenge/LowestCell.lean`), 5 targets | `top_coeff_eq` (`Γ(x,y,z)`, the coefficient of `v^{N_L(W)}` in `h_{x,y,z}`, is that of `f_{x,y,z}`, and `≥ 0`), `top_coeff_symm` (`Γ(x,y,z) = Γ(y,z⁻¹,x⁻¹) = Γ(y⁻¹,x⁻¹,z⁻¹)`), `top_coeff_ne_zero` (`Γ(x,y,z) ≠ 0` implies `a(x) = a(y) = a(z) = N_L(W)`, `x ∼_R z`, `y ∼_L z`, `x ∼_L y⁻¹`), `lowest_left_cell` (the left cell of the longest element `w₀` of a finite `W_J` with `L(w₀) = N_L(W)` is `{x w₀ | x minimal in x W_J}`), `lowest_two_sided_cell` (`w₀ ≤_LR w` for all `w`, and `a(z) = N_L(W)` implies `z ∼_LR w₀`). Any positive weight, any rank. |
 | `comparator/counterexampleb2.json` (`Challenge/CounterexampleB2.lean`), 5 targets | For `B₂` (`CoxeterMatrix.B 2`, `s = s₀`, `t = s₁`) with `L(s) = 1`, `L(t) = 2`: `exists_weightFunction_B₂` (such a weight function exists), `nonempty_klData_B₂` (every Hecke algebra of `B₂` has its Kazhdan–Lusztig datum), `aFun_B₂` (the **a**-function on `1, s, t, st, ts, sts, tst, stst` is `0, 1, 2, 2, 2, 2, 3, 6`), `ptilde_witness_B₂` (for `(x, y, z, z') = (sts, st, st, tst)`: `a(z) = 2`, `a(z') = 3`, `γ_{x,y,z⁻¹} = 1`, `z' ←_L z`, and `v^{a(z)}` occurs in no `h_{x',y,z'}`), `not_ptilde_B₂` (`¬ P̃`). For every group `W` with such a Coxeter system, every such `L`, every Hecke algebra and its datum. |
 | `comparator/counterexampleb3.json` (`Challenge/CounterexampleB3.lean`), 6 targets | For `B₃` (`CoxeterMatrix.B 3`, `u = s₀`, `s = s₁`, `t = s₂`) with `L(u) = L(s) = 1`, `L(t) = 2`: `exists_weightFunction_B₃` (such a weight function exists), `nonempty_klData_B₃` (every Hecke algebra of `B₃` has its Kazhdan–Lusztig datum), `ptildeEq_of_ptilde` (in any weighted Coxeter group, `P̃` implies `P̃₌`), `aFun_values_B₃` (the **a**-function takes its values in `{0, 1, 2, 3, 6, 7, 12}`), `ptildeEq_witness_B₃` (for `(x, y, z, z') = (stsus, sust, stu, tstu)`: `a(z) = a(z') = 3`, `γ_{x,y,z⁻¹} = 1`, `z' ←_L z`, `z ∼_L z'`, and `h_{x',y,z'} = 0` for every `x'`), `not_ptildeEq_B₃` (`¬ P̃₌`). For every group `W` with such a Coxeter system, every such `L`, every Hecke algebra and its datum. |
+| `comparator/weights.json` (`Challenge/Weights.lean`), 5 targets | Signed weights `L'(s) = ε(s) L(s)` (`ε : W →* ℤˣ` a character, `L` a positive weight function; `SignedHeckeBasis`): `exists_signedHeckeBasis` (such a Hecke algebra exists), `signed_structConst` (its structure constants are `ε(x) ε(y) ε(z) f_{x,y,z}`, `f` those for `L`), `signed_local_bound` (the local sharp bound holds for them). Deletion sequences: `deletion_weight_le` (for a reduced word `ω` and a deletion sequence `I` for `(x, ω)`, `∑_{i ∈ I} L(s_i) ≤ L(w_K)` for the longest element of some finite `W_K`), `deletion_weight_longest` (for a reduced word of the longest element `w` of `W_K`, all positions form a deletion sequence, of weight `L(w)`). Any rank. |
+| `comparator/affinea2.json` (`Challenge/AffineA2.lean`), 1 target | `affineA2_structConst`: in the affine Weyl group of type `Ã₂` (`affineA2`), with `L = ℓ`, `x = s₀s₁s₀s₂s₀s₁s₀` and `ξ = v - v⁻¹`, `f_{x,x,x} = 2ξ³ + ξ`. |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
 `Classical.choice`, and they replay in the Lean kernel. `lake build` has no `sorry` outside the
-twelve challenge files.
+fourteen challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
@@ -83,7 +88,14 @@ and `LusztigBound/Defs/`, and they import nothing of this repository outside `Lu
 - for `Challenge/CounterexampleB3.lean`: `LusztigBound/Defs/Hecke.lean`,
   `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum, the preorders and `P̃`) and
   `LusztigBound/Defs/PtildeEq.lean` (`P̃₌`: `P̃` with the hypothesis `a(z') = a(z)` added); the
-  Coxeter matrix of type `B₃` is Mathlib's `CoxeterMatrix.B 3`.
+  Coxeter matrix of type `B₃` is Mathlib's `CoxeterMatrix.B 3`;
+- for `Challenge/Weights.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Signed.lean`
+  (`SignedHeckeBasis`, the Hecke algebra for the weights `ε(s) L(s)`, and its structure
+  constants), `LusztigBound/Defs/Deletion.lean` (deletion sequences) and
+  `LusztigBound/Defs/Conjecture.lean` (parabolic subgroups, longest elements);
+- for `Challenge/AffineA2.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Conjecture.lean`
+  (`WeightFunction.ofLength`) and `LusztigBound/Defs/AffineA2.lean` (the Coxeter matrix of type
+  `Ã₂`).
 
 ## Lusztig's sharp bound (Conjecture 1.1)
 
@@ -368,6 +380,30 @@ for the 48 elements every intermediate result is given as data and checked local
 Kernel time on the machine used: the 2304 product checks 44.6 s, the Kazhdan–Lusztig elements
 7.3 s, the bound on the degrees 3.6 s, the rest under 2 s (57 s in all; `Compute/B3Checks.lean`
 builds in about a minute).
+
+## Signed weights, deletion sequences, and an example in `Ã₂`
+
+`Challenge/Weights.lean` and `Challenge/AffineA2.lean` (six statements, accepted by comparator).
+
+- Signed weights (`Extensions/Signed.lean`). For a character `ε : W → {±1}`, `ε(w) T_w` turns a
+  Hecke basis for the weights `ε(s) L(s)` into one for `L`, and conversely; the structure
+  constants do not depend on the algebra (`HeckeBasis.structConst_eq`, from (1.2)). So the
+  structure constants for `ε L` are `ε(x) ε(y) ε(z) f_{x,y,z}`, and the local sharp bound holds
+  for them. Zero weights are not covered; that every integer-valued weight with nonzero values
+  on `S` is of the form `ε L` is not formalized.
+- Deletion sequences (`Extensions/DeletionWeight.lean`). By (1.2), `f_{x,y,z_I}` is the sum of the
+  `ξ_{I'}` over the deletion sequences `I'` with `z_{I'} = z_I`; each `ξ_{I'}` is monic of degree
+  the weight of `I'`, so there is no cancellation, and the local sharp bound gives
+  `∑_{i ∈ I} L(s_i) ≤ L(w_K)`. The index set of (1.2) does not depend on `L`; for all positive
+  `L` this is the support-function form of the inclusion of Newton polytopes for the
+  multiparameter structure constants (the translation to multiparameter Hecke algebras is not
+  formalized).
+- `Ã₂` (`Compute/AffineA2.lean`). The geometric representation of `Ã₂` has integer matrices in the
+  basis of simple roots and is faithful (`rho_injective`), so equality and right descents
+  (`isRightDescent_iff_nonpos`) are decided on integer vectors. By (1.2), `f_{x,x,x}` is the sum
+  of the `ξ_I` over the deletion sequences `I` of the 7 positions with `z_I = x`; the kernel finds
+  them among the 128 subsets: `{3}`, `{0, 3, 6}`, `{2, 3, 4}`, so `f_{x,x,x} = ξ + 2ξ³`. Kernel
+  time about 0.3 s.
 
 ## Coverage of the paper
 

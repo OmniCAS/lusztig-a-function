@@ -12,9 +12,11 @@
 #   comparator/lowestcell.json  the top coefficients of the h_{x,y,z} and the lowest two-sided cell, any positive weight
 #   comparator/counterexampleb2.json  Lusztig's auxiliary statement P-tilde fails for B_2 with weights 1, 2 (kernel computation)
 #   comparator/counterexampleb3.json  P-tilde with a(z') = a(z) added fails for B_3 with weights 1, 1, 2 (kernel computation)
+#   comparator/weights.json   signed weights (structure constants, local bound); the weights of deletion sequences
+#   comparator/affinea2.json  f_{x,x,x} = 2 xi^3 + xi for x = s0 s1 s0 s2 s0 s1 s0 in affine A_2, L = length
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/main.json comparator/geometry.json comparator/bounds.json comparator/sharp.json comparator/kl.json comparator/cells.json comparator/boundary.json comparator/deductions.json comparator/extensions.json comparator/lowestcell.json comparator/counterexampleb2.json comparator/counterexampleb3.json; do
+for config in comparator/main.json comparator/geometry.json comparator/bounds.json comparator/sharp.json comparator/kl.json comparator/cells.json comparator/boundary.json comparator/deductions.json comparator/extensions.json comparator/lowestcell.json comparator/counterexampleb2.json comparator/counterexampleb3.json comparator/weights.json comparator/affinea2.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done

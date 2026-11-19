@@ -4,6 +4,7 @@ import LusztigBound.Bounds.Example53
 import LusztigBound.Bounds.Example53Longest
 import LusztigBound.Bounds.Main
 import LusztigBound.Bounds.Parabolic
+import LusztigBound.Compute.AffineA2
 import LusztigBound.Compute.B2
 import LusztigBound.Compute.B3
 import LusztigBound.Compute.B3Checks
@@ -12,6 +13,7 @@ import LusztigBound.Compute.B3Rep
 import LusztigBound.Compute.Hecke
 import LusztigBound.Compute.Mat3
 import LusztigBound.Compute.Tables
+import LusztigBound.Defs.AffineA2
 import LusztigBound.Defs.Bound
 import LusztigBound.Defs.Cells
 import LusztigBound.Defs.ChamberPath
@@ -24,10 +26,13 @@ import LusztigBound.Defs.Hecke
 import LusztigBound.Defs.KL
 import LusztigBound.Defs.Parabolic
 import LusztigBound.Defs.PtildeEq
+import LusztigBound.Defs.Signed
 import LusztigBound.Defs.TitsCone
+import LusztigBound.Extensions.DeletionWeight
 import LusztigBound.Extensions.LocalBound
 import LusztigBound.Extensions.LowestCell
 import LusztigBound.Extensions.Parabolic
+import LusztigBound.Extensions.Signed
 import LusztigBound.Geometry.Bruhat
 import LusztigBound.Geometry.ChamberPath
 import LusztigBound.Geometry.Chambers

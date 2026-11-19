@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge.AffineA2",
+    "solution_module": "Solution.AffineA2",
+    "theorem_names": [
+        "LusztigBound.affineA2_structConst"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

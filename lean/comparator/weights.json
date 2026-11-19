@@ -1,0 +1,17 @@
+{
+    "challenge_module": "Challenge.Weights",
+    "solution_module": "Solution.Weights",
+    "theorem_names": [
+        "LusztigBound.exists_signedHeckeBasis",
+        "LusztigBound.signed_structConst",
+        "LusztigBound.signed_local_bound",
+        "LusztigBound.deletion_weight_le",
+        "LusztigBound.deletion_weight_longest"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}
