@@ -10,13 +10,13 @@ This page lists separately what LeanProver obtained beyond the formalization, ho
 | \(\tilde P\) fails for unequal parameters | Counterexample | Computed; the \(B_2\) example checked by hand | No record found |
 | \(\tilde P_=\) fails for \(B_3\) | Counterexample | Computed; two independent programs agree | No record found |
 | Lusztig 2003 §14.13 lacks P7 among its premises | Completing a list of premises | Certified in Lean (with the completed premises) | Not changed in the 2014 revision; no erratum found |
-| The local sharp bound | Generalization | Proved, not formalized | Not found; other local bounds exist in the affine case |
-| Arbitrary rank | Generalization | Proved, not formalized | Not found |
+| The local sharp bound | Generalization | Certified in Lean | Not found; other local bounds exist in the affine case |
+| Arbitrary rank | Generalization | Certified in Lean | Not found |
 | Several parameters: the Newton polytope | Generalization | Outline of a proof, not formalized | Not found |
-| The sandwich statement | Consequence | Proved, not formalized | Not found in general; the technique is from Xi 2012 |
+| The sandwich statement (any positive weight) | Consequence | Certified in Lean | Not found in general; the technique is from Xi 2012 |
 | Other proofs of two classical facts | New proofs of known results | Certified in Lean | Not searched for |
 
-"Certified in Lean" means that the statement is in the trusted files and comparator checks the proof; see [Appendix A](#/lean-reading). "Proved, not formalized" means that the proof is written on this site (the three generalizations in A1–A3 of [Where the problem goes next](#/extensions-guide), the sandwich statement in its own section below). Only we have checked these proofs; nobody else has read them.
+"Certified in Lean" means that the statement is in the trusted files and comparator checks the proof; see [Appendix A](#/lean-reading). Only one item is now an outline of a proof without formalization: the case of several parameters (A3 of [Where the problem goes next](#/extensions-guide)). Only we have checked it; nobody else has read it.
 
 ## Boundary roots are simple: a short proof
 
@@ -45,9 +45,9 @@ This page lists separately what LeanProver obtained beyond the formalization, ho
 
 In the book, 14.13 reads "\(\tilde P\), P2, P3, P4, P6, P8 ⟹ P13", but its argument uses the cyclic symmetry P7 twice (the text says "by P8"). The Lean statement `p13_of_ptilde_p2_p3_p4_p6_p7_p8` lists P7 as a premise and is proved. The 2014 revision (arXiv:math/0208154v2, the latest version) thanks Geck and Grinberg in its preface for lists of corrections, but this point is unchanged, and we found no other erratum. **One premise is missing from the list; the conclusion of the book is not wrong.**
 
-## Three generalizations (proved, not formalized)
+## Three generalizations
 
-All three follow from the sharp bound; their proofs are in A1–A3 of [Where the problem goes next](#/extensions-guide).
+All three follow from the sharp bound; their written proofs are in A1–A3 of [Where the problem goes next](#/extensions-guide). The first two are proved in Lean and certified by comparator, without assuming \(S\) finite (formalization items [local sharp bound](#/lean/item/ext-local-bound) and [arbitrary rank](#/lean/item/ext-arbitrary-rank)); the third has only an outline of a proof.
 
 - **The local sharp bound:** \(\deg f_{x,y,z}\le N_L(W_{\mathrm{supp}(x)\cap\mathrm{supp}(y)})\). Affine Weyl groups have local bounds of another form: Theorem 2.4 of Guilhot 2008 gives a bound that depends on \(x,y\) and is computed from separating hyperplanes, and Bremke gives a bound on the degree in the \(\xi_s\). We have not seen a bound of this form, defined by supports, that holds for general Coxeter groups.
 - **Arbitrary rank:** when \(S\) may be infinite, \((W,S,L)\) is bounded if and only if \(N_L(W)<\infty\), and then \(N_L(W)\) is the least bound. Lusztig, Chen–Hu and Tang all treat finite rank only, and we found no discussion of infinite rank.
@@ -57,7 +57,7 @@ The first two are direct consequences; their value is in putting the sharp bound
 
 ## The sandwich statement
 
-For every positive weight \(L\): if \(W_I\) is finite and \(L(w_I)\) is a bound (so \(L(w_I)=N_L(W)\)), then \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) for all minimal coset representatives \(x\in W^I\), \(y\in{}^IW\) ([[sandwich-necessary]], which first stated only the equal-parameter case). Together with the sharp bound, it holds for every Coxeter group of finite rank and every positive weight, and also when \(S\) is infinite ([[sandwich-open-question]]). The proof uses positivity in \(\mathbb N[\xi_s]\), the same technique as the proof of Theorem 1.5 of Xi 2012; the conjecture of Xi 2012 §1.8 on the shape of the lowest two-sided cell points the same way. We have not seen it in the literature as a general statement.
+For every positive weight \(L\): if \(W_I\) is finite and \(L(w_I)\) is a bound (so \(L(w_I)=N_L(W)\)), then \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) for all minimal coset representatives \(x\in W^I\), \(y\in{}^IW\) ([[sandwich-necessary]], which first stated only the equal-parameter case). Together with the sharp bound, it holds for every Coxeter group of finite rank and every positive weight, and also when \(S\) is infinite ([[sandwich-open-question]]). The proof uses positivity in \(\mathbb N[\xi_s]\), the same technique as the proof of Theorem 1.5 of Xi 2012; the conjecture of Xi 2012 §1.8 on the shape of the lowest two-sided cell points the same way. We have not seen it in the literature as a general statement. This general form (any rank, any positive weight) is proved in Lean and certified by comparator (`sandwich`, [formalization item](#/lean/item/ext-sandwich)). The case of affine Weyl groups with equal parameters may already be contained in Shi's description of the lowest two-sided cell (Xi 2012 §1.8 says his conjecture was motivated by Shi's work); we have not read Shi's papers.
 
 ## Other proofs of two classical facts
 
@@ -70,6 +70,7 @@ These items appear on the site and are easy to mistake for results of this proje
 - **The existence of the lowest two-sided cell.** Every \((W,S,L)\) of finite rank with positive weights has a lowest two-sided cell, and it contains \(\{z\mid a(z)=N_L(W)\}\) ([[lowest-two-sided-cell]]). "Conjecture 13.4 ⟹ lowest two-sided cell" is a theorem of Xi 2012 (\(L=\ell\)) and Xie 2017 (general \(L\)), and Chen–Hu §1.1(4) already points out this implication. It now holds unconditionally because of Tang's theorem; it is not our deduction. The step from the sharp bound to the lowest cell is not formalized.
 - **The top coefficient can be 2.** In affine \(\tilde A_2\), \(f_{x,x,x}=2\xi^3+\xi\) (D2). When the bound is \(N\), the coefficient of \(v^N\) in \(f_{x,y,z}\) is a \(\gamma\). On the lowest two-sided cell of an affine Weyl group the \(\gamma\) are tensor product multiplicities of representations of the dual group (work of Xi), and these can exceed 1. So this is an instance of a known phenomenon.
 - **Conjecture D1 (\(\Omega\subseteq\Lambda\)).** It is half of the conjecture of Xi 2012 §1.8, and Gao also proposed it for rank 3. Our part is only to restate it in terms of structure constants of the standard basis and to give numerical evidence.
+- **Standard parabolic subgroups are Coxeter systems.** This is a classical result of Bourbaki (*Lie groups and Lie algebras*, Chapter IV), and the local sharp bound uses it; here it is only formalized.
 - **Conjecture D3.** It follows directly from P12 and the sharp bound, so it should not count as a result.
 - **The computations before the proof** ([Appendix C](#/book/exploration)): the certificate for Example 5.3 for all positive weights, the sandwich check of 6,270,858 classes of rank 4 matrices, the symbolic templates for the tail of large labels. They were evidence at the time. Now they are special cases of the sharp bound, kept only as a record of the work.
 

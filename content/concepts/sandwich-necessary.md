@@ -40,7 +40,7 @@ T_{xw}T_{wy}=T_xT_w^2T_y=\xi^N\,T_{xw}T_y+T_xRT_y.
 
 - 论证只涉及有限多个生成元，所以 \(S\) 无限时也成立。
 - 加上[[sharp-bound-theorem|最优界]]：对每个正权 \(L\) 和每个满足 \(L(w_I)=N_L(W)\) 的 \(I\)，结论都成立。因此，只要 \(I\) 在某个正权下达到最大，它的 sandwich 就是长度可加的。
-- 这一形式有书面证明，尚未形式化。
+- 这一形式已在 Lean 里证明并由 comparator 认证：`sandwich_of_isBound` 与 `sandwich`，不假设 \(S\) 有限（[形式化条目](#/lean/item/ext-sandwich)）。
 
 ### 两个不能省略的限定
 

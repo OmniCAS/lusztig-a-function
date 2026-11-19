@@ -58,7 +58,7 @@ targets:
   chen-hu-main-theorem: "Chen–Hu: a uniform bound exists"
   bound-hierarchy: "Three levels of boundedness"
   appendix-b-theorem: "Appendix B of v10: the 2-spherical reformulation"
-  sandwich-open-question: "A necessary condition for the optimal bound: does sandwich hold?"
+  sandwich-open-question: "The sandwich statement: holds for every Coxeter group and every positive weight"
   tail-obligations: "LeanProver: the large-label tail in rank 4"
   running-example-dihedral: "Running examples: A₂ and Ã₁"
   sharp-bound-theorem: "The sharp bound: N_L(W) is the least bound"
@@ -273,9 +273,9 @@ concepts:
   exact-verifier:
     summary: A Sage program that expands T_xT_y exactly and compares deg f with N_L(W); it distinguishes exhaustive checks of finite groups, truncated checks of infinite groups, and invalid regression boxes.
   sandwich-necessary:
-    summary: If N(W) is a bound, then ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y) for ℓ(w_I) = N(W), x ∈ W^I, y ∈ ^IW; necessary, not sufficient.
+    summary: If L(w_I) is a bound (for any positive weight; with equal parameters this means ℓ(w_I) = N(W)), then ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y) for x ∈ W^I, y ∈ ^IW; necessary, not sufficient. The general form is certified in Lean.
   sandwich-open-question:
-    summary: 'Question: for ℓ(w_I) = N(W), x ∈ W^I, y ∈ ^IW, is ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y) always? It is a necessary condition for the optimal-bound conjecture, so a counterexample would disprove Conjecture 13.4. There is none in the graph classes already proved, in Example 5.3, or in rank 4 with finite labels ≤ 23. The answer is yes: Conjecture 13.4 has been proved (verified by the Lean formalization), and the necessity theorem gives it.'
+    summary: 'Proved (certified in Lean): for every Coxeter group (of any rank) and every positive weight L, if L(w_I) = N_L(W), then ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y) for x ∈ W^I, y ∈ ^IW; it follows from the sharp bound and the necessity theorem. The original question (equal parameters): this is a necessary condition for the optimal-bound conjecture, so a counterexample would have disproved Conjecture 13.4; before the proof, there was no counterexample in the graph classes already proved, in Example 5.3, or in rank 4 with finite labels ≤ 23.'
   sandwich-cone-type:
     summary: The sandwich statement is equivalent to 𝒯(x w_I) = 𝒯(w_I), and also to w_I being the unique shortest representative of its cone type with right descent set exactly I.
   example-5-3-certificate:

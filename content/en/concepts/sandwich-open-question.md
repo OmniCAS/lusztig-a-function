@@ -14,7 +14,7 @@ is it always true that
 \]
 Here \(W^I\), \({}^IW\) are just the minimal coset representatives (for the equivalence see [[sandwich-necessary]]). This length additivity is called the **maximal spherical sandwich proposition**.
 
-**Status (November 2026).** The answer is yes. Conjecture 13.4 has been proved ([[lusztig-conjecture-13-4]]: Tang's preprint, verified by the Lean formalization of this site), and [[sandwich-necessary]] shows that the maximal spherical sandwich is always length-additive when \(N(W)\) is a bound; so the proposition holds for every Coxeter group of finite rank. The same argument works for every positive weight \(L\) and every \(I\) with \(L(w_I)=N_L(W)\) (see the section “General weights” of [[sandwich-necessary]]; not formalized yet). The rest of this page was written before that and records the search for a counterexample and for a proof.
+**Status (November 2026).** The answer is yes. Conjecture 13.4 has been proved ([[lusztig-conjecture-13-4]]: Tang's preprint, verified by the Lean formalization of this site), and [[sandwich-necessary]] shows that the maximal spherical sandwich is always length-additive when \(N(W)\) is a bound; so the proposition holds for every Coxeter group of finite rank. The same argument works for every positive weight \(L\) and every \(I\) with \(L(w_I)=N_L(W)\) (see the section “General weights” of [[sandwich-necessary]]); this general form, in any rank, is certified in Lean ([formalization item](#/lean/item/ext-sandwich)). The rest of this page was written before that and records the search for a counterexample and for a proof.
 
 [[sandwich-necessary]] proves: [[lusztig-conjecture-13-4]] for equal parameters implies the sandwich proposition. Hence:
 

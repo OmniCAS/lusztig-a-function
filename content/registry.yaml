@@ -60,7 +60,7 @@ targets:
   - id: appendix-b-theorem
     title: "v10 附录 B：2-spherical 重述"
   - id: sandwich-open-question
-    title: "最佳界的必要条件：sandwich 是否成立"
+    title: "Sandwich 命题：对一切 Coxeter 群、任意正权成立"
   - id: tail-obligations
     title: "LeanProver：秩 4 大标号尾部"
   - id: running-example-dihedral
@@ -977,17 +977,17 @@ concepts:
     layer: L7
     kind: theorem
     status: project-proved
-    summary: "若 N(W) 是 bound，则对 ℓ(w_I) = N(W)、x ∈ W^I、y ∈ ^IW 必有 ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)；必要不充分。"
+    summary: "若 L(w_I) 是界（任意正权；等参数时即 ℓ(w_I) = N(W)），则对 x ∈ W^I、y ∈ ^IW 必有 ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)；必要不充分。一般形式已在 Lean 里认证。"
     deps: [lusztig-conjecture-13-4, longest-element-square, coset-representatives]
     sources: [项目报告 maximal-spherical-sandwich.md]
 
   - id: sandwich-open-question
-    title: "Sandwich 命题是否普遍成立"
-    en: "Is the maximal-spherical sandwich always length-additive?"
+    title: "Sandwich 命题普遍成立"
+    en: "The maximal-spherical sandwich is always length-additive"
     layer: L7
-    kind: conjecture
+    kind: theorem
     status: project-proved
-    summary: "问：对 ℓ(w_I) = N(W)、x ∈ W^I、y ∈ ^IW，是否总有 ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)？它是最佳界猜想的必要条件，反例即否定 Conjecture 13.4；已证图类、Example 5.3 与秩 4 有限标号 ≤ 23 内均无反例。答案是肯定的：Conjecture 13.4 已被证明（Lean 形式化验证），由必要性定理即得。"
+    summary: "已证（Lean 认证）：对任意 Coxeter 群（秩不限）与任意正权 L，若 L(w_I) = N_L(W)，则对 x ∈ W^I、y ∈ ^IW 有 ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)；它由最优界与必要性定理推出。原来的问题（等参数）：这是最佳界猜想的必要条件，反例即否定 Conjecture 13.4；证明出现之前，已证图类、Example 5.3 与秩 4 有限标号 ≤ 23 内均无反例。"
     deps: [sandwich-necessary, sandwich-cone-type, parabolic-heredity, rank4-frontier, sandwich-language-certificate, literature-coverage]
     sources: [项目报告 maximal-spherical-sandwich.md, 项目报告 rank-four-finite-label-frontier-through-22.md, 主项目 progress.md 2026-10-15, "Lusztig 1985 §7", "Zhou 2013", "Xi 2012", "Li–Shi 2019"]
 

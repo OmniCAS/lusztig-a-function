@@ -40,7 +40,7 @@ The same argument works for every positive weight function \(L\), with \(\xi\) r
 
 - The argument involves only finitely many generators, so it also holds when \(S\) is infinite.
 - With [[sharp-bound-theorem|the sharp bound]], the conclusion holds for every positive weight \(L\) and every \(I\) with \(L(w_I)=N_L(W)\). So the sandwich of any \(I\) that is maximal for some positive weight is length-additive.
-- This form has a written proof but is not formalized yet.
+- This form is proved in Lean and certified by comparator: `sandwich_of_isBound` and `sandwich`, without assuming \(S\) finite ([formalization item](#/lean/item/ext-sandwich)).
 
 ### Two qualifications that cannot be dropped
 

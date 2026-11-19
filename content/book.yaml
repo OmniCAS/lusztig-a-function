@@ -165,7 +165,7 @@ appendices:
     title: { zh: 证明之前的探索, en: Exploration before the proof }
     intro:
       zh: |-
-        本附录是猜想 13.4 的证明出现之前 LeanProver 的工作记录：精确计算、最大球形 sandwich 条件及其等价表述、Example 5.3 的全长度证书、秩 4 的扫描与大标号尾部。最优界在 Lean 中证明之后，sandwich 命题随之对所有有限秩 Coxeter 群成立（见 [[sandwich-open-question|Sandwich 命题是否普遍成立]]）；这里的记录按当时的结果保留。
+        本附录是猜想 13.4 的证明出现之前 LeanProver 的工作记录：精确计算、最大球形 sandwich 条件及其等价表述、Example 5.3 的全长度证书、秩 4 的扫描与大标号尾部。最优界在 Lean 中证明之后，sandwich 命题随之对所有有限秩 Coxeter 群成立（见 [[sandwich-open-question|Sandwich 命题普遍成立]]，已在 Lean 里认证）；这里的记录按当时的结果保留。
       en: |-
-        This appendix records the work of LeanProver before the proof of Conjecture 13.4 appeared: exact computations, the maximal spherical sandwich condition and its equivalent forms, the full-length certificate for Example 5.3, the rank 4 scans and the tail of large labels. Once the sharp bound was proved in Lean, the sandwich statement followed for all Coxeter groups of finite rank (see [[sandwich-open-question|Does the sandwich statement hold in general]]); the records are kept with their results as they were.
+        This appendix records the work of LeanProver before the proof of Conjecture 13.4 appeared: exact computations, the maximal spherical sandwich condition and its equivalent forms, the full-length certificate for Example 5.3, the rank 4 scans and the tail of large labels. Once the sharp bound was proved in Lean, the sandwich statement followed for all Coxeter groups of finite rank (see [[sandwich-open-question|The sandwich statement holds in general]], certified in Lean); the records are kept with their results as they were.
     sections: [exact-verifier, sandwich-necessary, sandwich-cone-type, example-5-3-certificate, sandwich-language-certificate, parabolic-heredity, rank4-class-counting, rank4-frontier, large-label-tail, tail-obligations, lean-tail-skeleton, literature-coverage, sandwich-open-question, dominance-antichain-filter, open-directions]

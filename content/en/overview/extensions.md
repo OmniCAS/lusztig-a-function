@@ -1,4 +1,4 @@
-Now that the sharp bound is proved, where does the problem go next? This page collects four kinds of material: generalizations that can be proved now; results in the literature that assume “the sharp bound holds” and are now unconditional; related existing conjectures and their status; and conjectures and questions of our own. Each item states where it stands. **The generalizations on this page are proof sketches only and are not formalized; the conjectures on this page have only numerical evidence.** The results of this site verified in Lean are only [[sharp-bound-theorem|the sharp bound]] and those listed in the [formalization overview](#/lean). The scripts and outputs of the numerical experiments are in the [computation record](#/exp/extensions-numerics). Which items are this project's own, and what the literature check (2026-11-19) found, is on [Our own results](#/own-results).
+Now that the sharp bound is proved, where does the problem go next? This page collects four kinds of material: generalizations that can be proved now; results in the literature that assume “the sharp bound holds” and are now unconditional; related existing conjectures and their status; and conjectures and questions of our own. Each item states where it stands. **Of the generalizations on this page, A1 and A2 are proved in Lean and certified by comparator, while A3 and A4 are proof sketches only; the conjectures on this page have only numerical evidence.** The results of this site verified in Lean are only [[sharp-bound-theorem|the sharp bound]] and those listed in the [formalization overview](#/lean). The scripts and outputs of the numerical experiments are in the [computation record](#/exp/extensions-numerics). Which items are this project's own, and what the literature check (2026-11-19) found, is on [Our own results](#/own-results).
 
 ## Starting point
 
@@ -12,7 +12,7 @@ This is Conjecture 1.1 of the Chen–Hu paper, i.e. Lusztig 2003 Conjecture 13.4
 
 ## Generalizations that can be proved
 
-The four generalizations in this section are **proof sketches only, not formalized**, and nobody else has read them. A1 and A2 use only the sharp bound and standard facts on parabolic subgroups; A3 adds an argument from convex geometry; A4 is only a preliminary assessment.
+A1 and A2 are proved in Lean and certified by comparator (2026-11-19), without assuming \(S\) finite. A3 and A4 are **proof sketches only, not formalized**, and nobody else has read them: A3 adds an argument from convex geometry, and A4 is only a preliminary assessment. A1 and A2 use only the sharp bound and standard facts on parabolic subgroups.
 
 ### A1. A local sharp bound
 
@@ -29,6 +29,8 @@ where \(\mathrm{supp}(w)\) is the set of generators occurring in a reduced expre
 When two elements with disjoint supports are multiplied there are no folds and \(xy\) is reduced; the bound is then \(N_L(W_\emptyset)=0\). The bound is attained for \(x=y=z=w_I\), but in general it is not sharp: in \(A_2\), \(f_{sts,st,sts}=\xi^2\) has degree 2, while the bound is 3.
 
 **Numerical check.** 16 cases of finite groups and 16 cases of infinite groups (including rank 4), with no violation.
+
+**Lean.** Certified: `local_bound` and its two other forms `local_bound_right` and `local_bound_left`, together with the fact they use, that standard parabolic subgroups are Coxeter systems ([formalization item](#/lean/item/ext-local-bound)).
 
 **Related work.** Affine Weyl groups have a local bound of another kind, depending on \(x,y\): Theorem 2.4 of Guilhot 2008 (arXiv:math/0703764) gives a bound \(c_{x,y}\) computed from separating hyperplanes. We have not seen in the literature a bound of the form above, defined by supports and valid for general Coxeter groups.
 
@@ -47,6 +49,8 @@ N_L(W)=\sup\{L(w_I)\mid W_I\ \text{finite}\}\in\mathbb N\cup\{\infty\}
 **Proof sketch.** The lower bound \(\deg f_{w_I,w_I,w_I}=L(w_I)\) does not depend on the rank ([[nlw-lower-bound|N_L(W) cannot be smaller]]), so \((W,S,L)\) is unbounded when \(N_L(W)=\infty\). The upper bound comes from the proof of A1: every \(f_{x,y,z}\) equals a structure constant of some \(W_{K'}\) of finite rank. Lusztig 2003 Lemma 13.5 does not depend on the rank either.
 
 Examples: the universal Coxeter group on countably many generators (the product of any two generators has infinite order) has only the one-generator finite parabolic subgroups; it is bounded when the weights are bounded, with \(N_L(W)=\max_sL(s)\). In a right-angled Coxeter group (\(m_{st}\in\{2,\infty\}\)) the finite \(W_I\) correspond to cliques of pairwise commuting generators; it is bounded when the clique sizes and the weights are bounded. The group \(S_\infty\) of finitary permutations (type \(A_\infty\)) has \(N(W)=\infty\) and is unbounded. A brief search did not find this statement in the literature; it is a direct consequence of the finite-rank case.
+
+**Lean.** Certified: `isBound_iff_longestWeights_le`, `bounded_iff_bddAbove_longestWeights`, `sharp_bound_isLeast_of_bddAbove`, `klData_exists_iff_bddAbove`, `klData_a_isGreatest` ([formalization item](#/lean/item/ext-arbitrary-rank)).
 
 ### A3. Several parameters: Newton polytopes
 
@@ -152,7 +156,7 @@ with leading coefficient 2. We recomputed it with four different reduced express
 
 Ordered by value and cost.
 
-1. **Lean: the local sharp bound and arbitrary rank (A1, A2).** Two foundations are needed: a parabolic subgroup \(W_K\) is itself a Coxeter system (injectivity follows from the faithfulness of the geometric representation, which is formalized; equality of lengths from the existing `mem_of_mem_reduced_word`), and the Hecke subalgebra of \(W_K\). With these, the sharp bound extends to arbitrary rank and to the local form. A moderate amount of work.
+1. **Lean: the local sharp bound and arbitrary rank (A1, A2). Done (2026-11-19)**: standard parabolic subgroups are Coxeter systems, the local sharp bound, arbitrary rank, and the sandwich property for every positive weight ([[sandwich-necessary]]) are all certified by comparator.
 2. **Lean: the lowest two-sided cell (B1).** That is, Xi 2012 Theorem 1.5 and Corollary 1.6 for general weights. `KLData` and the three preorders exist already; what is missing is the lemma “\(h\) and \(f\) have the same coefficient of \(v^N\)” and Xi's argument. This would give a statement about cells that holds in every finite rank and for every weight. A moderate amount of work.
 3. **Mathematics: prove D1 with Tang's path method.** First test it on more groups with longer elements, which needs a faster implementation.
 4. **Lean: the “greatest common suffix” part of Tang 2026 Lemma 5.3.** Lemmas 4.5, 5.2 and the existence part of Lemma 5.3 are proved and certified; the remaining part needs the existence of joins of bounded sets in the weak order.
