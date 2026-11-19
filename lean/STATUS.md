@@ -1,6 +1,7 @@
 # Status
 
-Last updated: 2026-11-19 (the top coefficients `Γ(x,y,z)` and the lowest two-sided cell, any
+Last updated: 2026-11-19 (Lusztig's auxiliary statement `P̃` fails for `B₂` with weights `1, 2`,
+by a kernel computation; the top coefficients `Γ(x,y,z)` and the lowest two-sided cell, any
 positive weight; extensions: parabolic subgroups are Coxeter systems, the local sharp bound, the
 sharp bound in arbitrary rank, the sandwich property; before that: the facts of
 Lusztig's book behind P1–P15 and Lusztig's deductions
@@ -10,7 +11,7 @@ Kazhdan–Lusztig basis and the **a**-function).
 
 ## Proved and accepted by comparator
 
-`scripts/comparator/run-all.sh` ends, for each of the ten configurations, with
+`scripts/comparator/run-all.sh` ends, for each of the eleven configurations, with
 
 ```
 Running Lean default kernel on solution.
@@ -31,11 +32,12 @@ Your solution is okay!
 | `comparator/bounds.json` (`Challenge/Bounds.lean`), 11 targets | `nPrime_spec` (`N'(W)` is a well-defined maximum), `theorem_1_3_explicit` (`N'(W) · L_m` is a bound), `degree_le_weight` (`deg f_{x,y,z} ≤ L(y)`), `longest_coefficient` (`f_{w_I,w_I,w_I}` is monic of degree `L(w_I)`), `bound_ge_nL` (every bound is `≥ N_L(W)`), `section_5_nL_le_nPrime` (`N(W) ≤ N'(W)`), `conjecture_1_1_finite` (finite `W`: `N_L(W)` is a bound), `section_5_1_eq` (finite `W`: `N'(W) = N(W)`), `example_5_3_nL` (`N(W) = 6`), `example_5_3_strict` (`N'(W) > N(W)`), `appendix_A_weight` (`L'` is well defined) |
 | `comparator/extensions.json` (`Challenge/Extensions.lean`), 11 targets | `parabolic_coxeterSystem` (a standard parabolic subgroup `W_K` is a Coxeter system for the restricted Coxeter matrix, with the simple reflections `s_k`), `local_bound`, `local_bound_right`, `local_bound_left` (if `x ∈ W_I`, `y ∈ W_J` and `v^n` occurs in `f_{x,y,z}`, then `n ≤ L(w_K)` for a finite `W_K`, `K ⊆ I ∩ J`; and the same for `(y, z)` and `(x, z)`), `isBound_iff_longestWeights_le`, `bounded_iff_bddAbove_longestWeights`, `sharp_bound_isLeast_of_bddAbove`, `klData_exists_iff_bddAbove`, `klData_a_isGreatest` (arbitrary rank: bounded iff the `L(w_I)` are bounded; then `N_L(W)` is the least bound and the greatest value of the **a**-function), `sandwich_of_isBound`, `sandwich` (if `L(w_I)` is a bound, `ℓ(x w_I y) = ℓ(x) + ℓ(w_I) + ℓ(y)` for `x` without right descents and `y` without left descents in `I`; any positive weight). No statement assumes `S` finite. |
 | `comparator/lowestcell.json` (`Challenge/LowestCell.lean`), 5 targets | `top_coeff_eq` (`Γ(x,y,z)`, the coefficient of `v^{N_L(W)}` in `h_{x,y,z}`, is that of `f_{x,y,z}`, and `≥ 0`), `top_coeff_symm` (`Γ(x,y,z) = Γ(y,z⁻¹,x⁻¹) = Γ(y⁻¹,x⁻¹,z⁻¹)`), `top_coeff_ne_zero` (`Γ(x,y,z) ≠ 0` implies `a(x) = a(y) = a(z) = N_L(W)`, `x ∼_R z`, `y ∼_L z`, `x ∼_L y⁻¹`), `lowest_left_cell` (the left cell of the longest element `w₀` of a finite `W_J` with `L(w₀) = N_L(W)` is `{x w₀ | x minimal in x W_J}`), `lowest_two_sided_cell` (`w₀ ≤_LR w` for all `w`, and `a(z) = N_L(W)` implies `z ∼_LR w₀`). Any positive weight, any rank. |
+| `comparator/counterexampleb2.json` (`Challenge/CounterexampleB2.lean`), 5 targets | For `B₂` (`CoxeterMatrix.B 2`, `s = s₀`, `t = s₁`) with `L(s) = 1`, `L(t) = 2`: `exists_weightFunction_B₂` (such a weight function exists), `nonempty_klData_B₂` (every Hecke algebra of `B₂` has its Kazhdan–Lusztig datum), `aFun_B₂` (the **a**-function on `1, s, t, st, ts, sts, tst, stst` is `0, 1, 2, 2, 2, 2, 3, 6`), `ptilde_witness_B₂` (for `(x, y, z, z') = (sts, st, st, tst)`: `a(z) = 2`, `a(z') = 3`, `γ_{x,y,z⁻¹} = 1`, `z' ←_L z`, and `v^{a(z)}` occurs in no `h_{x',y,z'}`), `not_ptilde_B₂` (`¬ P̃`). For every group `W` with such a Coxeter system, every such `L`, every Hecke algebra and its datum. |
 
 All names are in the namespace `LusztigBound`. The statements in the solution files are the ones
 in the challenge files, the proofs use only the axioms `propext`, `Quot.sound`,
 `Classical.choice`, and they replay in the Lean kernel. `lake build` has no `sorry` outside the
-ten challenge files.
+eleven challenge files.
 
 The runs were made on macOS with the pass-through `landrun` shim (no sandbox), see `README.md`.
 
@@ -68,7 +70,10 @@ and `LusztigBound/Defs/`, and they import nothing of this repository outside `Lu
   `LusztigBound/Defs/Parabolic.lean` (the restricted Coxeter matrix `restrictMatrix`) and
   `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum);
 - for `Challenge/LowestCell.lean`: `LusztigBound/Defs/Hecke.lean`, `LusztigBound/Defs/Conjecture.lean`
-  and `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum, the preorders and cells).
+  and `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum, the preorders and cells);
+- for `Challenge/CounterexampleB2.lean`: `LusztigBound/Defs/Hecke.lean` and
+  `LusztigBound/Defs/Cells.lean` (the Kazhdan–Lusztig datum and `P̃`); the Coxeter matrix of type
+  `B₂` is Mathlib's `CoxeterMatrix.B 2`.
 
 ## Lusztig's sharp bound (Conjecture 1.1)
 
@@ -242,7 +247,8 @@ evaluated on small groups as they are written in Lean (script below).
 `P̃` is an auxiliary statement, proved by Lusztig in the split case. It is not one of the
 conjectures and it fails in general: for `B₂` with `L(s) = 1`, `L(t) = 2` (a quasisplit case,
 where P1–P15 hold) the quadruple `(x, y, z, z') = (sts, st, st, tst)` is a counterexample; see
-the docstring of `KLData.Ptilde`. This was found with the script below and checked by hand. A
+the docstring of `KLData.Ptilde`. This was found with the script below, checked by hand, and is
+proved in Lean (`Challenge/CounterexampleB2.lean`, see the section on it below). A
 brief search found no record of it in the literature (Geck's paper on dihedral groups with
 unequal parameters, arXiv:0711.2522, proves P1–P14 by other criteria and, as far as we read it,
 does not use `P̃`); the search was not exhaustive. So the deduction of P4–P14 from P1, P2, P3 and `P̃` is not a general
@@ -296,6 +302,34 @@ with general `L`. Facts supplied for it: `c_s c_w = c_{sw} + (lower terms)` for 
 `ab ≤_L b` and `ab ≤_R a` when `ℓ(ab) = ℓ(a) + ℓ(b)`; `x ≤_L y` implies `R(y) ⊆ R(x)` (Lusztig
 8.6). Not formalized: whether `{z | a(z) = N}` is the whole lowest cell, and Xi's description of it
 (Remark 1.8, open in general).
+
+## The counterexample to `P̃` for `B₂`
+
+`LusztigBound/Compute/`, `Challenge/CounterexampleB2.lean` (five statements, accepted by
+comparator). The proof is a finite computation done by the Lean kernel (`decide +kernel`; no
+extra axiom). The machinery is generic and takes tables as parameters (`Compute/Tables.lean`,
+`Compute/Hecke.lean`); only the statement that the tables describe `W` is specific to `B₂`
+(`Compute/B2.lean`, `realizes`):
+
+- the group: the eight elements are given by the words `1, s, t, st, ts, sts, tst, stst`; the
+  table of left multiplication by `s` and `t` is checked by 16 identities in `W` (two of them use
+  the braid relation `stst = tsts`), so these elements exhaust `W`; their images in the dihedral
+  group of order 8 are distinct, so they are distinct; the lengths are computed layer by layer
+  from `ℓ(w) ≤ k + 1 ⟺ ℓ(w) ≤ k or ℓ(sw) ≤ k for some s`;
+- the Hecke algebra: elements are lists of integer monomials `c v^k X_w`, read with `X_w = T_w` or
+  `X_w = c_w`; the list operation for left multiplication by `T_s` is proved correct from the two
+  defining relations of `HeckeBasis` alone, so it applies to every Hecke algebra of `(W, S, L)`;
+- the Kazhdan–Lusztig basis: each `c_w` is given as an expression in `c_s`, `c_t` with
+  bar-invariant coefficients (`c_{tst} = c_t c_s c_t - (v + v⁻¹) c_t`,
+  `c_{stst} = c_s c_t c_s c_t - (v + v⁻¹) c_s c_t`, and products for the others); it is
+  bar-invariant without computation, the kernel checks `≡ T_w` modulo `H_{<0}`, and the uniqueness
+  of the Kazhdan–Lusztig basis does the rest; the 16 products `c_s c_w`, `c_t c_w` are checked in
+  the standard basis;
+- the 64 products `c_x c_y` are then computed in the Kazhdan–Lusztig basis, and the coefficients
+  of the `h_{x,y,z}` are read off by the linear independence of that basis.
+
+Kernel time on the machine used: the 64 products about 0.1 s, the Kazhdan–Lusztig elements and
+the 16 checks about 0.15 s, the lengths under 0.01 s.
 
 ## Coverage of the paper
 

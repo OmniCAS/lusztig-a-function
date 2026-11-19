@@ -1,0 +1,17 @@
+{
+    "challenge_module": "Challenge.CounterexampleB2",
+    "solution_module": "Solution.CounterexampleB2",
+    "theorem_names": [
+        "LusztigBound.exists_weightFunction_B₂",
+        "LusztigBound.nonempty_klData_B₂",
+        "LusztigBound.aFun_B₂",
+        "LusztigBound.ptilde_witness_B₂",
+        "LusztigBound.not_ptilde_B₂"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

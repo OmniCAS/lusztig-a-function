@@ -4,6 +4,9 @@ import LusztigBound.Bounds.Example53
 import LusztigBound.Bounds.Example53Longest
 import LusztigBound.Bounds.Main
 import LusztigBound.Bounds.Parabolic
+import LusztigBound.Compute.B2
+import LusztigBound.Compute.Hecke
+import LusztigBound.Compute.Tables
 import LusztigBound.Defs.Bound
 import LusztigBound.Defs.Cells
 import LusztigBound.Defs.ChamberPath
