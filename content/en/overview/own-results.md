@@ -57,7 +57,7 @@ The first two are direct consequences; their value is in putting the sharp bound
 
 ## The sandwich statement
 
-For equal parameters, if \(N(W)\) is a bound, then for every \(w_I\) that attains \(N(W)\) and all minimal coset representatives \(x,y\) we have \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) ([[sandwich-necessary]]). Together with the sharp bound, it holds for every Coxeter group of finite rank ([[sandwich-open-question]]). The proof uses positivity in \(\mathbb N[\xi]\), the same technique as the proof of Theorem 1.5 of Xi 2012; the conjecture of Xi 2012 §1.8 on the shape of the lowest two-sided cell points the same way. We have not seen it in the literature as a general statement.
+For every positive weight \(L\): if \(W_I\) is finite and \(L(w_I)\) is a bound (so \(L(w_I)=N_L(W)\)), then \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) for all minimal coset representatives \(x\in W^I\), \(y\in{}^IW\) ([[sandwich-necessary]], which first stated only the equal-parameter case). Together with the sharp bound, it holds for every Coxeter group of finite rank and every positive weight, and also when \(S\) is infinite ([[sandwich-open-question]]). The proof uses positivity in \(\mathbb N[\xi_s]\), the same technique as the proof of Theorem 1.5 of Xi 2012; the conjecture of Xi 2012 §1.8 on the shape of the lowest two-sided cell points the same way. We have not seen it in the literature as a general statement.
 
 ## Other proofs of two classical facts
 

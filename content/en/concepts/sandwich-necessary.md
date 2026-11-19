@@ -29,6 +29,19 @@ T_{xw}T_{wy}=T_xT_w^2T_y=\xi^N\,T_{xw}T_y+T_xRT_y.
 \]
 4. **Producing a term of degree \(N+1\).** Suppose \(\ell(xwy)<\ell(xw)+\ell(y)\). Take a reduced word \(y=t_1\cdots t_k\) and compute \(T_{xw}T_{t_1}\cdots T_{t_k}\) along the path that “moves at every step”. If every step increased the length, we would get \(\ell(xwy)=\ell(xw)+k\), a contradiction. So there is a first \(j\) such that \(g=xw\,t_1\cdots t_{j-1}\) satisfies \(\ell(gt_j)<\ell(g)\). At this step choose the stay branch \(\xi T_g\) instead, and afterwards any branch at each step; this gives some \(T_z\) whose coefficient in \(T_{xw}T_y\) contains a monomial of \(\xi\)-degree \(\ge1\). After multiplying by \(\xi^N\), the coefficient of \(T_z\) in \(T_{xw}T_{wy}\) contains a monomial of \(\xi\)-degree \(\ge N+1\); all other contributions lie in \(\mathbb N[\xi]\) and cannot cancel it. By step 1, \(\deg_v f_{xw,wy,z}\ge N(W)+1\), contradicting the assumption that \(N(W)\) is a bound. \(\square\)
 
+### General weights
+
+The same argument works for every positive weight function \(L\), with \(\xi\) replaced by \(\xi_s=v^{L(s)}-v^{-L(s)}\):
+
+- The quadratic relation is \(T_s^2=1+\xi_sT_s\), so the coefficients of an expansion lie in \(\mathbb N[\xi_s:s\in S]\). The leading \(v\)-term of a monomial \(\prod_s\xi_s^{k_s}\) is \(v^{\sum_sk_sL(s)}\) with coefficient \(+1\), so nonnegative combinations still cannot cancel leading terms.
+- The term \(\xi_{s_1}\cdots\xi_{s_N}T_w\) of step 2 has degree \(L(w_I)\). The extra stay of step 4 adds \(L(t_j)\ge1\), so the result is a term of degree at least \(L(w_I)+1\).
+
+**Conclusion.** If \(W_I\) is finite and \(L(w_I)\) is a bound for \((W,S,L)\) (and then necessarily \(L(w_I)=N_L(W)\)), then \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\) for all \(x\in W^I\) and \(y\in{}^IW\).
+
+- The argument involves only finitely many generators, so it also holds when \(S\) is infinite.
+- With [[sharp-bound-theorem|the sharp bound]], the conclusion holds for every positive weight \(L\) and every \(I\) with \(L(w_I)=N_L(W)\). So the sandwich of any \(I\) that is maximal for some positive weight is length-additive.
+- This form has a written proof but is not formalized yet.
+
 ### Two qualifications that cannot be dropped
 
 **1. \(I\) must attain \(N(W)\).** Step 4 only gives a term of degree \(\ell(w_I)+1\). When \(\ell(w_I)<N(W)\), this degree may still not exceed the conjectured bound, so “\(I\) is maximal under inclusion” cannot replace “\(\ell(w_I)=N(W)\)”. The affine \(\widetilde C_2\) contains a counterexample: take \(m_{12}=m_{23}=4\), \(m_{13}=2\), and let \(I=\{1,3\}\). \(I\) is maximal under inclusion (adding \(s_2\) gives the whole infinite group), but \(\ell(w_I)=2<N(W)=4\) (\(\{1,2\}\) and \(\{2,3\}\) are both \(B_2\)). Take

@@ -57,7 +57,7 @@
 
 ## sandwich 命题
 
-等参数时，若 \(N(W)\) 是界，则对每个达到 \(N(W)\) 的 \(w_I\) 和最短陪集代表 \(x,y\)，有 \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\)（[[sandwich-necessary]]）。加上最优界，它对所有有限秩 Coxeter 群成立（[[sandwich-open-question]]）。证明用 \(\mathbb N[\xi]\) 中的正性，与 Xi 2012 Theorem 1.5 的证明是同一个技巧；Xi 2012 §1.8 关于最低双边胞腔形状的猜想与它是同一方向。作为一般的命题，我们没有在文献里见到它。
+对任意正权 \(L\)：若 \(W_I\) 有限且 \(L(w_I)\) 是界（于是 \(L(w_I)=N_L(W)\)），则对最短陪集代表 \(x\in W^I\)、\(y\in{}^IW\)，有 \(\ell(xw_Iy)=\ell(x)+\ell(w_I)+\ell(y)\)（[[sandwich-necessary]]，原来只写了等参数的情形）。加上最优界，它对所有有限秩 Coxeter 群、所有正权成立，\(S\) 无限时也成立（[[sandwich-open-question]]）。证明用 \(\mathbb N[\xi_s]\) 中的正性，与 Xi 2012 Theorem 1.5 的证明是同一个技巧；Xi 2012 §1.8 关于最低双边胞腔形状的猜想与它是同一方向。作为一般的命题，我们没有在文献里见到它。
 
 ## 两处经典结论的另证
 
