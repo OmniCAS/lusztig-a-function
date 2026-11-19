@@ -8,7 +8,7 @@ This page lists separately what LeanProver obtained beyond the formalization, ho
 | --- | --- | --- | --- |
 | Boundary roots are simple: a short proof | A new proof of a known result (Tang 2026 Prop 5.5) | Certified in Lean | Not found |
 | \(\tilde P\) fails for unequal parameters | Counterexample | Computed; the \(B_2\) example checked by hand | No record found |
-| \(\tilde P_=\) fails for \(B_3\) | Counterexample | Computed only | No record found |
+| \(\tilde P_=\) fails for \(B_3\) | Counterexample | Computed; two independent programs agree | No record found |
 | Lusztig 2003 §14.13 lacks P7 among its premises | Completing a list of premises | Certified in Lean (with the completed premises) | Not changed in the 2014 revision; no erratum found |
 | The local sharp bound | Generalization | Proved, not formalized | Not found; other local bounds exist in the affine case |
 | Arbitrary rank | Generalization | Proved, not formalized | Not found |
@@ -35,7 +35,7 @@ This page lists separately what LeanProver obtained beyond the formalization, ho
 **What we found.**
 
 - \(\tilde P\) fails for \(B_2\) with \(L(s)=1\), \(L(t)=2\), at \((x,y,z,z')=(sts,\ st,\ st,\ tst)\). This example has been checked by hand. The unequal-parameter cases of \(G_2\) and \(B_3\) have counterexamples too.
-- The weaker form \(\tilde P_=\), which asks only for the cases with \(a(z')=a(z)\), has 8 counterexamples for \(B_3\) when the generator on the double bond has weight 2 and the other two have weight 1. This one is a computation only and has not been checked by hand.
+- The weaker form \(\tilde P_=\), which asks only for the cases with \(a(z')=a(z)\), has 8 counterexamples for \(B_3\) when the generator on the double bond has weight 2 and the other two have weight 1. An example is \((x,y,z,z')=(stsus,\ sust,\ stu,\ tstu)\). This one is a computation, reproduced by a second, independently written program; not checked by hand and not yet certified in Lean.
 - So for general weight functions the route "\(\tilde P\), P1, P2, P3 imply P4–P14" does not work. Lusztig's deductions themselves are correct.
 - Details are in [What P1–P15 say](#/p1-p15-guide) and in D4 of [Where the problem goes next](#/extensions-guide).
 

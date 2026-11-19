@@ -94,7 +94,7 @@ On the same day there was also an [[agent-assistance-attempt|attempt to connect 
 | Time | Attempt | Result | Entry |
 |---|---|---|---|
 | 11-17 | Direct computation on small groups to test P1–P15 as written in Lean, and the auxiliary statement \(\tilde P\) | Evidence: P1–P15 hold, the wrong variants fail; \(\tilde P\) has counterexamples for unequal parameters | [[p1-p15-small-groups]] |
-| 11-17 | Tests of the generalizations and conjectures proposed after the sharp bound: the local sharp bound, the shape of extremal triples, leading coefficients, \(\tilde P_=\) | Evidence: no counterexample to the local sharp bound or to the shape of extremal triples; in \(\tilde A_2\) the leading coefficient can be 2; \(\tilde P_=\) has counterexamples for one weight function on \(B_3\) (not checked by hand) | [[extensions-numerics]] |
+| 11-17 | Tests of the generalizations and conjectures proposed after the sharp bound: the local sharp bound, the shape of extremal triples, leading coefficients, \(\tilde P_=\) | Evidence: no counterexample to the local sharp bound or to the shape of extremal triples; in \(\tilde A_2\) the leading coefficient can be 2; \(\tilde P_=\) has counterexamples for one weight function on \(B_3\) (not checked by hand; reproduced by an independent program on 11-19) | [[extensions-numerics]] |
 
 ## Current status
 

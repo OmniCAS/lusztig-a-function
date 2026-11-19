@@ -891,7 +891,7 @@ experiments:
       The local sharp bound is never violated in the 32 cases. The shape of the extremal triples (Conjecture D1)
       has no counterexample. In affine \(\tilde A_2\) the leading coefficient can be 2: for
       \(x=s_0s_1s_0s_2s_0s_1s_0\), \(f_{x,x,x}=2\xi^3+\xi\). \(\tilde P_=\) has 8 counterexamples on \(B_3\)
-      with weight 2 on the generator of the double bond (a computation, not checked by hand) and holds in the other cases.
+      with weight 2 on the generator of the double bond (a computation, reproduced by a second, independently written program; not checked by hand and not yet certified in Lean) and holds in the other cases.
 archives:
   "数学形式化库关联分析报告（2026-10-15）": "Analysis of links to mathematical formalization libraries (2026-10-15)"
   "数学形式化库检索记录（2026-10-15）": "Search log of mathematical formalization libraries (2026-10-15)"
