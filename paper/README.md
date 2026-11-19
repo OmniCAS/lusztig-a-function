@@ -62,8 +62,10 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
      Tang's.
   2. Example 7.1: Lusztig's auxiliary statement `P̃` fails for `B_2`, `L = (1, 2)` (computation,
      checked by hand; not formalized). Worded as "this route to P4–P14 is not available in
-     general", never as an error of Lusztig. The weaker `P̃_=` fails for one weight function on
-     `B_3` (computation only).
+     general", never as an error of Lusztig. The weaker `P̃_=` fails for `B_3`, `L(t) = 2`,
+     `L(s) = L(u) = 1`: found by computer and reproduced by a second, independently written
+     program (`projects/11-19-lusztig-extensions-lean/reports/11-19-b3-recheck.md`); not checked
+     by hand, not certified in Lean.
   3. §7.2: the argument of 14.13 uses P7, which is not among its listed hypotheses (still so in
      arXiv:math/0208154v2). The conclusion is not in question.
   4. Propositions 6.1, 6.3, 6.8 and Corollaries 6.2, 6.9 (local bound, arbitrary rank, Newton
@@ -102,7 +104,7 @@ Literature:
 8. Before posting, ask someone who knows cells with unequal parameters (for instance Geck,
    Bonnafé or Guilhot) to look at Example 7.1 (`P̃`) and §7.2 (14.13). Books not consulted:
    Bonnafé 2017, Geck–Jacon 2011.
-9. `Ω ⊆ Λ` and the `P̃_=` failure are computations only; Xi (1990) is cited from memory.
+9. `Ω ⊆ Λ` and the `P̃_=` failure are computations only (the latter reproduced twice); Xi (1990) is cited from memory.
 
 Policy (arXiv): generative AI tools are not listed as authors, and significant use must be
 reported (arXiv moderation policy). New submitters to mathematics need an endorsement unless
