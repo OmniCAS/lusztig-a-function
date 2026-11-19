@@ -298,7 +298,9 @@ without `P̃`.
 `c_t c_{st} = c_{tst} + (v + v⁻¹) c_t`. But the only non-zero `h_{x',st,tst}` are
 `h_{t,st,tst} = 1` and `h_{ts,st,tst} = v + v⁻¹`, and neither contains `v²`. (P1–P15 do hold for
 this group, which is a quasisplit case: it is the fixed point group of the diagram automorphism
-of type `A₃`.) The computation is reproduced by `scripts/check_p1_p15_small_groups.py`. So the
+of type `A₃`.) The computation is reproduced by `scripts/check_p1_p15_small_groups.py`, and it is
+proved in Lean in `Challenge/CounterexampleB2.lean`; `Challenge/CounterexampleB3.lean` shows that
+the weaker statement `P̃₌` (with the hypothesis `a(z') = a(z)` added) fails for `B₃`. So the
 deduction of P4–P14 from P1, P2, P3 and `P̃` is a tool for the cases where `P̃` holds, not a
 general route. -/
 def Ptilde : Prop :=

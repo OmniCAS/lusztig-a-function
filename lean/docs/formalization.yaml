@@ -3230,7 +3230,7 @@ items:
   - cells-gamma-delta
   - cells-preorders
   - conj-p-statement
-  summary: \(\tilde P\)：若 \(\gamma_{x,y,z^{-1}}\ne0\) 且 \(z'\leftarrow_Lz\)，则存在 \(x'\) 使 \(h_{x',y,z'}\) 里 \(v^{a(z)}\) 的系数非零。Lusztig 证明 P4–P14 可以由 P1、P2、P3 和 \(\tilde P\) 推出，并在等参数情形证明了 \(\tilde P\)。它不是猜想：\(B_2\) 取 \(L(s)=1\)、\(L(t)=2\) 时 \(\tilde P\) 不成立，这已在 Lean 里证明（[B₂ 的反例](#/item/conj-p-tilde-b2)）。陈述已写成 Lean 命题。
+  summary: \(\tilde P\)：若 \(\gamma_{x,y,z^{-1}}\ne0\) 且 \(z'\leftarrow_Lz\)，则存在 \(x'\) 使 \(h_{x',y,z'}\) 里 \(v^{a(z)}\) 的系数非零。Lusztig 证明 P4–P14 可以由 P1、P2、P3 和 \(\tilde P\) 推出，并在等参数情形证明了 \(\tilde P\)。它不是猜想：\(B_2\) 取 \(L(s)=1\)、\(L(t)=2\) 时 \(\tilde P\) 不成立，这已在 Lean 里证明（[B₂ 的反例](#/item/conj-p-tilde-b2)）；加上 \(a(z')=a(z)\) 的较弱命题 \(\tilde P_=\) 在 \(B_3\) 也不成立（[B₃ 的反例](#/item/conj-p-tilde-eq-b3)）。陈述已写成 Lean 命题。
   notes: |
     陈述（`KLData.Ptilde`，Lusztig 14.3）。它特别给出 \(a(z')\ge a(z)\)：沿 \(\leftarrow_L\) 往下走一步，最高次不会掉。
 
@@ -3329,6 +3329,102 @@ items:
   summary: 对 \(B_2\)、\(L(s)=1\)、\(L(t)=2\) 的每个 Hecke 代数及其 Kazhdan–Lusztig 数据，\(\tilde P\)（`KLData.Ptilde`）不成立。取 \(x=sts\)，\(y=z=st\)，\(z'=tst\)：\(a(z)=2\)，\(a(z')=3\)，\(\gamma_{x,y,z^{-1}}=1\)，\(z'\leftarrow_Lz\)，而对每个 \(x'\)，\(h_{x',y,z'}\) 里 \(v^{a(z)}\) 的系数都是 0。
   notes: |
     后四条正是 \(\tilde P\) 的条件代入 \((x,y,z,z')=(sts,st,st,tst)\)：\(\gamma_{x,y,z^{-1}}\) 是 \(h_{sts,st,st}=v^2+2+v^{-2}\) 的 \(v^2\) 系数；\(z'\leftarrow_Lz\) 因为 \(h_{t,st,tst}=1\)；非零的 \(h_{x',st,tst}\) 只有 \(h_{t,st,tst}=1\) 和 \(h_{ts,st,tst}=v+v^{-1}\)。这里 \(a(z')=a(z)+1\)，与 \(B_3\) 上满足 \(a(z')=a(z)\) 的反例不同。计算方法见 [a-函数的值](#/item/conj-b2-afun)。
+- id: conj-p-tilde-eq
+  title: 辅助命题 P̃₌：P̃ 加上 a(z') = a(z)（一般不成立）
+  paper: 本项目
+  group: p1-p15
+  kind: definition
+  status: stated
+  lean:
+  - name: LusztigBound.KLData.PtildeEq
+    file: LusztigBound/Defs/PtildeEq.lean
+  concepts:
+  - lusztig-p1-p15
+  - a-function
+  - cells
+  uses:
+  - conj-p-tilde
+  summary: \(\tilde P_=\)：若 \(\gamma_{x,y,z^{-1}}\ne0\)、\(z'\leftarrow_Lz\) 且 \(a(z')=a(z)\)，则存在 \(x'\) 使 \(h_{x',y,z'}\) 里 \(v^{a(z)}\) 的系数非零。它由 \(\tilde P\) 推出，不在 Lusztig 的书里；写下它是为了记录：去掉 \(B_2\) 反例里 \(a(z')=a(z)+1\) 的现象之后，命题仍然不成立（[B₃ 的反例](#/item/conj-p-tilde-eq-b3)）。陈述已写成 Lean 命题。
+  notes: |
+    \(B_2\) 的反例里 \(a(z')=a(z)+1\)：沿 \(\leftarrow_L\) 往下走一步，a-函数变大，\(v^{a(z)}\) 不出现并不奇怪。\(\tilde P_=\) 排除这种情形，只问 \(a\) 不变的一步。在 \(B_3\)、\(L=(1,1,2)\) 上它仍然不成立，而且反例里 \(z\sim_Lz'\)。
+- id: conj-b3-afun
+  title: B₃，L(s₀) = L(s₁) = 1，L(s₂) = 2：权函数、Kazhdan–Lusztig 数据与 a-函数的值
+  paper: 本项目（内核计算）
+  group: p1-p15
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.exists_weightFunction_B₃
+  - LusztigBound.nonempty_klData_B₃
+  - LusztigBound.aFun_values_B₃
+  lean:
+  - name: LusztigBound.exists_weightFunction_B₃
+    file: Challenge/CounterexampleB3.lean
+  - name: LusztigBound.nonempty_klData_B₃
+    file: Challenge/CounterexampleB3.lean
+  - name: LusztigBound.aFun_values_B₃
+    file: Challenge/CounterexampleB3.lean
+  - name: LusztigBound.Compute.B3.realizes
+    file: LusztigBound/Compute/B3.lean
+  - name: LusztigBound.Compute.B3.ψ_injective
+    file: LusztigBound/Compute/B3Rep.lean
+  - name: LusztigBound.Compute.B3.χ_gen
+    file: LusztigBound/Compute/B3Rep.lean
+  - name: LusztigBound.Compute.Tables.Realizes.kl_eq_rec
+    file: LusztigBound/Compute/Hecke.lean
+  - name: LusztigBound.Compute.Tables.Realizes.ev_prod
+    file: LusztigBound/Compute/Hecke.lean
+  - name: LusztigBound.Compute.B3.aFun_mem
+    file: LusztigBound/Compute/B3.lean
+  concepts:
+  - a-function
+  - kl-structure-constants
+  uses:
+  - cells-kl-data
+  - conj-b2-afun
+  summary: 设 \((W,S)\) 是 \(B_3\) 型（Mathlib 的 `CoxeterMatrix.B 3`：\(m(s_0,s_1)=3\)，\(m(s_1,s_2)=4\)，\(m(s_0,s_2)=2\)）。满足 \(L(s_0)=L(s_1)=1\)、\(L(s_2)=2\) 的权函数存在；每个 Hecke 代数都有它的 Kazhdan–Lusztig 数据；a-函数的值都在 \(\{0,1,2,3,6,7,12\}\) 里。对任意这样的 \(W\)、Hecke 代数和数据成立。
+  notes: |
+    内核计算，方法与 [B₂](#/item/conj-b2-afun) 相同，但 48 个元素时内核不会共享重复的中间计算，所以所有中间结果都作为数据给出、逐条局部检查：
+
+    - 群：几何表示是忠实的（`rho_injective`）；在单根的基 \(\alpha_0,\alpha_1,\sqrt2\,\alpha_2\) 下它的矩阵是整数矩阵（`χ_gen`：9 个“单反射作用在基向量上”的等式，用 \(2\cos(\pi/3)=1\)、\(2\cos(\pi/4)=\sqrt2\)）。于是 \(W\) 由这些整数矩阵忠实地表示，\(W\) 里用到的恒等式都在整数矩阵上判定。长度用局部判据检查。
+    - KL 基：48 个 \(c_w\) 的标准基展开是数据；逐个检查 \(\equiv T_w\) 模 \(H_{<0}\)，以及 \(c_w=c_sc_{w'}-\sum\mu_zc_z\)（系数在 \(v\mapsto v^{-1}\) 下不变），由归纳得 bar 不变；72 个 \(sw>w\) 的 \(c_sc_w\) 在标准基里验证。
+    - 乘积：全部 2304 个 \(c_xc_y\) 是数据，每个按 \(c_wc_y=c_s(c_{w'}c_y)-\sum\mu_zc_zc_y\) 检查；a-函数的值由此读出。
+
+    内核时间约 57 秒（2304 个乘积 44.6 秒）。数据由 `scripts/compute/gen_tables.py` 生成，只是证书，全部由内核检查。
+- id: conj-p-tilde-eq-b3
+  title: P̃₌ 在 B₃、L(s₀) = L(s₁) = 1、L(s₂) = 2 时不成立
+  paper: 本项目（内核计算）
+  group: p1-p15
+  kind: theorem
+  status: proved
+  certified:
+  - LusztigBound.ptildeEq_of_ptilde
+  - LusztigBound.ptildeEq_witness_B₃
+  - LusztigBound.not_ptildeEq_B₃
+  lean:
+  - name: LusztigBound.not_ptildeEq_B₃
+    file: Challenge/CounterexampleB3.lean
+  - name: LusztigBound.ptildeEq_witness_B₃
+    file: Challenge/CounterexampleB3.lean
+  - name: LusztigBound.ptildeEq_of_ptilde
+    file: Challenge/CounterexampleB3.lean
+  - name: LusztigBound.Compute.B3.not_ptildeEq
+    file: LusztigBound/Compute/B3.lean
+  - name: LusztigBound.Compute.B3.ptildeEq_witness
+    file: LusztigBound/Compute/B3.lean
+  - name: LusztigBound.KLData.ptildeEq_of_ptilde
+    file: LusztigBound/Compute/B3.lean
+  concepts:
+  - lusztig-p1-p15
+  - a-function
+  - cells
+  uses:
+  - conj-p-tilde-eq
+  - conj-b3-afun
+  - conj-p-tilde-b2
+  summary: 记 \(u=s_0\)、\(s=s_1\)、\(t=s_2\)，\(L(u)=L(s)=1\)，\(L(t)=2\)。对 \(B_3\) 的每个 Hecke 代数及其 Kazhdan–Lusztig 数据，\(\tilde P_=\)（`KLData.PtildeEq`）不成立，从而 \(\tilde P\) 也不成立（\(\tilde P\) 推出 \(\tilde P_=\)）。取 \(x=stsus\)，\(y=sust\)，\(z=stu\)，\(z'=tstu\)：\(a(z)=a(z')=3\)，\(\gamma_{x,y,z^{-1}}=1\)，\(z'\leftarrow_Lz\)，\(z\sim_Lz'\)，而对每个 \(x'\)，\(h_{x',y,z'}=0\)。
+  notes: |
+    \(h_{x,y,z}=v^3+2v+2v^{-1}+v^{-3}\)，所以 \(\gamma_{x,y,z^{-1}}=1\)；\(c_tc_{stu}=c_{tstu}+(v+v^{-1})c_{ut}\)，所以 \(z'\leftarrow_Lz\) 一步成立；\(z\le_Lz'\) 经过一条链。\(h_{x',y,z'}\) 对每个 \(x'\) 都是零多项式，不只是 \(v^3\) 的系数为零。与 [B₂ 的反例](#/item/conj-p-tilde-b2) 不同，这里 \(a(z')=a(z)\)，并且 \(z\)、\(z'\) 在同一个左胞腔里。数据与两个独立程序的重算一致。
 - id: conj-p11-from-p4-p9-p10
   title: Lusztig 14.11：P4、P9、P10 推出 P11
   paper: Lusztig 书 14.11

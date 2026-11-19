@@ -11,9 +11,10 @@
 #   comparator/extensions.json  parabolic subgroups are Coxeter systems; the local sharp bound; arbitrary rank; the sandwich property
 #   comparator/lowestcell.json  the top coefficients of the h_{x,y,z} and the lowest two-sided cell, any positive weight
 #   comparator/counterexampleb2.json  Lusztig's auxiliary statement P-tilde fails for B_2 with weights 1, 2 (kernel computation)
+#   comparator/counterexampleb3.json  P-tilde with a(z') = a(z) added fails for B_3 with weights 1, 1, 2 (kernel computation)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/main.json comparator/geometry.json comparator/bounds.json comparator/sharp.json comparator/kl.json comparator/cells.json comparator/boundary.json comparator/deductions.json comparator/extensions.json comparator/lowestcell.json comparator/counterexampleb2.json; do
+for config in comparator/main.json comparator/geometry.json comparator/bounds.json comparator/sharp.json comparator/kl.json comparator/cells.json comparator/boundary.json comparator/deductions.json comparator/extensions.json comparator/lowestcell.json comparator/counterexampleb2.json comparator/counterexampleb3.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done

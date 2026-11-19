@@ -45,14 +45,11 @@ variable {B : Type*} {n : ℕ} (tb : Tables B n)
 def mul (x y : Fin n) : Fin n :=
   (tb.word x).foldr tb.sm y
 
-/-- The elements of length `≤ k`, layer by layer. -/
-def ball : ℕ → Fin n → Bool
-  | 0, w => decide (w = tb.one)
-  | k + 1, w => ball k w || tb.gens.any fun i => ball k (tb.sm i w)
-
-/-- The lengths are the ones computed by `ball`. -/
+/-- The lengths are right: `len 1 = 0`, `len (sw) ≤ len w + 1`, and every `w ≠ 1` has some `s`
+with `len (sw) < len w`. These local conditions determine the length function. -/
 def LenOK : Prop :=
-  ∀ w : Fin n, tb.ball (tb.len w) w = true ∧ ∀ k < tb.len w, tb.ball k w = false
+  tb.len tb.one = 0 ∧ (∀ i ∈ tb.gens, ∀ w, tb.len (tb.sm i w) ≤ tb.len w + 1) ∧
+    ∀ w, w ≠ tb.one → ∃ i ∈ tb.gens, tb.len (tb.sm i w) < tb.len w
 
 instance : Decidable tb.LenOK := by
   unfold LenOK; infer_instance
@@ -156,6 +153,90 @@ def lC (μ : B → Fin n → Vec n) (i : B) (l : Vec n) : Vec n :=
 /-- `c_x c_y` in the Kazhdan–Lusztig basis. -/
 def prodC (E : Fin n → Expr B) (μ : B → Fin n → Vec n) (x y : Fin n) : Vec n :=
   canon (evalExpr (lC μ) (E x) [(0, y, 1)])
+
+/-! ### Kazhdan–Lusztig elements by recursion, products by rows
+
+For larger groups the `c_w` are given by their expansions `K w` in the standard basis (a
+certificate, checked by `KLRecOK`), and `c_x c_y` is computed for all `x` at once (`row`), from
+`c_w = c_s c_{w'} - ∑ μ_z c_z` where `w = s w' > w'` and `s` is the first letter of the word
+of `w`. -/
+
+/-- The coefficients are invariant under `v ↦ v⁻¹`. -/
+def IsSym {n : ℕ} (l : Vec n) : Prop :=
+  ∀ t ∈ l, coeffAt l t.2.1 (-t.1) = coeffAt l t.2.1 t.1
+
+instance {n : ℕ} (l : Vec n) : Decidable (IsSym l) := by
+  unfold IsSym; infer_instance
+
+namespace Tables
+
+variable {B : Type*} {n : ℕ} (tb : Tables B n)
+
+/-- `c_s c_w` in the Kazhdan–Lusztig basis: `(v^{L(s)} + v^{-L(s)}) c_w` if `sw < w`, the table
+`μ` otherwise. -/
+def μF (μ : B → Fin n → Vec n) (i : B) (w : Fin n) : Vec n :=
+  if tb.len (tb.sm i w) < tb.len w then [(tb.wt i, w, 1), (-(tb.wt i : ℤ), w, 1)] else μ i w
+
+/-- Expand a combination `∑ c v^k c_z` in the standard basis, `K z` being the expansion of
+`c_z`. -/
+def expandK (K : Fin n → Vec n) (m : Vec n) : Vec n :=
+  m.flatMap fun t => scale t.1 t.2.2 (K t.2.1)
+
+/-- The recursion for `w ≠ 1`: with `s` the first letter of the word of `w` and `w' = sw`,
+`w' < w` in the numbering, `sw' > w'`, and `μ_{s,w'} = c_w + ∑ μ_z c_z` with `z < w` and
+coefficients invariant under `v ↦ v⁻¹`. -/
+def ParOK (μ : B → Fin n → Vec n) (w : Fin n) : Prop :=
+  match tb.word w with
+  | [] => w = tb.one
+  | i :: _ =>
+    (tb.sm i w).val < w.val ∧ tb.len (tb.sm i w) < tb.len w ∧
+      (μ i (tb.sm i w)).head? = some (0, w, 1) ∧
+      (∀ t ∈ (μ i (tb.sm i w)).tail, t.2.1.val < w.val) ∧ IsSym (μ i (tb.sm i w)).tail
+
+instance (μ : B → Fin n → Vec n) (w : Fin n) : Decidable (tb.ParOK μ w) := by
+  unfold ParOK; split <;> infer_instance
+
+/-- The certificate `K` (expansions of the `c_w`) and the table `μ` are right. -/
+def KLRecOK (K : Fin n → Vec n) (μ : B → Fin n → Vec n) : Prop :=
+  canon (K tb.one) = [(0, tb.one, 1)] ∧ (∀ w, IsKLVec w (K w)) ∧ (∀ w, tb.ParOK μ w) ∧
+    ∀ i ∈ tb.gens, ∀ w, ¬tb.len (tb.sm i w) < tb.len w →
+      canon (tb.lCT i (K w)) = canon (expandK K (μ i w))
+
+instance (K : Fin n → Vec n) (μ : B → Fin n → Vec n) : Decidable (tb.KLRecOK K μ) := by
+  unfold KLRecOK; infer_instance
+
+/-- Left multiplication by `c_s` in the Kazhdan–Lusztig basis, normalized. -/
+def lCF (μ : B → Fin n → Vec n) (i : B) (l : Vec n) : Vec n :=
+  canon (l.flatMap fun t => scale t.1 t.2.2 (tb.μF μ i t.2.1))
+
+/-- The right-hand side of `c_w c_y = c_s (c_{w'} c_y) - ∑ μ_z c_z c_y`, the products `c_u c_y`
+being looked up in `get`. -/
+def recStep (μ : B → Fin n → Vec n) (y : Fin n) (get : Fin n → Vec n) (w : Fin n) : Vec n :=
+  match tb.word w with
+  | [] => [(0, y, 1)]
+  | i :: _ =>
+    tb.lCF μ i (get (tb.sm i w)) ++
+      ((μ i (tb.sm i w)).tail.flatMap fun t => scale t.1 (-t.2.2) (get t.2.1))
+
+/-- The certificate `P` of the products: `P x y = c_x c_y`, each entry checked against the
+recursion. -/
+def ProdOK (μ : B → Fin n → Vec n) (P : Fin n → Fin n → Vec n) : Prop :=
+  ∀ y w, canon (tb.recStep μ y (fun z => P z y) w) = canon (P w y)
+
+instance (μ : B → Fin n → Vec n) (P : Fin n → Fin n → Vec n) : Decidable (tb.ProdOK μ P) := by
+  unfold ProdOK; infer_instance
+
+/-- `c_a` occurs in some `c_s c_b`: `a ←_L b`. -/
+def arrowOK (μ : B → Fin n → Vec n) (a b : Fin n) : Bool :=
+  tb.gens.any fun i => (tb.μF μ i b).any fun t =>
+    decide (t.2.1 = a ∧ coeffAt (tb.μF μ i b) a t.1 ≠ 0)
+
+/-- A chain `a ←_L b₁ ←_L b₂ ←_L ⋯`. -/
+def pathOK (μ : B → Fin n → Vec n) : Fin n → List (Fin n) → Bool
+  | _, [] => true
+  | a, b :: l => tb.arrowOK μ a b && pathOK μ b l
+
+end Tables
 
 end Compute
 

@@ -247,22 +247,39 @@ structure Realizes : Prop where
 
 end Tables
 
-/-- `ℓ(w) ≤ k + 1` iff `ℓ(w) ≤ k` or `ℓ(sw) ≤ k` for some simple reflection `s`. -/
-theorem length_le_succ_iff (cs : CoxeterSystem M W) (w : W) (k : ℕ) :
-    cs.length w ≤ k + 1 ↔ cs.length w ≤ k ∨ ∃ i, cs.length (cs.simple i * w) ≤ k := by
-  constructor
-  · intro h
-    by_cases hk : cs.length w ≤ k
-    · exact Or.inl hk
-    · have hw : w ≠ 1 := by
-        rintro rfl
-        simp at hk
-      obtain ⟨i, hi⟩ := cs.exists_leftDescent_of_ne_one hw
-      have := cs.isLeftDescent_iff.mp hi
-      exact Or.inr ⟨i, by omega⟩
-  · rintro (h | ⟨i, h⟩)
-    · omega
-    · rcases cs.length_simple_mul w i with h' | h' <;> omega
+/-- The image of `tb.elt cs w` under a hom `φ : W →* G` is `Mt w`, if the word of `w = s w'`
+starts with `s` and continues with the word of `w'`, and `Mt w = A_s Mt w'`. -/
+theorem Tables.hom_elt (tb : Tables B n) (cs : CoxeterSystem M W) {G : Type*} [Monoid G]
+    (φ : W →* G) (A : B → G) (hA : ∀ i, φ (cs.simple i) = A i) (Mt : Fin n → G)
+    (hword_one : tb.word tb.one = []) (hword_nil : ∀ w, tb.word w = [] → w = tb.one)
+    (hone : Mt tb.one = 1)
+    (hword : ∀ w i rest, tb.word w = i :: rest →
+      tb.word (tb.sm i w) = rest ∧ (tb.sm i w).val < w.val ∧ Mt w = A i * Mt (tb.sm i w))
+    (w : Fin n) : φ (tb.elt cs w) = Mt w := by
+  induction w using WellFoundedLT.induction with
+  | _ w ih => ?_
+  cases hw : tb.word w with
+  | nil =>
+    rw [hword_nil w hw, hone, Tables.elt, hword_one, cs.wordProd_nil, map_one]
+  | cons i rest =>
+    obtain ⟨h1, h2, h3⟩ := hword w i rest hw
+    rw [h3, Tables.elt, hw, cs.wordProd_cons, map_mul, hA, ← h1, ← Tables.elt, ih _ h2]
+
+/-- The tables describe `W`, given an injective hom `φ : W →* G`, a table `Mt` of the images of
+the elements, and finite checks in `G` (see `Tables.hom_elt`): `Mt (s w) = A_s Mt w`, and `Mt`
+is injective. -/
+theorem Tables.realizes_of_hom (tb : Tables B n) (cs : CoxeterSystem M W) {G : Type*} [Monoid G]
+    (φ : W →* G) (hφ : Function.Injective φ) (A : B → G) (hA : ∀ i, φ (cs.simple i) = A i)
+    (Mt : Fin n → G) (hgens : ∀ i, i ∈ tb.gens) (hword_one : tb.word tb.one = [])
+    (hword_nil : ∀ w, tb.word w = [] → w = tb.one) (hone : Mt tb.one = 1)
+    (hword : ∀ w i rest, tb.word w = i :: rest →
+      tb.word (tb.sm i w) = rest ∧ (tb.sm i w).val < w.val ∧ Mt w = A i * Mt (tb.sm i w))
+    (hsm : ∀ i w, Mt (tb.sm i w) = A i * Mt w)
+    (hinj : ∀ a b, Mt a = Mt b → a = b) (hlen : tb.LenOK) : tb.Realizes cs := by
+  have hMt := tb.hom_elt cs φ A hA Mt hword_one hword_nil hone hword
+  refine ⟨hgens, hword_one, fun i w => hφ ?_, fun a b hab => hinj a b ?_, hlen⟩
+  · rw [hMt, map_mul, hA, hMt, hsm]
+  · rw [← hMt, ← hMt, hab]
 
 namespace Tables.Realizes
 
@@ -283,24 +300,46 @@ theorem surjective : Function.Surjective (tb.elt cs) := by
 theorem bijective : Function.Bijective (tb.elt cs) :=
   ⟨h.injective, h.surjective⟩
 
-theorem length_le_iff (k : ℕ) (w : Fin n) : cs.length (tb.elt cs w) ≤ k ↔ tb.ball k w = true := by
-  induction k generalizing w with
-  | zero =>
-    rw [Nat.le_zero, cs.length_eq_zero_iff, Tables.ball, decide_eq_true_iff, ← h.elt_one,
-      h.injective.eq_iff]
-  | succ k ih =>
-    rw [length_le_succ_iff, Tables.ball, Bool.or_eq_true, List.any_eq_true, ih]
-    simp only [← h.sm, ih]
-    exact or_congr Iff.rfl ⟨fun ⟨i, hi⟩ => ⟨i, h.gens i, hi⟩, fun ⟨i, _, hi⟩ => ⟨i, hi⟩⟩
+theorem sm_sm (i : B) (w : Fin n) : tb.sm i (tb.sm i w) = w :=
+  h.injective (by rw [h.sm, h.sm, ← mul_assoc, cs.simple_mul_simple_self, one_mul])
 
-theorem length_elt (w : Fin n) : cs.length (tb.elt cs w) = tb.len w := by
-  obtain ⟨h1, h2⟩ := h.len w
-  apply le_antisymm ((h.length_le_iff _ w).mpr h1)
-  by_contra hlt
-  replace hlt := Nat.lt_of_not_le hlt
-  have := (h.length_le_iff _ w).mp (Nat.le_pred_of_lt hlt)
-  rw [h2 _ (Nat.pred_lt_of_lt hlt)] at this
-  exact Bool.false_ne_true this
+theorem length_elt_le : ∀ k, ∀ w : Fin n, tb.len w = k → cs.length (tb.elt cs w) ≤ k := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    intro w hw
+    by_cases h1 : w = tb.one
+    · subst h1
+      rw [h.elt_one, cs.length_one]
+      omega
+    · obtain ⟨i, _, hlt⟩ := h.len.2.2 w h1
+      have h2 := ih _ (hw ▸ hlt) (tb.sm i w) rfl
+      rw [h.sm] at h2
+      rcases cs.length_simple_mul (tb.elt cs w) i with h3 | h3 <;> omega
+
+theorem le_length_elt : ∀ k, ∀ w : Fin n, cs.length (tb.elt cs w) = k → tb.len w ≤ k := by
+  intro k
+  induction k with
+  | zero =>
+    intro w hw
+    rw [cs.length_eq_zero_iff, ← h.elt_one, h.injective.eq_iff] at hw
+    subst hw
+    rw [h.len.1]
+  | succ k ih =>
+    intro w hw
+    have hne : tb.elt cs w ≠ 1 := by
+      intro h1
+      rw [h1, cs.length_one] at hw
+      omega
+    obtain ⟨i, hi⟩ := cs.exists_leftDescent_of_ne_one hne
+    have hl := cs.isLeftDescent_iff.mp hi
+    have h1 := ih (tb.sm i w) (by rw [h.sm]; omega)
+    have h2 := h.len.2.1 i (h.gens i) (tb.sm i w)
+    rw [h.sm_sm] at h2
+    omega
+
+theorem length_elt (w : Fin n) : cs.length (tb.elt cs w) = tb.len w :=
+  le_antisymm (h.length_elt_le _ w rfl) (h.le_length_elt _ w rfl)
 
 theorem isLeftDescent_iff (i : B) (w : Fin n) :
     cs.IsLeftDescent (tb.elt cs w) i ↔ tb.len (tb.sm i w) < tb.len w := by
@@ -416,31 +455,98 @@ theorem coeff_single_elt (y w : Fin n) (m : ℤ) :
     by_cases hm : m = 0 <;> simp [hm, eq_comm]
   · simp [hy, Ne.symm hy]
 
-/-- **The Kazhdan–Lusztig elements**: if `tb.KLOK E μ`, then `c_w` is the expression `E w`. -/
-theorem kl_eq {E : Fin n → Expr B} {μ : B → Fin n → Vec n} (hok : tb.KLOK E μ) (w : Fin n) :
-    hb.kl (tb.elt cs w) = klExpr hb (E w) := by
-  have hδ := hb.eq_zero_of_bar_eq_of_isNegative (δ := klExpr hb (E w) - hb.kl (tb.elt cs w))
-    (by rw [map_sub, bar_klExpr hb, hb.bar_kl]) (fun z => by
-      have e : klExpr hb (E w) - hb.kl (tb.elt cs w) =
-          (klExpr hb (E w) - hb.basis (tb.elt cs w)) -
+omit hL in
+/-- **Uniqueness**: a bar-invariant element with expansion `l`, where `l = T_w` modulo `H_{<0}`, is
+the Kazhdan–Lusztig element `c_w`. -/
+theorem eq_kl_of_isKLVec {w : Fin n} {l : Vec n} (hK : IsKLVec w l)
+    (hbar : hb.bar (ev (hb.basis ∘ tb.elt cs) l) = ev (hb.basis ∘ tb.elt cs) l) :
+    hb.kl (tb.elt cs w) = ev (hb.basis ∘ tb.elt cs) l := by
+  have hδ := hb.eq_zero_of_bar_eq_of_isNegative
+    (δ := ev (hb.basis ∘ tb.elt cs) l - hb.kl (tb.elt cs w))
+    (by rw [map_sub, hbar, hb.bar_kl]) (fun z => by
+      have e : ev (hb.basis ∘ tb.elt cs) l - hb.kl (tb.elt cs w) =
+          (ev (hb.basis ∘ tb.elt cs) l - hb.basis (tb.elt cs w)) -
             (hb.kl (tb.elt cs w) - hb.basis (tb.elt cs w)) := by
         abel
       rw [e, map_sub, Finsupp.sub_apply]
       refine IsNegative.sub ?_ (hb.isNegative_repr_kl_sub _ z)
       obtain ⟨y, rfl⟩ := h.surjective z
-      rw [← h.ev_klVec hb hL, map_sub, Finsupp.sub_apply, hb.basis.repr_self, repr_ev]
+      rw [map_sub, Finsupp.sub_apply, hb.basis.repr_self, repr_ev]
       intro m hm
       rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_toF h.injective,
         h.coeff_single_elt]
-      by_cases hc : coeffAt (tb.klVec (E w)) y m = 0
+      by_cases hc : coeffAt l y m = 0
       · rw [hc]
         by_cases hyw : y = w ∧ m = 0
         · obtain ⟨rfl, rfl⟩ := hyw
-          exact absurd (hok.1 y).1 (by rw [hc]; decide)
+          exact absurd hK.1 (by rw [hc]; decide)
         · simp only [hyw, ↓reduceIte, sub_zero]
       · obtain ⟨t, ht, rfl, rfl⟩ := exists_of_coeffAt_ne_zero hc
-        rw [(hok.1 w).2 t ht hm, sub_self])
+        rw [hK.2 t ht hm, sub_self])
   exact (sub_eq_zero.mp hδ).symm
+
+/-- **The Kazhdan–Lusztig elements**: if `tb.KLOK E μ`, then `c_w` is the expression `E w`. -/
+theorem kl_eq {E : Fin n → Expr B} {μ : B → Fin n → Vec n} (hok : tb.KLOK E μ) (w : Fin n) :
+    hb.kl (tb.elt cs w) = klExpr hb (E w) := by
+  rw [← h.ev_klVec hb hL]
+  exact h.eq_kl_of_isKLVec hb (hok.1 w) (by rw [h.ev_klVec hb hL, bar_klExpr])
+
+/-! ### Products: the coefficients of the `h_{x,y,z}` and the a-function -/
+
+section Products
+
+variable {Q : Fin n → Fin n → Vec n}
+  (hQ : ∀ x y, ev (hb.kl ∘ tb.elt cs) (Q x y) = hb.kl (tb.elt cs x) * hb.kl (tb.elt cs y))
+include hQ
+
+omit h hL in
+/-- The structure constants `h_{x,y,z}` of the Kazhdan–Lusztig datum, from a table `Q` of the
+products `c_x c_y`. -/
+theorem h_eq_of (D : KLData hb) (x y : Fin n) :
+    D.h (tb.elt cs x) (tb.elt cs y) = toF (tb.elt cs) (Q x y) := by
+  refine Finsupp.ext fun z => ?_
+  rw [D.h_apply]
+  refine (hb.eq_klStructConst ?_ z).symm
+  rw [← ev_eq_linearCombination, hQ]
+
+omit hL in
+theorem coeff_h_of (D : KLData hb) (x y z : Fin n) (m : ℤ) :
+    (D.h (tb.elt cs x) (tb.elt cs y) (tb.elt cs z)).coeff m = coeffAt (Q x y) z m := by
+  rw [h_eq_of hb hQ D, coeff_toF h.injective]
+
+omit hL in
+/-- `h_{x,y,z} = 0` if no monomial `v^k c_z` occurs in `Q x y`. -/
+theorem h_eq_zero_of (D : KLData hb) {x y z : Fin n} (hz : ∀ t ∈ Q x y, t.2.1 ≠ z) :
+    D.h (tb.elt cs x) (tb.elt cs y) (tb.elt cs z) = 0 := by
+  refine LaurentPolynomial.ext fun m => ?_
+  rw [h.coeff_h_of hb hQ D]
+  by_contra hc
+  obtain ⟨t, ht, h1, -⟩ := exists_of_coeffAt_ne_zero hc
+  exact hz t ht h1
+  
+omit hL in
+/-- **The a-function**: if no monomial `v^k c_z` with `k > A(z)` occurs in any `c_x c_y`, and
+`v^{A(z)} c_z` occurs in `c_{x₀} c_{y₀}`, then `a(z) = A(z)`. -/
+theorem a_eq_of (D : KLData hb) {A : Fin n → ℕ}
+    (hA : ∀ x y : Fin n, ∀ t ∈ Q x y, t.1 ≤ (A t.2.1 : ℤ))
+    {z : Fin n} (x₀ y₀ : Fin n) (h₀ : coeffAt (Q x₀ y₀) z (A z) ≠ 0) :
+    D.a (tb.elt cs z) = A z := by
+  apply le_antisymm
+  · obtain ⟨x, y, hxy⟩ := D.a_attained (tb.elt cs z)
+    obtain ⟨x, rfl⟩ := h.surjective x
+    obtain ⟨y, rfl⟩ := h.surjective y
+    rw [h.coeff_h_of hb hQ D] at hxy
+    obtain ⟨t, ht, rfl, ht'⟩ := exists_of_coeffAt_ne_zero hxy
+    have := hA x y t ht
+    omega
+  · have := D.a_bound _ _ _ _ (by rw [h.coeff_h_of hb hQ D]; exact h₀)
+    exact_mod_cast this
+
+end Products
+
+/-! ### The Kazhdan–Lusztig elements as expressions (used for `B₂`) -/
+
+section Expr
 
 variable {E : Fin n → Expr B} {μ : B → Fin n → Vec n} (hok : tb.KLOK E μ)
 include hok
@@ -478,35 +584,263 @@ theorem ev_prodC (x y : Fin n) :
     add_zero, mon_zero_one, one_smul]
   rfl
 
-/-- The structure constants `h_{x,y,z}` of the Kazhdan–Lusztig datum. -/
-theorem h_eq (D : KLData hb) (x y : Fin n) :
-    D.h (tb.elt cs x) (tb.elt cs y) = toF (tb.elt cs) (prodC E μ x y) := by
-  refine Finsupp.ext fun z => ?_
-  rw [D.h_apply]
-  refine (hb.eq_klStructConst ?_ z).symm
-  rw [← ev_eq_linearCombination, h.ev_prodC hb hL hok]
-
-/-- **The coefficients of the `h_{x,y,z}`**, computed by the kernel. -/
 theorem coeff_h (D : KLData hb) (x y z : Fin n) (m : ℤ) :
-    (D.h (tb.elt cs x) (tb.elt cs y) (tb.elt cs z)).coeff m = coeffAt (prodC E μ x y) z m := by
-  rw [h.h_eq hb hL hok D, coeff_toF h.injective]
+    (D.h (tb.elt cs x) (tb.elt cs y) (tb.elt cs z)).coeff m = coeffAt (prodC E μ x y) z m :=
+  h.coeff_h_of hb (h.ev_prodC hb hL hok) D x y z m
 
-/-- **The a-function**: if no monomial `v^k c_z` with `k > A(z)` occurs in any `c_x c_y`, and
-`v^{A(z)} c_z` occurs in `c_{x₀} c_{y₀}`, then `a(z) = A(z)`. -/
 theorem a_eq (D : KLData hb) {A : Fin n → ℕ}
     (hA : ∀ x y : Fin n, ∀ t ∈ prodC E μ x y, t.1 ≤ (A t.2.1 : ℤ))
     {z : Fin n} (x₀ y₀ : Fin n) (h₀ : coeffAt (prodC E μ x₀ y₀) z (A z) ≠ 0) :
-    D.a (tb.elt cs z) = A z := by
-  apply le_antisymm
-  · obtain ⟨x, y, hxy⟩ := D.a_attained (tb.elt cs z)
-    obtain ⟨x, rfl⟩ := h.surjective x
-    obtain ⟨y, rfl⟩ := h.surjective y
-    rw [h.coeff_h hb hL hok D] at hxy
-    obtain ⟨t, ht, rfl, ht'⟩ := exists_of_coeffAt_ne_zero hxy
-    have := hA x y t ht
-    omega
-  · have := D.a_bound _ _ _ _ (by rw [h.coeff_h hb hL hok D]; exact h₀)
-    exact_mod_cast this
+    D.a (tb.elt cs z) = A z :=
+  h.a_eq_of hb (h.ev_prodC hb hL hok) D hA x₀ y₀ h₀
+
+end Expr
+
+/-! ### The Kazhdan–Lusztig elements by recursion, products by a certificate (used for `B₃`) -/
+
+omit h hL in
+theorem ev_eq_of_coeffAt {b : Fin n → H} {l l' : Vec n}
+    (hc : ∀ z k, coeffAt l z k = coeffAt l' z k) : ev b l = ev b l' := by
+  have e1 := ev_eq_linearCombination (W := Fin n) id b l
+  have e2 := ev_eq_linearCombination (W := Fin n) id b l'
+  have hF : toF id l = toF id l' := by
+    refine Finsupp.ext fun z => LaurentPolynomial.ext fun k => ?_
+    have h1 := coeff_toF Function.injective_id l z k
+    have h2 := coeff_toF Function.injective_id l' z k
+    simp only [id] at h1 h2
+    rw [h1, h2, hc]
+  rw [Function.comp_id] at e1 e2
+  rw [e1, e2, hF]
+
+/-- `v ↦ v⁻¹` on a list of monomials. -/
+def barVec (l : Vec n) : Vec n :=
+  l.map fun t => (-t.1, t.2.1, t.2.2)
+
+omit h hL in
+theorem coeffAt_barVec (l : Vec n) (z : Fin n) (k : ℤ) :
+    coeffAt (barVec l) z k = coeffAt l z (-k) := by
+  induction l with
+  | nil => rfl
+  | cons t l ih =>
+    obtain ⟨k', w, c⟩ := t
+    simp only [barVec, List.map_cons, coeffAt] at ih ⊢
+    rw [ih]
+    congr 1
+    by_cases hw : w = z
+    · subst hw
+      split_ifs with h1 h2 h2
+      · rfl
+      · obtain ⟨-, h1⟩ := h1
+        exact absurd ⟨rfl, by omega⟩ h2
+      · obtain ⟨-, h2⟩ := h2
+        exact absurd ⟨rfl, by omega⟩ h1
+      · rfl
+    · simp [hw]
+
+omit h hL in
+theorem coeffAt_barVec_of_isSym {l : Vec n} (hs : IsSym l) (z : Fin n) (k : ℤ) :
+    coeffAt (barVec l) z k = coeffAt l z k := by
+  rw [coeffAt_barVec]
+  by_cases h1 : coeffAt l z k = 0
+  · by_cases h2 : coeffAt l z (-k) = 0
+    · rw [h1, h2]
+    · obtain ⟨t, ht, rfl, ht2⟩ := exists_of_coeffAt_ne_zero h2
+      have := hs t ht
+      rw [ht2, neg_neg] at this
+      exact this.symm
+  · obtain ⟨t, ht, rfl, rfl⟩ := exists_of_coeffAt_ne_zero h1
+    exact hs t ht
+
+omit h hL in
+theorem bar_ev_kl (l : Vec n) :
+    hb.bar (ev (hb.kl ∘ tb.elt cs) l) = ev (hb.kl ∘ tb.elt cs) (barVec l) := by
+  induction l with
+  | nil => simp [barVec]
+  | cons t l ih =>
+    obtain ⟨k, w, c⟩ := t
+    simp only [barVec, List.map_cons, ev_cons, map_add, hb.bar_smul, Function.comp_apply,
+      hb.bar_kl] at ih ⊢
+    rw [ih]
+    congr 2
+    simp [mon, barRing]
+
+omit h hL in
+theorem bar_ev_kl_of_isSym {l : Vec n} (hs : IsSym l) :
+    hb.bar (ev (hb.kl ∘ tb.elt cs) l) = ev (hb.kl ∘ tb.elt cs) l := by
+  rw [bar_ev_kl hb]
+  exact ev_eq_of_coeffAt (coeffAt_barVec_of_isSym hs)
+
+omit h hL in
+theorem mon_neg (k c : ℤ) : mon k (-c) = -mon k c := by
+  simp [mon]
+
+omit h hL in
+theorem ev_expandK {b c : Fin n → H} {K : Fin n → Vec n} (hK : ∀ z, ev b (K z) = c z)
+    (m : Vec n) : ev b (expandK K m) = ev c m := by
+  induction m with
+  | nil => simp [expandK]
+  | cons t m ih =>
+    simp only [expandK, List.flatMap_cons, ev_append, ev_scale] at ih ⊢
+    rw [ih, hK, ev_cons]
+
+section Rec
+
+variable {K : Fin n → Vec n} {μ : B → Fin n → Vec n} (hok : tb.KLRecOK K μ)
+include hok
+
+/-- **The Kazhdan–Lusztig elements**: if `tb.KLRecOK K μ`, the expansion of `c_w` in the
+standard basis is `K w`. -/
+theorem kl_eq_rec (w : Fin n) : hb.kl (tb.elt cs w) = ev (hb.basis ∘ tb.elt cs) (K w) := by
+  induction w using WellFoundedLT.induction with
+  | _ w ih => ?_
+  have hpar := hok.2.2.1 w
+  unfold Tables.ParOK at hpar
+  split at hpar
+  · subst hpar
+    rw [← ev_canon, hok.1, h.elt_one, hb.kl_one]
+    simp [h.elt_one, hb.basis_one, mon_zero_one]
+  · rename_i i rest hw
+    obtain ⟨hlt, hlen, hhead, hrest, hsym⟩ := hpar
+    have hnd : ¬tb.len (tb.sm i (tb.sm i w)) < tb.len (tb.sm i w) := by
+      rw [h.sm_sm]
+      omega
+    have hk := congrArg (ev (hb.basis ∘ tb.elt cs)) (hok.2.2.2 i (h.gens i) _ hnd)
+    rw [ev_canon, ev_canon, h.ev_lCT hb hL, ← ih _ hlt] at hk
+    obtain ⟨tl, htl⟩ : ∃ tl, μ i (tb.sm i w) = (0, w, 1) :: tl := by
+      cases hm : μ i (tb.sm i w) with
+      | nil => rw [hm] at hhead; simp at hhead
+      | cons a tl => rw [hm] at hhead; simp at hhead; exact ⟨tl, by rw [hhead]⟩
+    rw [htl] at hrest hsym
+    simp only [List.tail_cons] at hrest hsym
+    have hexp : ev (hb.basis ∘ tb.elt cs) (expandK K tl) = ev (hb.kl ∘ tb.elt cs) tl := by
+      clear hk hsym htl
+      induction tl with
+      | nil => simp [expandK]
+      | cons t tl ih' =>
+        simp only [expandK, List.flatMap_cons, ev_append, ev_scale] at ih' ⊢
+        rw [← ih t.2.1 (hrest t List.mem_cons_self),
+          ih' (fun t ht => hrest t (List.mem_cons_of_mem _ ht)), ev_cons]
+        rfl
+    rw [htl, expandK, List.flatMap_cons, ← expandK, ev_append, ev_scale, hexp, mon_zero_one,
+      one_smul] at hk
+    have hX : ev (hb.basis ∘ tb.elt cs) (K w) =
+        hb.kl (cs.simple i) * hb.kl (tb.elt cs (tb.sm i w)) - ev (hb.kl ∘ tb.elt cs) tl := by
+      rw [hk]
+      abel
+    refine h.eq_kl_of_isKLVec hb (hok.2.1 w) ?_
+    rw [hX, map_sub, map_mul, hb.bar_kl, hb.bar_kl, bar_ev_kl_of_isSym hb hsym]
+
+theorem ev_expandK_rec (m : Vec n) :
+    ev (hb.basis ∘ tb.elt cs) (expandK K m) = ev (hb.kl ∘ tb.elt cs) m :=
+  ev_expandK (fun z => (h.kl_eq_rec hb hL hok z).symm) m
+
+/-- `c_s c_w`, read in the Kazhdan–Lusztig basis: `tb.μF μ`. -/
+theorem kl_mul_kl_rec (i : B) (w : Fin n) :
+    hb.kl (cs.simple i) * hb.kl (tb.elt cs w) = ev (hb.kl ∘ tb.elt cs) (tb.μF μ i w) := by
+  unfold Tables.μF
+  split_ifs with hd
+  · have hd' := (h.isLeftDescent_iff i w).mpr hd
+    rw [hb.kl_simple, add_mul, hb.simple_mul_kl_of_isLeftDescent hd', smul_mul_assoc, one_mul]
+    simp [mon, hL]
+  · have hk := congrArg (ev (hb.basis ∘ tb.elt cs)) (hok.2.2.2 i (h.gens i) w hd)
+    rw [ev_canon, ev_canon, h.ev_lCT hb hL, ← h.kl_eq_rec hb hL hok w,
+      h.ev_expandK_rec hb hL hok] at hk
+    exact hk
+
+/-- `tb.lCF μ i` is left multiplication by `c_{s_i}` in the Kazhdan–Lusztig basis. -/
+theorem ev_lCF (i : B) (l : Vec n) :
+    ev (hb.kl ∘ tb.elt cs) (tb.lCF μ i l) = hb.kl (cs.simple i) * ev (hb.kl ∘ tb.elt cs) l := by
+  rw [Tables.lCF, ev_canon, ev_flatMap]
+  induction l with
+  | nil => simp
+  | cons t l ih =>
+    rw [List.map_cons, List.sum_cons, ih, ev_scale, ← h.kl_mul_kl_rec hb hL hok, ev_cons,
+      mul_add, mul_smul_comm, Function.comp_apply]
+
+/-- **The products**: if `tb.ProdOK μ P`, then `P x y` is `c_x c_y` in the Kazhdan–Lusztig
+basis. -/
+theorem ev_prod {P : Fin n → Fin n → Vec n} (hP : tb.ProdOK μ P) (x y : Fin n) :
+    ev (hb.kl ∘ tb.elt cs) (P x y) = hb.kl (tb.elt cs x) * hb.kl (tb.elt cs y) := by
+  induction x using WellFoundedLT.induction with
+  | _ w ih => ?_
+  have hc := congrArg (ev (hb.kl ∘ tb.elt cs)) (hP y w)
+  rw [ev_canon, ev_canon] at hc
+  rw [← hc]
+  have hpar := hok.2.2.1 w
+  unfold Tables.ParOK at hpar
+  unfold Tables.recStep
+  split
+  · rename_i hw
+    rw [hw] at hpar
+    simp only at hpar
+    subst hpar
+    simp [h.elt_one, hb.kl_one, mon_zero_one]
+  · rename_i i rest hw
+    rw [hw] at hpar
+    simp only at hpar
+    obtain ⟨hlt, hlen, hhead, hrest, -⟩ := hpar
+    have hnd : ¬tb.len (tb.sm i (tb.sm i w)) < tb.len (tb.sm i w) := by
+      rw [h.sm_sm]
+      omega
+    have hμ := h.kl_mul_kl_rec hb hL hok i (tb.sm i w)
+    simp only [Tables.μF, hnd, ↓reduceIte] at hμ
+    obtain ⟨tl, htl⟩ : ∃ tl, μ i (tb.sm i w) = (0, w, 1) :: tl := by
+      cases hm : μ i (tb.sm i w) with
+      | nil => rw [hm] at hhead; simp at hhead
+      | cons a tl => rw [hm] at hhead; simp at hhead; exact ⟨tl, by rw [hhead]⟩
+    rw [htl] at hμ hrest
+    simp only [List.tail_cons] at hrest
+    have key : ∀ tl' : Vec n, (∀ t ∈ tl', t.2.1.val < w.val) →
+        (tl'.map fun t => ev (hb.kl ∘ tb.elt cs) (scale t.1 (-t.2.2) (P t.2.1 y))).sum =
+          -(ev (hb.kl ∘ tb.elt cs) tl' * hb.kl (tb.elt cs y)) := by
+      intro tl' htl'
+      induction tl' with
+      | nil => simp
+      | cons t tl' ih' =>
+        rw [List.map_cons, List.sum_cons, ih' (fun t ht => htl' t (List.mem_cons_of_mem _ ht)),
+          ev_scale, ih t.2.1 (htl' t List.mem_cons_self), ev_cons, add_mul, neg_add, mon_neg,
+          neg_smul, smul_mul_assoc]
+        rfl
+    rw [htl, List.tail_cons, ev_append, h.ev_lCF hb hL hok, ih _ hlt, ← mul_assoc, hμ, ev_cons,
+      mon_zero_one, one_smul, ev_flatMap, key tl hrest, add_mul, Function.comp_apply]
+    abel
+
+/-- `h_{s,w,·}` is read off `tb.μF μ`. -/
+theorem h_simple (D : KLData hb) (i : B) (w : Fin n) :
+    D.h (cs.simple i) (tb.elt cs w) = toF (tb.elt cs) (tb.μF μ i w) := by
+  refine Finsupp.ext fun z => ?_
+  rw [D.h_apply]
+  refine (hb.eq_klStructConst ?_ z).symm
+  rw [← ev_eq_linearCombination, h.kl_mul_kl_rec hb hL hok]
+
+/-- `a ←_L b` from the table. -/
+theorem arrowL_of (D : KLData hb) {a b : Fin n} (hab : tb.arrowOK μ a b = true) :
+    D.arrowL (tb.elt cs a) (tb.elt cs b) := by
+  unfold Tables.arrowOK at hab
+  rw [List.any_eq_true] at hab
+  obtain ⟨i, -, hi⟩ := hab
+  rw [List.any_eq_true] at hi
+  obtain ⟨t, -, htt⟩ := hi
+  rw [decide_eq_true_iff] at htt
+  refine ⟨i, fun h0 => htt.2 ?_⟩
+  have := congrArg (fun p : ℤ[T;T⁻¹] => p.coeff t.1) h0
+  simp only [h.h_simple hb hL hok D, coeff_toF h.injective] at this
+  simpa using this
+
+/-- `a ≤_L b` from a chain in the table. -/
+theorem leL_of_pathOK (D : KLData hb) :
+    ∀ (l : List (Fin n)) (a : Fin n), tb.pathOK μ a l = true →
+      D.leL (tb.elt cs a) (tb.elt cs ((a :: l).getLast (List.cons_ne_nil _ _))) := by
+  intro l
+  induction l with
+  | nil => intro a _; exact Relation.ReflTransGen.refl
+  | cons b l ih =>
+    intro a hab
+    simp only [Tables.pathOK, Bool.and_eq_true] at hab
+    rw [List.getLast_cons (List.cons_ne_nil _ _)]
+    exact Relation.ReflTransGen.head (h.arrowL_of hb hL hok D hab.1) (ih b hab.2)
+
+end Rec
 
 end Tables.Realizes
 
