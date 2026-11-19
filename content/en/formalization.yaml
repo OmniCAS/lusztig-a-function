@@ -1379,11 +1379,33 @@ items:
   ext-top-coeff:
     title: "When N is a bound, h_{x,y,z} and f_{x,y,z} have the same coefficient of v^N"
     summary: |-
-      If \(N\) is a bound, the coefficients of \(v^N\) in \(h_{x,y,z}\) and in \(f_{x,y,z}\) are equal. Finite rank is not assumed. The lowest two-sided cell (the next batch) uses it.
+      If \(N\) is a bound, the coefficients of \(v^N\) in \(h_{x,y,z}\) and in \(f_{x,y,z}\) are equal. Finite rank is not assumed. [The lowest two-sided cell](#/item/ext-lowest-cell) uses it.
     notes: |-
       \(c_xc_y=T_xT_y+(c_x-T_x)c_y+T_x(c_y-T_y)\), and the standard-basis coefficients of the last two terms have degree \(\le N-1\). In general, if the standard-basis coefficients of \(X\) have degree \(\le N\), then the coordinates of \(X\) in the two bases have the same coefficient of \(v^N\): \(X=\sum_uX_uc_u+\sum_uX_u(T_u-c_u)\), and the coefficients of the second sum have degree \(\le N-1\).
     paper: "The argument of 13.6 in Lusztig's book; Xi 2012 §1.4"
 
+  ext-top-gamma:
+    title: "The top coefficients Γ(x,y,z): symmetry and cell relations"
+    summary: |-
+      Let \(N=N_L(W)\) and let \(\Gamma(x,y,z)\) be the coefficient of \(v^N\) in \(h_{x,y,z}\). Then \(\Gamma(x,y,z)\) is also the coefficient of \(v^N\) in \(f_{x,y,z}\), and \(\Gamma\ge0\); \(\Gamma(x,y,z)=\Gamma(y,z^{-1},x^{-1})=\Gamma(y^{-1},x^{-1},z^{-1})\); and \(\Gamma(x,y,z)\ne0\) implies \(a(x)=a(y)=a(z)=N\), \(x\sim_Rz\), \(y\sim_Lz\) and \(x\sim_Ly^{-1}\). Any rank, any positive weight.
+    notes: |-
+      The first part follows from [the top coefficients of h and f](#/item/ext-top-coeff); nonnegativity holds because the leading coefficient of \(f_{x,y,z}\) is positive and its degree is \(\le N\). The second: the cyclic symmetry of \(f\) and \(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\). The third: apply \(h_{x,y,z}\ne0\Rightarrow z\le_Rx,\ z\le_Ly\) to the three nonzero \(\Gamma\)'s \((x,y,z)\), \((y,z^{-1},x^{-1})\), \((z^{-1},x,y^{-1})\), then use \(w\le_Lw''\iff w^{-1}\le_Rw''^{-1}\).
+
+      This is the argument of Xi (arXiv:1106.2424) 1.4, with “the top coefficient in \(\eta\)” replaced by “the coefficient of \(v^N\)”; it does not use the positivity of the equal-parameter case.
+    paper: "Xi 2012 §1.4(b)–(d) (L = ℓ, assuming the sharp bound); general weights by the same argument"
+  ext-lowest-cell:
+    title: "The lowest two-sided cell: the cell of w₀ is the lowest and contains every z with a(z) = N_L(W)"
+    summary: |-
+      Let \(w_0\) be the longest element of a finite \(W_J\) with \(L(w_0)=N_L(W)\). Then the left cell of \(w_0\) is \(\{xw_0\mid x\text{ has no right descent in }J\}\); \(w_0\le_{LR}w\) for every \(w\), so the two-sided cell containing \(w_0\) is the lowest two-sided cell; and every \(z\) with \(a(z)=N_L(W)\) lies in it. Any rank, any positive weight; since the sharp bound is proved, this holds unconditionally for every weighted Coxeter group of finite rank.
+    notes: |-
+      The proof follows Xi's argument (for general weights):
+
+      - The left cell: if \(x\) has no right descent in \(J\), then \(xw_0\) is reduced; left-multiplying by simple reflections along a reduced word of \(x\), each step gives \(c_sc_w=c_{sw}+\cdots\) (\(sw>w\), `klStructConst_simple_of_not_isLeftDescent`), so \(xw_0\le_Lw_0\). On the other hand \(T_{(xw_0)^{-1}}T_{xw_0}=T_{w_0}(1+P)T_{w_0}\), where the coefficients of \(P\) have positive leading coefficients, so \(f_{(xw_0)^{-1},xw_0,w_0}\) has degree \(L(w_0)=N\), \(\Gamma\ne0\), and hence \(w_0\le_Lxw_0\). Conversely, if \(u\le_Lw_0\) then every right descent of \(w_0\) is a right descent of \(u\) (Lusztig 8.6, `isRightDescent_of_leL`), so \(u=xw_0\).
+      - Lowest: write \(w=w''k\) (\(w''\) minimal, \(k\in W_J\)); then \(w''w_0=w\cdot k^{-1}w_0\) with lengths adding, so \(w_0\sim_Lw''w_0\le_Rw\).
+      - \(a(z)=N\): take \(\Gamma(x,y,z)\ne0\), so \(x\sim_Rz\). Write \(y=y''k\), \(u=k^{-1}w_0\), and take \(f_{z,u,z''}\ne0\). In \(f_{x,yu,z''}=\sum_df_{x,y,d}f_{d,u,z''}\) the term with \(d=z\) has degree \(\ge N\) and nothing cancels, so \(\Gamma(x,yu,z'')\ne0\) and \(x\sim_L(yu)^{-1}\); and \(yu=y''w_0\sim_Lw_0\).
+
+      Not formalized: whether \(\Omega=\{z\mid a(z)=N\}\) is the whole lowest cell, \(\Omega=\{a\cdot w_I\cdot b\}\) (Xi's Remark 1.8, open in general), and the ring structure on \(\Omega\).
+    paper: "Xi 2012 Theorem 1.5, Corollary 1.6 (L = ℓ, assuming the sharp bound); general weights: Xie 2017, as reported by Chen–Hu"
 paperItems:
   "§1.1 定义":
     label: "§1.1 Definitions"

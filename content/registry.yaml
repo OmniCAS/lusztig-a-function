@@ -661,7 +661,7 @@ concepts:
     layer: L4
     kind: theorem
     status: literature
-    summary: "等参数仿射 Weyl 群中，a 取最大值 ν 的元素恰为长度可加的 x·w_J·y（ℓ(w_J) = ν）形状（Shi）；与 LeanProver sandwich 命题同形。"
+    summary: "等参数仿射 Weyl 群中，a 取最大值 ν 的元素恰为长度可加的 x·w_J·y（ℓ(w_J) = ν）形状（Shi）。对任意正权、任意秩：含达到 N_L(W) 的 w_J 的双边胞腔是最低的，并包含所有 a(z) = N_L(W) 的 z（Xi 的论证；本站 Lean 认证，由最优界无条件成立）。"
     deps: [cells, a-function, nlw-candidate, coset-representatives]
     sources: ["Shi 1987–1988（经 Xi 2012 转引）", "Xi 2012 Theorem 1.5、§1.8", "Hu arXiv:2309.00593 Corollary 2.14", "Chen–Hu v10 §1.1", "项目报告 conjectures-and-next-questions.md"]
 

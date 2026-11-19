@@ -209,7 +209,7 @@ concepts:
   nlw-lower-bound:
     summary: The coefficient of T_{w_I} in T_{w_I}T_{w_I} has degree L(w_I), so every bound is ≥ N_L(W); the conjecture says that it is exactly enough.
   lowest-two-sided-cell:
-    summary: In an affine Weyl group with equal parameters, the elements where a takes its maximal value ν are exactly the length-additive products x·w_J·y with ℓ(w_J) = ν (Shi); the same shape as LeanProver's sandwich statement.
+    summary: In an affine Weyl group with equal parameters, the elements where a takes its maximal value ν are exactly the length-additive products x·w_J·y with ℓ(w_J) = ν (Shi). For any positive weight and any rank, the two-sided cell of a w_J attaining N_L(W) is the lowest one and contains every z with a(z) = N_L(W) (Xi's argument; certified in Lean on this site, unconditional by the sharp bound).
   lusztig-conjecture-13-4:
     summary: For every positively weighted Coxeter group of finite rank, N_L(W) is a bound. Tang's preprint (hexagon:2611.00210) gives a proof, which the Lean formalization of this site verifies (certified by comparator).
   lusztig-problem-existence:

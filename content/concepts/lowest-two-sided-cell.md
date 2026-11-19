@@ -12,7 +12,9 @@
 
 **(3) 只需有界（Hu，等参数）。** Hu 的 Corollary 2.14：若 \(N:=\max_w a(w)<\infty\)，则 \(\{w:\ a(w)=N\}\) 是最低双边胞腔。结合 [[chen-hu-main-theorem|Chen–Hu Theorem 1.3]]，每个有限秩等参数 Coxeter 群都有最低双边胞腔；Chen–Hu 引言第 (4) 条列出了这两条事实。
 
-**(4) \(x\cdot w_I\cdot y\) 刻画在一般情形仍是猜想。** Xi 2012 §1.8 猜测最低双边胞腔就是 \(\{a=\ell(w_0)\}\)，并且等于全部长度可加的 \(x\cdot w\cdot y\)（\(w\) 为长度达到最大值的有限抛物最长元）；Xi 2012 Prop. 3.1(a) 在完全图情形证明了它。
+**(4) 任意正权、任意秩，无条件（本站 Lean 认证）。** 设 \(W_J\) 有限且 \(L(w_J)=N_L(W)\)。则 \(w_J\) 的左胞腔是 \(\{x\cdot w_J:\ x\in W^J\}\)；含 \(w_J\) 的双边胞腔是最低的，并包含所有 \(a(z)=N_L(W)\) 的 \(z\)。由于[[sharp-bound-theorem|最优界]]已证，这对所有有限秩的带权 Coxeter 群无条件成立；\(S\) 无限时，只要 \(N_L(W)<\infty\) 也成立。论证是 (2) 中 Xi 的论证，搬到一般权；一般权的结论按 Chen–Hu 的转述由 Xie 先给出。新的只是：它现在无条件成立，并经机器核验（[形式化条目](#/lean/item/ext-lowest-cell)）。同一批还认证了：\(h_{x,y,z}\) 中 \(v^N\) 的系数 \(\Gamma(x,y,z)\) 等于 \(f_{x,y,z}\) 中 \(v^N\) 的系数、非负、有循环对称，且 \(\Gamma\ne0\) 时三个元素的 \(a\) 值都是 \(N\)（[形式化条目](#/lean/item/ext-top-gamma)）。
+
+**(5) \(x\cdot w_I\cdot y\) 刻画在一般情形仍是猜想。** Xi 2012 §1.8 猜测最低双边胞腔就是 \(\{a=\ell(w_0)\}\)，并且等于全部长度可加的 \(x\cdot w\cdot y\)（\(w\) 为长度达到最大值的有限抛物最长元）；Xi 2012 Prop. 3.1(a) 在完全图情形证明了它。
 
 ## 直观理解
 
@@ -42,4 +44,5 @@
 - Lusztig 1985 Corollary 7.3，§11.6。
 - Hu, *Representations of Coxeter groups of Lusztig's a-function value 1*（arXiv:2309.00593v3）Corollary 2.14，Remarks 2.15–2.16。
 - Chen–Hu v10 §1.1，“instances” 第 (4) 条（Xie 2017 Theorem 2.1 经此转引）。
+- Lean：`lowest_left_cell`、`lowest_two_sided_cell`、`top_coeff_eq`、`top_coeff_symm`、`top_coeff_ne_zero`（comparator 配置 `lowestcell.json`）。
 - 项目报告 `conjectures-and-next-questions.md` §5。

@@ -12,7 +12,9 @@ Then \(\mathbf c_0\) is the lowest two-sided cell, and \(\mathbf c_0=\{w:\ a(w)=
 
 **(3) Boundedness suffices (Hu, equal parameters).** Hu's Corollary 2.14: if \(N:=\max_w a(w)<\infty\), then \(\{w:\ a(w)=N\}\) is the lowest two-sided cell. Combined with [[chen-hu-main-theorem|Chen–Hu Theorem 1.3]], every Coxeter group of finite rank with equal parameters has a lowest two-sided cell; item (4) of the introduction of Chen–Hu lists these two facts.
 
-**(4) The \(x\cdot w_I\cdot y\) description is still a conjecture in general.** Xi 2012 §1.8 conjectures that the lowest two-sided cell is \(\{a=\ell(w_0)\}\), and that it consists of all length-additive \(x\cdot w\cdot y\) (where \(w\) is the longest element of a finite parabolic subgroup whose length attains the maximum); Xi 2012 Prop. 3.1(a) proves this in the case of complete graphs.
+**(4) Any positive weight, any rank, unconditionally (certified in Lean on this site).** Let \(W_J\) be finite with \(L(w_J)=N_L(W)\). Then the left cell of \(w_J\) is \(\{x\cdot w_J:\ x\in W^J\}\); the two-sided cell containing \(w_J\) is the lowest one, and it contains every \(z\) with \(a(z)=N_L(W)\). Since [[sharp-bound-theorem|the sharp bound]] is proved, this holds unconditionally for every weighted Coxeter group of finite rank; when \(S\) is infinite it holds as long as \(N_L(W)<\infty\). The argument is Xi's from (2), carried over to general weights; according to Chen–Hu, Xie gave the general-weight result first. What is new is only that it now holds unconditionally and is machine-checked ([formalization item](#/lean/item/ext-lowest-cell)). The same batch certifies that the coefficient \(\Gamma(x,y,z)\) of \(v^N\) in \(h_{x,y,z}\) equals the coefficient of \(v^N\) in \(f_{x,y,z}\), is nonnegative and cyclically symmetric, and that \(\Gamma\ne0\) forces all three elements to have \(a\)-value \(N\) ([formalization item](#/lean/item/ext-top-gamma)).
+
+**(5) The \(x\cdot w_I\cdot y\) description is still a conjecture in general.** Xi 2012 §1.8 conjectures that the lowest two-sided cell is \(\{a=\ell(w_0)\}\), and that it consists of all length-additive \(x\cdot w\cdot y\) (where \(w\) is the longest element of a finite parabolic subgroup whose length attains the maximum); Xi 2012 Prop. 3.1(a) proves this in the case of complete graphs.
 
 ## Intuition
 
@@ -42,4 +44,5 @@ The lowest cell is where \(a\) takes its maximum value. Each of its elements “
 - Lusztig 1985 Corollary 7.3, §11.6.
 - Hu, *Representations of Coxeter groups of Lusztig's a-function value 1* (arXiv:2309.00593v3) Corollary 2.14, Remarks 2.15–2.16.
 - Chen–Hu v10 §1.1, item (4) of “instances” (Xie 2017 Theorem 2.1 is cited via this).
+- Lean: `lowest_left_cell`, `lowest_two_sided_cell`, `top_coeff_eq`, `top_coeff_symm`, `top_coeff_ne_zero` (comparator configuration `lowestcell.json`).
 - Project report `conjectures-and-next-questions.md` §5.
