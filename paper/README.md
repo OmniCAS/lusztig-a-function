@@ -6,7 +6,7 @@ A self-contained paper for mathematicians (arXiv math.RT, cross-list cs.LO) abou
 formalization in [`../lean`](../lean). It is separate from the website. Sections 1–7 are
 ordinary mathematics; everything about Lean is in Section 8 and Appendix A.
 
-Status: **draft.** `main.pdf` (15 pages) is compiled from `main.tex` with Tectonic 0.17.0;
+Status: **draft.** `main.pdf` (18 pages) is compiled from `main.tex` with Tectonic 0.17.0;
 the build has no overfull boxes, no undefined references and no BibTeX warnings. The author
 list, addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -55,11 +55,29 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   following the preprint of Q. Tang (hexagon:2611.00210, not refereed), with the part leading
   to his Proposition 5.5 replaced by our own argument (Theorem 4.3). The paper does not claim
   that the published literature settles the conjecture.
-- Section 6 (consequences) is proved in the paper and not formalized. Its Theorem 6.5
-  (top-degree coefficients, lowest two-sided cell) is Xi's argument carried over to arbitrary
-  positive weights; it does not rely on Xie (2017).
+- Our own results, as the introduction lists them (each "not found" means: search not
+  exhaustive, see `projects/11-16-lusztig-a-bound-formalization/reports/11-19-literature-check.md`
+  in the workspace):
+  1. Theorem 4.3, a shorter proof of Tang's Proposition 5.5 (checked in Lean). The statement is
+     Tang's.
+  2. Example 7.1: Lusztig's auxiliary statement `P̃` fails for `B_2`, `L = (1, 2)` (computation,
+     checked by hand; not formalized). Worded as "this route to P4–P14 is not available in
+     general", never as an error of Lusztig. The weaker `P̃_=` fails for one weight function on
+     `B_3` (computation only).
+  3. §7.2: the argument of 14.13 uses P7, which is not among its listed hypotheses (still so in
+     arXiv:math/0208154v2). The conclusion is not in question.
+  4. Propositions 6.1, 6.3, 6.8 and Corollaries 6.2, 6.9 (local bound, arbitrary rank, Newton
+     polytope, sandwich, `Λ ⊆ Ω`): proofs in the paper, not yet formalized (the Lean session is
+     working on them). Called propositions with proofs, not checked results.
+- Not ours, and said so: boundedness (Chen–Hu, Invent. Math. 2026), the sharp bound (Tang,
+  unrefereed), and the lowest two-sided cell (Xi for `L = ℓ`, Xie for general `L`, as recorded in
+  Chen–Hu §1.1(4)). Theorem 6.5 is a self-contained proof of that known consequence; it does not
+  rely on Xie (2017), which we have not read. Example 6.7 (a top coefficient `2` in `Ã_2`) is
+  consistent with Xi's description of the lowest cell, and the test of `Ω ⊆ Λ` is evidence only.
 - P1–P15 are stated, not proved. Lusztig's deductions 14.4–14.14 are implications.
-- No claim of being the first formalization of anything.
+- No claim of being the first formalization of anything. The introduction says that we know of no
+  other proof of the conjecture and no review of Tang's argument, with "our search was not
+  exhaustive".
 
 ## Open items before submission
 
@@ -81,15 +99,18 @@ Literature:
 6. Repeat the search for related formalizations (Mathlib, the Lean projects on Coxeter groups
    and Hecke algebras, Isabelle, Coq) just before submission.
 7. Check whether Tang's preprint has a newer version or an arXiv number, and cite that.
-8. The `B_2` example where Lusztig's auxiliary statement `P̃` fails is left out of this paper;
-   it goes with the planned paper on P1–P15.
+8. Before posting, ask someone who knows cells with unequal parameters (for instance Geck,
+   Bonnafé or Guilhot) to look at Example 7.1 (`P̃`) and §7.2 (14.13). Books not consulted:
+   Bonnafé 2017, Geck–Jacon 2011.
+9. `Ω ⊆ Λ` and the `P̃_=` failure are computations only; Xi (1990) is cited from memory.
 
 Policy (arXiv): generative AI tools are not listed as authors, and significant use must be
 reported (arXiv moderation policy). New submitters to mathematics need an endorsement unless
 they are authors of an earlier arXiv mathematics paper (arXiv blog, 2025-12-10 and 2026-01-21).
 
 Bibliography: the author attribution of `comparator`; the paper that the repository
-`dtubbenhauer/mu` accompanies; journal data for Parkinson–Yau (cited as arXiv:2107.09962).
+`dtubbenhauer/mu` accompanies; journal data for Parkinson–Yau, Guilhot (2008) and Geck (cited as
+arXiv); the journal data of Xi (1990).
 
 Decisions for the authors: author list and addresses; acknowledgements; whether to write to
 Q. Tang before posting; review of Section 8.6 "How this work was produced" (a factual draft is

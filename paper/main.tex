@@ -59,7 +59,7 @@
 \keywords{Hecke algebra, Coxeter group, unequal parameters, Lusztig's $\mathbf a$-function, Kazhdan--Lusztig cells, cone type, formalization, Lean}
 
 \begin{abstract}
-Let $(W,S,L)$ be a Coxeter group of finite rank with a positive weight function, and let $f_{x,y,z}$ be the structure constants of its Hecke algebra in the standard basis. Lusztig conjectured that $\deg f_{x,y,z}\le N_L(W)$, the largest weight of the longest element of a finite standard parabolic subgroup. Chen and Hu proved that some bound exists, and Tang has proposed a proof of the conjecture in a preprint that has not been refereed. We have checked a complete proof of both results in the proof assistant Lean, starting from the defining relations of the Hecke algebra: $N_L(W)$ is the least bound, and Lusztig's $\mathbf a$-function satisfies $\max_z\mathbf a(z)=N_L(W)$. In the checked proof, the part of Tang's argument that uses Dyer's theory of reflection subgroups, finite subgroups of Coxeter groups and joins in the weak order is replaced by a short induction on length, which we present here as an ordinary proof. We also record consequences of the sharp bound: a local form of it, its extension to Coxeter groups of arbitrary rank and to several parameters, and, following an argument of Xi, the existence of the lowest two-sided cell for every positive weight function, together with an associative ring structure on the elements of maximal $\mathbf a$-value.
+Let $(W,S,L)$ be a Coxeter group of finite rank with a positive weight function, and let $f_{x,y,z}$ be the structure constants of its Hecke algebra in the standard basis. Lusztig conjectured that $\deg f_{x,y,z}\le N_L(W)$, the largest weight of the longest element of a finite standard parabolic subgroup. Chen and Hu proved that some bound exists, and Tang has proposed a proof of the conjecture in a preprint that has not been refereed. We have checked a complete proof of both results in the proof assistant Lean, starting from the defining relations of the Hecke algebra: $N_L(W)$ is the least bound, and Lusztig's $\mathbf a$-function satisfies $\max_z\mathbf a(z)=N_L(W)$. In the checked proof, the part of Tang's argument that uses Dyer's theory of reflection subgroups, finite subgroups of Coxeter groups and joins in the weak order is replaced by a short induction on length, which we present here as an ordinary proof. We also derive consequences of the sharp bound: a local form of it, its extension to Coxeter groups of arbitrary rank and to several parameters, and a length-additivity property of the longest elements of maximal weight; and we give a self-contained proof, along Xi's argument, of the known consequence that the lowest two-sided cell exists for every positive weight function. Finally, concerning Lusztig's conjectures P1--P15, we give an example in type $B_2$ with unequal parameters where his auxiliary statement $\tilde P$, from which he deduces P4--P14, does not hold, and we note that his deduction of P13 also uses P7.
 \end{abstract}
 
 \maketitle
@@ -87,7 +87,7 @@ $\NL$ is a bound for $(W,S,L)$.
 
 Since $\deg f_{w_I,w_I,w_I}=L(w_I)$, every bound is at least $\NL$; the conjecture says that $\NL$ is the least bound. For $L=\ell$ it is related to a question of Xi \cite[1.13(iv)]{Xi1994}. By Lusztig's Lemma 13.5 \cite{Lusztig2003}, a bound for the $f_{x,y,z}$ is a bound for the structure constants $h_{x,y,z}$ of the Kazhdan--Lusztig basis, so it bounds Lusztig's $\aF$-function. Boundedness is the standing assumption of Lusztig's conjectures P1--P15 \cite[\S14]{Lusztig2003} and of the construction of the ring $J$ \cite[\S18]{Lusztig2003}.
 
-The conjecture was known for finite $W$ \cite[13.3]{Lusztig2003}, for affine Weyl groups \cite{Lusztig1985}, and for several families of infinite Coxeter groups; we refer to the introduction of \cite{ChenHu} for the history. Answering a question in Lusztig's list of open problems \cite[\S2(b)]{Lusztig2020}, Chen and Hu \cite{ChenHu} proved that every positively weighted Coxeter group of finite rank has \emph{some} bound, an explicit constant which can exceed $\NL$ \cite[Example 5.3]{ChenHu}. Building on this, Tang \cite{Tang} has proposed a proof of Conjecture~\ref{conj:134}. According to its posting, Tang's paper was developed with the help of an AI system and had not been refereed when we wrote this paper.
+The conjecture was known for finite $W$ \cite[13.3]{Lusztig2003}, for affine Weyl groups \cite{Lusztig1985}, and for several families of infinite Coxeter groups; we refer to the introduction of \cite{ChenHu} for the history. Answering a question in Lusztig's list of open problems \cite[\S2(b)]{Lusztig2020}, Chen and Hu \cite{ChenHu} proved that every positively weighted Coxeter group of finite rank has \emph{some} bound, an explicit constant which can exceed $\NL$ \cite[Example 5.3]{ChenHu}. Building on this, Tang \cite{Tang} has proposed a proof of Conjecture~\ref{conj:134}. According to its posting, Tang's paper was developed with the help of an AI system and had not been refereed when we wrote this paper. We know of no other proof of the conjecture and no published review of Tang's argument; our search was not exhaustive.
 
 \subsection{What this paper does}
 We have checked in the proof assistant Lean~4 \cite{Lean4}, with the library Mathlib \cite{Mathlib}, a complete proof of the following theorem, starting from the relations \eqref{eq:hecke}.
@@ -105,18 +105,20 @@ The proof follows Chen--Hu for the existence of a bound and Tang for the sharp b
 Sections~\ref{sec:prelim}--\ref{sec:p1p15} are written for readers who do not use Lean: statements and proofs are given in ordinary mathematical language. Everything about the formalization is collected in Section~\ref{sec:formal} and Appendix~\ref{app:table}, which lists, for each result of this paper, whether and where it is formalized.
 
 \subsection{Contributions}
+The theorems of Chen--Hu and of Tang are theirs; what we add to them is a machine-checked proof. Our own contributions are the following. Where we say that we did not find something in the literature, our search was not exhaustive.
 \begin{enumerate}[label=(\arabic*)]
-\item A complete machine-checked proof of the boundedness theorem of Chen and Hu, including the explicit constant and their Example 5.3, and of Conjecture~\ref{conj:134} (Theorem~\ref{thm:main}).
-\item A short proof of the step of Tang's argument that produces the parabolic factorization $y=u\cdot w_J$ (Theorem~\ref{thm:simple}, Corollary~\ref{cor:factorization}). It uses only standard facts on finite parabolic subgroups; it does not use Dyer's theory of reflection subgroups, the theorem that finite subgroups lie in conjugates of finite parabolic subgroups, the subword property, or joins in the weak order.
-\item Consequences of the sharp bound, with proofs (Section~\ref{sec:consequences}): a local bound; the sharp bound for Coxeter groups of arbitrary rank; the Newton polytopes of the structure constants of the multi-parameter Hecke algebra; and, following Xi's argument for $L=\ell$ \cite{Xi2012}, for every positive weight function: the top-degree coefficients of the $h_{x,y,z}$ are non-negative and cyclically symmetric and define an associative ring on $\{z\mid\aF(z)=\NL\}$, and the lowest two-sided cell exists and contains all these elements (Theorem~\ref{thm:lowest}). These consequences are not formalized.
-\item A formalization of the Kazhdan--Lusztig basis, Lusztig's Lemma 13.5 and the $\aF$-function, of the statements of Lusztig's conjectures P1--P15, and of the deductions 14.4--14.14 of \cite{Lusztig2003}; the argument of 14.13 uses the cyclic symmetry P7, which we add to its hypotheses (Section~\ref{sec:p1p15}).
+\item \emph{Verification.} A complete machine-checked proof of the boundedness theorem of Chen and Hu, including the explicit constant and their Example 5.3, and of Conjecture~\ref{conj:134} (Theorem~\ref{thm:main}). It also covers the Kazhdan--Lusztig basis, Lusztig's Lemma 13.5 and the $\aF$-function, the statements of Lusztig's conjectures P1--P15, and his deductions 14.4--14.14 \cite{Lusztig2003}.
+\item \emph{A shorter proof of a step of Tang's argument} (checked in Lean). The step that produces the parabolic factorization $y=u\cdot w_J$ (Tang's Proposition 5.5) is proved by a short induction on length (Theorem~\ref{thm:simple}, Corollary~\ref{cor:factorization}). It uses only standard facts on finite parabolic subgroups; it does not use Dyer's theory of reflection subgroups, the theorem that finite subgroups lie in conjugates of finite parabolic subgroups, the subword property, or joins in the weak order. The statement is Tang's; the argument is new as far as we know.
+\item \emph{Two remarks on P1--P15} (Section~\ref{sec:p1p15}). Lusztig's auxiliary statement $\tilde P$ \cite[14.3]{Lusztig2003}, from which he deduces P4--P14 together with P1--P3, does not hold in type $B_2$ with weights $1,2$ (Example~\ref{ex:ptilde}; an explicit computation, which we have checked by hand); so for unequal parameters this route to P4--P14 is not available in general. This does not affect any theorem of \cite{Lusztig2003}: Lusztig proves $\tilde P$ only for $L=\ell$, and P1--P15 do hold for that group. We did not find this example in the literature. Secondly, the argument of \cite[14.13]{Lusztig2003} uses the cyclic symmetry P7, which is not among its listed hypotheses; the formal version adds it.
+\item \emph{Consequences of the sharp bound} (Section~\ref{sec:consequences}; proved here, not yet formalized): a local bound in terms of supports (Proposition~\ref{prop:local}); the sharp bound for Coxeter groups of arbitrary rank (Corollary~\ref{cor:rank}); the Newton polytopes of the structure constants of the multi-parameter Hecke algebra (Proposition~\ref{prop:newton}); and the length-additivity of $x\cdot w_I\cdot y$ when $L(w_I)=\NL$ (Proposition~\ref{prop:sandwich}), by the positivity argument of Xi \cite[Theorem 1.5]{Xi2012}. Each is a short deduction from Theorem~\ref{thm:main}; we did not find them stated in the literature.
+\item \emph{A known consequence, written out.} That Conjecture~\ref{conj:134} implies the existence of the lowest two-sided cell is due to Xi for $L=\ell$ \cite{Xi2012} and to Xie for general $L$ \cite{Xie2017}, as recorded in \cite[\S1.1(4)]{ChenHu}. With Theorem~\ref{thm:main} it becomes unconditional. We give a self-contained proof along Xi's argument (Theorem~\ref{thm:lowest}), together with an example in which a top-degree coefficient equals $2$.
 \end{enumerate}
 
 \subsection{Related formalizations}
 Mathlib contains Coxeter matrices, Coxeter systems, the length function, reduced words, descents and inversion sequences; at the time of writing we did not find Hecke algebras or the Bruhat order there. A Lean project of the National University of Singapore, Xiamen University and Renmin University \cite{NUSCoxeter,MaCoxeter} formalizes Coxeter groups and the Bruhat order and aims at Hecke algebras and the Kazhdan--Lusztig algorithm. In Isabelle, Sylvestre formalized chamber complexes, Coxeter systems and buildings \cite{SylvestreAFP}. Kazhdan--Lusztig $\mu$-coefficients of particular elements of symmetric groups have been verified in Lean in \cite{TubbenhauerMu}. We did not find a formalization of Hecke algebras with unequal parameters, of the $\aF$-function, or of the boundedness results.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects notation and standard facts. Section~\ref{sec:chenhu} recalls the proof of Chen and Hu, Section~\ref{sec:sharp} the proof of the sharp bound with the new argument, and Section~\ref{sec:kl} the Kazhdan--Lusztig basis and the $\aF$-function. Section~\ref{sec:consequences} derives consequences, and Section~\ref{sec:p1p15} discusses Lusztig's conjectures P1--P15. Section~\ref{sec:formal} describes the formalization.
+Section~\ref{sec:prelim} collects notation and standard facts. Section~\ref{sec:chenhu} recalls the proof of Chen and Hu, Section~\ref{sec:sharp} the proof of the sharp bound with the new argument, and Section~\ref{sec:kl} the Kazhdan--Lusztig basis and the $\aF$-function. Section~\ref{sec:consequences} derives consequences, and Section~\ref{sec:p1p15} discusses Lusztig's conjectures P1--P15, with the example where $\tilde P$ fails. Section~\ref{sec:formal} describes the formalization.
 
 %======================================================================
 \section{Preliminaries}\label{sec:prelim}
@@ -239,7 +241,9 @@ using $d,c\in C$. Hence $\ell(c)=\ell(d)-(\ell(w_I)-\ell(w_J))$. Finally $\ell(w
 \end{proof}
 
 \begin{remark}
-We are not aware of Theorem~\ref{thm:simple} in the literature on cone types; the closest results we know are \cite[Corollary 2.7, Theorem 2.8]{ParkinsonYau}, which describe the boundary roots of a cone type in terms of the inversion set of a representative. The hypothesis of Theorem~\ref{thm:simple}, that every boundary root is the root of a left descent of some representative of the cone, is of a different nature and is what Tang's Lemma 4.4 provides.
+The hypothesis cannot be omitted. In type $A_2$ with $S=\{s,t\}$, the cone $C(st)=\{e,s\}$ has boundary $\{\alpha_t,\alpha_s+\alpha_t\}$, which is not contained in $\Pi$; its only representative is $st$, and $st\,\alpha_t=-(\alpha_s+\alpha_t)$ is not the negative of a simple root.
+
+We have not found Theorem~\ref{thm:simple} in the literature on cone types \cite{ParkinsonYau,Yau2024}. The closest results we know are \cite[Corollary 2.7, Theorem 2.8]{ParkinsonYau}, which describe the boundary roots of a cone type in terms of the inversion set of a representative. The hypothesis of Theorem~\ref{thm:simple}, that every boundary root is mapped to the negative of a simple root by some representative of the cone, is of a different nature and is what Tang's Lemma 4.4 provides.
 \end{remark}
 
 \begin{corollary}[{\cite[Proposition 5.5]{Tang}}]\label{cor:factorization}
@@ -288,9 +292,9 @@ Section~\ref{sec:p1p15} uses further facts of \cite{Lusztig2003}, all of which a
 \section{Consequences of the sharp bound}\label{sec:consequences}
 %======================================================================
 
-The results of this section are proved here and are not formalized.
+The results of this section are proved here and are not yet formalized. Those of \S\S\ref{ss:local}--\ref{ss:several} and \S\ref{ss:sandwich} are short deductions from Theorem~\ref{thm:main} which we did not find in the literature; \S\ref{ss:lowest} gives a known consequence with a self-contained proof.
 
-\subsection{A local bound}
+\subsection{A local bound}\label{ss:local}
 For $w\in W$ let $\supp(w)\subseteq S$ be the set of generators occurring in a reduced expression of $w$, and for $K\subseteq S$ let $N_L(W_K)=\max\{L(w_I)\mid I\subseteq K,\ W_I\text{ finite}\}$.
 
 \begin{proposition}\label{prop:local}
@@ -301,7 +305,7 @@ For all $x,y,z\in W$, $\deg f_{x,y,z}\le N_L(W_{\supp(x)\cap\supp(y)})$.
 Let $K=\supp(y)$ and write $x=x'x''$ with $x'\in W^K$ and $x''\in W_K$. Then $T_x=T_{x'}T_{x''}$, the product $T_{x''}T_y$ lies in the Hecke algebra of $W_K$ (a subalgebra of $\Hk$), and $T_{x'}T_u=T_{x'u}$ for $u\in W_K$. Hence each $f_{x,y,z}$ is zero or equal to a structure constant $f_{x'',y,u}$ of $W_K$. Let $K'=\supp(x'')$; since $x=x'x''$ is length-additive, $K'\subseteq\supp(x)\cap\supp(y)$. Writing $y=y_1y_2$ with $y_1\in W_{K'}$ and $y_2\in{}^{K'}W$, the same argument on the right shows that $f_{x'',y,u}$ is zero or a structure constant of $W_{K'}$. Apply Theorem~\ref{thm:main} to $W_{K'}$, a Coxeter group of finite rank with the restricted weight function.
 \end{proof}
 
-The bound is attained for $x=y=z=w_I$ but is not sharp in general: in type $A_2$ with $L=\ell$ one has $T_{sts}T_{st}=T_s+\xi T_{st}+\xi T_{ts}+\xi^2T_{sts}$ ($\xi=v-v^{-1}$), so $f_{sts,st,sts}=\xi^2$ has degree $2$, while the bound is $3$.
+The bound is attained for $x=y=z=w_I$ but is not sharp in general: in type $A_2$ with $L=\ell$ one has $T_{sts}T_{st}=T_s+\xi T_{st}+\xi T_{ts}+\xi^2T_{sts}$ ($\xi=v-v^{-1}$), so $f_{sts,st,sts}=\xi^2$ has degree $2$, while the bound is $3$. For affine Weyl groups, Guilhot \cite[Theorem 2.4]{Guilhot2008} gives a bound for $\deg f_{x,y,z}$ of a different kind, which depends on $x$ and $y$ through hyperplanes of the corresponding alcove geometry.
 
 \subsection{Arbitrary rank}
 The book \cite{Lusztig2003} and \cite{ChenHu} assume $S$ finite. For an arbitrary Coxeter system put $\NL=\sup\{L(w_I)\mid W_I\text{ finite}\}\in\N\cup\{\infty\}$.
@@ -316,7 +320,7 @@ The lower bound $\deg f_{w_I,w_I,w_I}=L(w_I)$ does not depend on the rank. For t
 
 For example, a universal Coxeter group on countably many generators with bounded weights is bounded with $\NL=\max_sL(s)$, whereas the group of finitary permutations of a countable set (type $A_\infty$) is unbounded.
 
-\subsection{Several parameters}
+\subsection{Several parameters}\label{ss:several}
 Let $c_1,\dots,c_k$ be the conjugacy classes of $W$ meeting $S$, and let $\Hk_{\mathrm{gen}}$ be the Hecke algebra over $\Z[v_1^{\pm1},\dots,v_k^{\pm1}]$ defined by \eqref{eq:hecke} with $T_s^2=\xi_iT_s+1$ for $s\in c_i$, where $\xi_i=v_i-v_i^{-1}$. Its structure constants $F_{x,y,z}$ are polynomials with non-negative integer coefficients in $\xi_1,\dots,\xi_k$ (by the path expansion); let $M(F)\subseteq\N^k$ be the set of exponents of the monomials $\xi^m$ occurring in $F$ with non-zero coefficient. For $W_I$ finite let $e_I\in\N^k$ count the generators of each class in a reduced expression of $w_I$.
 
 \begin{proposition}\label{prop:newton}
@@ -341,8 +345,8 @@ For the second assertion, apply the inclusion to the finite group $W_I$: since $
 The weights need not be positive. If $L(s)\ne0$ for all $s$, let $\varepsilon\colon W\to\{\pm1\}$ be the homomorphism with $\varepsilon(s)=\operatorname{sgn}L(s)$ (it exists because generators that are conjugate have the same weight). Then $|L|$ is a positive weight function, $T'_w=\varepsilon(w)T_w$ satisfies the relations for $|L|$, and $f^L_{x,y,z}=\varepsilon(x)\varepsilon(y)\varepsilon(z)f^{|L|}_{x,y,z}$; so $\max\deg f^L_{x,y,z}=N_{|L|}(W)$. We have not examined weights that vanish on some generators.
 \end{remark}
 
-\subsection{The top degree and the lowest two-sided cell}
-For $L=\ell$, Xi \cite[1.4--1.7]{Xi2012} showed that if the $\aF$-function is bounded by $\ell(w_J)$ for a finite parabolic subgroup $W_J$ of maximal length, then the two-sided cell containing $w_J$ is the lowest two-sided cell and contains every $w$ with $\aF(w)=\ell(w_J)$. According to \cite[\S1.1(4)]{ChenHu}, Xie \cite[Theorem 2.1]{Xie2017} extended this to arbitrary positive weights under the assumption that $\NL$ is a bound; for $L=\ell$ the existence of the lowest two-sided cell also follows from boundedness alone \cite{Hu2023}. Combined with Theorem~\ref{thm:main}, these results become unconditional. Since Xi's argument uses nothing specific to equal parameters, we give it in full for general $L$; the proof below does not depend on \cite{Xie2017}.
+\subsection{The top degree and the lowest two-sided cell}\label{ss:lowest}
+This subsection contains no new result. For $L=\ell$, Xi \cite[1.4--1.7]{Xi2012} showed that if the $\aF$-function is bounded by $\ell(w_J)$ for a finite parabolic subgroup $W_J$ of maximal length, then the two-sided cell containing $w_J$ is the lowest two-sided cell and contains every $w$ with $\aF(w)=\ell(w_J)$. As recorded in \cite[\S1.1(4)]{ChenHu}, Xie \cite[Theorem 2.1]{Xie2017} extended this to arbitrary positive weights under the assumption that $\NL$ is a bound, so that Conjecture~\ref{conj:134} implies the existence of the lowest two-sided cell; for $L=\ell$ this also follows from boundedness alone \cite{Hu2023}. With Theorem~\ref{thm:main} these results become unconditional. We have not been able to consult \cite{Xie2017}. Since Xi's argument uses nothing specific to equal parameters, we give it in full for general $L$, so that the reader can check the statement without relying on it.
 
 We recall the preorders of \cite[\S8]{Lusztig2003}: $\le_L$ is the preorder on $W$ generated by $x\le_Ly$ whenever $c_x$ occurs with non-zero coefficient in $hc_y$ for some $h\in\Hk$; $\le_R$ is defined with right multiplication, $\le_{LR}$ is generated by $\le_L$ and $\le_R$, and $\sim_L,\sim_R,\sim_{LR}$ are the associated equivalence relations, whose classes are the left, right and two-sided cells. We use:
 \begin{enumerate}[label=(K\arabic*)]
@@ -393,8 +397,44 @@ and by (c) only $u\in\Omega$ contribute. This is associativity. For $b\in{}^JW$ 
 \end{proof}
 
 \begin{remark}
-This is the argument of \cite[1.4--1.7]{Xi2012}, with the leading coefficient of $\eta$ replaced by the coefficient of $v^N$; in the last step we avoid the length-additivity claim made there by choosing any $z'$ with $f_{z,u,z'}\ne0$. The finer statements $c_0=\Omega$ and $\Omega=\{a\cdot w_I\cdot b\}$ are conjectured in \cite[Remark 1.8]{Xi2012} and remain open in general.
+This is the argument of \cite[1.4--1.7]{Xi2012}, with the leading coefficient of $\eta$ replaced by the coefficient of $v^N$; in the last step we avoid the length-additivity claim made there by choosing any $z'$ with $f_{z,u,z'}\ne0$. The finer statements $c_0=\Omega$ and $\Omega=\{a\cdot w_I\cdot b\}$ are conjectured in \cite[Remark 1.8]{Xi2012} and remain open in general; see Corollary~\ref{cor:lambda} for one inclusion.
 \end{remark}
+
+\begin{example}\label{ex:coef2}
+The coefficients $\Gamma(x,y,z)$ need not be $0$ or $1$, although they are for finite $W$ in all the cases we computed. In the affine Weyl group of type $\tilde A_2$, with generators $s_0,s_1,s_2$ and $L=\ell$ (so $N=3$), let $x=s_0s_1s_0s_2s_0s_1s_0$, of length $7$. A direct computation of $T_xT_x$ gives $f_{x,x,x}=2\xi^3+\xi$ with $\xi=v-v^{-1}$, so $\Gamma(x,x,x)=2$ by Theorem~\ref{thm:top}(a). This is consistent with Xi's description of the lowest two-sided cell of an affine Weyl group, where the analogous coefficients $\gamma$ are multiplicities in tensor products of irreducible representations of the dual group \cite{Xi1990,Xi2015}; such multiplicities exceed $1$ in rank $\ge2$ (the adjoint representation of $SL_3$ occurs twice in its tensor square). We have not identified the multiplicity which our example computes.
+\end{example}
+
+\subsection{Longest elements of maximal weight}\label{ss:sandwich}
+For $L=\ell$ and affine Weyl groups, Shi showed that the elements of maximal $\aF$-value are the elements $x\cdot w_J\cdot y$ with lengths adding and $\ell(w_J)$ maximal (as recalled in \cite{Xi2012}). For an arbitrary Coxeter group, the sharp bound forces the corresponding products to be reduced.
+
+\begin{proposition}\label{prop:sandwich}
+Let $I\subseteq S$ with $W_I$ finite and $L(w_I)=\NL$. Then for all $x\in W^I$ and $y\in{}^IW$,
+\[
+\ell(x\,w_I\,y)=\ell(x)+\ell(w_I)+\ell(y).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $w=w_I$ and $N=\NL$. By \ref{C3}, $\ell(xw)=\ell(x)+\ell(w)$ and, applied to inverses, $\ell(wy)=\ell(w)+\ell(y)$; so $T_{xw}T_{wy}=T_xT_wT_wT_y$. Expand $T_wT_w$ along a reduced expression $w=s_1\cdots s_r$: the path that folds at every letter contributes $m\,T_w$ with $m=\xi_{s_1}\cdots\xi_{s_r}$, a monomial of degree $L(w)=N$, so $T_wT_w=m\,T_w+R$, where the coefficients of $R$ are polynomials with non-negative coefficients in the $\xi_s$. Hence
+\[
+T_{xw}T_{wy}=m\,T_{xw}T_y+T_xRT_y,
+\]
+and by Lemma~\ref{lem:struct}(a) every coefficient of the right-hand side is a sum of polynomials with non-negative coefficients in the $\xi_s$, one of which is $m$ times the corresponding coefficient of $T_{xw}T_y$.
+
+Suppose that $\ell(xwy)<\ell(xw)+\ell(y)$, and let $y=t_1\cdots t_k$ be reduced. The path from $xw$ which crosses at every letter cannot be increasing at every step, so there is a first $j$ with $xw\,t_1\cdots t_{j-1}t_j<xw\,t_1\cdots t_{j-1}$. The path which crosses at the first $j-1$ letters, folds at the $j$-th and continues in any way ends at some $z$, and contributes to $f_{xw,y,z}$ a monomial divisible by $\xi_{t_j}$. Then $f_{xw,wy,z}$ contains a monomial of degree at least $N+L(t_j)>N$, with positive coefficient and no cancellation, contradicting Theorem~\ref{thm:main}. Therefore $\ell(xwy)=\ell(xw)+\ell(y)=\ell(x)+\ell(w)+\ell(y)$.
+\end{proof}
+
+The proof is the positivity argument of Xi \cite[Theorem 1.5]{Xi2012}. The hypothesis $L(w_I)=\NL$ cannot be replaced by the maximality of $I$ among the $I$ with $W_I$ finite: in the affine Weyl group of type $\tilde C_2$, with $m_{12}=m_{23}=4$, $m_{13}=2$ and $L=\ell$, the set $I=\{1,3\}$ is maximal but $\ell(w_I)=2<4=\NL$, and for $x=s_2s_1s_2$, $y=s_2s_3s_2$ one has $\ell(xw_I)=\ell(w_Iy)=5$ but $\ell(xw_Iy)=6$.
+
+\begin{corollary}\label{cor:lambda}
+Let $\Lambda$ be the set of elements $x\cdot w_I\cdot y$ with $L(w_I)=\NL$, $x\in W^I$, $y\in{}^IW$. Then $\Lambda\subseteq\Omega$.
+\end{corollary}
+
+\begin{proof}
+With the notation of the proof above, $T_{xw}T_y=T_{xwy}$ by Proposition~\ref{prop:sandwich}, so $f_{xw,wy,xwy}$ is $m$ plus a polynomial with non-negative coefficients in the $\xi_s$. Its degree is at least $N$, hence equal to $N$ by Theorem~\ref{thm:main}, and $xwy\in\Omega$ by Theorem~\ref{thm:top}(c).
+\end{proof}
+
+The reverse inclusion $\Omega\subseteq\Lambda$ is part of Xi's conjecture \cite[Remark 1.8]{Xi2012}. We have tested it numerically, with $\Omega$ described through the $f_{x,y,z}$ as in Theorem~\ref{thm:top}(c): exhaustively for elements of length at most $6$ to $8$ in eleven groups of rank $3$, and by random sampling in rank $4$, including the group of \cite[Example 5.3]{ChenHu}. We found no counterexample. This is evidence only.
 
 %======================================================================
 \section{Lusztig's conjectures P1--P15}\label{sec:p1p15}
@@ -406,7 +446,31 @@ By Theorem~\ref{thm:chenhu}, every positively weighted Coxeter group of finite r
 \item The facts of \cite{Lusztig2003} on which they rest (listed at the end of Section~\ref{sec:kl}).
 \item Lusztig's deductions 14.4--14.14, which derive P4--P14 from P1, P2, P3 and the auxiliary statement $\tilde P$ of 14.3. These are implications between unproved statements; Lusztig proves $\tilde P$ in the split case \cite[15.5]{Lusztig2003}, and in the quasisplit case \cite[\S16]{Lusztig2003} he proves P1--P15 without it.
 \end{itemize}
-One point of detail: the argument for 14.13, as written in \cite{Lusztig2003}, passes from $\gamma_{x^{-1},x,d}\ne0$ to $\gamma_{x,d,x^{-1}}\ne0$ (and similarly at a second place), which is the cyclic symmetry P7; the hypotheses listed for 14.13 are $\tilde P$, P2, P3, P4, P6, P8. In the formal version we add P7 to the hypotheses. The combined statement ``$\tilde P$, P1, P2, P3 imply P4--P14'' is unaffected, since P7 follows from P2--P5 by 14.7.
+\subsection{The auxiliary statement \texorpdfstring{$\tilde P$}{P~}}
+Recall from \cite[13.6, 14.1]{Lusztig2003} that for $x,y,z\in W$ the integer $\gamma_{x,y,z}$ is the coefficient of $v^{\aF(z)}$ in $h_{x,y,z^{-1}}$, and that $z'\leftarrow_Lz$ means that $c_{z'}$ occurs with non-zero coefficient in $c_sc_z$ for some $s\in S$; the preorder $\le_L$ is generated by these relations \cite[8.1]{Lusztig2003}. Lusztig's auxiliary statement is:
+\begin{itemize}
+\item[$\tilde P$] \cite[14.3]{Lusztig2003} If $\gamma_{x,y,z^{-1}}\ne0$ and $z'\leftarrow_Lz$, then there is $x'\in W$ such that the coefficient of $v^{\aF(z)}$ in $h_{x',y,z'}$ is non-zero.
+\end{itemize}
+He shows in 14.4--14.14 that P1, P2, P3 and $\tilde P$ imply P4--P14, and he proves $\tilde P$ for $L=\ell$ using the positivity of the $h_{x,y,z}$ \cite[15.5]{Lusztig2003}. It is not one of the conjectures 14.2. For unequal parameters it can fail.
+
+\begin{example}\label{ex:ptilde}
+Let $W$ be of type $B_2$ with $S=\{s,t\}$, $L(s)=1$, $L(t)=2$, and take $x=sts$, $y=z=st$, $z'=tst$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $h_{sts,st,st}=v^2+2+v^{-2}$ and $\aF(st)=2$, so $\gamma_{x,y,z^{-1}}=1$;
+\item $c_tc_{st}=c_{tst}+(v+v^{-1})c_t$, so $z'\leftarrow_Lz$;
+\item the only non-zero $h_{x',st,tst}$ are $h_{t,st,tst}=1$ and $h_{ts,st,tst}=v+v^{-1}$, and neither has a term $v^2$.
+\end{enumerate}
+So $\tilde P$ fails. Here $\aF(tst)=3>\aF(st)$. These values come from a computation of the Kazhdan--Lusztig basis of this group of order $8$, which we have also checked by hand. They are not part of the formalization.
+\end{example}
+
+The same computation finds that $\tilde P$ fails for every unequal weight function we tried on $B_2$, $G_2$ and $B_3$ (twelve in all), always with $\aF(z')>\aF(z)$ in the examples it reports, and that it holds in all the equal-parameter cases we tried.
+
+This does not contradict \cite{Lusztig2003}: Lusztig never asserts $\tilde P$ for unequal parameters, and P1--P15 hold for this group, since it is quasisplit (the fixed points of the diagram automorphism of $A_3$), a case which Lusztig treats in \S16 by comparison with the split case, without $\tilde P$. Published proofs of P1--P15 for particular unequal-parameter cases, such as Geck's for dihedral groups \cite{Geck2011}, also use other methods. What the example shows is that, for unequal parameters, the deduction of P4--P14 from P1--P3 and $\tilde P$ cannot be used in general. We did not find the example, or any other failure of $\tilde P$, in the literature; our search was not exhaustive.
+
+In 14.4--14.14, $\tilde P$ is used only for pairs with $\aF(z')=\aF(z)$, apart from the deduction of P4. A natural weakening is therefore $\tilde P_=$, the statement $\tilde P$ restricted to $\aF(z')=\aF(z)$, with P4 as a separate hypothesis. In our computations it holds for the unequal weight functions on $B_2$, $G_2$ and $I_2(8)$ that we tried, and for four of the five on $B_3$. For $B_3$ with weight $2$ on the generator that changes a sign and weight $1$ on the other two, the computation finds eight quadruples $(x,y,z,z')$ with $\aF(z')=\aF(z)$ for which the conclusion of $\tilde P_=$ fails. This has not been checked by hand.
+
+\subsection{Hypotheses of 14.13}
+The argument for 14.13 in \cite{Lusztig2003} passes from $\gamma_{x^{-1},x,d}\ne0$ to $\gamma_{x,d,x^{-1}}\ne0$, and at a second place makes a similar step; this is the cyclic symmetry P7, whereas the hypotheses listed for 14.13 are $\tilde P$, P2, P3, P4, P6, P8. The revised version of the book (arXiv:math/0208154v2, 2014) has the same list, and we found no erratum which mentions it. In the formal version we add P7 to the hypotheses. The conclusion of 14.13 is not in question, and neither is the combined statement ``P1, P2, P3 and $\tilde P$ imply P4--P14'', since P7 follows from P2--P5 by 14.7.
 
 A further study of P1--P15 with unequal parameters will appear separately.
 
@@ -457,12 +521,13 @@ The statements in \lean{Challenge/} have $1221$ lines; the whole development has
 \begin{itemize}
 \item Sections 5.2 and 5.3 of \cite{ChenHu}, which are not needed for Theorem~\ref{thm:chenhu}.
 \item The proofs of Tang's Propositions 4.6, 5.1, Theorem 5.4, and the maximality assertion of his Lemma 5.3; their statements are checked. Dyer's theorem that reflection subgroups are Coxeter groups is not needed.
-\item Section~\ref{sec:consequences}.
+\item Section~\ref{sec:consequences}. Formalizing Propositions~\ref{prop:local}, \ref{prop:newton}, \ref{prop:sandwich} and Corollary~\ref{cor:rank} is in progress; until it is finished they are results with proofs in this paper, not checked results.
 \item P1--P15 and $\tilde P$ are only stated.
+\item The computations behind Examples~\ref{ex:coef2} and~\ref{ex:ptilde} and the remarks after them. The values of Example~\ref{ex:ptilde} and the tests of Section~\ref{sec:p1p15} are reproduced by the script \lean{lean/scripts/check_p1_p15_small_groups.py}, which evaluates the Lean definitions transcribed into Python; it is not a proof.
 \end{itemize}
 
 \subsection{How this work was produced}
-The Lean development and the text of this paper were written with the help of AI coding agents (Claude models of Anthropic, used through Claude Code), working on the authors' instructions. Every statement listed in Appendix~\ref{app:table} as checked has been accepted by \lean{comparator}, so its proof has been checked by the Lean kernel independently of how it was produced; the trusted definitions and the statements were compared with the texts of \cite{ChenHu}, \cite{Tang} and \cite{Lusztig2003}. The mathematical arguments of Sections~\ref{sec:sharp} and~\ref{sec:consequences} that are not formalized were checked step by step, but not by machine. The authors take responsibility for the whole content.
+The Lean development and the text of this paper were written with the help of AI coding agents (Claude models of Anthropic, used through Claude Code), working on the authors' instructions. Every statement listed in Appendix~\ref{app:table} as checked has been accepted by \lean{comparator}, so its proof has been checked by the Lean kernel independently of how it was produced; the trusted definitions and the statements were compared with the texts of \cite{ChenHu}, \cite{Tang} and \cite{Lusztig2003}. The mathematical arguments of Sections~\ref{sec:sharp} and~\ref{sec:consequences} that are not formalized, and Example~\ref{ex:ptilde}, were checked step by step, but not by machine; the other computations reported in Sections~\ref{sec:consequences} and~\ref{sec:p1p15} were not checked by hand. The authors take responsibility for the whole content.
 
 % Acknowledgements: to be supplied (see README.md).
 
@@ -489,6 +554,7 @@ Theorem~\ref{thm:kl} & checked: \lean{bar_involution}, \lean{bar_involution_invo
 Lemma 13.5 and converse & checked: \lean{lemma_13_5}, \lean{bound_iff_kl_bound} \\
 Corollary~\ref{cor:afun} & checked: \lean{a_function_bound}, \lean{a_function} \\
 Section~\ref{sec:consequences} & not formalized \\
+Example~\ref{ex:ptilde} & computation, not formalized \\
 Section~\ref{sec:p1p15} & statements: \lean{KLData.P1}, \dots, \lean{KLData.P15}, \lean{KLData.Ptilde}; checked: the 7 statements of \lean{Challenge/Cells.lean} and the 24 of \lean{Challenge/Deductions.lean} \\
 \bottomrule
 \end{longtable}
