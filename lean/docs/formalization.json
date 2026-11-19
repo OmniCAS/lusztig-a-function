@@ -8482,7 +8482,9 @@
       "summary": "若 \\(x\\in W_I\\)、\\(y\\in W_J\\)，且 \\(v^n\\) 出现在 \\(f_{x,y,z}\\) 里，则存在有限的 \\(W_K\\)（\\(K\\subseteq I\\cap J\\)）使 \\(n\\le L(w_K)\\)。取 \\(I\\)、\\(J\\) 为支撑，就是 \\(\\deg f_{x,y,z}\\le N_L(W_{\\mathrm{supp}x\\cap\\mathrm{supp}y})\\)。对 \\((y,z)\\)、\\((x,z)\\) 两对同样成立。不假设 \\(S\\) 有限。",
       "notes": "证明：取 \\(I_0=\\mathrm{supp}\\,x\\subseteq I\\)、\\(J_0=\\mathrm{supp}\\,y\\subseteq J\\)（约化字的字母集，有限），\\(K_0=I_0\\cap J_0\\)。写 \\(x=x^1x_2\\)、\\(y=y_1y^2\\)，\\(x_2,y_1\\in W_{K_0}\\)，\\(x^1\\) 没有 \\(K_0\\) 中的右下降，\\(y^2\\) 没有 \\(K_0\\) 中的左下降。\\(y^2\\in W_{J_0}\\) 的左下降都在 \\(J_0\\) 里，所以 \\(y^2\\) 没有 \\(I_0\\) 中的左下降。于是对 \\(u\\in W_{K_0}\\)，\\(T_{x^1}T_uT_{y^2}=T_{x^1uy^2}\\)，而且 \\(u\\mapsto x^1uy^2\\) 单，所以\n\n\\[T_xT_y=\\sum_{u\\in W_{K_0}}f_{x_2,y_1,u}\\,T_{x^1uy^2}.\\]\n\n\\(f_{x_2,y_1,u}\\) 是有限秩 Coxeter 系统 \\(W_{K_0}\\) 的 Hecke 代数的结构常数（[抛物子群](#/item/ext-parabolic-system)），对它用[最优界](#/item/sharp-bound)，再取达到 \\(N_L(W_{K_0})\\) 的有限 \\(W_K\\)，\\(K\\subseteq K_0\\)。另外两个形式由循环对称 \\(f_{x,y,z}=f_{y,z^{-1},x^{-1}}\\) 得到。\n",
       "usedBy": [
-        "ext-arbitrary-rank"
+        "ext-arbitrary-rank",
+        "ext-signed-weights",
+        "ext-deletion-weight"
       ]
     },
     {
@@ -8880,6 +8882,208 @@
       ],
       "summary": "设 \\(w_0\\) 是有限 \\(W_J\\) 的最长元，\\(L(w_0)=N_L(W)\\)。则 \\(w_0\\) 的左胞腔是 \\(\\{xw_0\\mid x\\text{ 没有 }J\\text{ 中的右下降}\\}\\)；对所有 \\(w\\) 有 \\(w_0\\le_{LR}w\\)，所以含 \\(w_0\\) 的双边胞腔是最低的双边胞腔；并且每个 \\(a(z)=N_L(W)\\) 的 \\(z\\) 都在其中。任意秩、任意正权；由于最优界已证，这对所有有限秩的带权 Coxeter 群无条件成立。",
       "notes": "证明按 Xi 的论证（一般权）：\n\n- 左胞腔：若 \\(x\\) 没有 \\(J\\) 中的右下降，则 \\(xw_0\\) 约化，沿着 \\(x\\) 的约化字逐个左乘单反射，每一步 \\(c_sc_w=c_{sw}+\\cdots\\)（\\(sw>w\\)，`klStructConst_simple_of_not_isLeftDescent`），得 \\(xw_0\\le_Lw_0\\)。另一方面 \\(T_{(xw_0)^{-1}}T_{xw_0}=T_{w_0}(1+P)T_{w_0}\\)，\\(P\\) 的系数首项为正，所以 \\(f_{(xw_0)^{-1},xw_0,w_0}\\) 的次数是 \\(L(w_0)=N\\)，\\(\\Gamma\\ne0\\)，于是 \\(w_0\\le_Lxw_0\\)。反过来 \\(u\\le_Lw_0\\) 时 \\(w_0\\) 的右下降都是 \\(u\\) 的右下降（Lusztig 8.6，`isRightDescent_of_leL`），所以 \\(u=xw_0\\)。\n- 最低：\\(w=w'k\\)（\\(w'\\) 极小，\\(k\\in W_J\\)），\\(w'w_0=w\\cdot k^{-1}w_0\\) 长度相加，所以 \\(w_0\\sim_Lw'w_0\\le_Rw\\)。\n- \\(a(z)=N\\)：取 \\(\\Gamma(x,y,z)\\ne0\\)，则 \\(x\\sim_Rz\\)；写 \\(y=y'k\\)，\\(u=k^{-1}w_0\\)，取 \\(f_{z,u,z'}\\ne0\\)；\\(f_{x,yu,z'}=\\sum_df_{x,y,d}f_{d,u,z'}\\) 中 \\(d=z\\) 的项次数 \\(\\ge N\\)，没有相消，所以 \\(\\Gamma(x,yu,z')\\ne0\\)，\\(x\\sim_L(yu)^{-1}\\)；而 \\(yu=y'w_0\\sim_Lw_0\\)。\n\n没有形式化的：\\(\\Omega=\\{z\\mid a(z)=N\\}\\) 是否等于整个最低胞腔、\\(\\Omega=\\{a\\cdot w_I\\cdot b\\}\\)（Xi 的 Remark 1.8，一般情形未解决），以及 \\(\\Omega\\) 上的环结构。\n",
+      "usedBy": []
+    },
+    {
+      "id": "ext-signed-weights",
+      "title": "带符号的权：结构常数与局部最优界",
+      "paper": "本项目",
+      "group": "extensions",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.exists_signedHeckeBasis",
+        "LusztigBound.signed_structConst",
+        "LusztigBound.signed_local_bound"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.signed_structConst",
+          "file": "Challenge/Weights.lean",
+          "line": 49,
+          "keyword": "theorem",
+          "doc": "The structure constants for the weights `ε L` are `ε(x) ε(y) ε(z) f_{x,y,z}`.",
+          "code": "theorem LusztigBound.signed_structConst {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (ε : W →* ℤˣ) (H' : Type w') [Ring H'] [Algebra ℤ[T;T⁻¹] H']\n    (hbs : LusztigBound.SignedHeckeBasis cs L ε H') (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs L H) (x y z : W) :\n    hbs.structConst x y z = (((ε x * ε y * ε z : ℤˣ) : ℤ)) • hb.structConst x y z"
+        },
+        {
+          "name": "LusztigBound.signed_local_bound",
+          "file": "Challenge/Weights.lean",
+          "line": 58,
+          "keyword": "theorem",
+          "doc": "The local sharp bound for the weights `ε L`.",
+          "code": "theorem LusztigBound.signed_local_bound {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (ε : W →* ℤˣ) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hbs : LusztigBound.SignedHeckeBasis cs L ε H) {I J : Set B} {x y z : W}\n    (hx : x ∈ LusztigBound.parabolic cs I) (hy : y ∈ LusztigBound.parabolic cs J) {n : ℤ}\n    (h : (hbs.structConst x y z).coeff n ≠ 0) :\n    ∃ (K : Set B) (w : W), K ⊆ I ∩ J ∧ (LusztigBound.parabolic cs K : Set W).Finite ∧\n      LusztigBound.IsLongest cs K w ∧ n ≤ (L w : ℤ)"
+        },
+        {
+          "name": "LusztigBound.exists_signedHeckeBasis",
+          "file": "Challenge/Weights.lean",
+          "line": 41,
+          "keyword": "theorem",
+          "doc": "A Hecke algebra for signed weights exists.",
+          "code": "theorem LusztigBound.exists_signedHeckeBasis {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (ε : W →* ℤˣ) :\n    ∃ (H : Type v) (_ : Ring H) (_ : Algebra ℤ[T;T⁻¹] H),\n      Nonempty (LusztigBound.SignedHeckeBasis cs L ε H)"
+        },
+        {
+          "name": "LusztigBound.SignedHeckeBasis",
+          "file": "LusztigBound/Defs/Signed.lean",
+          "line": 20,
+          "keyword": "structure",
+          "doc": "The Hecke algebra for the weights `L'(s) = ε(s) L(s)`, where `L` is a positive weight function\nand `ε : W → {±1}` a character: `T_s² = (v^{L'(s)} - v^{-L'(s)}) T_s + 1`. (Every integer-valued\nweight function with nonzero values on `S` is of this form; this is not formalized.)",
+          "code": "structure SignedHeckeBasis (cs : CoxeterSystem M W) (L : WeightFunction cs) (ε : W →* ℤˣ)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] where\n  /-- The standard basis `T_w`, `w ∈ W`. -/\n  basis : Module.Basis W ℤ[T;T⁻¹] H\n  /-- `T_w T_{w'} = T_{ww'}` whenever `ℓ(ww') = ℓ(w) + ℓ(w')`. -/\n  basis_mul_basis : ∀ w w' : W, cs.length (w * w') = cs.length w + cs.length w' →\n    basis w * basis w' = basis (w * w')\n  /-- `T_s² = (v^{ε(s) L(s)} - v^{-ε(s) L(s)}) T_s + T_e`. -/\n  basis_simple_sq : ∀ i : B, basis (cs.simple i) * basis (cs.simple i) =\n    (LaurentPolynomial.T (((ε (cs.simple i) : ℤˣ) : ℤ) * (L (cs.simple i) : ℤ)) -\n      LaurentPolynomial.T (-(((ε (cs.simple i) : ℤˣ) : ℤ) * (L (cs.simple i) : ℤ))) :\n        ℤ[T;T⁻¹]) • basis (cs.simple i) + basis 1"
+        },
+        {
+          "name": "LusztigBound.SignedHeckeBasis.structConst_eq_sign",
+          "file": "LusztigBound/Extensions/Signed.lean",
+          "line": 105,
+          "keyword": "theorem",
+          "doc": "**The structure constants for signed weights** are `ε(x) ε(y) ε(z) f_{x,y,z}`.",
+          "code": "theorem SignedHeckeBasis.structConst_eq_sign {ε : W →* ℤˣ} {H' : Type*} [Ring H']\n    [Algebra ℤ[T;T⁻¹] H']\n    (hbs : SignedHeckeBasis cs L ε H') (hb : HeckeBasis cs L H) (x y z : W) :\n    hbs.structConst x y z = (((ε x * ε y * ε z : ℤˣ) : ℤ)) • hb.structConst x y z"
+        },
+        {
+          "name": "LusztigBound.SignedHeckeBasis.toHeckeBasis",
+          "file": "LusztigBound/Extensions/Signed.lean",
+          "line": 91,
+          "keyword": "def",
+          "doc": "A Hecke basis for the signed weights `ε L` gives one for the positive weights `L`:\n`ε(w) T_w`.",
+          "code": "noncomputable def SignedHeckeBasis.toHeckeBasis {ε : W →* ℤˣ} (hbs : SignedHeckeBasis cs L ε H) :\n    HeckeBasis cs L H where\n  basis"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.structConst_eq",
+          "file": "LusztigBound/Extensions/Signed.lean",
+          "line": 27,
+          "keyword": "theorem",
+          "doc": "The structure constants `f_{x,y,z}` do not depend on the Hecke algebra.",
+          "code": "theorem HeckeBasis.structConst_eq {H' : Type*} [Ring H'] [Algebra ℤ[T;T⁻¹] H']\n    (hb : HeckeBasis cs L H) (hb' : HeckeBasis cs L H') (x y z : W) :\n    hb.structConst x y z = hb'.structConst x y z"
+        }
+      ],
+      "concepts": [
+        "hecke-algebra",
+        "structure-constants-f"
+      ],
+      "uses": [
+        "ext-local-bound"
+      ],
+      "summary": "设 \\(L\\) 是正权，\\(\\varepsilon:W\\to\\{\\pm1\\}\\) 是特征，权 \\(L'(s)=\\varepsilon(s)L(s)\\) 的 Hecke 代数（`SignedHeckeBasis`，二次关系 \\(T_s^2=(v^{L'(s)}-v^{-L'(s)})T_s+1\\)）存在，其结构常数是 \\(\\varepsilon(x)\\varepsilon(y)\\varepsilon(z)f_{x,y,z}\\)，\\(f\\) 是 \\(L\\) 的结构常数；因此局部最优界对它也成立。任意秩。",
+      "notes": "\\(T''_w=\\varepsilon(w)T_w\\) 把权 \\(\\varepsilon L\\) 的 Hecke 基变成权 \\(L\\) 的 Hecke 基，反之亦然：\\(\\varepsilon(s)(v^{\\varepsilon(s)L(s)}-v^{-\\varepsilon(s)L(s)})=v^{L(s)}-v^{-L(s)}\\)。结构常数与代数无关（由展开式 (1.2)）。零权不在其中；“每个在 \\(S\\) 上非零的整数值权都是 \\(\\varepsilon L\\) 的形式”没有形式化。\n",
+      "usedBy": []
+    },
+    {
+      "id": "ext-deletion-weight",
+      "title": "删除序列的权：Newton 多面体的支撑函数形式",
+      "paper": "本项目",
+      "group": "extensions",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.deletion_weight_le",
+        "LusztigBound.deletion_weight_longest"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.deletion_weight_le",
+          "file": "Challenge/Weights.lean",
+          "line": 69,
+          "keyword": "theorem",
+          "doc": "The weight of a deletion sequence is at most `L(w_K)` for some finite `W_K`.",
+          "code": "theorem LusztigBound.deletion_weight_le {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (x : W)\n    (ω : List B) (hω : cs.IsReduced ω) (I : Finset ℕ)\n    (hI : LusztigBound.IsDeletionSequence cs x ω I) :\n    ∃ (K : Set B) (w : W), (LusztigBound.parabolic cs K : Set W).Finite ∧\n      LusztigBound.IsLongest cs K w ∧\n      ∑ i ∈ I, (ω[i]?).elim 0 (fun b => L (cs.simple b)) ≤ L w"
+        },
+        {
+          "name": "LusztigBound.deletion_weight_longest",
+          "file": "Challenge/Weights.lean",
+          "line": 80,
+          "keyword": "theorem",
+          "doc": "For a reduced word of the longest element `w` of `W_K`, all positions form a deletion\nsequence, of weight `L(w)`.",
+          "code": "theorem LusztigBound.deletion_weight_longest {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    {K : Set B} {w : W} (hw : LusztigBound.IsLongest cs K w) (ω : List B) (hω : cs.IsReduced ω)\n    (hw' : cs.wordProd ω = w) :\n    LusztigBound.IsDeletionSequence cs w ω (Finset.range ω.length) ∧\n      ∑ i ∈ Finset.range ω.length, (ω[i]?).elim 0 (fun b => L (cs.simple b)) = L w"
+        },
+        {
+          "name": "LusztigBound.posWeight_le_of_isDeletionSequence",
+          "file": "LusztigBound/Extensions/DeletionWeight.lean",
+          "line": 26,
+          "keyword": "theorem",
+          "doc": "**The weight of a deletion sequence** is at most `L(w_K)` for some finite `W_K`.",
+          "code": "theorem posWeight_le_of_isDeletionSequence (cs : CoxeterSystem M W) (L : WeightFunction cs)\n    (x : W) (ω : List B) (hω : cs.IsReduced ω) (I : Finset ℕ) (hI : IsDeletionSequence cs x ω I) :\n    ∃ (K : Set B) (w : W), (parabolic cs K : Set W).Finite ∧ IsLongest cs K w ∧\n      ∑ i ∈ I, (ω[i]?).elim 0 (fun b => L (cs.simple b)) ≤ L w"
+        },
+        {
+          "name": "LusztigBound.isDeletionSequence_range_of_isLongest",
+          "file": "LusztigBound/Extensions/DeletionWeight.lean",
+          "line": 69,
+          "keyword": "theorem",
+          "doc": "**For a longest element** `w = w_K` and a reduced word `ω` of it, all positions form a\ndeletion sequence for `(w, ω)`, and its weight is `L(w)`.",
+          "code": "theorem isDeletionSequence_range_of_isLongest (cs : CoxeterSystem M W) (L : WeightFunction cs)\n    {K : Set B} {w : W} (hw : IsLongest cs K w) (ω : List B) (hω : cs.IsReduced ω)\n    (hw' : cs.wordProd ω = w) :\n    IsDeletionSequence cs w ω (Finset.range ω.length) ∧\n      ∑ i ∈ Finset.range ω.length, (ω[i]?).elim 0 (fun b => L (cs.simple b)) = L w"
+        }
+      ],
+      "concepts": [
+        "deletion-sequence",
+        "structure-constants-f"
+      ],
+      "uses": [
+        "ext-local-bound"
+      ],
+      "summary": "设 \\(\\omega\\) 是约化字，\\(I\\) 是 \\((x,\\omega)\\) 的删除序列，则对某个有限 \\(W_K\\) 的最长元 \\(w_K\\)，\\(\\sum_{i\\in I}L(s_i)\\le L(w_K)\\)；对 \\(w_K\\) 的约化字，全部位置构成删除序列，权等于 \\(L(w_K)\\)。任意秩、任意正权。",
+      "notes": "由 (1.2)，\\(f_{x,y,z_I}=\\sum_{I'}\\xi_{I'}\\)（\\(I'\\) 取满足 \\(z_{I'}=z_I\\) 的删除序列）；每个 \\(\\xi_{I'}\\) 首一、次数为 \\(I'\\) 的权，不相消，所以 \\(f_{x,y,z_I}\\) 有次数不小于 \\(I\\) 的权的项，再用局部最优界。(1.2) 的指标集与 \\(L\\) 无关，所以对所有正权 \\(L\\) 成立的这两条，就是多参数结构常数的 Newton 多面体包含关系在每个正整数方向上的支撑函数形式；到多参数 Hecke 代数的翻译没有形式化。\n",
+      "usedBy": [
+        "ext-affine-a2"
+      ]
+    },
+    {
+      "id": "ext-affine-a2",
+      "title": "Ã₂ 的一个结构常数：f_{x,x,x} = 2ξ³ + ξ",
+      "paper": "本项目（内核计算）",
+      "group": "extensions",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.affineA2_structConst"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.affineA2_structConst",
+          "file": "Challenge/AffineA2.lean",
+          "line": 26,
+          "keyword": "theorem",
+          "doc": "`f_{x,x,x} = 2ξ³ + ξ` for `x = s₀s₁s₀s₂s₀s₁s₀` in `Ã₂` with `L = ℓ`, `ξ = v - v⁻¹`.",
+          "code": "theorem LusztigBound.affineA2_structConst {W : Type v} [Group W]\n    (cs : CoxeterSystem LusztigBound.affineA2 W) (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : LusztigBound.HeckeBasis cs (LusztigBound.WeightFunction.ofLength cs) H) :\n    hb.structConst\n        (cs.simple 0 * cs.simple 1 * cs.simple 0 * cs.simple 2 * cs.simple 0 * cs.simple 1 *\n          cs.simple 0)\n        (cs.simple 0 * cs.simple 1 * cs.simple 0 * cs.simple 2 * cs.simple 0 * cs.simple 1 *\n          cs.simple 0)\n        (cs.simple 0 * cs.simple 1 * cs.simple 0 * cs.simple 2 * cs.simple 0 * cs.simple 1 *\n          cs.simple 0) =\n      2 • (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1)) ^ 3 +\n        (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1) : ℤ[T;T⁻¹])"
+        },
+        {
+          "name": "LusztigBound.affineA2",
+          "file": "LusztigBound/Defs/AffineA2.lean",
+          "line": 12,
+          "keyword": "def",
+          "doc": "The Coxeter matrix of type `Ã₂`: three generators, `m(i, j) = 3` for `i ≠ j`.",
+          "code": "def affineA2 : CoxeterMatrix (Fin 3) where\n  M"
+        },
+        {
+          "name": "LusztigBound.Compute.AffineA2.structConst_word",
+          "file": "LusztigBound/Compute/AffineA2.lean",
+          "line": 180,
+          "keyword": "theorem",
+          "doc": "**`f_{x,x,x} = 2ξ³ + ξ`** for `x = s₀s₁s₀s₂s₀s₁s₀` in `Ã₂`, `L = ℓ`,\n`ξ = v - v⁻¹`.",
+          "code": "theorem structConst_word {H : Type*} [Ring H] [Algebra ℤ[T;T⁻¹] H]\n    (hb : HeckeBasis cs (WeightFunction.ofLength cs) H) :\n    hb.structConst (cs.wordProd word) (cs.wordProd word) (cs.wordProd word) =\n      2 • (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1)) ^ 3 +\n        (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1) : ℤ[T;T⁻¹])"
+        },
+        {
+          "name": "LusztigBound.Compute.AffineA2.good_eq",
+          "file": "LusztigBound/Compute/AffineA2.lean",
+          "line": 174,
+          "keyword": "theorem",
+          "doc": "The kernel finds the three sets `I` among the 128 subsets of the 7 positions.",
+          "code": "theorem good_eq :\n    (Finset.range 7).powerset.filter (fun I => goodB I = true) = {{3}, {0, 3, 6}, {2, 3, 4}}"
+        },
+        {
+          "name": "LusztigBound.Compute.AffineA2.isRightDescent_iff",
+          "file": "LusztigBound/Compute/AffineA2.lean",
+          "line": 101,
+          "keyword": "theorem",
+          "doc": "Right descents, by the sign of `π(l) α_i`.",
+          "code": "theorem isRightDescent_iff (l : List (Fin 3)) (i : Fin 3) :\n    cs.IsRightDescent (cs.wordProd l) i ↔ descB l i = true"
+        }
+      ],
+      "concepts": [
+        "structure-constants-f",
+        "deletion-sequence"
+      ],
+      "uses": [
+        "ext-deletion-weight"
+      ],
+      "summary": "在 \\(\\tilde A_2\\) 型仿射 Weyl 群里（`affineA2`：\\(i\\ne j\\) 时 \\(m(i,j)=3\\)），取 \\(L=\\ell\\)，\\(x=s_0s_1s_0s_2s_0s_1s_0\\)，\\(\\xi=v-v^{-1}\\)，则 \\(f_{x,x,x}=2\\xi^3+\\xi\\)。",
+      "notes": "\\(\\tilde A_2\\) 的几何表示在单根基下是整数矩阵，并且是忠实的（`rho_injective`），所以群里的相等与右下降（`isRightDescent_iff_nonpos`）都在整数向量上判定。由 (1.2)，\\(f_{x,x,x}\\) 是 7 个位置的删除序列 \\(I\\) 中满足 \\(z_I=x\\) 的那些 \\(\\xi_I\\) 之和；内核在 128 个子集里找到 \\(\\{3\\}\\)、\\(\\{0,3,6\\}\\)、\\(\\{2,3,4\\}\\)，所以 \\(f_{x,x,x}=\\xi+2\\xi^3\\)。内核时间约 0.3 秒。最高次 \\(\\xi^3\\) 的系数 2 说明这里最优界 \\(3=L(w_K)\\) 由两条不同的删除序列达到。\n",
       "usedBy": []
     }
   ],
@@ -9456,9 +9660,9 @@
     }
   ],
   "source": {
-    "commit": "a193494cb7a3e77c1534b89777a7bea649abd199",
+    "commit": "555a896d22dc0ed587bfb39f7866ebb1c159c822",
     "date": "2026-11-19",
-    "certifiedTargets": 124,
-    "leanLines": 22443
+    "certifiedTargets": 130,
+    "leanLines": 22954
   }
 }
