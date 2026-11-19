@@ -73,9 +73,13 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
      (sandwich): checked in Lean (`comparator/extensions.json`, 11 statements, commit e96e474),
      with no statement assuming `S` finite. Theorem 6.5, except the ring of part (d) and two
      small additions in (a) and (c): checked in Lean (`comparator/lowestcell.json`, 5 statements,
-     commit 0bdbaea). Proposition 6.3 (Newton polytope), Theorem 6.5(d) and Corollary 6.9
-     (`Λ ⊆ Ω`): proofs in the paper, not formalized; called results with proofs, not checked
-     results, until comparator accepts them. For `L = ℓ` and affine `W`, 6.8 is contained in Shi's description of the lowest cell.
+     commit 0bdbaea). Proposition 6.3 (Newton polytope): only its key inequality is
+     checked (`deletion_weight_le`, `deletion_weight_longest`); the multi-parameter algebra is not
+     in Lean, so never write that 6.3 itself is checked. Remark 6.4 (signed weights): the signed
+     algebra, its structure constants and the local bound are checked; the reduction of an
+     arbitrary non-zero weight is not. Example 6.7 (`f_{x,x,x} = 2ξ³ + ξ` in `Ã_2`): checked.
+     Theorem 6.5(d) and Corollary 6.9 (`Λ ⊆ Ω`): proofs in the paper, not formalized. The round
+     closed at commit de55c9e: 14 comparator configurations, 130 statements. For `L = ℓ` and affine `W`, 6.8 is contained in Shi's description of the lowest cell.
 - Not ours, and said so: boundedness (Chen–Hu, Invent. Math. 2026), the sharp bound (Tang,
   unrefereed), and the lowest two-sided cell (Xi for `L = ℓ`, Xie for general `L`, as recorded in
   Chen–Hu §1.1(4)). Theorem 6.5 is a self-contained proof of that known consequence (Xi's method, nothing new claimed); it does not
@@ -90,7 +94,7 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
 
 Formalization:
 
-1. Rerun the twelve comparator configurations on Linux with the `landrun` sandbox at a tagged
+1. Rerun the fourteen comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 8.2 now says that the runs were made on macOS without the sandbox, and
    should be updated after that run.
 2. Freeze the line counts of Section 8.4 at the tagged commit.
