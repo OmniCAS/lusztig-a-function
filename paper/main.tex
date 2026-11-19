@@ -469,7 +469,7 @@ The same computation finds that $\tilde P$ fails for every unequal weight functi
 
 This does not contradict \cite{Lusztig2003}: Lusztig never asserts $\tilde P$ for unequal parameters, and P1--P15 hold for this group, since it is quasisplit (the fixed points of the diagram automorphism of $A_3$), a case which Lusztig treats in \S16 by comparison with the split case, without $\tilde P$. Published proofs of P1--P15 for particular unequal-parameter cases, such as Geck's for dihedral groups \cite{Geck2011}, also use other methods. What the example shows is that, for unequal parameters, the deduction of P4--P14 from P1--P3 and $\tilde P$ cannot be used in general. We did not find the example, or any other failure of $\tilde P$, in the literature; our search was not exhaustive.
 
-In 14.4--14.14, $\tilde P$ is used only for pairs with $\aF(z')=\aF(z)$, apart from the deduction of P4. A natural weakening is therefore $\tilde P_=$, the statement $\tilde P$ restricted to $\aF(z')=\aF(z)$, with P4 as a separate hypothesis. In our computations it holds for the unequal weight functions on $B_2$, $G_2$ and $I_2(8)$ that we tried, and for four of the five on $B_3$. The exception is $B_3$ with generators $s,t,u$, $m(s,t)=4$, $m(s,u)=3$, $m(t,u)=2$, and weights $L(t)=2$, $L(s)=L(u)=1$. For $(x,y,z,z')=(stsus,\,sust,\,stu,\,tstu)$ the computation gives $\aF(z)=\aF(z')=3$ and $h_{x,y,z}=v^3+2v+2v^{-1}+v^{-3}$, so $\gamma_{x,y,z^{-1}}=1$; moreover $c_tc_{stu}=c_{tstu}+(v+v^{-1})c_{ut}$, so $z'\leftarrow_Lz$, and in fact $z\sim_Lz'$; but $h_{x',y,z'}=0$ for every $x'$. So $\tilde P_=$ fails. For this weight function there are exactly eight such quadruples, all with $\aF$-value $3$; for two of them $\gamma_{x,y,z^{-1}}=-1$. These are computer results, reproduced by a second, independently written program; they have not been checked by hand and are not part of the formalization.
+In 14.4--14.14, $\tilde P$ is used only for pairs with $\aF(z')=\aF(z)$, apart from the deduction of P4. A natural weakening is therefore $\tilde P_=$, the statement $\tilde P$ restricted to $\aF(z')=\aF(z)$, with P4 as a separate hypothesis. In our computations it holds for the unequal weight functions on $B_2$, $G_2$ and $I_2(8)$ that we tried, and for four of the five on $B_3$. The exception is $B_3$ with generators $s,t,u$, $m(s,t)=4$, $m(s,u)=3$, $m(t,u)=2$, and weights $L(t)=2$, $L(s)=L(u)=1$. For $(x,y,z,z')=(stsus,\,sust,\,stu,\,tstu)$ the computation gives $\aF(z)=\aF(z')=3$ and $h_{x,y,z}=v^3+2v+2v^{-1}+v^{-3}$, so $\gamma_{x,y,z^{-1}}=1$; moreover $c_tc_{stu}=c_{tstu}+(v+v^{-1})c_{ut}$, so $z'\leftarrow_Lz$, and in fact $z\sim_Lz'$; but $h_{x',y,z'}=0$ for every $x'$. So $\tilde P_=$ fails. The failure of $\tilde P_=$ is checked in Lean, by a computation checked by the Lean kernel, for every Hecke algebra of this weighted group: the values $\aF(z)=\aF(z')=3$, $\gamma_{x,y,z^{-1}}=1$, $z'\leftarrow_Lz$, $z\sim_Lz'$, and $h_{x',y,z'}=0$ for every $x'$. The rest is computation only, found by computer and reproduced by a second, independently written program, and not checked by hand: the explicit $h_{x,y,z}$ and product $c_tc_{stu}$ above, and the facts that for this weight function there are exactly eight such quadruples, all with $\aF$-value $3$, and that $\gamma_{x,y,z^{-1}}=-1$ for two of them.
 
 \subsection{Hypotheses of 14.13}
 The argument for 14.13 in \cite{Lusztig2003} passes from $\gamma_{x^{-1},x,d}\ne0$ to $\gamma_{x,d,x^{-1}}\ne0$, and at a second place makes a similar step; this is the cyclic symmetry P7, whereas the hypotheses listed for 14.13 are $\tilde P$, P2, P3, P4, P6, P8. The revised version of the book (arXiv:math/0208154v2, 2014) has the same list, and we found no erratum which mentions it. In the formal version we add P7 to the hypotheses. The conclusion of 14.13 is not in question, and neither is the combined statement ``P1, P2, P3 and $\tilde P$ imply P4--P14'', since P7 follows from P2--P5 by 14.7.
@@ -493,7 +493,7 @@ A formal proof is only as good as its statement. The development separates state
 Two choices deserve comment. The theorems are stated for \emph{every} algebra with a Hecke basis rather than for one construction of $\Hk$, which makes them independent of how $\Hk$ is built; that such an algebra exists is a separate checked statement (\lean{exists_hecke_algebra}). And ``longest'' is a predicate, so the definition of $\NL$ does not presuppose the uniqueness of the longest element; that $\NL$ is a maximum is again checked (\lean{nL_isGreatest}).
 
 \subsection{How the statements are checked}
-Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge (the elaborated statements are compared), that the proofs use no axioms beyond the three standard ones (\lean{propext}, \lean{Quot.sound}, \lean{Classical.choice}), and that the exported proofs are accepted by the Lean kernel. There are eleven pairs, with $118$ statements in all (Appendix~\ref{app:table}). The runs reported here were made on macOS, where the sandbox \lean{landrun} used by \lean{comparator} is not available; there the same checks run without a sandbox, which is adequate for checking one's own files.
+Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge (the elaborated statements are compared), that the proofs use no axioms beyond the three standard ones (\lean{propext}, \lean{Quot.sound}, \lean{Classical.choice}), and that the exported proofs are accepted by the Lean kernel. There are twelve pairs, with $124$ statements in all (Appendix~\ref{app:table}). The runs reported here were made on macOS, where the sandbox \lean{landrun} used by \lean{comparator} is not available; there the same checks run without a sandbox, which is adequate for checking one's own files.
 
 A machine-readable registry lists every formalized item with its reference in the literature, its Lean declarations, its status and its dependencies; a script checks that it agrees with the sources and with the comparator configurations. Every numbered item of \cite{ChenHu} is listed in it with its status.
 
@@ -506,7 +506,7 @@ For a conjecture that is only stated, the formal statement is the whole content,
 \toprule
 Directory of \lean{lean/LusztigBound/} & Content & Lines \\
 \midrule
-\lean{Defs/} & trusted definitions & 1113 \\
+\lean{Defs/} & trusted definitions & 1141 \\
 \lean{Reduction/} & path expansion; existence of $\Hk$ & 928 \\
 \lean{Roots/} & geometric representation, roots; Appendix B of \cite{ChenHu} & 1215 \\
 \lean{Ramsey/} & Ramsey's theorem, Gram matrices, Theorem 1.5 of \cite{ChenHu} & 532 \\
@@ -514,24 +514,24 @@ Directory of \lean{lean/LusztigBound/} & Content & Lines \\
 \lean{Bounds/} & Theorem~\ref{thm:chenhu}, the value of the bound & 1402 \\
 \lean{Sharp/} & Section~\ref{sec:sharp} & 4845 \\
 \lean{KL/} & Section~\ref{sec:kl}, Section~\ref{sec:p1p15} & 3696 \\
-\lean{Compute/} & the group $B_2$, Example~\ref{ex:ptilde} & 251 \\
+\lean{Compute/} & the groups $B_2$, $B_3$; Example~\ref{ex:ptilde}, failure of $\tilde P_=$ & 4433 \\
 \lean{Extensions/} & parabolic subgroups; Propositions~\ref{prop:local}, \ref{prop:sandwich}, Corollary~\ref{cor:rank}, Theorem~\ref{thm:top} & 1208 \\
 \bottomrule
 \end{tabular}
 \end{center}
-The statements in \lean{Challenge/} have $1523$ lines; the whole development has about $21{,}700$. Theorem~\ref{thm:simple} is \lean{Sharp/Simple.lean} ($231$ lines), with $228$ lines of facts on parabolic subgroups in \lean{Sharp/ParabolicLength.lean}.
+The statements in \lean{Challenge/} have $1616$ lines; the whole development has about $25{,}400$. Theorem~\ref{thm:simple} is \lean{Sharp/Simple.lean} ($231$ lines), with $228$ lines of facts on parabolic subgroups in \lean{Sharp/ParabolicLength.lean}.
 
 \subsection{What is not formalized}
 \begin{itemize}
 \item Sections 5.2 and 5.3 of \cite{ChenHu}, which are not needed for Theorem~\ref{thm:chenhu}.
 \item The proofs of Tang's Propositions 4.6, 5.1, Theorem 5.4, and the maximality assertion of his Lemma 5.3; their statements are checked. Dyer's theorem that reflection subgroups are Coxeter groups is not needed.
 \item From Section~\ref{sec:consequences}: Proposition~\ref{prop:newton}, part (d) and the last sentence of part (c) of Theorem~\ref{thm:top}, and Corollary~\ref{cor:lambda}. They are results with proofs in this paper, not checked results.
-\item P1--P15 and $\tilde P$ are only stated; for $\tilde P$, its failure in Example~\ref{ex:ptilde} is checked.
-\item The computations behind Example~\ref{ex:coef2} and the remarks after Examples~\ref{ex:coef2} and~\ref{ex:ptilde} (the failure of $\tilde P$ in Example~\ref{ex:ptilde} itself is checked). The values of Example~\ref{ex:ptilde} and the tests of Section~\ref{sec:p1p15} are reproduced by the script \lean{lean/scripts/check_p1_p15_small_groups.py}, which evaluates the Lean definitions transcribed into Python; it is not a proof.
+\item P1--P15, $\tilde P$ and $\tilde P_=$ are only stated; the failures of $\tilde P$ in Example~\ref{ex:ptilde} and of $\tilde P_=$ for $B_3$ are checked.
+\item The computations behind Example~\ref{ex:coef2} and the remarks after Examples~\ref{ex:coef2} and~\ref{ex:ptilde} (the failure of $\tilde P$ in Example~\ref{ex:ptilde} and that of $\tilde P_=$ for $B_3$ are checked). The values of Example~\ref{ex:ptilde} and the tests of Section~\ref{sec:p1p15} are reproduced by the script \lean{lean/scripts/check_p1_p15_small_groups.py}, which evaluates the Lean definitions transcribed into Python; it is not a proof.
 \end{itemize}
 
 \subsection{How this work was produced}
-The Lean development and the text of this paper were written with the help of AI coding agents (Claude models of Anthropic, used through Claude Code), working on the authors' instructions. Every statement listed in Appendix~\ref{app:table} as checked has been accepted by \lean{comparator}, so its proof has been checked by the Lean kernel independently of how it was produced; the trusted definitions and the statements were compared with the texts of \cite{ChenHu}, \cite{Tang} and \cite{Lusztig2003}. The mathematical arguments of Sections~\ref{sec:sharp} and~\ref{sec:consequences} that are not formalized, were checked step by step, but not by machine, and so was Example~\ref{ex:ptilde} before it was checked in Lean; the other computations reported in Sections~\ref{sec:consequences} and~\ref{sec:p1p15} were not checked by hand (the $B_3$ example of Section~\ref{sec:p1p15} was reproduced by a second program). The authors take responsibility for the whole content.
+The Lean development and the text of this paper were written with the help of AI coding agents (Claude models of Anthropic, used through Claude Code), working on the authors' instructions. Every statement listed in Appendix~\ref{app:table} as checked has been accepted by \lean{comparator}, so its proof has been checked by the Lean kernel independently of how it was produced; the trusted definitions and the statements were compared with the texts of \cite{ChenHu}, \cite{Tang} and \cite{Lusztig2003}. The mathematical arguments of Sections~\ref{sec:sharp} and~\ref{sec:consequences} that are not formalized, were checked step by step, but not by machine, and so was Example~\ref{ex:ptilde} before it was checked in Lean; the other computations reported in Sections~\ref{sec:consequences} and~\ref{sec:p1p15} were not checked by hand (the failures of $\tilde P$ and $\tilde P_=$ in Section~\ref{sec:p1p15} are checked in Lean). The authors take responsibility for the whole content.
 
 % Acknowledgements: to be supplied (see README.md).
 
@@ -540,7 +540,7 @@ The Lean development and the text of this paper were written with the help of AI
 \section{Results and their formal counterparts}\label{app:table}
 %======================================================================
 
-All Lean names are in the namespace \lean{LusztigBound}. ``Checked'' means that the statement is among the $118$ statements accepted by \lean{comparator}; other names are theorems of the development.
+All Lean names are in the namespace \lean{LusztigBound}. ``Checked'' means that the statement is among the $124$ statements accepted by \lean{comparator}; other names are theorems of the development.
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
 \toprule
@@ -563,11 +563,12 @@ Proposition~\ref{prop:sandwich} & checked: \lean{sandwich_of_isBound}, \lean{san
 Theorem~\ref{thm:top} & (a) without the final equivalence, checked: \lean{top_coeff_eq}; (b) checked: \lean{top_coeff_symm}; (c) first sentence, checked: \lean{top_coeff_ne_zero}; (e) checked: \lean{lowest_left_cell}; (f) checked: \lean{lowest_two_sided_cell}; (d) not formalized \\
 Rest of Section~\ref{sec:consequences} & not formalized \\
 Example~\ref{ex:ptilde} & checked: \lean{not_ptilde_B}$_2$, \lean{ptilde_witness_B}$_2$, \lean{aFun_B}$_2$, with \lean{exists_weightFunction_B}$_2$, \lean{nonempty_klData_B}$_2$ \\
+Failure of $\tilde P_=$ ($B_3$) & checked: \lean{not_ptildeEq_B}$_3$, \lean{ptildeEq_witness_B}$_3$, \lean{aFun_values_B}$_3$, \lean{ptildeEq_of_ptilde}, with \lean{exists_weightFunction_B}$_3$, \lean{nonempty_klData_B}$_3$ \\
 Section~\ref{sec:p1p15} & statements: \lean{KLData.P1}, \dots, \lean{KLData.P15}, \lean{KLData.Ptilde}; checked: the 7 statements of \lean{Challenge/Cells.lean} and the 24 of \lean{Challenge/Deductions.lean} \\
 \bottomrule
 \end{longtable}
 
-\subsection*{The 118 checked statements}
+\subsection*{The 124 checked statements}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
 \toprule
@@ -585,6 +586,7 @@ Configuration & Statements \\
 \lean{extensions} (11) & \lean{parabolic_coxeterSystem}, \lean{local_bound}, \lean{local_bound_right}, \lean{local_bound_left}, \lean{isBound_iff_longestWeights_le}, \lean{bounded_iff_bddAbove_longestWeights}, \lean{sharp_bound_isLeast_of_bddAbove}, \lean{klData_exists_iff_bddAbove}, \lean{klData_a_isGreatest}, \lean{sandwich_of_isBound}, \lean{sandwich} \\
 \lean{lowestcell} (5) & \lean{top_coeff_eq}, \lean{top_coeff_symm}, \lean{top_coeff_ne_zero}, \lean{lowest_left_cell}, \lean{lowest_two_sided_cell} \\
 \lean{counterexampleb2} (5) & \lean{exists_weightFunction_B}$_2$, \lean{nonempty_klData_B}$_2$, \lean{aFun_B}$_2$, \lean{ptilde_witness_B}$_2$, \lean{not_ptilde_B}$_2$ \\
+\lean{counterexampleb3} (6) & \lean{exists_weightFunction_B}$_3$, \lean{nonempty_klData_B}$_3$, \lean{ptildeEq_of_ptilde}, \lean{aFun_values_B}$_3$, \lean{ptildeEq_witness_B}$_3$, \lean{not_ptildeEq_B}$_3$ \\
 \bottomrule
 \end{longtable}
 

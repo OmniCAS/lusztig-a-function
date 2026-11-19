@@ -64,9 +64,9 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
      checked by hand, and checked in Lean: `comparator/counterexampleb2.json`, 5 statements,
      commit c75f8f1). Worded as "this route to P4–P14 is not available in
      general", never as an error of Lusztig. The weaker `P̃_=` fails for `B_3`, `L(t) = 2`,
-     `L(s) = L(u) = 1`: found by computer and reproduced by a second, independently written
-     program (`projects/11-19-lusztig-extensions-lean/reports/11-19-b3-recheck.md`); not checked
-     by hand, not certified in Lean.
+     `L(s) = L(u) = 1`: checked in Lean (`comparator/counterexampleb3.json`, 6 statements,
+     commit f3a39e7). Computation only (two independent programs, not by hand): the number of
+     such quadruples (8), `γ = −1` in two of them, the explicit polynomials.
   3. §7.2: the argument of 14.13 uses P7, which is not among its listed hypotheses (still so in
      arXiv:math/0208154v2). The conclusion is not in question.
   4. Proposition 6.1 (local bound), Corollary 6.2 (arbitrary rank) and Proposition 6.8
@@ -90,7 +90,7 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
 
 Formalization:
 
-1. Rerun the eleven comparator configurations on Linux with the `landrun` sandbox at a tagged
+1. Rerun the twelve comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 8.2 now says that the runs were made on macOS without the sandbox, and
    should be updated after that run.
 2. Freeze the line counts of Section 8.4 at the tagged commit.
@@ -109,7 +109,7 @@ Literature:
 8. Before posting, ask someone who knows cells with unequal parameters (for instance Geck,
    Bonnafé or Guilhot) to look at Example 7.1 (`P̃`) and §7.2 (14.13). Books not consulted:
    Bonnafé 2017, Geck–Jacon 2011.
-9. `Ω ⊆ Λ` and the `P̃_=` failure are computations only (the latter reproduced twice); Xi (1990) is cited from memory.
+9. `Ω ⊆ Λ` is a computation only; Xi (1990) is cited from memory.
 
 Policy (arXiv): generative AI tools are not listed as authors, and significant use must be
 reported (arXiv moderation policy). New submitters to mathematics need an endorsement unless
