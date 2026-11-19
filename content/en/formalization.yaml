@@ -1078,7 +1078,7 @@ items:
     paper: "Lusztig's book 14.3–14.14"
     title: "The auxiliary statement P̃ (does not hold in general) and Lusztig's reduction (14.3–14.14)"
     summary: |-
-      \(\tilde P\): if \(\gamma_{x,y,z^{-1}}\ne0\) and \(z'\leftarrow_Lz\), then there is an \(x'\) such that the coefficient of \(v^{a(z)}\) in \(h_{x',y,z'}\) is nonzero. Lusztig proves that P4–P14 can be derived from P1, P2, P3 and \(\tilde P\), and he proves \(\tilde P\) in the equal-parameter case. It is not one of the conjectures: a computation in this project shows that \(\tilde P\) does not hold for \(B_2\) with \(L(s)=1\), \(L(t)=2\). The statement is written as a Lean proposition.
+      \(\tilde P\): if \(\gamma_{x,y,z^{-1}}\ne0\) and \(z'\leftarrow_Lz\), then there is an \(x'\) such that the coefficient of \(v^{a(z)}\) in \(h_{x',y,z'}\) is nonzero. Lusztig proves that P4–P14 can be derived from P1, P2, P3 and \(\tilde P\), and he proves \(\tilde P\) in the equal-parameter case. It is not one of the conjectures: \(\tilde P\) does not hold for \(B_2\) with \(L(s)=1\), \(L(t)=2\), and this is proved in Lean ([the counterexample in B₂](#/item/conj-p-tilde-b2)). The statement is written as a Lean proposition.
     notes: |-
       Statement (`KLData.Ptilde`, Lusztig 14.3). In particular it gives \(a(z')\ge a(z)\): going one step down along \(\leftarrow_L\), the top degree does not drop.
 
@@ -1102,7 +1102,7 @@ items:
 
       The reason: for equal parameters, the coefficient of \(c_{x'}\) (\(x'\ne x\)) in \(c_sc_x\) is an integer; for unequal parameters it can have positive degree, here \(c_tc_{sts}=c_{stst}+(v+v^{-1})c_{ts}\). Hence the coefficient \(v^2+2+v^{-2}\) of \(c_{z'}\) in \(c_tc_xc_y\) equals \((v+v^{-1})\cdot h_{ts,st,tst}=(v+v^{-1})^2\): the \(v^2\) arises as the product of two factors of degree 1, not from a single \(h_{x',y,z'}\).
 
-      This counterexample was computed in this project with `scripts/check_p1_p15_small_groups.py` and then checked by hand. The script finds counterexamples for \(B_2\), \(G_2\) and \(B_3\) with unequal parameters, and finds that \(\tilde P\) holds in all the equal-parameter cases. We did a simple search and found no record of \(\tilde P\) failing; as far as we have checked, Geck's paper on dihedral groups with unequal parameters (arXiv:0711.2522) proves P1–P14 by a different criterion, and we did not see \(\tilde P\) being used. The search was not complete, so it cannot be concluded from it that the literature has no such record.
+      This counterexample was computed in this project with `scripts/check_p1_p15_small_groups.py` and then checked by hand; it is now proved in Lean ([the counterexample in B₂](#/item/conj-p-tilde-b2), a kernel computation). The script finds counterexamples for \(B_2\), \(G_2\) and \(B_3\) with unequal parameters, and finds that \(\tilde P\) holds in all the equal-parameter cases. We did a simple search and found no record of \(\tilde P\) failing; as far as we have checked, Geck's paper on dihedral groups with unequal parameters (arXiv:0711.2522) proves P1–P14 by a different criterion, and we did not see \(\tilde P\) being used. The search was not complete, so it cannot be concluded from it that the literature has no such record.
 
       Conclusion: the route “P1, P2, P3, \(\tilde P\) imply P4–P14” applies only in the cases where \(\tilde P\) holds (for example, equal parameters). For general weight functions, P4–P14 need other proofs.
 
@@ -1406,6 +1406,25 @@ items:
 
       Not formalized: whether \(\Omega=\{z\mid a(z)=N\}\) is the whole lowest cell, \(\Omega=\{a\cdot w_I\cdot b\}\) (Xi's Remark 1.8, open in general), and the ring structure on \(\Omega\).
     paper: "Xi 2012 Theorem 1.5, Corollary 1.6 (L = ℓ, assuming the sharp bound); general weights: Xie 2017, as reported by Chen–Hu"
+  conj-b2-afun:
+    title: "B₂ with L(s) = 1, L(t) = 2: the weight function, the Kazhdan–Lusztig datum and the values of the a-function"
+    summary: |-
+      Let \((W,S)\) be of type \(B_2\) (Mathlib's `CoxeterMatrix.B 2`), \(s=s_0\), \(t=s_1\). A weight function with \(L(s)=1\), \(L(t)=2\) exists; every Hecke algebra has its Kazhdan–Lusztig datum; and the a-function takes the values \(0,1,2,2,2,2,3,6\) on \(1,s,t,st,ts,sts,tst,stst\). This holds for every such \(W\), Hecke algebra and datum.
+    notes: |-
+      The proof is a finite computation in the kernel (`decide +kernel`). The general part is parametrized by tables (`LusztigBound/Compute/Tables.lean`, `Hecke.lean`); only “these tables describe \(W\)” is specific to \(B_2\) (`realizes` in `Compute/B2.lean`):
+
+      - The group: the 8 elements are represented by the fixed words \(1,s,t,st,ts,sts,tst,stst\). The table of left multiplication by simple reflections is verified by 16 group identities (two of them use the braid relation \(stst=tsts\)), so these elements exhaust \(W\); their images in the dihedral group of order 8 are pairwise distinct, so they are distinct. Lengths are computed layer by layer from “\(\ell(w)\le k+1\iff\ell(w)\le k\) or some \(\ell(sw)\le k\)”.
+      - The Hecke algebra: elements are lists of integer monomials \(c\,v^kX_w\), with \(X_w\) read as \(T_w\) or \(c_w\). The list operation for left multiplication by \(T_s\) is proved correct from the two defining relations of the Hecke algebra alone.
+      - The KL basis: \(c_{st}=c_sc_t\), \(c_{ts}=c_tc_s\), \(c_{sts}=c_sc_tc_s\), \(c_{tst}=c_tc_sc_t-(v+v^{-1})c_t\), \(c_{stst}=c_sc_tc_sc_t-(v+v^{-1})c_sc_t\). The right-hand sides are bar-invariant, so the computation only has to check that they are \(\equiv T_w\) modulo \(H_{<0}\), and then uses the uniqueness of the KL basis. The 16 products \(c_sc_w\), \(c_tc_w\) are verified in the standard basis.
+      - The 64 products \(c_xc_y\) are computed in the KL basis (about 0.1 s in the kernel), and the coefficients of \(h_{x,y,z}\) are read off by the linear independence of the KL basis. The values of the a-function come from “no degree exceeds \(a(z)\)” together with one witness \((x,y)\) for each \(z\).
+    paper: "This project (a kernel computation)"
+  conj-p-tilde-b2:
+    title: "P̃ fails for B₂ with L(s) = 1, L(t) = 2"
+    summary: |-
+      For \(B_2\) with \(L(s)=1\), \(L(t)=2\), and every Hecke algebra with its Kazhdan–Lusztig datum, \(\tilde P\) (`KLData.Ptilde`) does not hold. Take \(x=sts\), \(y=z=st\), \(z'=tst\): \(a(z)=2\), \(a(z')=3\), \(\gamma_{x,y,z^{-1}}=1\), \(z'\leftarrow_Lz\), and for every \(x'\) the coefficient of \(v^{a(z)}\) in \(h_{x',y,z'}\) is 0.
+    notes: |-
+      The last four facts are exactly the conditions of \(\tilde P\) at \((x,y,z,z')=(sts,st,st,tst)\): \(\gamma_{x,y,z^{-1}}\) is the coefficient of \(v^2\) in \(h_{sts,st,st}=v^2+2+v^{-2}\); \(z'\leftarrow_Lz\) because \(h_{t,st,tst}=1\); the only nonzero \(h_{x',st,tst}\) are \(h_{t,st,tst}=1\) and \(h_{ts,st,tst}=v+v^{-1}\). Here \(a(z')=a(z)+1\), unlike the counterexample in \(B_3\), which has \(a(z')=a(z)\). For the method of computation see [the values of the a-function](#/item/conj-b2-afun).
+    paper: "This project (a kernel computation)"
 paperItems:
   "§1.1 定义":
     label: "§1.1 Definitions"

@@ -867,7 +867,7 @@ experiments:
     result: >-
       P1–P15 hold in all cases; the four wrong variants fail on every non-commutative group tested. \(\tilde P\)
       holds in all equal-parameter cases and has counterexamples for \(B_2\), \(G_2\), \(B_3\) with unequal
-      parameters; the smallest one (\(B_2\), \(L(s)=1\), \(L(t)=2\)) was checked by hand.
+      parameters; the smallest one (\(B_2\), \(L(s)=1\), \(L(t)=2\)) was checked by hand and is certified in Lean.
   extensions-numerics:
     title: "Where the problem goes next: numerical experiments on the local bound, extremal triples, leading coefficients and P̃"
     question: >-
