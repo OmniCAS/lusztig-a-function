@@ -51,9 +51,9 @@ parts:
         title: { zh: 已知情形, en: Known cases }
         intro:
           zh: |-
-            在 Chen–Hu 之前，猜想 13.4 已在一些类里得到证明：有限型、等参数的仿射 Weyl 群（Lusztig 1985）、秩 3（Zhou 2013）、Coxeter 图为完全图（等参数 Xi 2012，带权 Shi–Yang 2016），以及 Coxeter 矩阵不含 3 的情形（Li–Shi 2019）。其中 Zhou、Xi 与 Li–Shi 的证明都用到只涉及三四个生成元的局部“禁止前缀”引理；本章先介绍这类引理，再逐一介绍各个结果。
+            在 Chen–Hu 之前，猜想 13.4 已在一些类里得到证明：有限型、等参数的仿射 Weyl 群（Lusztig 1985）、秩 3（等参数，Zhou 2013）、Coxeter 图为完全图（等参数 Xi 2012，带权 Shi–Yang 2016），以及 Coxeter 矩阵不含 3 的情形（带权，Li–Shi 2019）。其中 Zhou、Xi 与 Li–Shi 的证明都用到只涉及三四个生成元的局部“禁止前缀”引理；本章先介绍这类引理，再逐一介绍各个结果。
           en: |-
-            Before Chen–Hu, Conjecture 13.4 had been proved for several classes: finite type, affine Weyl groups with equal parameters (Lusztig 1985), rank 3 (Zhou 2013), complete Coxeter graphs (Xi 2012 for equal parameters, Shi–Yang 2016 with weights), and Coxeter matrices without the entry 3 (Li–Shi 2019). The proofs of Zhou, Xi and Li–Shi all use local “forbidden prefix” lemmas that involve only three or four generators; this chapter introduces these lemmas first and then the results one by one.
+            Before Chen–Hu, Conjecture 13.4 had been proved for several classes: finite type, affine Weyl groups with equal parameters (Lusztig 1985), rank 3 with equal parameters (Zhou 2013), complete Coxeter graphs (Xi 2012 for equal parameters, Shi–Yang 2016 with weights), and Coxeter matrices without the entry 3, with weights (Li–Shi 2019). The proofs of Zhou, Xi and Li–Shi all use local “forbidden prefix” lemmas that involve only three or four generators; this chapter introduces these lemmas first and then the results one by one.
         sections: [finite-type-known, lusztig-1985-affine, forbidden-prefix-lemmas, zhou-2013-rank-three, xi-2012-complete-graph, shi-yang-2016-weighted-complete, li-shi-2019-no-three]
 
   - id: boundedness
@@ -127,9 +127,9 @@ parts:
         title: { zh: 胞腔与最低双边胞腔, en: Cells and the lowest two-sided cell }
         intro:
           zh: |-
-            本章介绍由 Kazhdan–Lusztig 基的乘法定义的左、右与双边胞腔，以及 \(a\)-函数取最大值的最低双边胞腔。它们是下一章 P1–P15 的对象：P1–P15 讲的是 \(a\)-函数、胞腔与首项系数之间的关系。
+            本章介绍由 Kazhdan–Lusztig 基的乘法定义的左、右与双边胞腔，以及最低双边胞腔，\(a\)-函数取到最大值的元素都在其中。它们是下一章 P1–P15 的对象：P1–P15 讲的是 \(a\)-函数、胞腔与首项系数之间的关系。
           en: |-
-            This chapter introduces the left, right and two-sided cells defined by multiplication in the Kazhdan–Lusztig basis, and the lowest two-sided cell, where the \(a\)-function takes its largest value. They are the objects of P1–P15 in the next chapter, which are about the relations between the \(a\)-function, cells and leading coefficients.
+            This chapter introduces the left, right and two-sided cells defined by multiplication in the Kazhdan–Lusztig basis, and the lowest two-sided cell, which contains every element where the \(a\)-function takes its largest value. They are the objects of P1–P15 in the next chapter, which are about the relations between the \(a\)-function, cells and leading coefficients.
         sections: [cells, lowest-two-sided-cell]
       - id: p1-p15
         title: { zh: P1–P15 与渐近环, en: P1–P15 and the asymptotic ring }
