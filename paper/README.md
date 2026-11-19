@@ -1,0 +1,98 @@
+# Paper
+
+*A machine-checked proof of Lusztig's sharp bound for Hecke algebras with unequal parameters.*
+
+A self-contained paper for mathematicians (arXiv math.RT, cross-list cs.LO) about the Lean
+formalization in [`../lean`](../lean). It is separate from the website. Sections 1–7 are
+ordinary mathematics; everything about Lean is in Section 8 and Appendix A.
+
+Status: **draft.** `main.pdf` (15 pages) is compiled from `main.tex` with Tectonic 0.17.0;
+the build has no overfull boxes, no undefined references and no BibTeX warnings. The author
+list, addresses and acknowledgements are left empty (see the comments in `main.tex`).
+
+## Files
+
+| File | Content |
+| --- | --- |
+| `main.tex` | the paper (`amsart`) |
+| `refs.bib` | bibliography (BibTeX, style `amsplain`) |
+| `main.pdf` | the compiled paper |
+
+## Building
+
+Any LaTeX engine with BibTeX works; the source uses only standard packages.
+
+Packages: `amsart` and `amsplain.bst` (from `amscls`), `amsmath`, `amssymb` (`amsfonts`),
+`amsthm`, `mathtools`, `enumitem`, `booktabs`, `longtable` and `array` (from `tools`),
+`geometry`, `hyperref` (with `url`), `iftex`; under pdfLaTeX also `fontenc`, `inputenc`,
+`lmodern`.
+
+**Tectonic** (the build used for `main.pdf`; a single executable which downloads the packages it
+needs on first run and runs BibTeX itself). From this directory:
+
+```bash
+~/.local/bin/tectonic main.tex
+```
+
+It writes `main.pdf` and nothing else (add `--keep-logs` for `main.log`, `main.blg`; do not
+commit those).
+
+**TinyTeX / TeX Live** (pdfLaTeX + BibTeX):
+
+```bash
+tlmgr install amscls mathtools enumitem booktabs geometry hyperref
+```
+
+```bash
+latexmk -pdf main.tex
+```
+
+or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflatex main`.
+
+## What the paper claims, and what it does not
+
+- Conjecture 13.4 of Lusztig (= Conjecture 1.1 of Chen–Hu) has a proof checked in Lean,
+  following the preprint of Q. Tang (hexagon:2611.00210, not refereed), with the part leading
+  to his Proposition 5.5 replaced by our own argument (Theorem 4.3). The paper does not claim
+  that the published literature settles the conjecture.
+- Section 6 (consequences) is proved in the paper and not formalized. Its Theorem 6.5
+  (top-degree coefficients, lowest two-sided cell) is Xi's argument carried over to arbitrary
+  positive weights; it does not rely on Xie (2017).
+- P1–P15 are stated, not proved. Lusztig's deductions 14.4–14.14 are implications.
+- No claim of being the first formalization of anything.
+
+## Open items before submission
+
+Formalization:
+
+1. Rerun the eight comparator configurations on Linux with the `landrun` sandbox at a tagged
+   commit; Section 8.2 now says that the runs were made on macOS without the sandbox, and
+   should be updated after that run.
+2. Freeze the line counts of Section 8.4 at the tagged commit.
+3. Make the Lean development public, with an archived snapshot; Section 8 gives the
+   repository URL (currently private) and should also give the commit.
+
+Literature:
+
+4. Theorem 4.3: Parkinson–Yau was read in full (closest: their Corollary 2.7, Theorem 2.8);
+   Dyer–Hohlweg, Hohlweg–Nadeau–Williams and later work on cone types are not yet checked.
+5. Xie, J. Algebra 489 (2017): not read (not on arXiv). Section 6.4 cites it only as reported
+   by Chen–Hu.
+6. Repeat the search for related formalizations (Mathlib, the Lean projects on Coxeter groups
+   and Hecke algebras, Isabelle, Coq) just before submission.
+7. Check whether Tang's preprint has a newer version or an arXiv number, and cite that.
+8. The `B_2` example where Lusztig's auxiliary statement `P̃` fails is left out of this paper;
+   it goes with the planned paper on P1–P15.
+
+Policy (arXiv): generative AI tools are not listed as authors, and significant use must be
+reported (arXiv moderation policy). New submitters to mathematics need an endorsement unless
+they are authors of an earlier arXiv mathematics paper (arXiv blog, 2025-12-10 and 2026-01-21).
+
+Bibliography: the author attribution of `comparator`; the paper that the repository
+`dtubbenhauer/mu` accompanies; journal data for Parkinson–Yau (cited as arXiv:2107.09962).
+
+Decisions for the authors: author list and addresses; acknowledgements; whether to write to
+Q. Tang before posting; review of Section 8.6 "How this work was produced" (a factual draft is
+in place: AI coding agents wrote the Lean development and the text on the authors'
+instructions; the checked statements were verified by the Lean kernel; the authors take
+responsibility).

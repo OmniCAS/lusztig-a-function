@@ -42,6 +42,9 @@ import {
 } from "./experiments.js";
 import { escapeHTML, renderMarkdown, renderMathText } from "./markdown.js";
 import { loadWidgets } from "./widgets/load.js";
+import { bookFrame, chapterSectionsHTML, chapters as bookChapters, crumbsHTML, introPage, pageHeading, pageLink, pageOfChapter, pageOfConcept, pageOfGuide, pagerHTML } from "./book.js";
+import introSource from "../content/book/intro.md?raw";
+import introEnglish from "../content/en/book/intro.md?raw";
 import { parseHash } from "./route.js";
 import { citations, paperById, paperFileUrl, paperDownloadUrl, papers, sourceRefs, sourceDisplayRefs, isPdf, paperFormat } from "./papers.js";
 import { matchesQuery } from "../formalization/model.js";
@@ -77,14 +80,7 @@ localizeChrome();
 function siteNav() {
   return [
     { id: "home", href: "#/", label: tr("总览", "Home"), route: "home" },
-    { id: "guides", label: tr("导读", "Guides"), items: [
-      { route: "paper-guide", href: "#/paper-guide", label: tr("论文导读", "The paper"), hint: tr("Chen–Hu 证明了什么，证明怎样展开", "What Chen–Hu proved and how the proof goes") },
-      { route: "problem", href: "#/problem", label: tr("问题导读", "The problem"), hint: tr("Lusztig 的最优界猜想：完整命题与符号", "Lusztig's conjectured optimal bound, symbol by symbol") },
-      { route: "sharp-guide", href: "#/sharp-guide", label: tr("最优界的证明", "The sharp bound"), hint: tr("Conjecture 13.4 怎样被证明：路线、短论证与形式化", "How Conjecture 13.4 is proved: the route, the short argument, the formalization") },
-      { route: "p1-p15-guide", href: "#/p1-p15-guide", label: tr("P1–P15 在说什么", "What P1–P15 say"), hint: tr("Lusztig 的 15 条猜想：三个对象、六组性质、归约与例子", "Lusztig's fifteen conjectures: three objects, six groups, the reduction, examples") },
-      { route: "lean-reading", href: "#/lean-reading", label: tr("怎么读 Lean 陈述", "Reading the Lean statements"), hint: tr("给不读 Lean 的数学家：逐项对照主命题", "For mathematicians who do not read Lean: the main statement term by term") },
-      { route: "extensions-guide", href: "#/extensions-guide", label: tr("问题的延伸", "Where the problem goes next"), hint: tr("最优界之后：推广、变成无条件的结论、相关的猜想", "After the sharp bound: generalizations, consequences, related conjectures") },
-    ] },
+    { id: "book", href: "#/book", label: tr("正文", "Text"), route: "book" },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念", "All concepts, filtered by layer, kind and status") },
       { route: "results", href: "#/results", label: tr("结论总表", "Results"), hint: tr("定理、引理、猜想与例子，按可信状态分组", "Theorems, lemmas, conjectures and examples by status") },
@@ -658,26 +654,33 @@ function viewOverviewDoc(route) {
   const english = lang === "en" ? englishOverviewPages.get(doc.file) : null;
   const source = english ?? overviewPages.get(doc.file) ?? "";
   const untranslated = lang === "en" && !english && source;
-  const { html, headings } = renderMarkdown(source, resolve);
+  const rendered = renderMarkdown(source, resolve);
+  const { headings } = rendered;
+  const { html, figures } = numberFigures(rendered.html);
   const main = paperById.get("chen-hu-v10");
-  app.innerHTML = `
-    <div class="page concept-layout">
+  // A guide is the opening page of its chapter in the book.
+  const page = pageOfGuide(route);
+  const text = `
       <article class="article">
-        <div class="crumbs"><a href="#/">${tr("总览", "Home")}</a> › ${doc.crumb}</div>
-        <h1>${escapeHTML(doc.title)}</h1>
+        ${page ? crumbsHTML(page) : `<div class="crumbs"><a href="#/">${tr("总览", "Home")}</a> › ${doc.crumb}</div>`}
+        <h1>${page ? pageHeading(page) : escapeHTML(doc.title)}</h1>
         <p class="lead doc-subtitle">${escapeHTML(doc.subtitle)}</p>
         ${untranslated ? '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>' : ""}
         <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>
-      </article>
-      <aside class="aside">
+        ${page ? chapterSectionsHTML(page.chapter) : ""}
+        ${page ? pagerHTML(page) : ""}
+      </article>`;
+  const aside = `
+      <aside class="aside book-right">
         <section class="panel">
-          <h4>${tr("本页目录", "On this page")}</h4>
+          <h4>${tr("本页提纲", "On this page")}</h4>
           <ol class="toc">${headings.map((h) => `<li><button data-scroll="${h.id}">${escapeHTML(h.text)}</button></li>`).join("")}</ol>
         </section>
+        ${figuresPanel(figures)}
         <section class="panel">
           <h4>${tr("相关页面", "Related pages")}</h4>
           <ul class="exp-mini">
-            ${doc.other.map(([route, label]) => `<li><a href="#/${route}">${escapeHTML(label)}</a></li>`).join("")}
+            ${doc.other.map(([route, label]) => pageOfGuide(route) ? `<li>${pageLink(pageOfGuide(route))}</li>` : `<li><a href="#/${route}">${escapeHTML(label)}</a></li>`).join("")}
             ${main?.file ? `<li><a href="#/paper/${main.id}">${tr(`${escapeHTML(main.cite[0])} 原文`, `${escapeHTML(main.cite[0])}, the original`)}</a></li>` : ""}
             <li><a href="#/experiments">${tr("计算实验与证明尝试", "Computations and proof attempts")}</a></li>
           </ul>
@@ -716,8 +719,65 @@ function viewOverviewDoc(route) {
             <li><a href="#/lean-reading">${tr("怎么读 Lean 陈述", "How to read the Lean statements")}</a></li>
           </ul>
         </section>` : ""}
-      </aside>
-    </div>`;
+      </aside>`;
+  app.innerHTML = page ? bookFrame(page, text, aside) : `<div class="page concept-layout">${text}${aside}</div>`;
+  labelFigures(app);
+  revealBookToc();
+}
+
+/** The introduction of the book (#/book): the results, who proved them, how far they are verified. */
+function viewBookIntro() {
+  const certified = formalization.source?.certifiedTargets ?? formalizationItems.reduce((total, item) => total + item.certified.length, 0);
+  let source = lang === "en" ? introEnglish : introSource;
+  source = certified ? source.replaceAll("{{certified}}", String(certified)) : source.replace(/（共 \{\{certified\}\}[^）]*）|\s*\(\{\{certified\}\}[^)]*\)/g, "");
+  const { html, headings } = renderMarkdown(source, resolve);
+  const main = `
+      <article class="article">
+        ${crumbsHTML(introPage)}
+        <h1>${pageHeading(introPage)}</h1>
+        <div class="prose">${html}</div>
+        ${pagerHTML(introPage)}
+      </article>`;
+  const aside = `
+      <aside class="aside book-right">
+        <section class="panel">
+          <h4>${tr("本页提纲", "On this page")}</h4>
+          <ol class="toc">${headings.map((h) => `<li><button data-scroll="${h.id}">${escapeHTML(h.text)}</button></li>`).join("")}</ol>
+        </section>
+      </aside>`;
+  app.innerHTML = bookFrame(introPage, main, aside);
+}
+
+/** The opening page of a chapter without a guide (#/book/<id>): a short introduction and its sections. */
+function viewBookChapter(id) {
+  const page = pageOfChapter(id);
+  if (!page) {
+    app.innerHTML = `<div class="page narrow"><h1>${tr("未找到这一章", "Chapter not found")}</h1><p><a href="#/book">${tr("回到正文", "Back to the text")}</a></p></div>`;
+    return;
+  }
+  if (page.chapter.guide) {
+    navigate(page.chapter.href, true);
+    return;
+  }
+  const chapter = page.chapter;
+  const main = `
+      <article class="article">
+        ${crumbsHTML(page)}
+        <h1>${pageHeading(page)}</h1>
+        <div class="prose book-chapter-intro">${renderMarkdown(chapter.intro, resolve).html}</div>
+        ${chapterSectionsHTML(chapter)}
+        ${pagerHTML(page)}
+      </article>`;
+  const siblings = bookChapters.filter((other) => other.part === chapter.part);
+  const aside = `
+      <aside class="aside book-right">
+        <section class="panel">
+          <h4>${escapeHTML([chapter.part.label, chapter.part.title].filter(Boolean).join(" "))}</h4>
+          <ul class="book-links">${siblings.map((other) => `<li${other === chapter ? ' class="current"' : ""}>${pageLink(pageOfChapter(other.id))}</li>`).join("")}</ul>
+        </section>
+      </aside>`;
+  app.innerHTML = bookFrame(page, main, aside);
+  revealBookToc();
 }
 
 function viewResults(params) {
@@ -869,19 +929,68 @@ function paperPane(concept, paper, page, sourceId) {
       </section>`;
 }
 
+/**
+ * The figures of a rendered page (interactive figures and pictures): gives each an id "fig-k" and
+ * returns the list for the right column ("本页的图").
+ */
+function numberFigures(html) {
+  const figures = [];
+  // One pass in document order; the static picture inside an interactive figure is not counted.
+  const out = html.replace(/<figure class="widget-block"[^>]*>[\s\S]*?<\/figure>|<img src="([^"]*)" alt="([^"]*)"/g, (match, src, alt) => {
+    const id = `fig-${figures.length + 1}`;
+    if (match.startsWith("<figure")) {
+      figures.push({ id, label: "" }); // filled from the rendered caption (labelFigures)
+      return match.replace('<figure class="widget-block"', `<figure id="${id}" class="widget-block"`);
+    }
+    figures.push({ id, label: alt || src.split("/").at(-1) });
+    return `<img id="${id}" src="${src}" alt="${alt}"`;
+  });
+  return { html: out, figures };
+}
+
+const figuresPanel = (figures) => figures.length ? `
+        <section class="panel">
+          <h4>${tr("本页的图", "Figures on this page")}</h4>
+          <ol class="toc">${figures.map((f) => `<li><button data-scroll="${f.id}" data-figure="${f.id}">${escapeHTML(f.label)}</button></li>`).join("")}</ol>
+        </section>` : "";
+
+/** The labels of "本页的图": the text of each caption, without KaTeX's hidden MathML copy. */
+function labelFigures(root) {
+  for (const button of root.querySelectorAll("button[data-figure]")) {
+    if (button.textContent.trim()) continue;
+    const caption = root.querySelector(`#${button.dataset.figure} figcaption`);
+    if (!caption) continue;
+    const copy = caption.cloneNode(true);
+    copy.querySelectorAll(".katex-mathml").forEach((node) => node.remove());
+    const text = copy.textContent.replace(/^(图：|Figure: )/, "").trim();
+    button.textContent = text.length > 40 ? `${text.slice(0, 40)}…` : text;
+  }
+}
+
+/** Concepts as links to their sections in the book, in the order of the book. */
+function sectionLinks(ids) {
+  const inBook = ids.map((id) => pageOfConcept(id)).filter(Boolean).sort((a, b) => a.index - b.index);
+  return `<ul class="book-links">${inBook.map((page) => `<li>${pageLink(page)}</li>`).join("")}</ul>`;
+}
+
+/** Keeps the current entry of the table of contents in view inside the left column. */
+function revealBookToc() {
+  const left = app.querySelector(".book-left");
+  const current = left?.querySelector(".current");
+  if (left && current) left.scrollTop = Math.max(0, current.offsetTop - left.clientHeight / 3);
+}
+
 function viewConcept(id, params = new URLSearchParams()) {
   const concept = byId.get(id);
   if (!concept) {
     app.innerHTML = `<div class="page narrow"><h1>${tr("未找到概念", "Concept not found")}</h1><p>${tr(`没有 id 为 <code>${escapeHTML(id)}</code> 的概念。`, `There is no concept with id <code>${escapeHTML(id)}</code>. `)}<a href="#/list">${tr("回到目录", "Back to the concepts")}</a></p></div>`;
     return;
   }
-  const { html, headings } = rendered(concept);
+  const { headings } = rendered(concept);
+  const { html, figures } = numberFigures(rendered(concept).html);
+  const page = pageOfConcept(id);
   const closure = sortIds(ancestors(id));
   const downstream = descendants(id);
-  const sameLayer = concepts.filter((item) => item.layer === concept.layer);
-  const index = sameLayer.indexOf(concept);
-  const prev = sameLayer[index - 1];
-  const next = sameLayer[index + 1];
 
   const closureHTML = closure.length
     ? groupByLayer(closure)
@@ -899,12 +1008,11 @@ function viewConcept(id, params = new URLSearchParams()) {
   const openPaper = requested?.file ? requested : null;
   const openPage = Number(params.get("p")) || null;
 
-  app.innerHTML = `
-    <div class="page concept-layout${openPaper ? " with-paper" : ""}">
+  const main = `
       <article class="article">
-        <div class="crumbs"><a href="#/">${tr("总览", "Home")}</a> › <a href="#/list?layer=${concept.layer}">${layerLabel(concept.layer)} ${escapeHTML(layerById.get(concept.layer).title)}</a></div>
+        ${page ? crumbsHTML(page) : `<div class="crumbs"><a href="#/">${tr("总览", "Home")}</a></div>`}
         <header class="concept-head" style="--c:${layerColor(concept.layer)}">
-          <h1>${escapeHTML(concept.title)}</h1>
+          <h1>${page ? pageHeading(page) : escapeHTML(concept.title)}</h1>
           <div class="concept-en">${escapeHTML(concept.alt)} <code>${concept.id}</code></div>
           <div class="badges">${layerBadge(concept.layer)}${kindBadge(concept.kind)}${statusBadge(concept)}<a class="badge link-badge" href="#/graph?focus=${id}">${tr("依赖图 →", "Dependency graph →")}</a></div>
           <p class="lead">${summaryHTML(concept)}</p>
@@ -912,44 +1020,46 @@ function viewConcept(id, params = new URLSearchParams()) {
         </header>
         <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>
         ${conceptLeanSlot(id)}
-        <nav class="pager">
-          ${prev ? `<a href="#/c/${prev.id}">← ${escapeHTML(prev.title)}</a>` : "<span></span>"}
-          ${next ? `<a href="#/c/${next.id}">${escapeHTML(next.title)} →</a>` : "<span></span>"}
-        </nav>
-      </article>
-      ${openPaper ? paperPane(concept, openPaper, openPage, params.get("source")) : `<aside class="aside">
+        ${page ? pagerHTML(page) : ""}
+      </article>`;
+  const aside = openPaper ? paperPane(concept, openPaper, openPage, params.get("source")) : `<aside class="aside book-right">
         ${
           headings.length
             ? `<section class="panel">
-          <h4>${tr("本页目录", "On this page")}</h4>
+          <h4>${tr("本页提纲", "On this page")}</h4>
           <ol class="toc">${headings.map((h) => `<li><button data-scroll="${h.id}">${escapeHTML(h.text)}</button></li>`).join("")}</ol>
         </section>`
             : ""
         }
+        ${figuresPanel(figures)}
         ${formalizationPanel(id)}
-        ${relatedCasesPanel(id)}
-        ${relatedExperimentsPanel(id)}
         <section class="panel">
-          <h4>${tr("直接依赖", "Direct dependencies")} <small>${concept.deps.length}</small></h4>
-          ${concept.deps.length ? `<div class="chips">${sortIds(concept.deps).map((item) => conceptLink(item)).join("")}</div>` : `<p class="muted-text">${tr("无", "None")}</p>`}
+          <h4>${tr("用到的节", "Uses")} <small>${concept.deps.length}</small></h4>
+          ${concept.deps.length ? sectionLinks(concept.deps) : `<p class="muted-text">${tr("无", "None")}</p>`}
         </section>
         <section class="panel">
-          <h4>${tr("被直接引用", "Used directly by")} <small>${concept.dependents.length}</small></h4>
-          ${concept.dependents.length ? `<div class="chips">${sortIds(concept.dependents).map((item) => conceptLink(item)).join("")}</div>` : `<p class="muted-text">${tr("无", "None")}</p>`}
+          <h4>${tr("被用到的节", "Used by")} <small>${concept.dependents.length}</small></h4>
+          ${concept.dependents.length ? sectionLinks(concept.dependents) : `<p class="muted-text">${tr("无", "None")}</p>`}
           ${downstream.size > concept.dependents.length ? `<p class="muted-text">${tr(`间接影响 ${downstream.size} 个概念。`, `Indirectly affects ${downstream.size} concepts.`)}</p>` : ""}
         </section>
-        <section class="panel">
-          <h4>${tr("完整前置依赖", "All prerequisites")} <small>${closure.length}</small></h4>
-          <p class="muted-text">${tr("传递闭包，按层级与拓扑序排列。", "The transitive closure, ordered by layer and topologically.")}</p>
-          ${closureHTML}
-        </section>
+        ${relatedCasesPanel(id)}
+        ${relatedExperimentsPanel(id)}
         <section class="panel">
           <h4>${tr("出处", "Sources")} <small>${tr("点击在右侧打开原文", "Click to open the source on the right")}</small></h4>
           <ul class="sources">${sourceItems(concept).map((item) => `<li>${item}</li>`).join("")}</ul>
         </section>
-      </aside>`}
-    </div>`;
+        <section class="panel">
+          <details>
+            <summary><h4>${tr("完整前置依赖", "All prerequisites")} <small>${closure.length}</small></h4></summary>
+            <p class="muted-text">${tr("传递闭包，按层级与拓扑序排列。", "The transitive closure, ordered by layer and topologically.")}</p>
+            ${closureHTML}
+          </details>
+        </section>
+      </aside>`;
+  app.innerHTML = bookFrame(page, main, aside, { withPaper: Boolean(openPaper) });
   fillConceptLean(id, app, app.querySelector(".aside .toc"));
+  labelFigures(app);
+  revealBookToc();
 }
 
 function outcomeBadge(outcome) {
@@ -1690,6 +1800,7 @@ function render() {
     results: () => viewResults(route.params),
     list: () => viewList(route.params),
     c: () => viewConcept(route.arg, route.params),
+    book: () => (route.arg ? viewBookChapter(route.arg) : viewBookIntro()),
     graph: () => viewGraph(route.params),
     papers: () => viewPapers(route.params),
     paper: () => viewPaper(route.arg, route.params),
@@ -1713,7 +1824,8 @@ function render() {
   };
   const token = ++renderToken;
   const name = routes[route.name] ? route.name : "home";
-  setActiveTab({ c: "list", paper: "papers", exp: "experiments", case: "cases" }[name] ?? name);
+  // The concept pages and the guides are pages of the book ("正文").
+  setActiveTab({ c: "book", ...Object.fromEntries(Object.keys(OVERVIEW_DOCS).map(key => [key, "book"])), paper: "papers", exp: "experiments", case: "cases" }[name] ?? name);
   if (name === "list") {
     const query = route.params.get("q") ?? "";
     if (searchInput.value !== query) searchInput.value = query;
@@ -1739,8 +1851,10 @@ function render() {
               : name === "cases"
                 ? tr("案例", "Cases")
             : OVERVIEW_DOCS[name]
-              ? OVERVIEW_DOCS[name].crumb
-              : null;
+              ? pageOfGuide(name)?.title ?? OVERVIEW_DOCS[name].crumb
+              : name === "book"
+                ? (route.arg ? pageOfChapter(route.arg)?.title : introPage.title) ?? tr("正文", "Text")
+                : null;
   document.title = title ? `${title} · ${siteName()}` : tr(`${siteName()} · 概念、证明与形式化`, `${siteName()} · concepts, proof and formalization`);
   void renderComments(location.hash, lang);
   document.querySelector('#comments-jump').textContent = tr('留言', 'Comments');
@@ -1748,6 +1862,18 @@ function render() {
 }
 
 app.addEventListener("click", (event) => {
+  const tocButton = event.target.closest("[data-book-toc]");
+  const layout = event.target.closest(".book-layout");
+  if (tocButton && layout) {
+    const open = !layout.classList.contains("toc-open");
+    layout.classList.toggle("toc-open", open);
+    tocButton.setAttribute("aria-expanded", String(open));
+    return;
+  }
+  if (layout?.classList.contains("toc-open") && !event.target.closest(".book-left")) {
+    layout.classList.remove("toc-open");
+    layout.querySelector("[data-book-toc]")?.setAttribute("aria-expanded", "false");
+  }
   if (event.target.closest(".reader-side")) {
     if (event.target.closest("[data-reader-back]")) {
       readerBack();
