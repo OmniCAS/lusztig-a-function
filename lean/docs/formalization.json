@@ -8207,7 +8207,9 @@
       "summary": "对任意秩的 \\((W,S,L)\\)（\\(S\\) 可以无限）：\\(N\\) 是界当且仅当对每个有限的 \\(W_I\\) 有 \\(L(w_I)\\le N\\)；所以有界当且仅当这些 \\(L(w_I)\\) 有界，此时 \\(N_L(W)=\\sup L(w_I)\\) 是最小的界，也是 a-函数的最大值；Kazhdan–Lusztig 数据存在当且仅当它们有界。",
       "notes": "“\\(\\Leftarrow\\)” 是[局部界](#/item/ext-local-bound)取 \\(I=J=S\\)：每个出现在 \\(f_{x,y,z}\\) 里的 \\(v^n\\) 都满足 \\(n\\le L(w_K)\\)，\\(W_K\\) 有限。“\\(\\Rightarrow\\)” 是 \\(f_{w_I,w_I,w_I}\\) 在 \\(v^{L(w_I)}\\) 处系数为 1（与秩无关）。其余各条是推论：\\(0\\) 在集合里，有上界时上确界取到，就是最小的界；a-函数的最大值取到最小的界（`exists_aFun_eq_of_isLeast`，原来有限秩的证明去掉有限性）。\n\n例子：可数多个生成元、任意两生成元之积阶为 \\(\\infty\\) 的 universal Coxeter 群，权有界时有界；\\(A_\\infty\\)（有限置换群）无界。\n",
       "usedBy": [
-        "ext-sandwich"
+        "ext-sandwich",
+        "ext-top-gamma",
+        "ext-lowest-cell"
       ]
     },
     {
@@ -8290,7 +8292,9 @@
       ],
       "summary": "若 \\(L(w_I)\\) 是界（等价地，对每个有限的 \\(W_J\\) 有 \\(L(w_I)\\ge L(w_J)\\)），则对没有 \\(I\\) 中右下降的 \\(x\\) 和没有 \\(I\\) 中左下降的 \\(y\\)，\\(\\ell(xw_Iy)=\\ell(x)+\\ell(w_I)+\\ell(y)\\)。对任意正权成立，不只是 \\(L=\\ell\\)。`sandwich` 是只关于 Coxeter 群的陈述，证明经过 Hecke 代数。",
       "notes": "证明：\\(T_{xw}T_{wy}=T_x(T_wT_w)T_y=\\sum_{u\\in W_I}f_{w,w,u}\\,T_{xu}T_y\\)，所以 \\(f_{xw,wy,z}=\\sum_uf_{w,w,u}f_{xu,y,z}\\)，每一项都是零或首项系数为正，不会相消。\\(u=w\\) 的一项含 \\(f_{w,w,w}\\)，它首一、次数 \\(L(w)\\)。若 \\(\\ell(xw\\cdot y)<\\ell(xw)+\\ell(y)\\)，则某个 \\(f_{xw,y,z}\\) 有次数 \\(\\ge1\\) 的项（`exists_coeff_pos_of_length_lt`：对 \\(\\ell(y)\\) 归纳；需要“非零的结构常数最高次数 \\(\\ge0\\)”，`structConst_eq_zero_or_top`），于是 \\(f_{xw,wy,z}\\) 的次数 \\(>L(w)\\)，与 \\(L(w)\\) 是界矛盾。\n\n有了 Conjecture 1.1，取 \\(L(w_I)=N_L(W)\\)，sandwich 对所有有限秩的带权 Coxeter 群成立。\n",
-      "usedBy": []
+      "usedBy": [
+        "ext-lowest-cell"
+      ]
     },
     {
       "id": "ext-top-coeff",
@@ -8324,8 +8328,187 @@
       "uses": [
         "kl-lemma-13-5"
       ],
-      "summary": "若 \\(N\\) 是界，则 \\(h_{x,y,z}\\) 与 \\(f_{x,y,z}\\) 的 \\(v^N\\) 系数相等。不假设有限秩。最低双边胞腔（下一批）要用它。",
+      "summary": "若 \\(N\\) 是界，则 \\(h_{x,y,z}\\) 与 \\(f_{x,y,z}\\) 的 \\(v^N\\) 系数相等。不假设有限秩。[最低双边胞腔](#/item/ext-lowest-cell) 用到它。",
       "notes": "\\(c_xc_y=T_xT_y+(c_x-T_x)c_y+T_x(c_y-T_y)\\)，后两项的标准基系数次数 \\(\\le N-1\\)。一般地，若 \\(X\\) 的标准基系数次数 \\(\\le N\\)，则 \\(X\\) 在两组基下的坐标的 \\(v^N\\) 系数相同：\\(X=\\sum_uX_uc_u+\\sum_uX_u(T_u-c_u)\\)，后一和的系数次数 \\(\\le N-1\\)。\n",
+      "usedBy": [
+        "ext-top-gamma"
+      ]
+    },
+    {
+      "id": "ext-top-gamma",
+      "title": "最高次系数 Γ(x,y,z)：对称性与胞腔关系",
+      "paper": "Xi 2012 §1.4(b)–(d)（L = ℓ，以最优界为前提），一般权按同样的论证",
+      "group": "extensions",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.top_coeff_eq",
+        "LusztigBound.top_coeff_symm",
+        "LusztigBound.top_coeff_ne_zero"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.top_coeff_ne_zero",
+          "file": "Challenge/LowestCell.lean",
+          "line": 59,
+          "keyword": "theorem",
+          "doc": "**(3)** If `Γ(x,y,z) ≠ 0`, then `a(x) = a(y) = a(z) = N_L(W)`, `x ∼_R z`, `y ∼_L z` and\n`x ∼_L y⁻¹`.",
+          "code": "theorem LusztigBound.top_coeff_ne_zero {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) {x y z : W}\n    (h : (D.h x y z).coeff (LusztigBound.nL cs L : ℤ) ≠ 0) :\n    D.a x = LusztigBound.nL cs L ∧ D.a y = LusztigBound.nL cs L ∧ D.a z = LusztigBound.nL cs L ∧\n      D.eqvR x z ∧ D.eqvL y z ∧ D.eqvL x y⁻¹"
+        },
+        {
+          "name": "LusztigBound.top_coeff_eq",
+          "file": "Challenge/LowestCell.lean",
+          "line": 37,
+          "keyword": "theorem",
+          "doc": "**(1)** The coefficient of `v^{N_L(W)}` in `h_{x,y,z}` is that of `f_{x,y,z}`, and it is\n`≥ 0`.",
+          "code": "theorem LusztigBound.top_coeff_eq {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H]\n    [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) (D : LusztigBound.KLData hb)\n    (x y z : W) :\n    (D.h x y z).coeff (LusztigBound.nL cs L : ℤ) =\n        (hb.structConst x y z).coeff (LusztigBound.nL cs L : ℤ) ∧\n      0 ≤ (D.h x y z).coeff (LusztigBound.nL cs L : ℤ)"
+        },
+        {
+          "name": "LusztigBound.top_coeff_symm",
+          "file": "Challenge/LowestCell.lean",
+          "line": 47,
+          "keyword": "theorem",
+          "doc": "**(2)** `Γ(x,y,z) = Γ(y,z⁻¹,x⁻¹) = Γ(y⁻¹,x⁻¹,z⁻¹)`.",
+          "code": "theorem LusztigBound.top_coeff_symm {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H]\n    [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) (D : LusztigBound.KLData hb)\n    (x y z : W) :\n    (D.h x y z).coeff (LusztigBound.nL cs L : ℤ) =\n        (D.h y z⁻¹ x⁻¹).coeff (LusztigBound.nL cs L : ℤ) ∧\n      (D.h x y z).coeff (LusztigBound.nL cs L : ℤ) =\n        (D.h y⁻¹ x⁻¹ z⁻¹).coeff (LusztigBound.nL cs L : ℤ)"
+        },
+        {
+          "name": "LusztigBound.KLData.top_coeff_ne_zero",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 269,
+          "keyword": "theorem",
+          "doc": "If `Γ(x,y,z) ≠ 0`, then `a(x) = a(y) = a(z) = N`, `x ∼_R z`, `y ∼_L z` and `x ∼_L y⁻¹`.",
+          "code": "theorem top_coeff_ne_zero {x y z : W} (h : (D.h x y z).coeff (nL cs L : ℤ) ≠ 0) :\n    D.a x = nL cs L ∧ D.a y = nL cs L ∧ D.a z = nL cs L ∧ D.eqvR x z ∧ D.eqvL y z ∧\n      D.eqvL x y⁻¹"
+        },
+        {
+          "name": "LusztigBound.KLData.top_coeff_eq",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 253,
+          "keyword": "theorem",
+          "doc": "`Γ(x,y,z)` is the coefficient of `v^N` in `f_{x,y,z}`, and it is `≥ 0`.",
+          "code": "theorem top_coeff_eq (x y z : W) :\n    (D.h x y z).coeff (nL cs L : ℤ) = (hb.structConst x y z).coeff (nL cs L : ℤ) ∧\n      0 ≤ (D.h x y z).coeff (nL cs L : ℤ)"
+        },
+        {
+          "name": "LusztigBound.KLData.top_coeff_symm",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 262,
+          "keyword": "theorem",
+          "doc": "`Γ(x,y,z) = Γ(y,z⁻¹,x⁻¹) = Γ(y⁻¹,x⁻¹,z⁻¹)`.",
+          "code": "theorem top_coeff_symm (x y z : W) :\n    (D.h x y z).coeff (nL cs L : ℤ) = (D.h y z⁻¹ x⁻¹).coeff (nL cs L : ℤ) ∧\n      (D.h x y z).coeff (nL cs L : ℤ) = (D.h y⁻¹ x⁻¹ z⁻¹).coeff (nL cs L : ℤ)"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.coeff_structConst_nonneg",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 137,
+          "keyword": "theorem",
+          "doc": "The coefficient of `v^N` in a structure constant is `≥ 0` if `N` is a bound.",
+          "code": "theorem coeff_structConst_nonneg {N : ℕ} (hN : hb.IsBound N) (x y z : W) :\n    0 ≤ (hb.structConst x y z).coeff (N : ℤ)"
+        }
+      ],
+      "concepts": [
+        "a-function",
+        "kl-structure-constants",
+        "cells",
+        "lowest-two-sided-cell"
+      ],
+      "uses": [
+        "ext-top-coeff",
+        "ext-arbitrary-rank"
+      ],
+      "summary": "设 \\(N=N_L(W)\\)，\\(\\Gamma(x,y,z)\\) 为 \\(h_{x,y,z}\\) 的 \\(v^N\\) 系数。则 \\(\\Gamma(x,y,z)\\) 也是 \\(f_{x,y,z}\\) 的 \\(v^N\\) 系数，\\(\\Gamma\\ge0\\)；\\(\\Gamma(x,y,z)=\\Gamma(y,z^{-1},x^{-1})=\\Gamma(y^{-1},x^{-1},z^{-1})\\)；\\(\\Gamma(x,y,z)\\ne0\\) 推出 \\(a(x)=a(y)=a(z)=N\\)、\\(x\\sim_Rz\\)、\\(y\\sim_Lz\\)、\\(x\\sim_Ly^{-1}\\)。任意秩、任意正权。",
+      "notes": "第一条由 [h 与 f 的最高次系数](#/item/ext-top-coeff)；非负性是因为 \\(f_{x,y,z}\\) 的首项系数为正而次数 \\(\\le N\\)。第二条：\\(f\\) 的循环对称与 \\(h_{x,y,z}=h_{y^{-1},x^{-1},z^{-1}}\\)。第三条：把 \\(h_{x,y,z}\\ne0\\Rightarrow z\\le_Rx,\\ z\\le_Ly\\) 用在三个非零的 \\(\\Gamma\\)：\\((x,y,z)\\)、\\((y,z^{-1},x^{-1})\\)、\\((z^{-1},x,y^{-1})\\) 上，再用 \\(w\\le_Lw'\\iff w^{-1}\\le_Rw'^{-1}\\)。\n\n这是 Xi（arXiv:1106.2424）1.4 的论证，把“\\(\\eta\\) 的最高次系数”换成“\\(v^N\\) 的系数”；不用等参数的正性。\n",
+      "usedBy": [
+        "ext-lowest-cell"
+      ]
+    },
+    {
+      "id": "ext-lowest-cell",
+      "title": "最低双边胞腔：含 w₀ 的胞腔最低，含所有 a(z) = N_L(W) 的 z",
+      "paper": "Xi 2012 Theorem 1.5、Corollary 1.6（L = ℓ，以最优界为前提）；一般权：据 Chen–Hu 的转述为 Xie 2017",
+      "group": "extensions",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "LusztigBound.lowest_left_cell",
+        "LusztigBound.lowest_two_sided_cell"
+      ],
+      "lean": [
+        {
+          "name": "LusztigBound.lowest_two_sided_cell",
+          "file": "Challenge/LowestCell.lean",
+          "line": 80,
+          "keyword": "theorem",
+          "doc": "**(5)** With `w₀` as in (4): `w₀ ≤_LR w` for every `w ∈ W`, so the two-sided cell of `w₀` is\nthe lowest two-sided cell; and every `z` with `a(z) = N_L(W)` lies in it.",
+          "code": "theorem LusztigBound.lowest_two_sided_cell {B : Type u} {W : Type v} [Group W]\n    {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs)\n    (H : Type w) [Ring H] [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H)\n    (D : LusztigBound.KLData hb) {J : Set B} {w₀ : W} (hw₀ : LusztigBound.IsLongest cs J w₀)\n    (hN : L w₀ = LusztigBound.nL cs L) :\n    (∀ w : W, D.leLR w₀ w) ∧ ∀ z : W, D.a z = LusztigBound.nL cs L → D.eqvLR z w₀"
+        },
+        {
+          "name": "LusztigBound.lowest_left_cell",
+          "file": "Challenge/LowestCell.lean",
+          "line": 70,
+          "keyword": "theorem",
+          "doc": "**(4)** Let `w₀` be the longest element of a finite `W_J` with `L(w₀) = N_L(W)`. Then\n`u ∼_L w₀` iff `u = x w₀` with `x` without right descents in `J` (so `ℓ(u) = ℓ(x) + ℓ(w₀)`).",
+          "code": "theorem LusztigBound.lowest_left_cell {B : Type u} {W : Type v} [Group W] {M : CoxeterMatrix B}\n    (cs : CoxeterSystem M W) (L : LusztigBound.WeightFunction cs) (H : Type w) [Ring H]\n    [Algebra ℤ[T;T⁻¹] H] (hb : LusztigBound.HeckeBasis cs L H) (D : LusztigBound.KLData hb)\n    {J : Set B} {w₀ : W} (hw₀ : LusztigBound.IsLongest cs J w₀)\n    (hN : L w₀ = LusztigBound.nL cs L) (u : W) :\n    D.eqvL u w₀ ↔ ∃ x : W, (∀ i ∈ J, ¬cs.IsRightDescent x i) ∧ u = x * w₀"
+        },
+        {
+          "name": "LusztigBound.KLData.lowest_two_sided_cell",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 380,
+          "keyword": "theorem",
+          "doc": "**The lowest two-sided cell** (Xi, Theorem 1.5): `w₀ ≤_LR w` for every `w`, and every `z`\nwith `a(z) = N_L(W)` satisfies `z ∼_LR w₀`.",
+          "code": "theorem lowest_two_sided_cell (hw₀ : IsLongest cs J w₀) (hN : L w₀ = nL cs L) :\n    (∀ w : W, D.leLR w₀ w) ∧ ∀ z : W, D.a z = nL cs L → D.eqvLR z w₀"
+        },
+        {
+          "name": "LusztigBound.KLData.lowest_left_cell",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 350,
+          "keyword": "theorem",
+          "doc": "**The left cell of `w₀`** (Xi, Corollary 1.6): `u ∼_L w₀` iff `u = x w₀` with `x` minimal in\n`x W_J`.",
+          "code": "theorem lowest_left_cell (hw₀ : IsLongest cs J w₀) (hN : L w₀ = nL cs L) (u : W) :\n    D.eqvL u w₀ ↔ ∃ x : W, (∀ i ∈ J, ¬cs.IsRightDescent x i) ∧ u = x * w₀"
+        },
+        {
+          "name": "LusztigBound.KLData.top_coeff_inv_mul_ne_zero",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 305,
+          "keyword": "theorem",
+          "doc": "For `x = y w₀` with `y` minimal in `y W_J`, `f_{x⁻¹,x,w₀}` has the term `v^{L(w₀)}`:\n`T_{x⁻¹} T_x = T_{w₀} (T_{y⁻¹} T_y) T_{w₀}`, `T_{y⁻¹} T_y = 1 + P` with `P` having coefficients\nwith positive leading coefficients, and `f_{w₀,w₀,w₀}` is monic of degree `L(w₀)`.",
+          "code": "theorem top_coeff_inv_mul_ne_zero (hw₀ : IsLongest cs J w₀) (hN : L w₀ = nL cs L) {y : W}\n    (hy : ∀ i ∈ J, ¬cs.IsRightDescent y i) :\n    (D.h (y * w₀)⁻¹ (y * w₀) w₀).coeff (nL cs L : ℤ) ≠ 0"
+        },
+        {
+          "name": "LusztigBound.KLData.leL_mul",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 170,
+          "keyword": "theorem",
+          "doc": "If `ℓ(ab) = ℓ(a) + ℓ(b)`, then `ab ≤_L b`.",
+          "code": "theorem leL_mul : ∀ (n : ℕ) (a b : W), cs.length a = n →\n    cs.length (a * b) = cs.length a + cs.length b → D.leL (a * b) b"
+        },
+        {
+          "name": "LusztigBound.KLData.isRightDescent_of_leL",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 237,
+          "keyword": "theorem",
+          "doc": "**Lusztig 8.6**: if `x ≤_L y`, every right descent of `y` is one of `x`.",
+          "code": "theorem isRightDescent_of_leL {x y : W} (h : D.leL x y) {s : B} (hs : cs.IsRightDescent y s) :\n    cs.IsRightDescent x s"
+        },
+        {
+          "name": "LusztigBound.HeckeBasis.klStructConst_simple_of_not_isLeftDescent",
+          "file": "LusztigBound/Extensions/LowestCell.lean",
+          "line": 83,
+          "keyword": "theorem",
+          "doc": "**Lusztig 6.6(c)**: if `sw > w`, the coordinate of `c_s c_w` at `c_{sw}` is `1`.",
+          "code": "theorem klStructConst_simple_of_not_isLeftDescent {w : W} {i : B}\n    (hd : ¬cs.IsLeftDescent w i) :\n    hb.klStructConst (cs.simple i) w (cs.simple i * w) = 1"
+        }
+      ],
+      "concepts": [
+        "lowest-two-sided-cell",
+        "cells",
+        "a-function"
+      ],
+      "uses": [
+        "ext-top-gamma",
+        "ext-arbitrary-rank",
+        "ext-sandwich"
+      ],
+      "summary": "设 \\(w_0\\) 是有限 \\(W_J\\) 的最长元，\\(L(w_0)=N_L(W)\\)。则 \\(w_0\\) 的左胞腔是 \\(\\{xw_0\\mid x\\text{ 没有 }J\\text{ 中的右下降}\\}\\)；对所有 \\(w\\) 有 \\(w_0\\le_{LR}w\\)，所以含 \\(w_0\\) 的双边胞腔是最低的双边胞腔；并且每个 \\(a(z)=N_L(W)\\) 的 \\(z\\) 都在其中。任意秩、任意正权；由于最优界已证，这对所有有限秩的带权 Coxeter 群无条件成立。",
+      "notes": "证明按 Xi 的论证（一般权）：\n\n- 左胞腔：若 \\(x\\) 没有 \\(J\\) 中的右下降，则 \\(xw_0\\) 约化，沿着 \\(x\\) 的约化字逐个左乘单反射，每一步 \\(c_sc_w=c_{sw}+\\cdots\\)（\\(sw>w\\)，`klStructConst_simple_of_not_isLeftDescent`），得 \\(xw_0\\le_Lw_0\\)。另一方面 \\(T_{(xw_0)^{-1}}T_{xw_0}=T_{w_0}(1+P)T_{w_0}\\)，\\(P\\) 的系数首项为正，所以 \\(f_{(xw_0)^{-1},xw_0,w_0}\\) 的次数是 \\(L(w_0)=N\\)，\\(\\Gamma\\ne0\\)，于是 \\(w_0\\le_Lxw_0\\)。反过来 \\(u\\le_Lw_0\\) 时 \\(w_0\\) 的右下降都是 \\(u\\) 的右下降（Lusztig 8.6，`isRightDescent_of_leL`），所以 \\(u=xw_0\\)。\n- 最低：\\(w=w'k\\)（\\(w'\\) 极小，\\(k\\in W_J\\)），\\(w'w_0=w\\cdot k^{-1}w_0\\) 长度相加，所以 \\(w_0\\sim_Lw'w_0\\le_Rw\\)。\n- \\(a(z)=N\\)：取 \\(\\Gamma(x,y,z)\\ne0\\)，则 \\(x\\sim_Rz\\)；写 \\(y=y'k\\)，\\(u=k^{-1}w_0\\)，取 \\(f_{z,u,z'}\\ne0\\)；\\(f_{x,yu,z'}=\\sum_df_{x,y,d}f_{d,u,z'}\\) 中 \\(d=z\\) 的项次数 \\(\\ge N\\)，没有相消，所以 \\(\\Gamma(x,yu,z')\\ne0\\)，\\(x\\sim_L(yu)^{-1}\\)；而 \\(yu=y'w_0\\sim_Lw_0\\)。\n\n没有形式化的：\\(\\Omega=\\{z\\mid a(z)=N\\}\\) 是否等于整个最低胞腔、\\(\\Omega=\\{a\\cdot w_I\\cdot b\\}\\)（Xi 的 Remark 1.8，一般情形未解决），以及 \\(\\Omega\\) 上的环结构。\n",
       "usedBy": []
     }
   ],
@@ -8902,9 +9085,9 @@
     }
   ],
   "source": {
-    "commit": "895c76ada5b7e911a5c32a77643c77184aa559ce",
+    "commit": "5b0f15118213acc02e30e6136dc91bbd085289c6",
     "date": "2026-11-19",
-    "certifiedTargets": 108,
-    "leanLines": 17531
+    "certifiedTargets": 113,
+    "leanLines": 17973
   }
 }
