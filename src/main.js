@@ -179,6 +179,14 @@ const OVERVIEW_DOCS = {
     get other() { return [["sharp-guide", tr("最优界的证明", "The proof of the sharp bound")], ["paper-guide", tr("论文导读：Chen–Hu 证明了什么", "The paper: what Chen–Hu proved")]]; },
     concepts: ["lusztig-conjecture-13-4", "hecke-algebra", "structure-constants-f", "weight-function", "coxeter-system", "nlw-candidate", "boundedness-property"],
   },
+  "own-results": {
+    file: "own-results",
+    get crumb() { return tr("本项目自己的结果", "Our own results"); },
+    get title() { return tr("本项目自己的结果：哪些是新的，可靠到什么程度", "Our own results: what is new, and how reliable it is"); },
+    get subtitle() { return tr("形式化之外 LeanProver 得到的东西：一个更短的证明、两个反例、一处前提的补全、几条推广；每一条的可靠程度与文献核查", "What LeanProver obtained beyond the formalization: a shorter proof, two counterexamples, a missing premise, a few generalizations; the reliability of each and the literature check"); },
+    get other() { return [["sharp-guide", tr("最优界的证明", "The proof of the sharp bound")], ["p1-p15-guide", tr("P1–P15 在说什么：Lusztig 的 15 条猜想", "What P1–P15 say: Lusztig's fifteen conjectures")], ["extensions-guide", tr("问题的延伸：推广、推论与相关猜想", "Where the problem goes next: generalizations, consequences, related conjectures")]]; },
+    concepts: ["boundary-simple-roots", "tang-prop-5-5", "lusztig-p1-p15", "sandwich-necessary", "sandwich-open-question", "lowest-two-sided-cell", "cone-types"],
+  },
   "extensions-guide": {
     file: "extensions",
     get crumb() { return tr("问题的延伸", "Where the problem goes next"); },
@@ -579,6 +587,13 @@ function viewHome() {
         tr("Conjecture 13.4 是怎样证明的", "How Conjecture 13.4 is proved"),
         tr("闭系数与最短的 \\(y\\) → 折叠路径与锥 → 边界根都是折叠根 → 边界根都是单根（本站的短论证）→ \\(y=u\\,w_J\\) → 抛物压缩，得到 \\(D\\le N_L(W)\\)。沿用 Tang 的预印本，每一步都由 Lean 验证。",
           "Closed coefficients and the shortest \\(y\\) → fold paths and cones → boundary roots are fold roots → boundary roots are simple (the short argument of this site) → \\(y=u\\,w_J\\) → parabolic compression, giving \\(D\\le N_L(W)\\). It follows Tang's preprint; every step is verified in Lean."),
+      )}
+      ${entry(
+        "#/own-results",
+        tr("本项目的结果", "Our own results"),
+        tr("形式化之外，哪些是新的", "What is new beyond the formalization"),
+        tr("Tang 的 Proposition 5.5 的一个更短的证明（Lean 认证）；Lusztig 的辅助命题 \\(\\tilde P\\) 在不等参数时的反例；书中 §14.13 少列的前提 P7；局部最优界、任意秩等推广。每一条注明可靠程度与文献核查的结果。",
+          "A shorter proof of Tang's Proposition 5.5 (certified in Lean); counterexamples to Lusztig's auxiliary statement \\(\\tilde P\\) for unequal parameters; the premise P7 missing from §14.13 of the book; generalizations such as the local sharp bound and arbitrary rank. Each item with its reliability and the result of a literature check."),
       )}
       ${entry(
         "#/cases",
@@ -1797,6 +1812,7 @@ function render() {
     "lean-reading": () => viewOverviewDoc("lean-reading"),
     "p1-p15-guide": () => viewOverviewDoc("p1-p15-guide"),
     "extensions-guide": () => viewOverviewDoc("extensions-guide"),
+    "own-results": () => viewOverviewDoc("own-results"),
     results: () => viewResults(route.params),
     list: () => viewList(route.params),
     c: () => viewConcept(route.arg, route.params),

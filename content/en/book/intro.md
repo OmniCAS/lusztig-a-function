@@ -18,13 +18,17 @@ Lusztig's conjectures P1–P15 are written as Lean statements, without proofs. W
 
 How to read these Lean statements is explained in [Appendix A](#/lean-reading); all the items are listed under [Lean](#/lean).
 
+## Results of this project
+
+None of the theorems above is this project's. Beyond the formalization, LeanProver obtained: a shorter proof of Tang's Proposition 5.5 (certified in Lean), counterexamples to Lusztig's auxiliary statement \(\tilde P\) for unequal parameters, a premise missing from §14.13 of Lusztig 2003, and a few generalizations. How reliable each one is, and whether the literature has it, is on [Our own results](#/own-results).
+
 ## How the book is organized
 
 - Part I is preliminaries: Coxeter groups, the geometric representation and roots, Hecke algebras and the Kazhdan–Lusztig basis.
 - Part II is the problem: the \(a\)-function and Lusztig's conjecture, and the cases known before Chen–Hu.
 - Part III is the proof of boundedness by Chen–Hu: first the deletions in a product become an intersecting set, then the size of intersecting sets is bounded.
 - Part IV is the proof of the sharp bound: closed coefficients and fold paths, continuation cones and boundary roots, the parabolic decomposition and compression.
-- Part V is cells and P1–P15; Part VI is the generalizations and conjectures that follow.
+- Part V is cells and P1–P15; Part VI first lists the results of this project, then the generalizations and conjectures that follow.
 - Appendix A explains how to read the Lean statements, Appendix B collects general tools, and Appendix C records the exploration before the conjecture was proved.
 
 Every chapter has an opening page that says what it is about; on the right of every section are its outline, its Lean status, and the sections it uses and that use it. Readers who know Coxeter groups and Hecke algebras can start with Part III or Part IV.

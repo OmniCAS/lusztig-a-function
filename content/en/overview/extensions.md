@@ -1,4 +1,4 @@
-Now that the sharp bound is proved, where does the problem go next? This page collects four kinds of material: generalizations that can be proved now; results in the literature that assume “the sharp bound holds” and are now unconditional; related existing conjectures and their status; and conjectures and questions of our own. Each item states where it stands. **The generalizations on this page are proof sketches only and are not formalized; the conjectures on this page have only numerical evidence.** The results of this site verified in Lean are only [[sharp-bound-theorem|the sharp bound]] and those listed in the [formalization overview](#/lean). The scripts and outputs of the numerical experiments are in the [computation record](#/exp/extensions-numerics).
+Now that the sharp bound is proved, where does the problem go next? This page collects four kinds of material: generalizations that can be proved now; results in the literature that assume “the sharp bound holds” and are now unconditional; related existing conjectures and their status; and conjectures and questions of our own. Each item states where it stands. **The generalizations on this page are proof sketches only and are not formalized; the conjectures on this page have only numerical evidence.** The results of this site verified in Lean are only [[sharp-bound-theorem|the sharp bound]] and those listed in the [formalization overview](#/lean). The scripts and outputs of the numerical experiments are in the [computation record](#/exp/extensions-numerics). Which items are this project's own, and what the literature check (2026-11-19) found, is on [Our own results](#/own-results).
 
 ## Starting point
 
@@ -29,6 +29,8 @@ where \(\mathrm{supp}(w)\) is the set of generators occurring in a reduced expre
 When two elements with disjoint supports are multiplied there are no folds and \(xy\) is reduced; the bound is then \(N_L(W_\emptyset)=0\). The bound is attained for \(x=y=z=w_I\), but in general it is not sharp: in \(A_2\), \(f_{sts,st,sts}=\xi^2\) has degree 2, while the bound is 3.
 
 **Numerical check.** 16 cases of finite groups and 16 cases of infinite groups (including rank 4), with no violation.
+
+**Related work.** Affine Weyl groups have a local bound of another kind, depending on \(x,y\): Theorem 2.4 of Guilhot 2008 (arXiv:math/0703764) gives a bound \(c_{x,y}\) computed from separating hyperplanes. We have not seen in the literature a bound of the form above, defined by supports and valid for general Coxeter groups.
 
 ### A2. Arbitrary rank
 
@@ -68,7 +70,7 @@ Negative weights reduce to positive ones: if \(L(s)<0\), replacing \(T_s\) by \(
 
 Together: **every positively weighted \((W,S,L)\) of finite rank has a lowest two-sided cell \(c_0\); it is the two-sided cell containing any \(w_I\) with \(L(w_I)=N_L(W)\), and it contains \(\{z\mid a(z)=N_L(W)\}\)** ([[lowest-two-sided-cell]]).
 
-**Status.** For \(L=\ell\) this already follows from Chen–Hu's Theorem 1.3 together with Hu's work (Chen–Hu §1.1(4)). For general \(L\) it depends on the sharp bound: the sharp bound is proved by the Lean formalization of this site, following Tang's preprint, which has not been refereed; the deduction from the sharp bound to the lowest two-sided cell (Xi, Xie) is **not formalized**. In the weighted rank-3 case Gao has proved all this unconditionally, with \(c_0=\{w\mid a(w)=N\}=\{x\cdot w_I\cdot y\}\) (arXiv:1607.02286, arXiv:1901.00161).
+**Status.** For \(L=\ell\) this already follows from Chen–Hu's Theorem 1.3 together with Hu's work (Chen–Hu §1.1(4)). For general \(L\) it depends on the sharp bound: the sharp bound is proved by the Lean formalization of this site, following Tang's preprint, which has not been refereed; the deduction from the sharp bound to the lowest two-sided cell (Xi, Xie) is **not formalized**. In the weighted rank-3 case Gao has proved all this unconditionally, with \(c_0=\{w\mid a(w)=N\}=\{x\cdot w_I\cdot y\}\) (arXiv:1607.02286, arXiv:1901.00161). This is not a deduction of this project: Chen–Hu §1.1(4) already points out that the sharp bound (their Conjecture 1.1) implies the existence of the lowest two-sided cell.
 
 ### B2. Other consequences
 
@@ -124,7 +126,7 @@ f_{x,x,x}=2\xi^3+\xi,\qquad \xi=v-v^{-1},
 
 with leading coefficient 2. We recomputed it with four different reduced expressions of \(x\) and obtained the same result; in the ball of length at most 8, 15 of the 1419 triples of degree 3 have leading coefficient 2. So “the leading coefficient is always 0 or 1” is false.
 
-**Question.** What does this coefficient count? A natural guess is the number of “positions” of factors of type \(w_I\) in \(z\): here \(x\) contains several segments of type \(w_I\), such as \(s_0s_1s_0\) and \(s_0s_2s_0\).
+**What this coefficient counts.** The literature check (2026-11-19) shows that this is an instance of a known phenomenon. When the bound is \(N\), the coefficients of \(v^N\) in \(f_{x,y,z}\) and in \(h_{x,y,z}\) are equal (see D1), that is, equal to \(\gamma_{x,y,z^{-1}}\). On the lowest two-sided cell of an affine Weyl group the \(\gamma\) are tensor product multiplicities of irreducible representations of the dual group (Xi's work on the based ring of the lowest two-sided cell, e.g. arXiv:1506.00476), and for rank at least 2 these multiplicities can exceed 1: the tensor square of the adjoint representation of \(SL_3\) contains the adjoint representation twice. We did not check which multiplicity this example corresponds to.
 
 ### D3. A local bound for the a-function
 

@@ -139,6 +139,10 @@ parts:
   - id: further
     title: { zh: 延伸, en: Further directions }
     chapters:
+      - id: own-results
+        title: { zh: 本项目自己的结果, en: Our own results }
+        guide: own-results
+        sections: []
       - id: extensions
         title: { zh: 推广与相关猜想, en: Generalizations and related conjectures }
         guide: extensions-guide
