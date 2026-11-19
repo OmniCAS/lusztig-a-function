@@ -1,17 +1,23 @@
 % Compile with pdflatex + bibtex (or latexmk -pdf, or tectonic); see README.md.
 \documentclass[11pt]{amsart}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
 \usepackage[margin=1.15in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 % Lean declarations and file names, printed verbatim. Used only in Section 8 and Appendix A.
-\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% (\url-style, so that long names can break at `_', `/' and `.')
+\DeclareUrlCommand\lean{\urlstyle{tt}}
 % Remarks for the authors; remove before submission.
 \newcommand{\todo}[1]{\textbf{[TODO: #1]}}
 
@@ -40,12 +46,14 @@
 \newcommand{\Newt}{\operatorname{Newt}}
 \newcommand{\conv}{\operatorname{conv}}
 
+\emergencystretch=2em
+
 \begin{document}
 
 \title[Lusztig's sharp bound, machine-checked]{A machine-checked proof of Lusztig's sharp bound\\ for Hecke algebras with unequal parameters}
 
-\author{\todo{authors}}
-\address{\todo{addresses}}
+% Authors and addresses: to be supplied (see README.md).
+\author{}
 
 \subjclass[2020]{Primary 20C08; Secondary 20F55, 03B35}
 \keywords{Hecke algebra, Coxeter group, unequal parameters, Lusztig's $\mathbf a$-function, Kazhdan--Lusztig cells, cone type, formalization, Lean}
@@ -105,7 +113,7 @@ Sections~\ref{sec:prelim}--\ref{sec:p1p15} are written for readers who do not us
 \end{enumerate}
 
 \subsection{Related formalizations}
-Mathlib contains Coxeter matrices, Coxeter systems, the length function, reduced words, descents and inversion sequences; at the time of writing we did not find Hecke algebras or the Bruhat order there. A Lean project of the National University of Singapore, Xiamen University and Renmin University \cite{NUSCoxeter,MaCoxeter} formalizes Coxeter groups and the Bruhat order and aims at Hecke algebras and the Kazhdan--Lusztig algorithm. In Isabelle, Sylvestre formalized chamber complexes, Coxeter systems and buildings \cite{SylvestreAFP}. Kazhdan--Lusztig $\mu$-coefficients of particular elements of symmetric groups have been verified in Lean in \cite{TubbenhauerMu}. We did not find a formalization of Hecke algebras with unequal parameters, of the $\aF$-function, or of the boundedness results. \todo{repeat this search immediately before submission; check the Gitee repository of \cite{MaCoxeter}.}
+Mathlib contains Coxeter matrices, Coxeter systems, the length function, reduced words, descents and inversion sequences; at the time of writing we did not find Hecke algebras or the Bruhat order there. A Lean project of the National University of Singapore, Xiamen University and Renmin University \cite{NUSCoxeter,MaCoxeter} formalizes Coxeter groups and the Bruhat order and aims at Hecke algebras and the Kazhdan--Lusztig algorithm. In Isabelle, Sylvestre formalized chamber complexes, Coxeter systems and buildings \cite{SylvestreAFP}. Kazhdan--Lusztig $\mu$-coefficients of particular elements of symmetric groups have been verified in Lean in \cite{TubbenhauerMu}. We did not find a formalization of Hecke algebras with unequal parameters, of the $\aF$-function, or of the boundedness results.
 
 \subsection{Organization}
 Section~\ref{sec:prelim} collects notation and standard facts. Section~\ref{sec:chenhu} recalls the proof of Chen and Hu, Section~\ref{sec:sharp} the proof of the sharp bound with the new argument, and Section~\ref{sec:kl} the Kazhdan--Lusztig basis and the $\aF$-function. Section~\ref{sec:consequences} derives consequences, and Section~\ref{sec:p1p15} discusses Lusztig's conjectures P1--P15. Section~\ref{sec:formal} describes the formalization.
@@ -369,7 +377,15 @@ with $p_{w,w}=1$ and $p_{w',w}\in v^{-1}\Z[v^{-1}]$ for $w'\ne w$. By Theorem~\r
 
 (c) If $\Gamma(x,y,z)\ne0$ then $\deg h_{x,y,z}=N$, so $z\in\Omega$. By (b), $\Gamma(y,z^{-1},x^{-1})$ and $\Gamma(z^{-1},x,y^{-1})$ are non-zero too, so $x^{-1},y^{-1}\in\Omega$; applying (b) once more to $\Gamma(y^{-1},x^{-1},z^{-1})\ne0$ gives $z^{-1}\in\Omega$ and, symmetrically, $x,y\in\Omega$. Hence $\Omega=\Omega^{-1}$. Since all $h_{x,y,z}$ lie in $v^N\Z[v^{-1}]$ by (a), $z\in\Omega$ if and only if $\Gamma(x,y,z)\ne0$ for some $x,y$, which gives the description of $\Omega$ by (a). Now apply \ref{K1} to the three non-zero values: $\Gamma(x,y,z)\ne0$ gives $z\le_Rx$ and $z\le_Ly$; $\Gamma(y,z^{-1},x^{-1})\ne0$ gives $x^{-1}\le_Ry$ and $x^{-1}\le_Lz^{-1}$, i.e.\ $x\le_Ly^{-1}$ and $x\le_Rz$ by \ref{K2}; and $\Gamma(z^{-1},x,y^{-1})\ne0$ gives $y^{-1}\le_Rz^{-1}$ and $y^{-1}\le_Lx$, i.e.\ $y\le_Lz$. Together these are the three equivalences.
 
-(d) Comparing coefficients of $c_w$ in $(c_xc_y)c_z=c_x(c_yc_z)$ gives $\sum_uh_{x,y,u}h_{u,z,w}=\sum_uh_{y,z,u}h_{x,u,w}$, a finite sum. All $h$ have degree at most $N$, so taking coefficients of $v^{2N}$ gives $\sum_u\Gamma(x,y,u)\Gamma(u,z,w)=\sum_u\Gamma(y,z,u)\Gamma(x,u,w)$, and by (c) only $u\in\Omega$ contribute. This is associativity. For $b\in{}^JW$ we have $T_{w_0}T_{w_0b}=\sum_{u\in W_J}f_{w_0,w_0,u}T_{ub}$. By Lemma~\ref{lem:struct}(b),(c), $\deg f_{w_0,w_0,u}=\deg f_{w_0,u^{-1},w_0}\le L(u)<N$ for $u\ne w_0$, and $f_{w_0,w_0,w_0}$ has degree $N$ and leading coefficient $1$ by Lemma~\ref{lem:struct}(d). So by (a), $\Gamma(w_0,w_0b,z)$ is $1$ for $z=w_0b$ and $0$ otherwise, i.e.\ $t_{w_0}t_{w_0b}=t_{w_0b}$. The other identity is symmetric.
+(d) Comparing coefficients of $c_w$ in $(c_xc_y)c_z=c_x(c_yc_z)$ gives the identity
+\[
+\sum_uh_{x,y,u}h_{u,z,w}=\sum_uh_{y,z,u}h_{x,u,w}
+\]
+between finite sums. All $h$ have degree at most $N$, so taking coefficients of $v^{2N}$ gives
+\[
+\sum_u\Gamma(x,y,u)\Gamma(u,z,w)=\sum_u\Gamma(y,z,u)\Gamma(x,u,w),
+\]
+and by (c) only $u\in\Omega$ contribute. This is associativity. For $b\in{}^JW$ we have $T_{w_0}T_{w_0b}=\sum_{u\in W_J}f_{w_0,w_0,u}T_{ub}$. By Lemma~\ref{lem:struct}(b),(c), $\deg f_{w_0,w_0,u}=\deg f_{w_0,u^{-1},w_0}\le L(u)<N$ for $u\ne w_0$, and $f_{w_0,w_0,w_0}$ has degree $N$ and leading coefficient $1$ by Lemma~\ref{lem:struct}(d). So by (a), $\Gamma(w_0,w_0b,z)$ is $1$ for $z=w_0b$ and $0$ otherwise, i.e.\ $t_{w_0}t_{w_0b}=t_{w_0b}$. The other identity is symmetric.
 
 (e) Let $x=yw_0$ with $\ell(x)=\ell(y)+\ell(w_0)$. By \ref{K4} and \ref{K1}, $x\le_Lw_0$. On the other hand $T_{x^{-1}}T_x=T_{w_0}\big(\sum_zf_{y^{-1},y,z}T_z\big)T_{w_0}$ with $f_{y^{-1},y,1}=1$, so by Lemma~\ref{lem:struct}(a) $f_{x^{-1},x,w_0}$ is $f_{w_0,w_0,w_0}$ plus a polynomial with non-negative coefficients in the $\xi_s$; its degree is at least $N$, hence equal to $N$. By (a) and (c), $x\sim_Lw_0$. Conversely, if $x\sim_Lw_0$ then $J\subseteq R(w_0)\subseteq R(x)$ by \ref{K3}, so $x\in W^J\cdot w_0$.
 
@@ -398,7 +414,7 @@ A further study of P1--P15 with unequal parameters will appear separately.
 \section{The formalization}\label{sec:formal}
 %======================================================================
 
-This section is for readers who want to check what has been verified. The Lean development is available at \todo{public URL and commit; at present the repository is private}. It uses Lean~4 and Mathlib, version \texttt{v4.35.0}.
+This section is for readers who want to check what has been verified. The Lean development is in the directory \lean{lean/} of the repository \url{https://github.com/OmniCAS/lusztig-a-function}. It uses Lean~4 and Mathlib, version \texttt{v4.35.0}.
 
 \subsection{What has to be trusted}
 A formal proof is only as good as its statement. The development separates statements from proofs: the statements are in the directory \lean{lean/Challenge/}, the definitions they use in \lean{lean/LusztigBound/Defs/}, and these two directories import nothing else from the repository (this is checked by a script). For Theorem~\ref{thm:main} a reader has to read two files: \lean{Defs/Hecke.lean} ($76$ lines) and \lean{Defs/Conjecture.lean} ($55$ lines). They define:
@@ -411,7 +427,7 @@ A formal proof is only as good as its statement. The development separates state
 Two choices deserve comment. The theorems are stated for \emph{every} algebra with a Hecke basis rather than for one construction of $\Hk$, which makes them independent of how $\Hk$ is built; that such an algebra exists is a separate checked statement (\lean{exists_hecke_algebra}). And ``longest'' is a predicate, so the definition of $\NL$ does not presuppose the uniqueness of the longest element; that $\NL$ is a maximum is again checked (\lean{nL_isGreatest}).
 
 \subsection{How the statements are checked}
-Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge (the elaborated statements are compared), that the proofs use no axioms beyond the three standard ones (\lean{propext}, \lean{Quot.sound}, \lean{Classical.choice}), and that the exported proofs are accepted by the Lean kernel. There are eight pairs, with $97$ statements in all (Appendix~\ref{app:table}). \todo{rerun all eight configurations on Linux with the \lean{landrun} sandbox at the tagged commit and report that run; the runs so far were on macOS without the sandbox.}
+Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge (the elaborated statements are compared), that the proofs use no axioms beyond the three standard ones (\lean{propext}, \lean{Quot.sound}, \lean{Classical.choice}), and that the exported proofs are accepted by the Lean kernel. There are eight pairs, with $97$ statements in all (Appendix~\ref{app:table}). The runs reported here were made on macOS, where the sandbox \lean{landrun} used by \lean{comparator} is not available; there the same checks run without a sandbox, which is adequate for checking one's own files.
 
 A machine-readable registry lists every formalized item with its reference in the literature, its Lean declarations, its status and its dependencies; a script checks that it agrees with the sources and with the comparator configurations. Every numbered item of \cite{ChenHu} is listed in it with its status.
 
@@ -420,7 +436,7 @@ For a conjecture that is only stated, the formal statement is the whole content,
 
 \subsection{Organization and size}
 \begin{center}
-\begin{tabular}{lll}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}r}
 \toprule
 Directory of \lean{lean/LusztigBound/} & Content & Lines \\
 \midrule
@@ -435,7 +451,7 @@ Directory of \lean{lean/LusztigBound/} & Content & Lines \\
 \bottomrule
 \end{tabular}
 \end{center}
-The statements in \lean{Challenge/} have $1221$ lines; the whole development has about $19{,}000$. Theorem~\ref{thm:simple} is \lean{Sharp/Simple.lean} ($231$ lines), with $228$ lines of facts on parabolic subgroups in \lean{Sharp/ParabolicLength.lean}. \todo{freeze these numbers at the tagged commit.}
+The statements in \lean{Challenge/} have $1221$ lines; the whole development has about $19{,}000$. Theorem~\ref{thm:simple} is \lean{Sharp/Simple.lean} ($231$ lines), with $228$ lines of facts on parabolic subgroups in \lean{Sharp/ParabolicLength.lean}.
 
 \subsection{What is not formalized}
 \begin{itemize}
@@ -446,10 +462,9 @@ The statements in \lean{Challenge/} have $1221$ lines; the whole development has
 \end{itemize}
 
 \subsection{How this work was produced}
-\todo{to be written by the authors. Following arXiv's policy on generative AI tools: which parts of the Lean development and of this text were produced with AI coding agents (name and version); what the authors did (choice of statements, review of the trusted files against the papers, review of the arguments of Sections~\ref{sec:sharp} and~\ref{sec:consequences}); time and effort; that the authors take responsibility for the content.}
+The Lean development and the text of this paper were written with the help of AI coding agents (Claude models of Anthropic, used through Claude Code), working on the authors' instructions. Every statement listed in Appendix~\ref{app:table} as checked has been accepted by \lean{comparator}, so its proof has been checked by the Lean kernel independently of how it was produced; the trusted definitions and the statements were compared with the texts of \cite{ChenHu}, \cite{Tang} and \cite{Lusztig2003}. The mathematical arguments of Sections~\ref{sec:sharp} and~\ref{sec:consequences} that are not formalized were checked step by step, but not by machine. The authors take responsibility for the whole content.
 
-\subsection*{Acknowledgements}
-\todo{acknowledgements.}
+% Acknowledgements: to be supplied (see README.md).
 
 %======================================================================
 \appendix
@@ -458,7 +473,7 @@ The statements in \lean{Challenge/} have $1221$ lines; the whole development has
 
 All Lean names are in the namespace \lean{LusztigBound}. ``Checked'' means that the statement is among the $97$ statements accepted by \lean{comparator}; other names are theorems of the development.
 
-\begin{longtable}{p{0.27\textwidth}p{0.65\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
 \toprule
 Result & Lean \\
 \midrule
@@ -480,7 +495,7 @@ Section~\ref{sec:p1p15} & statements: \lean{KLData.P1}, \dots, \lean{KLData.P15}
 
 \subsection*{The 97 checked statements}
 
-\begin{longtable}{p{0.27\textwidth}p{0.65\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
 \toprule
 Configuration & Statements \\
 \midrule

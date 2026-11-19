@@ -6,31 +6,36 @@ A self-contained paper for mathematicians (arXiv math.RT, cross-list cs.LO) abou
 formalization in [`../lean`](../lean). It is separate from the website. Sections 1–7 are
 ordinary mathematics; everything about Lean is in Section 8 and Appendix A.
 
-Status: **draft, not yet compiled** (no TeX engine on the machine where it was written).
-Authors, the account of how the work was produced, and acknowledgements are placeholders.
+Status: **draft.** `main.pdf` (15 pages) is compiled from `main.tex` with Tectonic 0.17.0;
+the build has no overfull boxes, no undefined references and no BibTeX warnings. The author
+list, addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
 ## Files
 
 | File | Content |
 | --- | --- |
 | `main.tex` | the paper (`amsart`) |
-| `refs.bib` | bibliography (BibTeX, style `amsplain`); entries whose `note` says "check" are not verified |
+| `refs.bib` | bibliography (BibTeX, style `amsplain`) |
+| `main.pdf` | the compiled paper |
 
 ## Building
 
-Any LaTeX engine with BibTeX works; the source is plain pdfLaTeX (`inputenc` utf8, `fontenc` T1)
-and uses only standard packages.
+Any LaTeX engine with BibTeX works; the source uses only standard packages.
 
 Packages: `amsart` and `amsplain.bst` (from `amscls`), `amsmath`, `amssymb` (`amsfonts`),
-`amsthm`, `mathtools`, `enumitem`, `booktabs`, `longtable` (from `tools`), `geometry`,
-`hyperref`, `fontenc`, `inputenc`.
+`amsthm`, `mathtools`, `enumitem`, `booktabs`, `longtable` and `array` (from `tools`),
+`geometry`, `hyperref` (with `url`), `iftex`; under pdfLaTeX also `fontenc`, `inputenc`,
+`lmodern`.
 
-**Tectonic** (single executable; downloads the packages it needs on first run and runs BibTeX
-itself):
+**Tectonic** (the build used for `main.pdf`; a single executable which downloads the packages it
+needs on first run and runs BibTeX itself). From this directory:
 
 ```bash
-tectonic main.tex
+~/.local/bin/tectonic main.tex
 ```
+
+It writes `main.pdf` and nothing else (add `--keep-logs` for `main.log`, `main.blg`; do not
+commit those).
 
 **TinyTeX / TeX Live** (pdfLaTeX + BibTeX):
 
@@ -61,10 +66,11 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
 Formalization:
 
 1. Rerun the eight comparator configurations on Linux with the `landrun` sandbox at a tagged
-   commit (the runs so far were on macOS without the sandbox); quote that run in Section 8.2.
+   commit; Section 8.2 now says that the runs were made on macOS without the sandbox, and
+   should be updated after that run.
 2. Freeze the line counts of Section 8.4 at the tagged commit.
-3. Make the Lean development public, with an archived snapshot, and put the URL and commit in
-   Section 8.
+3. Make the Lean development public, with an archived snapshot; Section 8 gives the
+   repository URL (currently private) and should also give the commit.
 
 Literature:
 
@@ -82,5 +88,11 @@ Policy (arXiv): generative AI tools are not listed as authors, and significant u
 reported (arXiv moderation policy). New submitters to mathematics need an endorsement unless
 they are authors of an earlier arXiv mathematics paper (arXiv blog, 2025-12-10 and 2026-01-21).
 
-Decisions for the authors: author list; whether to write to Q. Tang before posting; the text
-of Section 8.6 "How this work was produced".
+Bibliography: the author attribution of `comparator`; the paper that the repository
+`dtubbenhauer/mu` accompanies; journal data for Parkinson–Yau (cited as arXiv:2107.09962).
+
+Decisions for the authors: author list and addresses; acknowledgements; whether to write to
+Q. Tang before posting; review of Section 8.6 "How this work was produced" (a factual draft is
+in place: AI coding agents wrote the Lean development and the text on the authors'
+instructions; the checked statements were verified by the Lean kernel; the authors take
+responsibility).
