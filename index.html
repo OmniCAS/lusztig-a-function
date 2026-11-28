@@ -1,9 +1,14 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lusztig a-函数有界性 · 概念、证明与形式化</title>
+    <title>Boundedness of Lusztig's a-function · Concepts, proofs and Lean formalization</title>
+    <meta name="description" content="Explore Lusztig's a-function through concepts, proofs, computations, source papers and Lean formalization. English by default, with a Chinese version available." />
+    <link rel="canonical" href="https://lusztig-a.lookeng.cn/" />
+    <link rel="alternate" hreflang="en" href="https://lusztig-a.lookeng.cn/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://lusztig-a.lookeng.cn/?lang=zh" />
+    <link rel="alternate" hreflang="x-default" href="https://lusztig-a.lookeng.cn/" />
     <script>
       // Assets are relative and the /web router does not add the trailing slash itself.
       if (!location.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(location.pathname)) {
@@ -26,20 +31,24 @@
           <circle class="brand-dot" cx="17.2" cy="18.6" r="1.9" />
         </svg>
         <span class="brand-text">
-          <strong>Lusztig a-函数有界性</strong>
-          <small>概念 · 证明 · Lean 形式化</small>
+          <strong>Lusztig's a-function</strong>
+          <small>Boundedness · proof · Lean</small>
         </span>
       </a>
-      <nav class="nav" id="tabs" aria-label="主导航"></nav>
+      <nav class="nav" id="tabs" aria-label="Main navigation"></nav>
       <div class="tools">
-        <input id="search" type="search" placeholder="搜索概念、条目、正文…" autocomplete="off" />
-        <button id="lang" class="icon-button lang-button" type="button" title="English" lang="en">EN</button>
-        <button id="comments-jump" class="icon-button" type="button" title="留言 / Comments" hidden>留言</button>
-        <button id="theme" class="icon-button" type="button" title="切换明暗主题">◐</button>
+        <input id="search" type="search" placeholder="Search concepts, items, text…" autocomplete="off" />
+        <button id="lang" class="icon-button lang-button" type="button" title="中文" lang="zh-CN">中</button>
+        <button id="comments-jump" class="icon-button" type="button" title="Comments" hidden>Comments</button>
+        <button id="theme" class="icon-button" type="button" title="Light / dark theme">◐</button>
       </div>
     </header>
     <main id="app" class="app"></main>
-    <aside id="site-comments" hidden aria-label="留言 / Comments"></aside>
+    <footer class="site-project-links">
+      <a href="https://lusztig-a.lookeng.cn/">lusztig-a.lookeng.cn</a>
+      <a id="project-repository" href="https://github.com/OmniCAS/lusztig-a-function" target="_blank" rel="noopener noreferrer" title="GitHub repository (access required)">Repository</a>
+    </footer>
+    <aside id="site-comments" hidden aria-label="Comments"></aside>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
