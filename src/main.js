@@ -100,6 +100,10 @@ function localizeChrome() {
   document.querySelector(".brand-text strong").textContent = tr("Lusztig a-函数有界性", "Lusztig's a-function");
   document.querySelector(".brand-text small").textContent = tr("概念 · 证明 · Lean 形式化", "Boundedness · proof · Lean");
   searchInput.placeholder = tr("搜索概念、条目、正文…", "Search concepts, items, text…");
+  document.querySelector("#tabs").setAttribute("aria-label", tr("主导航", "Main navigation"));
+  const repositoryLink = document.querySelector("#project-repository");
+  repositoryLink.textContent = tr("仓库", "Repository");
+  repositoryLink.title = tr("GitHub 仓库（需要访问权限）", "GitHub repository (access required)");
   themeButton.title = tr("切换明暗主题", "Light / dark theme");
   const langButton = document.querySelector("#lang");
   langButton.textContent = lang === "en" ? "中" : "EN";

@@ -162,8 +162,8 @@ test("a stated theorem of the book is not labelled like a stated conjecture", ()
   const fact = { id: "fact-example", kind: "theorem", status: "stated" };
   const conjecture = { id: "conj-example", kind: "conjecture", status: "stated" };
   assert.notEqual(statusLabel(fact), statusLabel(conjecture));
-  assert.match(statusLabel(fact), /书中已证/);
+  assert.match(statusLabel(fact), /Proved in the book/);
   assert.equal(statusLabel(conjecture), statusLabel({ ...conjecture, kind: "problem" }));
-  assert.equal(statusLabel({ ...fact, status: "proved" }), "已证明");
-  assert.equal(statusLabel(byId.get("thm-1-3")), "已证明");
+  assert.equal(statusLabel({ ...fact, status: "proved" }), "Proved");
+  assert.equal(statusLabel(byId.get("thm-1-3")), "Proved");
 });

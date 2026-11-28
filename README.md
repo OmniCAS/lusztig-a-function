@@ -58,6 +58,8 @@ scripts/comparator/run-all.sh                # comparator 验收（见 lean/READ
 
 ## 中英文
 
+首次访问默认英文；显式 `?lang=zh` 与浏览器中保存的主动语言选择优先于默认值。页脚 Repository 链接指向本项目仓库（当前需要访问权限）。官网为 <https://lusztig-a.lookeng.cn/>。
+
 界面文字写成成对的 `tr("中文", "English")`（`src/i18n.js`）；语言记在浏览器里，地址加 `?lang=en` 或 `?lang=zh` 也可以指定。内容的中文是原文，英文版放在 `content/en/`，缺的部分显示中文并标明“尚未翻译”：
 
 | 英文版 | 内容 |
