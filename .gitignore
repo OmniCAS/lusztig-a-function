@@ -1,2 +1,4 @@
 node_modules/
 dist/
+# Copied from paper/main.pdf at build time (scripts/copy-book-papers.mjs)
+public/papers/site-paper.pdf

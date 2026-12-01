@@ -98,6 +98,8 @@ scripts/comparator/run-all.sh                # comparator 验收（见 lean/READ
 npm run papers -- <放论文 PDF 的目录>
 ```
 
+文献页第一组“本站的论文”（`own: true`，id `site-paper`）是 `paper/main.pdf`：`npm run build` 与 `npm run dev` 开头由 `scripts/copy-book-papers.mjs` 复制为 `public/papers/site-paper.pdf`（不进 git）。它随论文更新，不记哈希，`check-public` 只核对源文件存在、署名、许可（保留所有权利）与 url 齐全。
+
 Tang 的预印本只有书目信息，本站没有它的 PDF。缺少的 PDF 只影响对应的阅读器（显示一句说明和外部链接），检查照常通过（每个缺少的文件一条警告）。
 
 ## 目录

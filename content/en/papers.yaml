@@ -1,6 +1,7 @@
 # English versions of the publication notes in content/papers.yaml (field `venue`), for the
 # papers whose note is in Chinese. Missing ones fall back to the Chinese text.
 venues:
+  site-paper: "A PDF paper compiled from paper/main.tex in this repository; updated with the paper"
   chen-hu-v10: "Invent. Math. (2026, DOI 10.1007/s00222-026-01453-1, paywalled); the local copy is arXiv:2503.06432v10 (final version)"
   lusztig-2003: "CRM Monograph Series 18, AMS, 2003; the local copy is arXiv:math/0208154v2 (2014 revision)"
   lusztig-1985: "Adv. Stud. Pure Math. 6 (1985), 255–287 (scan)"
@@ -8,3 +9,6 @@ venues:
   parkinson-yau-2022: "Adv. Math. 398 (2022); the local copy is arXiv:2107.09962"
   tang-2026: "Preprint hexagon:2611.00210 (not refereed); the proof is verified by the Lean formalization of this site"
   krammer: "Groups Geom. Dyn. 3 (2009), 71–171 (PhD thesis, 1994)"
+# English versions of the authors and attributions (fields `authors`, `attribution`).
+authors:
+  site-paper: "The authors of this site (OmniCAS/lusztig-a-function)"
